@@ -34,17 +34,17 @@ a{color:inherit}
 
 /* Header */
 header.site{position:sticky;top:env(safe-area-inset-top,0px);z-index:50;background:var(--navy);color:var(--on-dark)}
-.bar{display:flex;align-items:center;justify-content:space-between;gap:20px;height:72px}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:20px;height:86px}
 .brand{display:flex;align-items:center;gap:12px;text-decoration:none;color:#fff}
-.brand b{font-family:var(--display);font-weight:800;font-size:19px;letter-spacing:.04em;display:block;line-height:1}
-.brand small{font-family:var(--display);font-size:10px;letter-spacing:.3em;color:var(--teal);display:block;margin-top:5px}
+.brand b{font-family:var(--display);font-weight:900;font-size:23px;letter-spacing:.04em;display:block;line-height:1}
+.brand small{font-family:var(--display);font-size:10.5px;font-weight:700;letter-spacing:.3em;color:var(--teal);display:block;margin-top:5px}
 nav.main{display:flex;gap:4px;align-items:center}
-nav.main a{font-family:var(--display);font-weight:600;font-size:14px;text-decoration:none;color:var(--on-dark-2);padding:8px 12px;border-radius:8px}
+nav.main a{font-family:var(--display);font-weight:700;font-size:15px;text-decoration:none;color:#DCE3EE;padding:10px 12px;border-radius:9px;white-space:nowrap}
 nav.main a:hover,nav.main a[aria-current="page"]{color:#fff;background:rgba(255,255,255,.08)}
-nav.main a.cta{background:var(--teal);color:var(--navy);margin-left:8px}
+nav.main a.cta{background:var(--teal);color:var(--navy);margin-left:8px;font-weight:800;padding:12px 18px}
 .menu-btn{display:none;background:none;border:0;color:#fff;font:700 14px var(--display);letter-spacing:.1em;cursor:pointer;padding:10px}
-@media (max-width:1020px){
-  nav.main{display:none;position:absolute;left:0;right:0;top:72px;background:var(--navy);flex-direction:column;align-items:stretch;padding:10px max(20px,env(safe-area-inset-right,0px)) 20px max(20px,env(safe-area-inset-left,0px));border-top:1px solid rgba(255,255,255,.1)}
+@media (max-width:1279px){
+  nav.main{display:none;position:absolute;left:0;right:0;top:86px;background:var(--navy);flex-direction:column;align-items:stretch;padding:10px max(20px,env(safe-area-inset-right,0px)) 20px max(20px,env(safe-area-inset-left,0px));border-top:1px solid rgba(255,255,255,.1)}
   nav.main.open{display:flex}
   nav.main a{padding:13px 10px;font-size:16px}
   nav.main a.cta{margin:8px 0 0;text-align:center}
@@ -147,6 +147,7 @@ section{padding-block:88px}
 .cover .a{font:700 12px var(--display);letter-spacing:.22em;opacity:.85}
 .book h3{font-size:19px;font-weight:800}
 .book p{color:var(--ink-2);font-size:15.5px}
+.cover-img{width:100%;height:auto;aspect-ratio:2/3;object-fit:cover;border-radius:4px 12px 12px 4px;box-shadow:0 22px 40px -20px rgba(14,31,58,.7);display:block}
 
 /* About */
 .about-top{display:grid;grid-template-columns:340px 1fr;gap:56px;align-items:start}
@@ -190,7 +191,7 @@ form.enquiry textarea{min-height:120px;resize:vertical}
 /* Registration intake */
 .reg{display:grid;grid-template-columns:300px 1fr;gap:40px;align-items:start}
 @media (max-width:900px){.reg{grid-template-columns:1fr}}
-.reg aside{position:sticky;top:96px;display:grid;gap:14px}
+.reg aside{position:sticky;top:110px;display:grid;gap:14px}
 @media (max-width:900px){.reg aside{position:static}}
 .reg aside ol{margin:0;padding-left:20px;display:grid;gap:8px;color:var(--ink-2);font-size:15.5px}
 .svc-pick{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:10px}
@@ -258,7 +259,7 @@ footer{background:#081426;color:var(--on-dark-2);padding-block:56px 40px;font-si
 <header class="site">
   <div class="wrap bar">
     <a class="brand" href="#home" aria-label="SIPCONSULTS home">
-      <svg width="40" height="40" viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="11" fill="#fff" fill-opacity=".1"/><rect x="9" y="21" width="5.5" height="10" rx="2.75" fill="#fff"/><rect x="17.25" y="15" width="5.5" height="16" rx="2.75" fill="#fff"/><rect x="25.5" y="9" width="5.5" height="22" rx="2.75" fill="#33BFB4"/></svg>
+      <svg width="48" height="48" viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="11" fill="#fff" fill-opacity=".1"/><rect x="9" y="21" width="5.5" height="10" rx="2.75" fill="#fff"/><rect x="17.25" y="15" width="5.5" height="16" rx="2.75" fill="#fff"/><rect x="25.5" y="9" width="5.5" height="22" rx="2.75" fill="#33BFB4"/></svg>
       <span><b>SIPCONSULTS</b><small>COMPANY LIMITED</small></span>
     </a>
     <button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="mainNav">MENU</button>
@@ -491,17 +492,17 @@ footer{background:#081426;color:var(--on-dark-2);padding-block:56px 40px;font-si
       <div class="sec-head"><p class="eyebrow">The Library</p><h1 style="font-size:clamp(36px,5.4vw,60px);font-weight:900">Books and materials</h1><p class="lead">Books by Ukanwa James, published by SIPBrands and Prints, plus free tools from Faith and Finance.</p><div><a class="btn btn-line" style="color:var(--ink)" href="https://sipconsults.github.io/peejayhub/books.html" target="_blank" rel="noopener">Visit the full bookstore</a></div></div>
       <div class="books">
         <div class="book">
-          <div class="cover" style="background:var(--navy)"><span class="a">UKANWA JAMES</span><span class="t">Why Students Fail</span><span class="a" style="color:var(--teal)">SIPBRANDS AND PRINTS</span></div>
+          <img class="cover-img" src="img/book-students.jpg" alt="Cover of Why Students Fail by Ukanwa James" loading="lazy" width="600" height="900">
           <h3>Why Students Fail</h3><p>The habits, beliefs and blind spots that hold good students back, and what to do about each one.</p>
           <div style="display:flex;gap:10px;flex-wrap:wrap"><a class="btn btn-teal" href="https://selar.com/13vlkd870f" target="_blank" rel="noopener">Buy on Selar</a><a class="btn btn-line" style="color:var(--ink)" href="https://sipconsults.github.io/peejayhub/students.html" target="_blank" rel="noopener">Read more</a></div>
         </div>
         <div class="book">
-          <div class="cover" style="background:#5E1224"><span class="a">UKANWA JAMES</span><span class="t">Why Relationships Fail and How to Fix It</span><span class="a" style="color:#F2C4CE">SIPBRANDS AND PRINTS</span></div>
+          <img class="cover-img" src="img/book-relationships.jpg" alt="Cover of Why Relationships Fail and How to Fix It by Ukanwa James" loading="lazy" width="600" height="900">
           <h3>Why Relationships Fail and How to Fix It</h3><p>Thirty-eight chapters on why love breaks down and the practical steps that rebuild it.</p>
           <div style="display:flex;gap:10px;flex-wrap:wrap"><a class="btn btn-teal" href="https://selar.com/78988vj7r9" target="_blank" rel="noopener">Buy on Selar</a><a class="btn btn-line" style="color:var(--ink)" href="https://sipconsults.github.io/peejayhub/relationships.html" target="_blank" rel="noopener">Read more</a></div>
         </div>
         <div class="book">
-          <div class="cover" style="background:#1A1A1A"><span class="a">UKANWA JAMES</span><span class="t">Porn Is Fake, Here Is Why You Are Trapped</span><span class="a" style="color:#E8B4B8">SIPBRANDS AND PRINTS</span></div>
+          <img class="cover-img" src="img/book-freedom.jpg" alt="Cover of Porn Is Fake by Ukanwa James" loading="lazy" width="600" height="900">
           <h3>Porn Is Fake, Here Is Why You Are Trapped</h3><p>An honest guide to how pornography traps the mind, and the path to freedom.</p>
           <div style="display:flex;gap:10px;flex-wrap:wrap"><a class="btn btn-teal" href="https://selar.com/ln402473k4" target="_blank" rel="noopener">Buy on Selar</a><a class="btn btn-line" style="color:var(--ink)" href="https://sipconsults.github.io/peejayhub/freedom.html" target="_blank" rel="noopener">Read more</a></div>
         </div>
