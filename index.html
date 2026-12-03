@@ -1,0 +1,997 @@
+<title>SIPCONSULTS</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800;900&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap">
+<style>
+/* Layout: a corporate group site. Navy authority bands alternate with quiet paper sections; teal is the single signal colour, taken from the SIPCONSULTS mark. Each sub-brand keeps its own accent inside its own view. */
+:root{
+  --navy:#0E1F3A; --navy-2:#16294A; --teal:#33BFB4; --teal-ink:#0F7F77;
+  --bg:#F6F7F8; --surface:#FFFFFF; --ink:#0E1F3A; --ink-2:#465469; --line:#DDE2E8;
+  --ff-green:#1B4332; --ff-cream:#F5EDD6; --prints:#B3263A;
+  --on-dark:#FFFFFF; --on-dark-2:#B9C4D4;
+  --display:"Montserrat",system-ui,sans-serif; --body:"DM Sans",system-ui,sans-serif; --serif:"Source Serif 4",Georgia,serif;
+  --r:14px; --max:1180px;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--bg:#0B1628;--surface:#12213A;--ink:#EEF2F7;--ink-2:#A9B6C8;--line:#24375A;--teal-ink:#4FD3C8;--ff-cream:#22382D;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0B1628;--surface:#12213A;--ink:#EEF2F7;--ink-2:#A9B6C8;--line:#24375A;--teal-ink:#4FD3C8;--ff-cream:#22382D;color-scheme:dark}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{background:var(--bg);color:var(--ink);font-family:var(--body);font-size:17px;line-height:1.6;-webkit-font-smoothing:antialiased}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:60;background:var(--navy)}
+h1,h2,h3,h4{font-family:var(--display);line-height:1.12;margin:0;text-wrap:balance;letter-spacing:-.01em}
+p{margin:0}
+a{color:inherit}
+.wrap{max-width:var(--max);margin:0 auto;padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px))}
+.eyebrow{font-family:var(--display);font-size:13px;font-weight:700;letter-spacing:.22em;text-transform:uppercase;color:var(--teal-ink)}
+.dark .eyebrow{color:var(--teal)}
+.lead{font-size:20px;color:var(--ink-2);max-width:62ch}
+.btn{display:inline-flex;align-items:center;gap:10px;font-family:var(--display);font-weight:700;font-size:15px;padding:14px 24px;border-radius:999px;text-decoration:none;border:2px solid transparent;cursor:pointer;transition:transform .15s ease, background .15s ease}
+.btn:hover{transform:translateY(-1px)}
+.btn-teal{background:var(--teal);color:var(--navy)}
+.btn-line{border-color:currentColor;background:transparent}
+.btn:focus-visible,a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--teal);outline-offset:3px}
+
+/* Header */
+header.site{position:sticky;top:env(safe-area-inset-top,0px);z-index:50;background:var(--navy);color:var(--on-dark)}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:20px;height:72px}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none;color:#fff}
+.brand b{font-family:var(--display);font-weight:800;font-size:19px;letter-spacing:.04em;display:block;line-height:1}
+.brand small{font-family:var(--display);font-size:10px;letter-spacing:.3em;color:var(--teal);display:block;margin-top:5px}
+nav.main{display:flex;gap:4px;align-items:center}
+nav.main a{font-family:var(--display);font-weight:600;font-size:14px;text-decoration:none;color:var(--on-dark-2);padding:8px 12px;border-radius:8px}
+nav.main a:hover,nav.main a[aria-current="page"]{color:#fff;background:rgba(255,255,255,.08)}
+nav.main a.cta{background:var(--teal);color:var(--navy);margin-left:8px}
+.menu-btn{display:none;background:none;border:0;color:#fff;font:700 14px var(--display);letter-spacing:.1em;cursor:pointer;padding:10px}
+@media (max-width:1020px){
+  nav.main{display:none;position:absolute;left:0;right:0;top:72px;background:var(--navy);flex-direction:column;align-items:stretch;padding:10px max(20px,env(safe-area-inset-right,0px)) 20px max(20px,env(safe-area-inset-left,0px));border-top:1px solid rgba(255,255,255,.1)}
+  nav.main.open{display:flex}
+  nav.main a{padding:13px 10px;font-size:16px}
+  nav.main a.cta{margin:8px 0 0;text-align:center}
+  .menu-btn{display:block}
+}
+
+/* Sections */
+section{padding-block:88px}
+.dark{background:var(--navy);color:var(--on-dark)}
+.dark .lead{color:var(--on-dark-2)}
+.alt{background:var(--surface)}
+.sec-head{display:grid;gap:14px;margin-bottom:44px;max-width:760px}
+.sec-head h2{font-size:clamp(30px,4vw,44px);font-weight:800}
+
+/* Hero */
+.hero{margin-top:0;padding-block:96px 72px;position:relative;overflow:hidden}
+.hero h1{font-size:clamp(40px,6.4vw,78px);font-weight:900;max-width:15ch}
+.hero h1 em{font-style:normal;color:var(--teal)}
+.hero .lead{margin-top:24px}
+.hero .actions{display:flex;flex-wrap:wrap;gap:14px;margin-top:36px}
+.hero .bars{position:absolute;right:max(20px,6vw);bottom:0;display:flex;gap:28px;align-items:flex-end;opacity:.95;pointer-events:none}
+.hero .bars i{display:block;width:clamp(36px,5vw,64px);border-radius:999px 999px 0 0;background:rgba(255,255,255,.07)}
+.hero .bars i:nth-child(1){height:120px}.hero .bars i:nth-child(2){height:200px}.hero .bars i:nth-child(3){height:300px;background:var(--teal);opacity:.9}
+@media (max-width:760px){.hero .bars{opacity:.35}}
+.tagline{font-family:var(--display);font-weight:700;letter-spacing:.3em;font-size:13px;color:var(--teal);text-transform:uppercase;margin-bottom:22px}
+.facts{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid rgba(255,255,255,.14);margin-top:72px;position:relative}
+.facts div{padding:22px 18px 0 0}
+.facts b{font-family:var(--display);font-size:30px;font-weight:800;display:block;color:#fff;font-variant-numeric:tabular-nums}
+.facts span{font-size:14px;color:var(--on-dark-2)}
+@media (max-width:760px){.facts{grid-template-columns:repeat(2,1fr)}}
+
+/* Company rows */
+.co{display:grid;grid-template-columns:120px 1fr;gap:32px;padding:40px 0;border-top:1px solid var(--line)}
+.co:last-child{border-bottom:1px solid var(--line)}
+.co .mark{width:96px;height:96px;border-radius:22px;display:grid;place-items:center;font:900 26px var(--display);color:#fff}
+.co h3{font-size:28px;font-weight:800}
+.co .what{color:var(--ink-2);margin-top:10px;max-width:68ch}
+.co ul{list-style:none;padding:0;margin:22px 0 0;display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px 28px}
+.co li{padding-left:18px;position:relative;font-size:15.5px}
+.co li::before{content:"";position:absolute;left:0;top:.62em;width:7px;height:7px;border-radius:2px;background:var(--teal)}
+.co .go{margin-top:24px}
+.co .go a{font-family:var(--display);font-weight:700;font-size:14px;color:var(--teal-ink);text-decoration:none}
+@media (max-width:640px){.co{grid-template-columns:1fr;gap:18px}.co .mark{width:72px;height:72px;border-radius:18px;font-size:20px}}
+
+/* Cards */
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.grid2{display:grid;grid-template-columns:repeat(2,1fr);gap:22px}
+@media (max-width:900px){.grid3{grid-template-columns:1fr 1fr}}
+@media (max-width:620px){.grid3,.grid2{grid-template-columns:1fr}}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:28px;display:flex;flex-direction:column;gap:12px;min-width:0}
+.card h3{font-size:21px;font-weight:800}
+.card p{color:var(--ink-2);font-size:15.5px}
+.card .more{margin-top:auto;padding-top:10px;font-family:var(--display);font-weight:700;font-size:14px;color:var(--teal-ink);text-decoration:none;background:none;border:0;padding-left:0;text-align:left;cursor:pointer}
+.tag{font-family:var(--display);font-size:11px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--ink-2)}
+
+/* Writing */
+.post{cursor:pointer;text-align:left;font:inherit;color:inherit;width:100%}
+.post h3{font-family:var(--serif);font-weight:600;font-size:23px;letter-spacing:0;line-height:1.25}
+.post p{font-family:var(--serif);font-size:16.5px}
+.feature{display:grid;grid-template-columns:1.2fr 1fr;gap:40px;align-items:center;margin-bottom:28px}
+.feature h3{font-family:var(--serif);font-size:clamp(28px,3.6vw,40px);font-weight:600;letter-spacing:0;line-height:1.18}
+.feature p{font-family:var(--serif);font-size:19px;color:var(--ink-2);margin-top:16px}
+.feature .stamp{aspect-ratio:4/3;border-radius:var(--r);background:var(--navy);color:#fff;display:grid;place-items:center;text-align:center;padding:30px;position:relative;overflow:hidden}
+.feature .stamp b{font:900 clamp(40px,6vw,72px)/1 var(--display);color:var(--teal);display:block}
+.feature .stamp span{font:600 15px/1.4 var(--display);color:var(--on-dark-2);display:block;margin-top:12px;max-width:26ch}
+@media (max-width:820px){.feature{grid-template-columns:1fr}}
+
+/* Reader overlay */
+.reader{position:fixed;inset:0;z-index:80;background:rgba(6,14,28,.72);display:flex;justify-content:center;align-items:flex-start;overflow-y:auto;padding:calc(env(safe-area-inset-top,0px) + 40px) max(16px,env(safe-area-inset-right,0px)) 40px max(16px,env(safe-area-inset-left,0px))}
+.reader article{background:var(--surface);color:var(--ink);max-width:720px;width:100%;border-radius:18px;padding:clamp(26px,5vw,56px)}
+.reader h2{font-family:var(--serif);font-weight:600;font-size:clamp(28px,4vw,38px);letter-spacing:0;line-height:1.2;margin:10px 0 22px}
+.reader p{font-family:var(--serif);font-size:19px;line-height:1.7;margin-bottom:18px}
+.reader .close{float:right;background:none;border:1px solid var(--line);border-radius:999px;padding:8px 16px;font:700 13px var(--display);color:var(--ink);cursor:pointer}
+.reader .sig{font-family:var(--display);font-weight:700;margin-top:10px}
+
+/* Faith and Finance */
+.ff-hero{background:var(--ff-green);color:#fff;padding-block:90px 70px}
+.ff-hero .eyebrow{color:#B7E4C7}
+.ff-hero h1{font-size:clamp(38px,6vw,70px);font-weight:900;max-width:16ch}
+.ff-hero h1 span{font-family:var(--serif);font-style:italic;font-weight:400;color:#F5EDD6}
+.ff-hero .lead{color:#D8E8DD;margin-top:20px}
+.week{display:grid;grid-template-columns:repeat(7,1fr);gap:10px}
+.week div{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:16px 14px;min-width:0}
+.week b{font:800 12px var(--display);letter-spacing:.16em;color:var(--ff-green);display:block}
+.dark-ff .week b{color:#B7E4C7}
+.week span{font-size:14.5px;display:block;margin-top:8px;line-height:1.4}
+@media (max-width:980px){.week{grid-template-columns:repeat(2,1fr)}}
+.ff-band{background:var(--ff-cream)}
+.themes{display:flex;flex-wrap:wrap;gap:10px}
+.themes span{border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:8px 16px;font-size:14.5px}
+.note{font-size:14px;color:var(--ink-2);border-left:3px solid var(--teal);padding-left:14px;margin-top:28px;max-width:70ch}
+
+/* Library */
+.books{display:grid;grid-template-columns:repeat(3,1fr);gap:28px}
+@media (max-width:900px){.books{grid-template-columns:1fr 1fr}}
+@media (max-width:560px){.books{grid-template-columns:1fr}}
+.book{display:flex;flex-direction:column;gap:14px;min-width:0}
+.cover{aspect-ratio:2/3;border-radius:6px 14px 14px 6px;padding:26px 22px;display:flex;flex-direction:column;justify-content:space-between;color:#fff;box-shadow:inset 8px 0 0 rgba(0,0,0,.18),0 18px 30px -18px rgba(14,31,58,.6);max-width:100%}
+.cover .t{font:900 25px/1.1 var(--display)}
+.cover .a{font:700 12px var(--display);letter-spacing:.22em;opacity:.85}
+.book h3{font-size:19px;font-weight:800}
+.book p{color:var(--ink-2);font-size:15.5px}
+
+/* About */
+.about-top{display:grid;grid-template-columns:340px 1fr;gap:56px;align-items:start}
+@media (max-width:860px){.about-top{grid-template-columns:1fr}}
+.portrait{aspect-ratio:4/5;border-radius:18px;background:linear-gradient(160deg,var(--navy-2),var(--navy));display:grid;place-items:center;position:relative;overflow:hidden;max-width:100%}
+.portrait b{font:900 96px var(--display);color:var(--teal);letter-spacing:-.04em}
+.portrait span{position:absolute;bottom:18px;left:0;right:0;text-align:center;font:600 13px var(--display);color:var(--on-dark-2);letter-spacing:.14em}
+.portrait img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 18%}
+.bio p{font-family:var(--serif);font-size:19px;line-height:1.75;margin-bottom:18px}
+.roles{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 26px}
+.roles span{font:700 12px var(--display);letter-spacing:.12em;text-transform:uppercase;background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:8px 14px}
+.timeline{display:grid;gap:0}
+.timeline div{display:grid;grid-template-columns:140px 1fr;gap:24px;padding:20px 0;border-top:1px solid var(--line)}
+.timeline b{font:800 16px var(--display);color:var(--teal-ink);font-variant-numeric:tabular-nums}
+@media (max-width:560px){.timeline div{grid-template-columns:1fr;gap:4px}}
+
+/* Gallery */
+.gallery{display:grid;grid-template-columns:repeat(3,1fr);grid-auto-rows:270px;grid-auto-flow:dense;gap:14px}
+.gallery figure{margin:0;border-radius:14px;position:relative;overflow:hidden;background:var(--navy-2);display:flex;align-items:flex-end;padding:18px;color:#fff;min-width:0}
+.gallery img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.gallery figure::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(to bottom,transparent 50%,rgba(6,14,28,.85))}
+.gallery figure.tall{grid-row:span 2}
+.gallery figure.wide{grid-column:span 2}
+.gallery figcaption{position:relative;z-index:2;font:700 15px/1.3 var(--display)}
+.gallery figcaption small{display:block;font:500 12.5px var(--body);color:var(--on-dark-2);margin-top:4px}
+@media (max-width:860px){.gallery{grid-template-columns:repeat(2,1fr);grid-auto-rows:180px}}
+
+/* Contact */
+.contact{display:grid;grid-template-columns:1fr 1.1fr;gap:48px}
+@media (max-width:860px){.contact{grid-template-columns:1fr}}
+.line-item{padding:20px 0;border-top:1px solid rgba(255,255,255,.14)}
+.line-item small{font:700 12px var(--display);letter-spacing:.2em;color:var(--teal);display:block}
+.line-item b{font:800 clamp(22px,3vw,30px) var(--display);display:block;margin-top:6px;word-break:break-word}
+.copy{margin-top:10px;background:transparent;border:1px solid rgba(255,255,255,.3);color:#fff;border-radius:999px;padding:7px 14px;font:700 12px var(--display);cursor:pointer}
+form.enquiry{background:var(--surface);color:var(--ink);border-radius:18px;padding:clamp(22px,4vw,40px);display:grid;gap:16px}
+form.enquiry label{font:700 13px var(--display);display:grid;gap:7px}
+form.enquiry input,form.enquiry select,form.enquiry textarea{font:400 16px var(--body);padding:13px 14px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);width:100%}
+form.enquiry textarea{min-height:120px;resize:vertical}
+.hint{font-size:13.5px;color:var(--ink-2)}
+
+/* Registration intake */
+.reg{display:grid;grid-template-columns:300px 1fr;gap:40px;align-items:start}
+@media (max-width:900px){.reg{grid-template-columns:1fr}}
+.reg aside{position:sticky;top:96px;display:grid;gap:14px}
+@media (max-width:900px){.reg aside{position:static}}
+.reg aside ol{margin:0;padding-left:20px;display:grid;gap:8px;color:var(--ink-2);font-size:15.5px}
+.svc-pick{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:10px}
+.svc-pick label{position:relative;cursor:pointer}
+.svc-pick input{position:absolute;opacity:0;pointer-events:none}
+.svc-pick span{display:block;border:1.5px solid var(--line);background:var(--surface);border-radius:12px;padding:14px;font:700 14.5px var(--display);line-height:1.3;height:100%}
+.svc-pick span small{display:block;font:400 13px var(--body);color:var(--ink-2);margin-top:4px}
+.svc-pick input:checked+span{border-color:var(--teal-ink);box-shadow:inset 0 0 0 1.5px var(--teal-ink);background:color-mix(in srgb,var(--teal) 10%,var(--surface))}
+.svc-pick input:focus-visible+span{outline:3px solid var(--teal);outline-offset:2px}
+form.rf{display:grid;gap:26px}
+form.rf fieldset{border:1px solid var(--line);background:var(--surface);border-radius:16px;padding:clamp(18px,3vw,28px);margin:0;display:grid;gap:14px;min-width:0}
+form.rf legend{font:800 13px var(--display);letter-spacing:.18em;text-transform:uppercase;color:var(--teal-ink);padding:0 8px}
+form.rf label{font:700 13px var(--display);display:grid;gap:7px;min-width:0}
+form.rf label i{font:400 12.5px var(--body);color:var(--ink-2);font-style:normal}
+form.rf input,form.rf select,form.rf textarea{font:400 16px var(--body);padding:12px 13px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);width:100%;min-width:0}
+form.rf textarea{min-height:96px;resize:vertical}
+form.rf [aria-invalid="true"]{border-color:#C0392B;box-shadow:0 0 0 1px #C0392B}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media (max-width:620px){.two{grid-template-columns:1fr}}
+.person{border:1px dashed var(--line);border-radius:12px;padding:16px;display:grid;gap:12px;position:relative}
+.person h4{font-size:14px;font-weight:800}
+.person .rm{position:absolute;top:10px;right:10px;background:none;border:0;color:var(--ink-2);font:700 12.5px var(--display);cursor:pointer;padding:6px}
+.add{justify-self:start;background:none;border:1.5px solid var(--teal-ink);color:var(--teal-ink);border-radius:999px;padding:9px 16px;font:700 14px var(--display);cursor:pointer}
+.consent{display:flex!important;grid-template-columns:none!important;gap:10px!important;align-items:flex-start;font:400 14.5px var(--body)!important}
+.consent input{width:auto!important;margin-top:4px}
+.done{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:clamp(22px,4vw,36px);display:grid;gap:14px}
+.done .ref{font:800 clamp(22px,4vw,30px) var(--display);color:var(--teal-ink);letter-spacing:.04em}
+.note{font-size:14px;color:var(--ink-2);background:var(--bg);border-left:4px solid var(--teal);padding:12px 14px;border-radius:0 10px 10px 0}
+
+/* Assistant */
+.ask-btn{position:fixed;right:max(18px,env(safe-area-inset-right,0px));bottom:max(18px,env(safe-area-inset-bottom,0px));z-index:70;display:flex;align-items:center;gap:10px;background:var(--teal);color:var(--navy);border:0;border-radius:999px;padding:14px 20px;font:800 15px var(--display);cursor:pointer;box-shadow:0 10px 30px rgba(14,31,58,.28)}
+.ask-btn svg{flex:none}
+.chat{position:fixed;right:max(18px,env(safe-area-inset-right,0px));bottom:max(18px,env(safe-area-inset-bottom,0px));z-index:80;width:min(390px,calc(100vw - 24px));height:min(600px,calc(100dvh - 100px));background:var(--surface);color:var(--ink);border:1px solid var(--line);border-radius:18px;box-shadow:0 24px 60px rgba(14,31,58,.35);display:flex;flex-direction:column;overflow:hidden}
+@media (max-width:520px){.chat{right:12px;left:12px;width:auto;bottom:12px;height:calc(100dvh - 90px)}}
+.chat-h{background:var(--navy);color:#fff;padding:14px 16px;display:flex;align-items:center;gap:12px}
+.chat-h b{font:800 15px var(--display);display:block}
+.chat-h small{font-size:12.5px;color:var(--on-dark-2)}
+.chat-h button{margin-left:auto;background:rgba(255,255,255,.1);border:0;color:#fff;border-radius:8px;padding:8px 11px;font:700 13px var(--display);cursor:pointer}
+.chat-log{flex:1;overflow-y:auto;padding:16px;display:flex;flex-direction:column;gap:10px;background:var(--bg)}
+.msg{max-width:88%;padding:11px 14px;border-radius:14px;font-size:15px;line-height:1.5;white-space:pre-line}
+.msg.bot{background:var(--surface);border:1px solid var(--line);border-bottom-left-radius:4px;align-self:flex-start}
+.msg.me{background:var(--navy);color:#fff;border-bottom-right-radius:4px;align-self:flex-end}
+.msg a{color:var(--teal-ink);font-weight:700}
+.chips{display:flex;flex-wrap:wrap;gap:7px}
+.chips button,.chips a{background:var(--surface);border:1.5px solid var(--teal-ink);color:var(--teal-ink);border-radius:999px;padding:7px 12px;font:700 13px var(--display);cursor:pointer;text-decoration:none}
+.chat-f{display:flex;gap:8px;padding:12px;border-top:1px solid var(--line);background:var(--surface)}
+.chat-f input{flex:1;min-width:0;font:400 16px var(--body);padding:11px 13px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink)}
+.chat-f button{background:var(--teal);color:var(--navy);border:0;border-radius:10px;padding:0 16px;font:800 14px var(--display);cursor:pointer}
+.social{display:flex;flex-wrap:wrap;gap:10px;margin-top:10px}
+.social a{font:700 14px var(--display);text-decoration:none;border:1.5px solid rgba(255,255,255,.35);color:#fff;border-radius:999px;padding:8px 14px}
+
+/* Footer */
+footer{background:#081426;color:var(--on-dark-2);padding-block:56px 40px;font-size:15px}
+.foot{display:grid;grid-template-columns:1.4fr repeat(3,1fr);gap:32px}
+.foot h4{color:#fff;font-size:13px;letter-spacing:.2em;text-transform:uppercase;margin-bottom:14px}
+.foot a{display:block;text-decoration:none;padding:4px 0}
+.foot a:hover{color:#fff}
+.legal{margin-top:44px;padding-top:22px;border-top:1px solid rgba(255,255,255,.1);font-size:13.5px;display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between}
+@media (max-width:760px){.foot{grid-template-columns:1fr 1fr}}
+
+.view{display:block}
+@media (prefers-reduced-motion:no-preference){.view{animation:fade .35s ease}@keyframes fade{from{opacity:.4;transform:translateY(6px)}to{opacity:1;transform:none}}}
+</style>
+
+<header class="site">
+  <div class="wrap bar">
+    <a class="brand" href="#home" aria-label="SIPCONSULTS home">
+      <svg width="40" height="40" viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="11" fill="#fff" fill-opacity=".1"/><rect x="9" y="21" width="5.5" height="10" rx="2.75" fill="#fff"/><rect x="17.25" y="15" width="5.5" height="16" rx="2.75" fill="#fff"/><rect x="25.5" y="9" width="5.5" height="22" rx="2.75" fill="#33BFB4"/></svg>
+      <span><b>SIPCONSULTS</b><small>COMPANY LIMITED</small></span>
+    </a>
+    <button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="mainNav">MENU</button>
+    <nav class="main" id="mainNav" aria-label="Main">
+      <a href="#companies">Companies</a>
+      <a href="#faith-and-finance">Faith and Finance</a>
+      <a href="#writing">Writing</a>
+      <a href="#brands">Brands</a>
+      <a href="#library">Library</a>
+      <a href="#about">About</a>
+      <a href="#gallery">Gallery</a>
+      <a href="#contact">Contact</a>
+      <a class="cta" href="#register">Register a business</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+<!-- ===================== HOME ===================== -->
+<div class="view" id="v-home">
+  <section class="dark hero">
+    <div class="wrap" style="position:relative">
+      <p class="tagline">Business. Capital. Brands.</p>
+      <h1>We build the structures that let <em>businesses</em> and people grow.</h1>
+      <p class="lead">SIPCONSULTS Company Limited is an Owerri-based group that registers and protects businesses, trains and structures organisations, and publishes and prints the brands that carry them.</p>
+      <div class="actions">
+        <a class="btn btn-teal" href="#companies">Explore our companies</a>
+        <a class="btn btn-line" href="#contact" style="color:#fff">Talk to us</a>
+      </div>
+      <div class="facts">
+        <div><b>2020</b><span>Serving businesses since</span></div>
+        <div><b>3</b><span>Operating companies</span></div>
+        <div><b>3</b><span>Published books</span></div>
+        <div><b>Owerri</b><span>Serving clients across Nigeria</span></div>
+      </div>
+    </div>
+    <div class="bars" aria-hidden="true"><i></i><i></i><i></i></div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <div class="sec-head"><p class="eyebrow">The Group</p><h2>Three companies. One standard of work.</h2><p class="lead">Each company does one thing properly, and together they take a client from a business name to a business that lasts.</p></div>
+      <div class="grid3">
+        <div class="card"><p class="tag">Registration and compliance</p><h3>SIP Business Services Ltd</h3><p>Company and business name registration, NGOs and churches, annual returns, SCUML, TIN, trademarks and every change a company makes after it is born.</p><a class="more" href="#companies">See services</a></div>
+        <div class="card"><p class="tag">Training and structure</p><h3>SIP Data and Research</h3><p>Training, management consulting, company structuring, business plans, proposals and research for organisations that want to run properly.</p><a class="more" href="#companies">See services</a></div>
+        <div class="card"><p class="tag">Publishing and print</p><h3>SIPBrands and Prints</h3><p>Book publishing, brand identity and printing, from logos and stationery to banners, brochures and finished books.</p><a class="more" href="#companies">See services</a></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="ff-band">
+    <div class="wrap grid2" style="align-items:center;gap:48px">
+      <div style="display:grid;gap:16px">
+        <p class="eyebrow" style="color:var(--ff-green)">Faith and Finance with Peejay</p>
+        <h2 style="font-size:clamp(30px,4vw,46px);font-weight:800">The money conversation you have been avoiding.</h2>
+        <p class="lead">A free financial education platform for Nigerian families, believers and non-believers alike: clear lessons on saving, investing, debt and building wealth that lasts, every day of the week.</p>
+        <div><a class="btn" style="background:var(--ff-green);color:#fff" href="#faith-and-finance">Enter Faith and Finance</a></div>
+      </div>
+      <div class="card" style="background:var(--ff-green);color:#fff;border:0;padding:36px">
+        <p class="tag" style="color:#B7E4C7">The Naira Truth</p>
+        <p style="font-family:var(--serif);font-size:24px;line-height:1.45;color:#fff">A savings account keeps your money safe, but it does not make your money grow. Saving and investing are two different jobs.</p>
+        <p style="color:#D8E8DD;font-family:var(--display);font-weight:700;font-size:14px">Ukanwa James</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="alt">
+    <div class="wrap">
+      <div class="sec-head"><p class="eyebrow">The Column</p><h2>Latest writing</h2></div>
+      <div class="grid3" id="homePosts"></div>
+      <div style="margin-top:28px"><a class="btn btn-line" style="color:var(--ink)" href="#writing">Read all writing</a></div>
+    </div>
+  </section>
+
+  <section class="dark">
+    <div class="wrap grid2" style="align-items:center;gap:48px">
+      <div style="display:grid;gap:16px">
+        <p class="eyebrow">The Founder</p>
+        <h2 style="font-size:clamp(30px,4vw,46px);font-weight:800;color:#fff">Ukanwa James</h2>
+        <p class="lead">Economist, business consultant and life coach. A civil engineer turned economist who has spent more than a decade building schools, young leaders and businesses in Imo State.</p>
+        <div style="display:flex;gap:14px;flex-wrap:wrap"><a class="btn btn-teal" href="#about">Read his story</a><a class="btn btn-line" style="color:#fff" href="#library">His books</a></div>
+      </div>
+      <div class="portrait" style="max-width:380px;justify-self:end;width:100%"><img src="img/portrait.jpg" alt="Ukanwa James in a dark suit and tie"></div>
+    </div>
+  </section>
+</div>
+
+<!-- ===================== COMPANIES ===================== -->
+<div class="view" id="v-companies" hidden>
+  <section class="dark" style="padding-block:80px 64px">
+    <div class="wrap sec-head" style="margin:0 auto;max-width:var(--max)">
+      <p class="eyebrow">Our Companies</p>
+      <h1 style="font-size:clamp(36px,5.4vw,64px);font-weight:900;color:#fff;max-width:18ch">From registration to reputation.</h1>
+      <p class="lead">SIPCONSULTS Company Limited is the parent of three operating companies, each led to one standard: get it right, on time, and in writing.</p>
+    </div>
+  </section>
+  <section>
+    <div class="wrap">
+      <div class="co" id="business-services">
+        <div class="mark" style="background:var(--navy)">BS</div>
+        <div>
+          <p class="tag">Since 2020</p>
+          <h3>SIP Business Services Ltd</h3>
+          <p class="what">The registration and compliance arm. We set up businesses correctly, keep them active with the Corporate Affairs Commission, and handle the documents every growing company needs.</p>
+          <ul>
+            <li>Business name registration</li><li>Private company incorporation</li><li>Incorporated trustees: NGOs, churches, associations</li><li>Annual returns, including overdue years</li><li>Share transfers and allotments</li><li>Increase of share capital</li><li>Change of directors, address and officers</li><li>Board resolutions and statutory documents</li><li>SCUML registration</li><li>TIN and tax registration</li><li>Trademark registration</li><li>Yearly compliance plans</li>
+          </ul>
+          <div class="go"><a href="#register">Start a registration</a></div>
+        </div>
+      </div>
+      <div class="co" id="data-research">
+        <div class="mark" style="background:var(--teal-ink)">DR</div>
+        <div>
+          <p class="tag">Training and consulting</p>
+          <h3>SIP Data and Research</h3>
+          <p class="what">The consulting arm. We help organisations think clearly, structure themselves well and train their people, from a small family business to a school, church or public programme.</p>
+          <ul>
+            <li>Company structuring and governance</li><li>Business plans and funding proposals</li><li>Management consulting</li><li>Staff and leadership training</li><li>AI for business training</li><li>Remote monitoring structures for absentee owners</li><li>Research and data analysis</li><li>Policy papers and concept notes</li>
+          </ul>
+          <div class="go"><a href="#contact" data-service="Consulting and training">Book a consultation</a></div>
+        </div>
+      </div>
+      <div class="co" id="brands-prints">
+        <div class="mark" style="background:var(--prints)">BP</div>
+        <div>
+          <p class="tag">Publishing and print</p>
+          <h3>SIPBrands and Prints</h3>
+          <p class="what">The publishing and printing arm. We give organisations and authors a face the public remembers, then put it on paper, cloth and signboards.</p>
+          <ul>
+            <li>Book publishing, editing and layout</li><li>Logo and brand identity design</li><li>Business cards, letterheads and invoices</li><li>Flyers, posters and brochures</li><li>Banners, roll-ups and backdrops</li><li>Event branding and programmes</li><li>Certificates and award plaques</li><li>Company profiles</li>
+          </ul>
+          <div class="go"><a href="#contact" data-service="Branding, publishing or printing">Request a quote</a></div>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- ===================== FAITH AND FINANCE ===================== -->
+<div class="view" id="v-faith-and-finance" hidden>
+  <section class="ff-hero">
+    <div class="wrap">
+      <p class="eyebrow">Faith and Finance with Peejay</p>
+      <h1>The money conversation <span>you have been avoiding.</span></h1>
+      <p class="lead">Practical financial education for Nigerian homes, built on stewardship and plain numbers. Every lesson teaches one specific, useful thing about money, for rich and poor, believers and non-believers alike.</p>
+      <div style="display:flex;gap:14px;flex-wrap:wrap;margin-top:34px">
+        <a class="btn" style="background:#F5EDD6;color:#1B4332" data-link="facebook" target="_blank" rel="noopener">Follow on Facebook</a>
+        <a class="btn btn-line" style="color:#fff" data-link="mmc" target="_blank" rel="noopener">Join The Monday Money Conversation</a>
+      </div>
+    </div>
+  </section>
+  <section>
+    <div class="wrap">
+      <div class="sec-head"><p class="eyebrow" style="color:var(--ff-green)">Every week</p><h2>Two lessons a day, one theme a week.</h2><p class="lead">Monday sets the theme. Every other day looks at it from a new angle, so by Saturday the idea is yours.</p></div>
+      <div class="week">
+        <div><b>MON</b><span>The Newspaper and the evening Journal note</span></div>
+        <div><b>TUE</b><span>The Naira Truth and The Money Challenge</span></div>
+        <div><b>WED</b><span>The Money Riddle and the lesson carousel</span></div>
+        <div><b>THU</b><span>Money Mirror poll and This Week in Money</span></div>
+        <div><b>FRI</b><span>Friday Quick Win and The Naira Files</span></div>
+        <div><b>SAT</b><span>Saturday Wisdom and The Receipt</span></div>
+        <div><b>SUN</b><span>Sunday Reflection and the weekly magazine</span></div>
+      </div>
+    </div>
+  </section>
+  <section class="ff-band">
+    <div class="wrap grid2" style="gap:48px">
+      <div style="display:grid;gap:16px;align-content:start">
+        <p class="eyebrow" style="color:var(--ff-green)">The Monday Money Conversation</p>
+        <h2 style="font-size:clamp(28px,3.6vw,40px);font-weight:800">Where the money conversation continues.</h2>
+        <p class="lead">A free WhatsApp community that meets every Monday at 8:00 PM. Members get the week's lesson in depth, a question to reflect on, and a room of people building better money habits together.</p>
+        <div><a class="btn" style="background:var(--ff-green);color:#fff" data-link="mmc" target="_blank" rel="noopener">Join the community</a></div>
+      </div>
+      <div style="display:grid;gap:16px;align-content:start">
+        <p class="eyebrow" style="color:var(--ff-green)">Themes covered so far</p>
+        <div class="themes">
+          <span>The lies we were told about money</span><span>Two kinds of debt</span><span>Assets and liabilities</span><span>Compound interest and time</span><span>Income streams</span><span>The money talk in Nigerian homes</span><span>Raising financially intelligent children</span><span>Inheritance</span><span>Investment basics</span><span>Business with little capital</span><span>The giving strategy</span><span>The One-Third Portfolio</span>
+        </div>
+        <p class="note">Faith and Finance is financial education only. Nothing on this platform is a recommendation to buy or sell any investment, and we never collect money for investment.</p>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- ===================== WRITING ===================== -->
+<div class="view" id="v-writing" hidden>
+  <section class="alt" style="padding-block:80px 40px">
+    <div class="wrap">
+      <div class="sec-head"><p class="eyebrow">The Column</p><h1 style="font-size:clamp(36px,5.4vw,60px);font-weight:900">Writing by Ukanwa James</h1><p class="lead">Essays on money, business, leadership and purpose, written for people who want the truth said plainly.</p></div>
+      <div class="feature" id="featurePost"></div>
+    </div>
+  </section>
+  <section style="padding-top:40px">
+    <div class="wrap"><div class="grid3" id="allPosts"></div></div>
+  </section>
+</div>
+
+<!-- ===================== BRANDS ===================== -->
+<div class="view" id="v-brands" hidden>
+  <section class="dark" style="padding-block:80px 64px">
+    <div class="wrap sec-head" style="margin:0 auto;max-width:var(--max)">
+      <p class="eyebrow">Our Brands</p>
+      <h1 style="font-size:clamp(36px,5.4vw,64px);font-weight:900;color:#fff;max-width:18ch">Platforms built to teach, mentor and lead.</h1>
+      <p class="lead">Beyond the companies, these are the platforms Ukanwa James has built or leads, each serving a different part of the same mission: people who think well, live well and lead well.</p>
+    </div>
+  </section>
+  <section>
+    <div class="wrap grid3">
+      <div class="card"><p class="tag">Financial education</p><h3>Faith and Finance with Peejay</h3><p>Daily, practical money lessons for Nigerian families, rooted in stewardship.</p><a class="more" href="#faith-and-finance">Visit</a></div>
+      <div class="card"><p class="tag">Community</p><h3>The Monday Money Conversation</h3><p>A free WhatsApp community that meets every Monday at 8:00 PM to go deeper into each week's money lesson.</p><a class="more" data-link="mmc" target="_blank" rel="noopener">Join the community</a></div>
+      <div class="card"><p class="tag">Wisdom series</p><h3>Peejay Speaks Wisdom</h3><p>A Saturday teaching series that draws lessons for life and leadership from scripture and history.</p><a class="more" href="#writing">Read</a></div>
+      <div class="card"><p class="tag">Mentorship</p><h3>The ARM Table</h3><p>A mentorship community for young people on academics, relationships and marriage, with the honest conversations they rarely get elsewhere.</p><a class="more" href="https://sipconsults.github.io/peejayhub/" target="_blank" rel="noopener">Join the community</a></div>
+      <div class="card"><p class="tag">Teacher development</p><h3>Exploit Academy</h3><p>A mentorship platform that helps teachers grow in skill, character and classroom results.</p><a class="more" href="#contact" data-service="Exploit Academy">Enquire</a></div>
+      <div class="card"><p class="tag">Entrepreneur stories</p><h3>The Hustle Diaries NG</h3><p>True stories of Nigerian entrepreneurs, told so others can learn how businesses are really built.</p><a class="more" href="#contact" data-service="The Hustle Diaries NG">Enquire</a></div>
+    </div>
+    <div class="wrap" style="margin-top:56px">
+      <div class="sec-head" style="margin-bottom:24px"><p class="eyebrow">Leadership roles</p><h2>Organisations he serves</h2></div>
+      <div class="grid2">
+        <div class="card"><p class="tag">Coordinator</p><h3>Leadership and Integrity Club International</h3><p>A youth leadership movement in secondary schools, and the convening team behind the annual International Teenagers Leadership Conference.</p></div>
+        <div class="card"><p class="tag">Campus pastor</p><h3>Faithhouse Leadership Church, FUTO</h3><p>Pastoral leadership and teaching for students at the Federal University of Technology, Owerri.</p></div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- ===================== LIBRARY ===================== -->
+<div class="view" id="v-library" hidden>
+  <section class="alt" style="padding-block:80px 64px">
+    <div class="wrap">
+      <div class="sec-head"><p class="eyebrow">The Library</p><h1 style="font-size:clamp(36px,5.4vw,60px);font-weight:900">Books and materials</h1><p class="lead">Books by Ukanwa James, published by SIPBrands and Prints, plus free tools from Faith and Finance.</p><div><a class="btn btn-line" style="color:var(--ink)" href="https://sipconsults.github.io/peejayhub/books.html" target="_blank" rel="noopener">Visit the full bookstore</a></div></div>
+      <div class="books">
+        <div class="book">
+          <div class="cover" style="background:var(--navy)"><span class="a">UKANWA JAMES</span><span class="t">Why Students Fail</span><span class="a" style="color:var(--teal)">SIPBRANDS AND PRINTS</span></div>
+          <h3>Why Students Fail</h3><p>The habits, beliefs and blind spots that hold good students back, and what to do about each one.</p>
+          <div style="display:flex;gap:10px;flex-wrap:wrap"><a class="btn btn-teal" href="https://selar.com/13vlkd870f" target="_blank" rel="noopener">Buy on Selar</a><a class="btn btn-line" style="color:var(--ink)" href="https://sipconsults.github.io/peejayhub/students.html" target="_blank" rel="noopener">Read more</a></div>
+        </div>
+        <div class="book">
+          <div class="cover" style="background:#5E1224"><span class="a">UKANWA JAMES</span><span class="t">Why Relationships Fail and How to Fix It</span><span class="a" style="color:#F2C4CE">SIPBRANDS AND PRINTS</span></div>
+          <h3>Why Relationships Fail and How to Fix It</h3><p>Thirty-eight chapters on why love breaks down and the practical steps that rebuild it.</p>
+          <div style="display:flex;gap:10px;flex-wrap:wrap"><a class="btn btn-teal" href="https://selar.com/78988vj7r9" target="_blank" rel="noopener">Buy on Selar</a><a class="btn btn-line" style="color:var(--ink)" href="https://sipconsults.github.io/peejayhub/relationships.html" target="_blank" rel="noopener">Read more</a></div>
+        </div>
+        <div class="book">
+          <div class="cover" style="background:#1A1A1A"><span class="a">UKANWA JAMES</span><span class="t">Porn Is Fake, Here Is Why You Are Trapped</span><span class="a" style="color:#E8B4B8">SIPBRANDS AND PRINTS</span></div>
+          <h3>Porn Is Fake, Here Is Why You Are Trapped</h3><p>An honest guide to how pornography traps the mind, and the path to freedom.</p>
+          <div style="display:flex;gap:10px;flex-wrap:wrap"><a class="btn btn-teal" href="https://selar.com/ln402473k4" target="_blank" rel="noopener">Buy on Selar</a><a class="btn btn-line" style="color:var(--ink)" href="https://sipconsults.github.io/peejayhub/freedom.html" target="_blank" rel="noopener">Read more</a></div>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section>
+    <div class="wrap">
+      <div class="sec-head"><p class="eyebrow">Free resources</p><h2>Tools you can use today</h2></div>
+      <div class="grid2">
+        <div class="card"><p class="tag">Free PDF</p><h3>The Monthly Money Map</h3><p>A seven-page planner that shows where every naira goes: income, fixed obligations, flexible spending, the gap, and one commitment for the month.</p><a class="more" href="files/The_Monthly_Money_Map.pdf" target="_blank" rel="noopener">Get it free (PDF)</a></div>
+        <div class="card"><p class="tag">For business owners</p><h3>Company compliance checklist</h3><p>The yearly duties every registered company in Nigeria must meet to stay active, in one page.</p><a class="more" href="#contact" data-service="Company compliance checklist">Request your copy</a></div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- ===================== ABOUT ===================== -->
+<div class="view" id="v-about" hidden>
+  <section>
+    <div class="wrap about-top">
+      <div style="display:grid;gap:18px">
+        <div class="portrait"><img src="img/portrait.jpg" alt="Ukanwa James in a dark suit and tie"></div>
+        <a class="btn btn-teal" data-link="facebook" target="_blank" rel="noopener" style="justify-content:center">Follow on Facebook</a>
+      </div>
+      <div class="bio">
+        <div class="eyebrow">About</div>
+        <h1 style="font-size:clamp(36px,5.4vw,60px);font-weight:900;margin:10px 0 14px">Ukanwa James</h1>
+        <div class="roles"><span>Economist</span><span>Business consultant</span><span>Life coach</span><span>Author</span></div>
+        <p>Ukanwa James, known to many as Peejay, is the Chief Executive Officer of SIPCONSULTS Company Limited, a group in Owerri, Imo State, that registers and protects businesses, trains and structures organisations, and publishes and prints brands.</p>
+        <p>He trained first as an engineer, earning a Bachelor of Engineering in Civil Engineering from the Federal University of Technology, Owerri, and then as an economist, with a Bachelor of Science in Economics from Imo State University. Both degrees were awarded with Second Class Upper honours. He is completing a Master of Science in Monetary Economics at Imo State University.</p>
+        <p>Before building SIPCONSULTS, he served as teacher and principal of Faithhouse Leadership Academy from 2017 to 2020, growing the school from 12 to 120 students and securing its full government approvals. From 2021 to 2024 he coordinated IGOLD, an annual leadership and entrepreneurship programme for young people.</p>
+        <p>Today he coordinates the Leadership and Integrity Club International, pastors students at the FUTO branch of Faithhouse Leadership Church, and teaches financial literacy to thousands through Faith and Finance with Peejay. He is the author of three books and speaks regularly in schools, churches and conferences on leadership, money and purpose.</p>
+        <p>His work rests on one conviction: that people and businesses rise when they are given clear structures, honest knowledge and the courage to act on both.</p>
+      </div>
+    </div>
+  </section>
+  <section class="alt">
+    <div class="wrap">
+      <div class="sec-head"><p class="eyebrow">Milestones</p><h2>The journey so far</h2></div>
+      <div class="timeline">
+        <div><b>2017 to 2020</b><span>Teacher and principal, Faithhouse Leadership Academy. Grew the school from 12 to 120 students and secured full government approvals.</span></div>
+        <div><b>2020</b><span>Founded SIP Business Services, now the registration and compliance arm of SIPCONSULTS.</span></div>
+        <div><b>2021 to 2024</b><span>Coordinator, IGOLD, an annual leadership and entrepreneurship programme.</span></div>
+        <div><b>2026</b><span>Launched Faith and Finance with Peejay, a daily financial education platform for Nigerian families.</span></div>
+        <div><b>2027</b><span>Expected completion of the Master of Science in Monetary Economics, Imo State University.</span></div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- ===================== GALLERY ===================== -->
+<div class="view" id="v-gallery" hidden>
+  <section>
+    <div class="wrap">
+      <div class="sec-head"><p class="eyebrow">Gallery</p><h1 style="font-size:clamp(36px,5.4vw,60px);font-weight:900">Moments from the work</h1><p class="lead">Conferences, classrooms, communities and the people behind the companies.</p></div>
+      <div class="gallery">
+        <figure class="wide"><img src="img/speaking.jpg" alt="Ukanwa James speaking from a podium at a leadership summit" loading="lazy"><figcaption>On the podium<small>Leadership, economic and human development summit</small></figcaption></figure>
+        <figure class="tall"><img src="img/offstage.jpg" alt="Ukanwa James outdoors with arms raised in celebration" loading="lazy"><figcaption>Off stage<small>Joy in the journey</small></figcaption></figure>
+        <figure><img src="img/conversation.jpg" alt="Ukanwa James in conversation with a student on stage" loading="lazy"><figcaption>In conversation<small>Giving young leaders the microphone</small></figcaption></figure>
+        <figure><img src="img/students.jpg" alt="Ukanwa James on stage with student leaders" loading="lazy"><figcaption>With student leaders<small>Raising the next generation</small></figcaption></figure>
+        <figure class="wide"><img src="img/hall.jpg" alt="Ukanwa James addressing students in a school hall" loading="lazy"><figcaption>In the classroom<small>School-to-school leadership teaching</small></figcaption></figure>
+        <figure><img src="img/portrait.jpg" alt="Studio portrait of Ukanwa James" loading="lazy" style="object-position:center 20%"><figcaption>Ukanwa James<small>Economist, consultant, life coach</small></figcaption></figure>
+      </div>
+    </div>
+  </section>
+</div>
+
+
+<!-- ===================== REGISTER ===================== -->
+<div class="view" id="v-register" hidden>
+  <section class="dark" style="padding-block:72px 56px">
+    <div class="wrap">
+      <p class="eyebrow">SIP Business Services</p>
+      <h1 style="font-size:clamp(34px,5.4vw,60px);font-weight:900;color:#fff;margin:10px 0 16px;max-width:18ch">Start your registration online.</h1>
+      <p class="lead">Fill this once. We check your details, confirm your name is available with the Corporate Affairs Commission and send you the next step and the exact cost on WhatsApp.</p>
+    </div>
+  </section>
+  <section style="padding-block:56px 88px">
+    <div class="wrap reg">
+      <aside>
+        <p class="eyebrow">How it works</p>
+        <ol>
+          <li>Choose the service and fill the form.</li>
+          <li>We review it and reply on WhatsApp, usually the same working day.</li>
+          <li>You send your ID documents privately on WhatsApp, not on this form.</li>
+          <li>We file with the CAC and keep you updated until your certificate is ready.</li>
+        </ol>
+        <p class="note">For your safety, this form never asks for your NIN, BVN or bank details. We collect identity documents only after we speak with you.</p>
+      </aside>
+      <div>
+        <form class="rf" id="regForm" novalidate>
+          <fieldset>
+            <legend>1. What do you want to do?</legend>
+            <div class="svc-pick" id="svcPick">
+              <label><input type="radio" name="svc" value="bn" checked><span>Business name<small>Sole owner or partnership</small></span></label>
+              <label><input type="radio" name="svc" value="ltd"><span>Limited company<small>Private company (Ltd)</small></span></label>
+              <label><input type="radio" name="svc" value="ngo"><span>NGO, church or association<small>Incorporated trustees</small></span></label>
+              <label><input type="radio" name="svc" value="ar"><span>Annual returns<small>Current or overdue years</small></span></label>
+              <label><input type="radio" name="svc" value="scuml"><span>SCUML certificate<small>For designated businesses</small></span></label>
+              <label><input type="radio" name="svc" value="post"><span>Changes after registration<small>Directors, shares, address, name</small></span></label>
+            </div>
+          </fieldset>
+
+          <fieldset>
+            <legend>2. Your contact details</legend>
+            <div class="two">
+              <label>Full name<input name="Applicant name" autocomplete="name" required></label>
+              <label>WhatsApp number<input name="WhatsApp number" type="tel" autocomplete="tel" inputmode="tel" required placeholder="0803 000 0000"></label>
+            </div>
+            <div class="two">
+              <label>Email<input name="Email" type="email" autocomplete="email"></label>
+              <label>State<input name="State" autocomplete="address-level1" placeholder="Imo"></label>
+            </div>
+          </fieldset>
+
+          <!-- New registrations -->
+          <fieldset data-for="bn ltd ngo">
+            <legend>3. The name and the business</legend>
+            <div class="two">
+              <label>First choice of name<input name="Proposed name 1" data-req="bn ltd ngo"></label>
+              <label>Second choice of name<input name="Proposed name 2"><i>In case the first is taken</i></label>
+            </div>
+            <label><span data-for="bn ltd">What will the business do?</span><span data-for="ngo">Aims and objectives</span><textarea name="Nature of business or aims" data-req="bn ltd ngo" placeholder="For example: sale of building materials and general contracts"></textarea></label>
+            <label>Business address<input name="Business address" data-req="bn ltd ngo" placeholder="Street, town, LGA, state"></label>
+            <div class="two" data-for="ltd">
+              <label>Share capital<select name="Share capital"><option>₦1,000,000 (most common)</option><option>₦2,000,000</option><option>₦5,000,000</option><option>₦10,000,000 or more</option><option>Not sure, advise me</option></select></label>
+              <label>Company secretary<select name="Company secretary"><option>Not needed for now</option><option>I have one</option><option>Please provide one</option></select></label>
+            </div>
+          </fieldset>
+
+          <fieldset data-for="bn ltd ngo">
+            <legend><span data-for="bn">4. Owner or partners</span><span data-for="ltd">4. Directors and shareholders</span><span data-for="ngo">4. Trustees</span></legend>
+            <p class="hint" data-for="ngo">The CAC requires at least two trustees.</p>
+            <div id="people" style="display:grid;gap:14px"></div>
+            <button class="add" type="button" id="addPerson">Add another person</button>
+          </fieldset>
+
+          <!-- Existing entities -->
+          <fieldset data-for="ar scuml post" hidden>
+            <legend>3. Your registered business</legend>
+            <div class="two">
+              <label>Registered name<input name="Registered name" data-req="ar scuml post"></label>
+              <label>RC or BN number<input name="RC or BN number" placeholder="RC 1234567"><i>Leave blank if you can't find it</i></label>
+            </div>
+            <label data-for="ar">Which years are you owing?<input name="Years owing" placeholder="For example: 2023, 2024 and 2025, or not sure"></label>
+            <label data-for="ar">Current status on the CAC portal<select name="CAC status"><option>Not sure</option><option>Active</option><option>Inactive</option><option>Struck off</option></select></label>
+            <label data-for="scuml">Type of business<select name="SCUML business type"><option>Real estate or property</option><option>Car dealer</option><option>Hotel or hospitality</option><option>Jewellery or precious metals</option><option>Lawyer, accountant or consultant</option><option>NGO or non-profit</option><option>Supermarket or dealer in high-value goods</option><option>Other, advise me</option></select></label>
+            <label data-for="post">What do you want to change?<select name="Change requested"><option>Add or remove a director</option><option>Transfer or allot shares</option><option>Increase share capital</option><option>Change of address</option><option>Change of name</option><option>Certified true copies</option><option>Other</option></select></label>
+          </fieldset>
+
+          <fieldset>
+            <legend>Anything else?</legend>
+            <label>Notes for us<textarea name="Notes" placeholder="Deadlines, questions, or how you heard about us"></textarea></label>
+            <label class="consent"><input type="checkbox" id="consent" required> <span>I confirm these details are correct and I allow SIP Business Services to use them to process my request.</span></label>
+            <button class="btn btn-teal" type="submit" style="justify-content:center;border:0">Submit my details</button>
+            <p class="hint" id="regHint">You will get a reference number. We will reply on WhatsApp.</p>
+          </fieldset>
+        </form>
+        <div class="done" id="regDone" hidden tabindex="-1">
+          <p class="eyebrow">Received</p>
+          <h2 style="font-size:clamp(26px,4vw,36px);font-weight:800">Thank you. We have your details.</h2>
+          <p>Your reference number is</p>
+          <p class="ref" id="regRef"></p>
+          <p id="regDoneText">Keep this number. To move faster, send your details to us on WhatsApp now with one tap.</p>
+          <a class="btn btn-teal" id="regWa" target="_blank" rel="noopener" style="justify-self:start">Send on WhatsApp</a>
+          <button class="add" type="button" id="regAgain">Start another registration</button>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- ===================== CONTACT ===================== -->
+<div class="view" id="v-contact" hidden>
+  <section class="dark">
+    <div class="wrap contact">
+      <div>
+        <p class="eyebrow">Contact</p>
+        <h1 style="font-size:clamp(36px,5.4vw,60px);font-weight:900;color:#fff;margin:10px 0 18px">Let us work.</h1>
+        <p class="lead" style="margin-bottom:28px">Tell us what you need and we will reply on WhatsApp, usually the same day.</p>
+        <div class="line-item"><small>CALL OR WHATSAPP</small><b id="phone">0810 305 9416</b><button class="copy" type="button" data-copy="08103059416">Copy number</button></div>
+        <div class="line-item"><small>EMAIL</small><b id="email">sipconsultsgroup@gmail.com</b><button class="copy" type="button" data-copy="sipconsultsgroup@gmail.com">Copy email</button></div>
+        <div class="line-item"><small>OFFICE</small><b>Owerri, Imo State, Nigeria</b></div>
+        <div class="line-item"><small>FOLLOW PEEJAY</small><div class="social"><a data-link="facebook" target="_blank" rel="noopener">Facebook</a><a data-link="linkedin" target="_blank" rel="noopener">LinkedIn</a><a data-link="youtube" target="_blank" rel="noopener">YouTube</a><a data-link="mmc" target="_blank" rel="noopener">Monday Money Conversation</a></div></div>
+      </div>
+      <form class="enquiry" id="enquiry" novalidate>
+        <label for="f-name">Your name<input id="f-name" name="name" autocomplete="name" required></label>
+        <label for="f-service">What do you need?
+          <select id="f-service" name="service">
+            <option>Business registration and compliance</option>
+            <option>Annual returns</option>
+            <option>SCUML registration</option>
+            <option>Consulting and training</option>
+            <option>Branding, publishing or printing</option>
+            <option>The Monday Money Conversation</option>
+            <option>Speaking invitation</option>
+            <option>Something else</option>
+          </select>
+        </label>
+        <label for="f-msg">Message<textarea id="f-msg" name="message" placeholder="A few details about your business or request"></textarea></label>
+        <button class="btn btn-teal" type="submit" style="justify-content:center;border:0">Send on WhatsApp</button>
+        <p class="hint">This opens WhatsApp with your message ready to send to 0810 305 9416.</p>
+      </form>
+    </div>
+  </section>
+</div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot">
+      <div style="display:grid;gap:12px;align-content:start">
+        <a class="brand" href="#home" style="padding:0"><svg width="36" height="36" viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="11" fill="#fff" fill-opacity=".1"/><rect x="9" y="21" width="5.5" height="10" rx="2.75" fill="#fff"/><rect x="17.25" y="15" width="5.5" height="16" rx="2.75" fill="#fff"/><rect x="25.5" y="9" width="5.5" height="22" rx="2.75" fill="#33BFB4"/></svg><span><b>SIPCONSULTS</b><small>COMPANY LIMITED</small></span></a>
+        <p>Business. Capital. Brands.<br>Owerri, Imo State, Nigeria.<br>RC 3250262<br>sipconsultsgroup@gmail.com<br>0810 305 9416</p>
+      </div>
+      <div><h4>Companies</h4><a href="#companies">SIP Business Services</a><a href="#companies">SIP Data and Research</a><a href="#companies">SIPBrands and Prints</a></div>
+      <div><h4>Platforms</h4><a href="#faith-and-finance">Faith and Finance</a><a href="#writing">Writing</a><a href="#brands">Brands</a><a href="#library">Library</a><a href="https://sipconsults.github.io/peejayhub/" target="_blank" rel="noopener">PeejayHub</a></div>
+      <div><h4>Group</h4><a href="#about">About</a><a href="#gallery">Gallery</a><a href="#contact">Contact</a><a data-link="facebook" target="_blank" rel="noopener">Facebook</a><a data-link="linkedin" target="_blank" rel="noopener">LinkedIn</a><a data-link="youtube" target="_blank" rel="noopener">YouTube</a></div>
+    </div>
+    <div class="legal"><span>&copy; 2026 SIPCONSULTS Company Limited. RC 3250262. All rights reserved.</span><span>Faith and Finance content is education, not investment advice.</span></div>
+  </div>
+</footer>
+
+<div class="reader" id="reader" hidden role="dialog" aria-modal="true" aria-labelledby="readerTitle"><article><button class="close" id="readerClose" type="button">Close</button><p class="tag" id="readerTag"></p><h2 id="readerTitle"></h2><div id="readerBody"></div><p class="sig">Ukanwa James</p></article></div>
+
+<button class="ask-btn" id="askBtn" type="button" aria-controls="chat" aria-expanded="false"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/></svg>Ask us</button>
+<div class="chat" id="chat" hidden role="dialog" aria-label="SIPCONSULTS assistant">
+  <div class="chat-h"><svg width="34" height="34" viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="11" fill="#fff" fill-opacity=".1"/><rect x="9" y="21" width="5.5" height="10" rx="2.75" fill="#fff"/><rect x="17.25" y="15" width="5.5" height="16" rx="2.75" fill="#fff"/><rect x="25.5" y="9" width="5.5" height="22" rx="2.75" fill="#33BFB4"/></svg><div><b>SIP Assistant</b><small>Automated answers, any time</small></div><button type="button" id="chatClose">Close</button></div>
+  <div class="chat-log" id="chatLog" aria-live="polite"></div>
+  <form class="chat-f" id="chatForm"><input id="chatIn" autocomplete="off" placeholder="Type your question" aria-label="Your question"><button type="submit">Send</button></form>
+</div>
+
+<script>
+const POSTS = [
+  {id:'struck-off', tag:'Business', title:'Is your company about to be struck off?', excerpt:'Millions of Nigerian businesses are registered but marked inactive, and the Corporate Affairs Commission has started removing them from the register.', stamp:['3.69m','registered entities were inactive in April 2026, out of about 7 million on the CAC register'], body:[
+    'Many business owners believe the hard part ends the day the certificate arrives. In truth, registration is the beginning of a relationship with the Corporate Affairs Commission, and that relationship comes with a duty that returns every single year: filing your annual returns.',
+    'The cost of ignoring it is now real. In April 2026, CAC data showed that 3,688,101 of the 7,039,099 entities on its register were inactive. In 2025 alone, the Commission deregistered more than 400,000 companies for failing to file. A company that is struck off cannot enter contracts in its own name, may struggle with its bank, and loses the credibility it took years to build.',
+    'The good news is that most of these problems are fixable when they are caught early. Outstanding returns can be filed, the status can be restored, and a simple yearly routine keeps it from happening again. Check your company status today, and if you are owing, deal with it before the Commission does it for you.'
+  ]},
+  {id:'savings-not-investment', tag:'Faith and Finance', title:'Your savings account is not an investment', excerpt:'Saving keeps money safe. Investing makes it grow. Treating one as the other is quietly costing Nigerian families every year.', body:[
+    'Most of us were taught that a good person saves. That lesson is true, but it is only half the lesson. A savings account is a place to keep money safe and close by. It was never designed to grow your wealth faster than prices rise.',
+    'When inflation is higher than the interest your bank pays, the money in that account buys a little less every month, even though the number on your statement looks the same. That is why a family can save faithfully for years and still feel poorer.',
+    'Keep your emergency money in savings, because you need it quickly. Everything beyond that deserves a job: treasury bills, money market funds, a growing business or assets that rise in value. Saving and investing are two different jobs, and a wise household does both.'
+  ]},
+  {id:'one-third', tag:'Faith and Finance', title:'The One-Third Portfolio', excerpt:'A wealth principle more than 1,500 years old: keep one third liquid, one third in business and one third in land.', body:[
+    'Long before modern finance, an ancient teaching advised that a person should divide their wealth into three: one third in land, one third in business and one third kept close at hand. The idea has survived for more than fifteen centuries because it answers a question every family faces: what happens when one part of my life fails?',
+    'Different assets fail at different times. Cash keeps you alive in an emergency but loses value over time. Businesses and shares grow, but they carry risk. Land and property hold value across generations, but they are slow to sell. Holding all three means no single shock can wipe you out.',
+    'You do not need to be rich to begin. Start with a cash reserve of three to six months, then build a small stake in productive business, and work steadily toward a verified piece of land. Balance is not timidity. It is how wealth survives long enough to be passed on.'
+  ]},
+  {id:'still-broke', tag:'Money and mindset', title:'Why you are still broke, and how to come out of it', excerpt:'The opening of a twelve-part series on the habits, beliefs and systems that keep hardworking people stuck.', body:[
+    'Being broke is rarely about how hard you work. Many of the hardest working people we know are also the most financially stressed. The problem is usually a set of habits and beliefs we inherited without examining them.',
+    'Some of us were taught never to talk about money. Some learned that debt is always evil, or that wealth is always suspicious. Others simply never saw anyone around them plan beyond the next month. None of these is a character flaw, but each one has a cost.',
+    'This series takes those beliefs one at a time, in plain language, with practical steps at the end of each. The goal is simple: by the final part, you should know exactly why your money behaves the way it does, and what to change first.'
+  ]},
+  {id:'beyond-potentials', tag:'Leadership', title:'Beyond potentials: what a coconut teaches about destiny', excerpt:'Potential is a seed with a hard shell. Discovering what is inside you is only the first step; breaking through is the work.', body:[
+    'A coconut carries water, food and the seed of a new tree, yet none of it is useful until the hard shell is broken. Many young people live like an unbroken coconut: full of promise, admired from outside, but never opened.',
+    'Gold tells the same story from another angle. It is valuable from the start, but it becomes pure only after it passes through fire. The pressure that feels like punishment is often the process that refines us.',
+    'So discover what you carry: the abilities in your hands, the ideas in your mind, the words in your mouth. Then accept the process that turns potential into results. A destiny is not found. It is formed.'
+  ]},
+  {id:'figure-it-out', tag:'Leadership', title:'Figuring it out. Fighting it out. Finding it out.', excerpt:'Three stages every young person passes through on the way to a meaningful life, and why most people stop at the first.', body:[
+    'Every meaningful life passes through three stages. First you figure it out: you ask who you are, what you are good at and what problem you were born to solve. Most people spend years here, and many never leave.',
+    'Then you fight it out. Knowing your direction is not the same as reaching it. You will meet resistance in your studies, your finances, your relationships and your own discipline. This is where character is built.',
+    'Finally, you find it out: the results, the fruit and the clarity that only come to those who kept going. The difference between those who arrive and those who do not is rarely talent. It is endurance through the middle stage.'
+  ]}
+];
+
+const $ = s => document.querySelector(s);
+const card = p => `<button class="card post" type="button" data-post="${p.id}"><p class="tag">${p.tag}</p><h3>${p.title}</h3><p>${p.excerpt}</p><span class="more">Read</span></button>`;
+$('#homePosts').innerHTML = POSTS.slice(0,3).map(card).join('');
+$('#allPosts').innerHTML = POSTS.slice(1).map(card).join('');
+const f = POSTS[0];
+$('#featurePost').innerHTML = `<div><p class="tag">${f.tag}</p><h3>${f.title}</h3><p>${f.excerpt}</p><button class="btn btn-teal" type="button" data-post="${f.id}" style="margin-top:24px;border:0">Read the article</button></div><div class="stamp"><div><b>${f.stamp[0]}</b><span>${f.stamp[1]}</span></div></div>`;
+
+const reader = $('#reader');
+let lastFocus = null;
+function openPost(id){
+  const p = POSTS.find(x => x.id === id); if(!p) return;
+  lastFocus = document.activeElement;
+  $('#readerTag').textContent = p.tag; $('#readerTitle').textContent = p.title;
+  $('#readerBody').innerHTML = p.body.map(t => `<p>${t}</p>`).join('');
+  reader.hidden = false; document.body.style.overflow = 'hidden'; $('#readerClose').focus();
+}
+function closePost(){ reader.hidden = true; document.body.style.overflow = ''; if(lastFocus) lastFocus.focus(); }
+document.addEventListener('click', e => {
+  const b = e.target.closest('[data-post]'); if (b) { openPost(b.dataset.post); return; }
+  if (e.target === reader || e.target.id === 'readerClose') closePost();
+  const s = e.target.closest('[data-service]');
+  if (s) { const sel = $('#f-service'); const v = s.dataset.service; if(![...sel.options].some(o=>o.text===v)) sel.add(new Option(v)); sel.value = v; }
+  const c = e.target.closest('[data-copy]');
+  if (c) { const t = c.dataset.copy; navigator.clipboard?.writeText(t).then(()=>{c.textContent='Copied'}).catch(()=>{const r=document.createRange();r.selectNodeContents(t.includes('@')?$('#email'):$('#phone'));const s2=getSelection();s2.removeAllRanges();s2.addRange(r);c.textContent='Selected'}); setTimeout(()=>c.textContent=t.includes('@')?'Copy email':'Copy number',2000); }
+});
+document.addEventListener('keydown', e => { if (e.key === 'Escape' && !reader.hidden) closePost(); });
+
+const views = ['home','companies','faith-and-finance','writing','brands','library','about','gallery','contact','register'];
+const nav = $('#mainNav'), btn = $('#menuBtn');
+function route(){
+  const h = location.hash.slice(1); const v = views.includes(h) ? h : 'home';
+  views.forEach(n => { $('#v-'+n).hidden = n !== v; });
+  nav.querySelectorAll('a').forEach(a => { if (a.getAttribute('href') === '#'+v) a.setAttribute('aria-current','page'); else a.removeAttribute('aria-current'); });
+  nav.classList.remove('open'); btn.setAttribute('aria-expanded','false');
+  if (!reader.hidden) closePost();
+  window.scrollTo(0,0);
+}
+window.addEventListener('hashchange', route); route();
+btn.addEventListener('click', () => { const o = nav.classList.toggle('open'); btn.setAttribute('aria-expanded', String(o)); });
+
+$('#enquiry').addEventListener('submit', e => {
+  e.preventDefault();
+  const name = $('#f-name').value.trim(), svc = $('#f-service').value, msg = $('#f-msg').value.trim();
+  if (!name) { $('#f-name').focus(); $('#f-name').setAttribute('aria-invalid','true'); return; }
+  const text = `Hello SIPCONSULTS, my name is ${name}. I am interested in: ${svc}.${msg ? ' ' + msg : ''}`;
+  const a = document.createElement('a'); a.href = 'https://wa.me/2348103059416?text=' + encodeURIComponent(text); a.target = '_blank'; a.rel = 'noopener';
+  document.body.appendChild(a); a.click(); a.remove();
+});
+/* ---------- Links: fill these in and every button on the site updates ---------- */
+const WA = '2348103059416';
+const wa = t => `https://wa.me/${WA}?text=${encodeURIComponent(t)}`;
+const LINKS = {
+  facebook: 'https://www.facebook.com/ukanwajames',
+  linkedin: 'https://www.linkedin.com/in/ukanwa-james-coperatebusiness',
+  youtube: '',
+  mmc: 'https://chat.whatsapp.com/CvglfBuosnlKeGrcsWtTXW' // Monday Money Conversation WhatsApp group invite link
+};
+const MMC_FALLBACK = wa('Hello Peejay, please add me to the Monday Money Conversation.');
+document.querySelectorAll('[data-link]').forEach(a => {
+  const k = a.dataset.link;
+  const url = LINKS[k] || (k === 'mmc' ? MMC_FALLBACK : '');
+  if (url) a.href = url; else a.hidden = true;
+});
+
+/* ---------- Registration intake ---------- */
+const regForm = $('#regForm'), people = $('#people');
+const PERSON = {
+  bn:  {title:'Owner', fields:['Full name','Phone','Email','Residential address','Date of birth'], min:1},
+  ltd: {title:'Director', fields:['Full name','Phone','Email','Residential address','Date of birth','Shares held (%)'], min:1},
+  ngo: {title:'Trustee', fields:['Full name','Phone','Email','Residential address','Occupation'], min:2}
+};
+const svc = () => regForm.querySelector('input[name="svc"]:checked').value;
+const SVC_NAME = {bn:'Business name registration', ltd:'Limited company incorporation', ngo:'Incorporated trustees (NGO, church or association)', ar:'Annual returns', scuml:'SCUML certificate', post:'Changes after registration'};
+
+function personBlock(i){
+  const t = PERSON[svc()];
+  const d = document.createElement('div'); d.className = 'person';
+  const types = {Phone:'tel', Email:'email', 'Date of birth':'date', 'Shares held (%)':'number'};
+  d.innerHTML = `<h4>${t.title} ${i}</h4>` + (i > t.min ? '<button class="rm" type="button">Remove</button>' : '') +
+    '<div class="two">' + t.fields.map(f => `<label>${f}<input data-p="${f}" type="${types[f]||'text'}" ${f==='Full name'||f==='Phone'?'data-preq':''}${f==='Shares held (%)'?' min="0" max="100"':''}></label>`).join('') + '</div>';
+  return d;
+}
+function renumber(){ const t = PERSON[svc()]; [...people.children].forEach((p,i)=>{ p.querySelector('h4').textContent = `${t.title} ${i+1}`; }); }
+function resetPeople(){ if(!PERSON[svc()]) { people.innerHTML=''; return; } people.innerHTML=''; for(let i=1;i<=PERSON[svc()].min;i++) people.appendChild(personBlock(i)); }
+function applySvc(){
+  const v = svc();
+  regForm.querySelectorAll('[data-for]').forEach(el => { el.hidden = !el.dataset.for.split(' ').includes(v); });
+  resetPeople();
+  $('#addPerson').textContent = v === 'ltd' ? 'Add another director' : v === 'ngo' ? 'Add another trustee' : 'Add a partner';
+}
+$('#svcPick').addEventListener('change', applySvc);
+$('#addPerson').addEventListener('click', () => { if (people.children.length >= 10) return; const b = personBlock(people.children.length+1); people.appendChild(b); b.querySelector('input').focus(); });
+people.addEventListener('click', e => { if (e.target.classList.contains('rm')) { e.target.closest('.person').remove(); renumber(); } });
+applySvc();
+
+function collect(){
+  const v = svc(), out = {Service: SVC_NAME[v]};
+  let bad = null;
+  regForm.querySelectorAll('[aria-invalid]').forEach(x=>x.removeAttribute('aria-invalid'));
+  regForm.querySelectorAll('input[name],select[name],textarea[name]').forEach(el => {
+    if (el.name === 'svc' || el.closest('[hidden]')) return;
+    const val = el.value.trim();
+    const need = el.required || (el.dataset.req || '').split(' ').includes(v);
+    if (need && !val) { el.setAttribute('aria-invalid','true'); bad = bad || el; }
+    if (val) out[el.name] = val;
+  });
+  [...people.children].forEach((p,i) => {
+    const t = PERSON[v].title, parts = [];
+    p.querySelectorAll('input').forEach(inp => {
+      const val = inp.value.trim();
+      if (inp.hasAttribute('data-preq') && !val) { inp.setAttribute('aria-invalid','true'); bad = bad || inp; }
+      if (val) parts.push(`${inp.dataset.p}: ${val}`);
+    });
+    out[`${t} ${i+1}`] = parts.join(' | ');
+  });
+  if (!$('#consent').checked) { $('#consent').setAttribute('aria-invalid','true'); bad = bad || $('#consent'); }
+  return {out, bad};
+}
+function refNo(){ const d = new Date(); const p = n => String(n).padStart(2,'0'); return `SIP-${String(d.getFullYear()).slice(2)}${p(d.getMonth()+1)}${p(d.getDate())}-${Math.random().toString(36).slice(2,6).toUpperCase()}`; }
+
+regForm.addEventListener('submit', async e => {
+  e.preventDefault();
+  const {out, bad} = collect();
+  if (bad) { bad.focus(); $('#regHint').textContent = 'Please fill the boxes marked in red.'; return; }
+  const ref = refNo(); out.Reference = ref;
+  const lines = Object.entries(out).map(([k,v]) => `${k}: ${v}`).join('\n');
+  const waText = `Hello SIP Business Services. I just filled the registration form on your website.\n\n${lines}`;
+  const btn = regForm.querySelector('button[type="submit"]'); btn.disabled = true; btn.textContent = 'Sending...';
+  let emailed = false;
+  try {
+    const r = await fetch('https://formsubmit.co/ajax/sipconsultsgroup@gmail.com', {
+      method:'POST', headers:{'Content-Type':'application/json', Accept:'application/json'},
+      body: JSON.stringify({...out, _subject:`New registration request ${ref}: ${out.Service}`, _template:'table', _captcha:'false'})
+    });
+    emailed = r.ok;
+  } catch(_) { emailed = false; }
+  btn.disabled = false; btn.textContent = 'Submit my details';
+  $('#regRef').textContent = ref;
+  $('#regWa').href = wa(waText);
+  $('#regDoneText').textContent = emailed
+    ? 'Keep this number. To move faster, also send your details to us on WhatsApp now with one tap.'
+    : 'One last step: tap the button below to send your details to us on WhatsApp. Everything is already typed for you.';
+  regForm.hidden = true; $('#regDone').hidden = false; $('#regDone').focus(); window.scrollTo(0, $('#regDone').getBoundingClientRect().top + scrollY - 100);
+});
+$('#regAgain').addEventListener('click', () => { regForm.reset(); applySvc(); $('#regDone').hidden = true; regForm.hidden = false; $('#regHint').textContent = 'You will get a reference number. We will reply on WhatsApp.'; });
+
+/* ---------- SIP Assistant (automated answers) ---------- */
+const KB = [
+  {k:['hello','hi ','hey','good morning','good afternoon','good evening','howfa','how far'], a:'Hello, you are welcome to SIPCONSULTS. What can I help you with today?', c:'start'},
+  {w:2,k:['business name or','difference','which one','company or business','bn or','ltd or','enterprise or','better'], a:'A business name is for one person or partners trading under a name. In law, you and the business are the same, so your personal property is at risk if the business owes.\n\nA limited company is a separate legal person. It can own property, sign contracts and win bigger jobs, and your personal assets are protected.\n\nIf you plan to grow, bid for contracts, get investors or work with banks, a limited company is usually the better choice.', go:['register','price']},
+  {w:2,k:['document','requirement','what do i need','what i need','needed','require','id card','nin'], a:'For a new registration we need:\n• Two name choices\n• What the business will do\n• The business address\n• For every owner, director or trustee: full name, phone, email, home address, date of birth, a valid ID with NIN, a passport photo and a signature\n\nYou will send ID documents privately on WhatsApp after we speak. Never post them in a public place.', go:['register','person']},
+  {w:2,k:['how much','price','cost','fee','charge','amount','pay','naira','₦'], a:'Here are our prices:\n• Business name registration: ₦35,000\n• Limited company (₦1m share capital): ₦75,000\n• NGO, church or association: ₦135,000\n• Annual returns: ₦20,000 per year\n• SCUML certificate: ₦45,000\n\nFor overdue annual returns, the CAC may also charge late-filing penalties. Changes after registration are quoted on request. We confirm the full amount before you pay anything.', go:['register','person']},
+  {w:2,k:['how long','how many days','duration','timeline','when will','fast','quick','urgent'], a:'Once your details and documents are complete, a business name is usually ready within a few working days. A company or NGO takes longer. CAC timelines can change, so we give you a realistic date at the start and keep you updated until your certificate is ready.', go:['register','person']},
+  {k:['annual return','returns','yearly','file every year'], a:'Every company and business name on the CAC register must file annual returns every year, even if the business made no money that year.\n\nIf you don\'t, the CAC adds penalties, marks you inactive and can strike the company off. In 2025 alone it removed more than 400,000 companies from the register.\n\nWe file current and overdue years for you.', go:['ar','person']},
+  {k:['struck','inactive','strike off','deregister','removed','restore','revive'], a:'Don\'t panic. An inactive status can usually be fixed by filing the outstanding annual returns and paying the penalties. If the company has already been struck off, restoring it is often still possible, but it takes more work.\n\nSend us your company name and RC number and we will check your status.', go:['ar','person']},
+  {k:['scuml','money laundering','dnfbp','efcc'], a:'SCUML is the Special Control Unit against Money Laundering. Some businesses must register with it by law, for example real estate agents, car dealers, hotels, jewellers, lawyers, accountants and NGOs.\n\nBanks often ask for the SCUML certificate before they open or run a business account. We handle the whole process for you.', go:['scuml','person']},
+  {k:['ngo','church','association','trustee','foundation','club','ministry','non-profit','nonprofit'], a:'Churches, NGOs, associations, clubs and foundations register as Incorporated Trustees with the CAC. You need at least two trustees, a name, clear aims and objectives, and a constitution.\n\nWe prepare the constitution and every document for you.', go:['ngoreg','person']},
+  {k:['director','shareholder','share transfer','allot','change of name','change name','address change','increase share','post incorporation','secretary'], a:'We handle changes after registration: adding or removing directors, share transfers and allotments, increase of share capital, change of address or name, and certified true copies.', go:['post','person']},
+  {k:['register','registration','start','open a company','incorporate','new business'], a:'You can start right now. The online form takes about five minutes, and we reply on WhatsApp, usually the same working day.', go:['register','person']},
+  {k:['monday money','community','whatsapp group','join group','money conversation'], a:'The Monday Money Conversation is a free WhatsApp community. We meet every Monday at 8:00 PM to go deeper into each week\'s money lesson. Everyone is welcome.', go:['mmc']},
+  {k:['money map','planner','budget','pdf'], a:'The Monthly Money Map is a free seven-page planner that shows where every naira goes. You can get it on the Faith and Finance page.', go:['ff']},
+  {k:['invest','stock','shares to buy','crypto','double','return on','roi','profit'], a:'Faith and Finance is money education only. We don\'t collect money for investment and we don\'t give stock tips.\n\nIf anyone asks you to send money for investment in our name, please don\'t send it. Report it to us on WhatsApp.', go:['person']},
+  {k:['book','why students fail','relationship','porn','selar','author'], a:'Peejay has written three books: Why Students Fail, Why Relationships Fail and How to Fix It, and Porn Is Fake. You can see them in the Library.', go:['library']},
+  {k:['speak','invite','invitation','conference','seminar','keynote','program','event'], a:'Peejay speaks at schools, churches, conferences and business events on leadership, money and purpose. Send the date, venue and audience on WhatsApp and we will confirm availability.', go:['person']},
+  {k:['train','workshop',' ai ','consult','business plan','proposal','structur'], a:'SIP Data and Research handles training and consulting: business plans and funding proposals, company structuring, staff training and AI for business owners.', go:['companies','person']},
+  {k:['print','logo','flyer','banner','brand','design','publish','card','letterhead'], a:'SIPBrands and Prints handles logos and brand identity, business cards, letterheads, flyers, banners, backdrops, event branding and book publishing.', go:['companies','person']},
+  {k:['where','location','office','address','owerri','located'], a:'We are in Owerri, Imo State, Nigeria, and we serve clients across Nigeria and abroad online. Call or WhatsApp 0810 305 9416.', go:['person']},
+  {k:['human','person','agent','call','speak to','talk to','peejay','james','someone'], a:'Sure. Tap below to chat with our team on WhatsApp.', go:['person']},
+  {k:['thank','thanks',' ok ','okay','alright','great'], a:'You are welcome. Is there anything else I can help you with?', c:'start'}
+];
+const GO = {
+  register:{t:'Open the registration form', h:'#register'},
+  ar:{t:'Fix my annual returns', h:'#register', s:'ar'},
+  scuml:{t:'Start SCUML', h:'#register', s:'scuml'},
+  ngoreg:{t:'Register an NGO or church', h:'#register', s:'ngo'},
+  post:{t:'Request a change', h:'#register', s:'post'},
+  companies:{t:'See our companies', h:'#companies'},
+  library:{t:'Open the Library', h:'#library'},
+  ff:{t:'Go to Faith and Finance', h:'#faith-and-finance'},
+  mmc:{t:'Join the community', ext:() => LINKS.mmc || MMC_FALLBACK},
+  price:{t:'How much does it cost?', q:'how much'},
+  person:{t:'Chat with a person', ext:() => wa('Hello SIPCONSULTS, ' + (lastQ ? 'I asked your website assistant: "' + lastQ + '". ' : '') + 'Please can you help me?')}
+};
+const START = ['register','bnltd','docs','price','ar','scuml','person'];
+const STARTQ = {bnltd:'Business name or company?', docs:'What documents do I need?', ar:'annual returns', scuml:'scuml'};
+const chat = $('#chat'), log = $('#chatLog'), askBtn = $('#askBtn');
+let lastQ = '', started = false;
+
+function say(text, who){ const m = document.createElement('div'); m.className = 'msg ' + who; m.textContent = text; log.appendChild(m); log.scrollTop = log.scrollHeight; return m; }
+function chips(keys){
+  const w = document.createElement('div'); w.className = 'chips';
+  keys.forEach(k => {
+    if (STARTQ[k]) { const b = document.createElement('button'); b.type='button'; b.textContent = k==='ar'?'Annual returns':k==='scuml'?'SCUML':STARTQ[k]; b.onclick = () => ask(STARTQ[k]); w.appendChild(b); return; }
+    const g = GO[k]; if (!g) return;
+    if (g.ext) { const a = document.createElement('a'); a.textContent = g.t; a.target = '_blank'; a.rel = 'noopener'; a.href = '#'; a.addEventListener('click', () => { a.href = g.ext(); }); w.appendChild(a); }
+    else if (g.q) { const b = document.createElement('button'); b.type='button'; b.textContent = g.t; b.onclick = () => ask(g.q); w.appendChild(b); }
+    else { const b = document.createElement('button'); b.type='button'; b.textContent = g.t; b.onclick = () => { if (g.s) { const r = regForm.querySelector(`input[name="svc"][value="${g.s}"]`); if (r) { r.checked = true; applySvc(); } } closeChat(); location.hash = g.h.slice(1); }; w.appendChild(b); }
+  });
+  log.appendChild(w); log.scrollTop = log.scrollHeight;
+}
+function answer(q){
+  const t = ' ' + q.toLowerCase().replace(/[^a-z0-9₦%' ]+/g,' ') + ' ';
+  let best = null, score = 0;
+  KB.forEach(e => { const s = e.k.reduce((n,k) => n + (t.includes(k) ? k.length : 0), 0) * (e.w || 1); if (s > score) { score = s; best = e; } });
+  return best;
+}
+function ask(q){
+  q = q.trim(); if (!q) return; lastQ = q; say(q, 'me');
+  const e = answer(q);
+  setTimeout(() => {
+    if (e) { say(e.a, 'bot'); chips(e.c === 'start' ? START : e.go || []); }
+    else { say('I don\'t have an answer for that yet, but a person on our team can help you. Tap below and your question will be sent to us on WhatsApp.', 'bot'); chips(['person','register']); }
+  }, 350);
+}
+function openChat(){
+  chat.hidden = false; askBtn.hidden = true; askBtn.setAttribute('aria-expanded','true');
+  if (!started) { started = true; say('Hello. I am the SIPCONSULTS assistant. I answer common questions about business registration, compliance and our services, any time of day.\n\nWhat would you like to know?', 'bot'); chips(START); }
+  $('#chatIn').focus();
+}
+function closeChat(){ chat.hidden = true; askBtn.hidden = false; askBtn.setAttribute('aria-expanded','false'); askBtn.focus(); }
+askBtn.addEventListener('click', openChat);
+$('#chatClose').addEventListener('click', closeChat);
+$('#chatForm').addEventListener('submit', e => { e.preventDefault(); const i = $('#chatIn'); ask(i.value); i.value = ''; });
+document.addEventListener('keydown', e => { if (e.key === 'Escape' && !chat.hidden) closeChat(); });
+
+</script>
