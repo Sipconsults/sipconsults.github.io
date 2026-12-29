@@ -34,21 +34,76 @@ a{color:inherit}
 
 /* Header */
 header.site{position:sticky;top:env(safe-area-inset-top,0px);z-index:50;background:var(--navy);color:var(--on-dark)}
-.bar{display:flex;align-items:center;justify-content:space-between;gap:20px;height:86px}
-.brand{display:flex;align-items:center;gap:12px;text-decoration:none;color:#fff}
-.brand b{font-family:var(--display);font-weight:900;font-size:23px;letter-spacing:.04em;display:block;line-height:1}
-.brand small{font-family:var(--display);font-size:10.5px;font-weight:700;letter-spacing:.3em;color:var(--teal);display:block;margin-top:5px}
-nav.main{display:flex;gap:4px;align-items:center}
-nav.main a{font-family:var(--display);font-weight:700;font-size:14px;text-decoration:none;color:#DCE3EE;padding:10px 8px;border-radius:9px;white-space:nowrap}
-nav.main a:hover,nav.main a[aria-current="page"]{color:#fff;background:rgba(255,255,255,.08)}
-nav.main a.cta{background:var(--teal);color:var(--navy);margin-left:8px;font-weight:800;padding:12px 18px}
-.menu-btn{display:none;background:none;border:0;color:#fff;font:700 14px var(--display);letter-spacing:.1em;cursor:pointer;padding:10px}
-@media (max-width:1365px){
-  nav.main{display:none;position:absolute;left:0;right:0;top:86px;background:var(--navy);flex-direction:column;align-items:stretch;padding:10px max(20px,env(safe-area-inset-right,0px)) 20px max(20px,env(safe-area-inset-left,0px));border-top:1px solid rgba(255,255,255,.1)}
-  nav.main.open{display:flex}
-  nav.main a{padding:13px 10px;font-size:16px}
-  nav.main a.cta{margin:8px 0 0;text-align:center}
-  .menu-btn{display:block}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:20px;height:76px}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none;color:#fff;flex:none}
+.brand svg{width:44px;height:44px}
+.brand b{font-family:var(--display);font-weight:900;font-size:21px;letter-spacing:.04em;display:block;line-height:1}
+.brand small{font-family:var(--display);font-size:10px;font-weight:700;letter-spacing:.3em;color:var(--teal);display:block;margin-top:5px}
+/* --- Primary navigation (mobile first) --- */
+.menu-btn{display:flex;align-items:center;gap:10px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14);color:#fff;font:800 14px var(--display);letter-spacing:.08em;cursor:pointer;padding:11px 14px;border-radius:12px}
+.menu-btn .bars{position:relative;width:18px;height:12px}
+.menu-btn .bars i{position:absolute;left:0;right:0;height:2px;border-radius:2px;background:currentColor;transition:transform .25s,opacity .2s,top .25s}
+.menu-btn .bars i:nth-child(1){top:0}.menu-btn .bars i:nth-child(2){top:5px}.menu-btn .bars i:nth-child(3){top:10px}
+.menu-btn[aria-expanded="true"] .bars i:nth-child(1){top:5px;transform:rotate(45deg)}
+.menu-btn[aria-expanded="true"] .bars i:nth-child(2){opacity:0}
+.menu-btn[aria-expanded="true"] .bars i:nth-child(3){top:5px;transform:rotate(-45deg)}
+nav.main{position:fixed;left:0;right:0;top:calc(76px + env(safe-area-inset-top,0px));bottom:0;background:var(--navy);overflow-y:auto;overscroll-behavior:contain;padding:8px 16px calc(24px + env(safe-area-inset-bottom,0px));display:flex;flex-direction:column;gap:2px;transform:translateX(100%);visibility:hidden;transition:transform .3s cubic-bezier(.2,.8,.2,1),visibility .3s}
+nav.main.open{transform:none;visibility:visible}
+nav.main ul.menu{list-style:none;margin:0;padding:0;display:grid}
+nav.main li{border-bottom:1px solid rgba(255,255,255,.08)}
+nav.main .top{display:flex;align-items:center;justify-content:flex-start;width:100%;gap:10px;white-space:nowrap;background:none;border:0;color:#fff;font:800 19px var(--display);text-decoration:none;padding:18px 4px;cursor:pointer;text-align:left}
+nav.main .top .chev{width:18px;height:18px;transition:transform .25s;opacity:.8;margin-left:auto}
+nav.main li.open>.top .chev{transform:rotate(180deg)}
+nav.main .new{font:800 10px var(--display);letter-spacing:.14em;background:var(--teal);color:var(--navy);padding:3px 7px;border-radius:999px;margin-left:8px;vertical-align:middle}
+.mega{display:none}
+li.open>.mega{display:block}
+.mega-in{display:grid;gap:4px;padding:0 0 16px}
+.mega .items{display:grid;gap:4px}
+.mi{display:flex;gap:14px;align-items:flex-start;padding:12px;border-radius:12px;text-decoration:none;color:#fff}
+.mi:hover,.mi:focus-visible{background:rgba(255,255,255,.07)}
+.mi .ico{flex:none;width:42px;height:42px;border-radius:11px;display:grid;place-items:center;background:rgba(51,191,180,.15);color:var(--teal)}
+.mi .ico svg{width:22px;height:22px}
+.mi b{display:block;font:800 15.5px var(--display);line-height:1.25}
+.mi span{display:block;font-size:14px;color:#AFC0D6;margin-top:3px;line-height:1.4}
+.promo{display:none}
+.mega .eyebrow-m{font:800 11px var(--display);letter-spacing:.2em;text-transform:uppercase;color:#8FA3BF;padding:0 12px 4px;margin:0}
+body.menu-open .ask-btn,body.menu-open .chat{display:none}
+nav.main .cta{display:block;text-align:center;background:var(--teal);color:var(--navy);font:800 16px var(--display);text-decoration:none;padding:16px;border-radius:14px;margin-top:18px}
+nav.main .wa-cta{display:block;text-align:center;border:1.5px solid rgba(255,255,255,.25);color:#fff;font:800 15px var(--display);text-decoration:none;padding:14px;border-radius:14px;margin-top:10px}
+body.menu-open{overflow:hidden}
+@media (min-width:1080px){
+  .bar{height:92px}
+  .brand svg{width:50px;height:50px}
+  .brand b{font-size:24px}
+  .menu-btn{display:none}
+  nav.main{position:static;transform:none;visibility:visible;background:none;overflow:visible;padding:0;flex-direction:row;align-items:center;gap:10px;bottom:auto}
+  nav.main ul.menu{display:flex;gap:2px}
+  nav.main li{border:0}
+  nav.main .top{font-size:15.5px;font-weight:700;color:#DCE3EE;padding:12px 14px;border-radius:10px;position:relative;width:auto;gap:6px}
+  nav.main .top .chev{width:15px;height:15px;margin-left:0}
+  nav.main .top:after{content:"";position:absolute;left:14px;right:14px;bottom:6px;height:2px;border-radius:2px;background:var(--teal);transform:scaleX(0);transform-origin:left;transition:transform .25s}
+  nav.main .top:hover,nav.main li.open>.top,nav.main .top[aria-current="page"]{color:#fff}
+  nav.main .top:hover:after,nav.main li.open>.top:after,nav.main .top[aria-current="page"]:after{transform:scaleX(1)}
+  nav.main .new{margin-left:4px}
+  .mega{display:block;position:absolute;left:0;right:0;top:100%;background:var(--surface);color:var(--ink);border-top:1px solid var(--line);box-shadow:0 40px 80px -30px rgba(14,31,58,.45);opacity:0;visibility:hidden;transform:translateY(-8px);transition:opacity .2s,transform .2s,visibility .2s;pointer-events:none}
+  li.open>.mega{opacity:1;visibility:visible;transform:none;pointer-events:auto}
+  .mega-in{grid-template-columns:minmax(0,1fr) 340px;gap:36px;padding:30px 0 36px;width:100%;max-width:1240px;margin:0 auto;padding-inline:20px}
+  .mega .items{grid-template-columns:repeat(2,minmax(0,1fr));gap:6px 18px;align-content:start}
+  .mega .items.three{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .mega .eyebrow-m{grid-column:1/-1;color:var(--ink-2);padding:0 12px 6px}
+  .mi{color:var(--ink);padding:14px;transition:background .15s}
+  .mi:hover,.mi:focus-visible{background:color-mix(in srgb,var(--teal) 9%,transparent)}
+  .mi .ico{background:color-mix(in srgb,var(--teal) 14%,transparent);color:var(--teal-ink)}
+  .mi span{color:var(--ink-2)}
+  .mi:hover b{color:var(--teal-ink)}
+  .promo{display:flex;flex-direction:column;gap:10px;background:var(--navy);color:#fff;border-radius:18px;padding:26px;position:relative;overflow:hidden}
+  .promo:after{content:"";position:absolute;right:-70px;bottom:-70px;width:200px;height:200px;border-radius:50%;border:34px solid rgba(51,191,180,.14)}
+  .promo .k{font:800 11px var(--display);letter-spacing:.2em;color:var(--teal)}
+  .promo h4{font:900 22px/1.2 var(--display);margin:0}
+  .promo p{margin:0;color:#C9D4E5;font-size:14.5px}
+  .promo a{align-self:flex-start;margin-top:8px;background:var(--teal);color:var(--navy);font:800 14px var(--display);text-decoration:none;padding:12px 16px;border-radius:11px;position:relative;z-index:1}
+  nav.main .cta{margin:0 0 0 10px;padding:13px 20px;font-size:15px;border-radius:12px;white-space:nowrap}
+  nav.main .wa-cta{display:none}
 }
 
 /* Sections */
@@ -191,7 +246,7 @@ form.enquiry textarea{min-height:120px;resize:vertical}
 /* Registration intake */
 .reg{display:grid;grid-template-columns:300px 1fr;gap:40px;align-items:start}
 @media (max-width:900px){.reg{grid-template-columns:1fr}}
-.reg aside{position:sticky;top:110px;display:grid;gap:14px}
+.reg aside{position:sticky;top:116px;display:grid;gap:14px}
 @media (max-width:900px){.reg aside{position:static}}
 .reg aside ol{margin:0;padding-left:20px;display:grid;gap:8px;color:var(--ink-2);font-size:15.5px}
 .svc-pick{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:10px}
@@ -243,6 +298,61 @@ form.rf [aria-invalid="true"]{border-color:#C0392B;box-shadow:0 0 0 1px #C0392B}
 .social{display:flex;flex-wrap:wrap;gap:10px;margin-top:10px}
 .social a{font:700 14px var(--display);text-decoration:none;border:1.5px solid rgba(255,255,255,.35);color:#fff;border-radius:999px;padding:8px 14px}
 
+/* ===== Interactive layer ===== */
+@media (prefers-reduced-motion:no-preference){
+  .rv{opacity:0;transform:translateY(22px);transition:opacity .7s cubic-bezier(.2,.8,.2,1),transform .7s cubic-bezier(.2,.8,.2,1)}
+  .rv.in{opacity:1;transform:none}
+  .card,.co,.pk{transition:transform .25s ease,box-shadow .25s ease,border-color .25s ease}
+  .card:hover{transform:translateY(-4px);box-shadow:0 22px 40px -26px rgba(14,31,58,.45);border-color:color-mix(in srgb,var(--teal) 45%,var(--line))}
+  .btn{transition:transform .15s ease,filter .15s ease}
+  .btn:hover{transform:translateY(-1px);filter:brightness(1.05)}
+  .btn:active{transform:translateY(1px) scale(.99)}
+}
+/* Package explorer */
+.px{display:grid;gap:22px}
+.seg{display:inline-flex;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:5px;gap:4px;max-width:100%;overflow-x:auto}
+.seg button{border:0;background:none;font:800 14.5px var(--display);color:var(--ink-2);padding:11px 16px;border-radius:10px;cursor:pointer;white-space:nowrap;transition:background .2s,color .2s}
+.seg button[aria-selected="true"]{background:var(--navy);color:#fff}
+:root[data-theme="dark"] .seg button[aria-selected="true"]{background:var(--teal);color:var(--navy)}
+.pks{display:grid;grid-auto-flow:column;grid-auto-columns:86%;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding:16px 2px 14px;scrollbar-width:thin}
+.pk{scroll-snap-align:start;background:var(--surface);border:1.5px solid var(--line);border-radius:18px;padding:22px;display:flex;flex-direction:column;gap:12px;position:relative;cursor:pointer;text-align:left;font:inherit;color:inherit}
+.pk:hover{border-color:var(--teal)}
+.pk[aria-pressed="true"]{border-color:var(--teal-ink);box-shadow:0 0 0 2px var(--teal-ink),0 24px 44px -28px rgba(14,31,58,.5)}
+.pk .n{display:flex;align-items:center;gap:10px;font:900 19px var(--display)}
+.pk .n i{font-style:normal;width:30px;height:30px;border-radius:9px;display:grid;place-items:center;background:var(--bg);font-size:14px}
+.pk .pr{font:900 32px var(--display);letter-spacing:-.01em}
+.pk ul{list-style:none;margin:0;padding:12px 0 0;border-top:1px solid var(--line);display:grid;gap:8px}
+.pk li{display:flex;gap:9px;align-items:flex-start;font-size:14.5px;line-height:1.35}
+.pk li svg{flex:none;margin-top:1px}
+.pk li.off{color:color-mix(in srgb,var(--ink-2) 55%,transparent)}
+.pk .rec{position:absolute;top:-11px;right:16px;background:var(--teal);color:var(--navy);font:800 10.5px var(--display);letter-spacing:.16em;padding:5px 10px;border-radius:999px}
+.pk.top{background:var(--navy);color:#fff;border-color:var(--navy)}
+.pk.top li{color:#DCE3EE}.pk.top li.off{color:rgba(255,255,255,.35)}.pk.top ul{border-color:rgba(255,255,255,.15)}.pk.top .n i{background:rgba(255,255,255,.12)}
+.pxbar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px;background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:16px 18px}
+.pxbar b{font:900 18px var(--display)}
+.pxbar span{color:var(--ink-2);font-size:14.5px}
+@media (min-width:900px){.pks{grid-auto-flow:row;grid-template-columns:repeat(3,1fr);overflow:visible;gap:18px}}
+/* FAQ */
+.faq{display:grid;gap:10px;max-width:860px}
+.faq details{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:0 20px;transition:border-color .2s}
+.faq details[open]{border-color:color-mix(in srgb,var(--teal) 50%,var(--line))}
+.faq summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:14px;padding:18px 0;font:800 16.5px var(--display)}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary:after{content:"+";font:400 26px var(--display);color:var(--teal-ink);transition:transform .25s;flex:none}
+.faq details[open] summary:after{transform:rotate(45deg)}
+.faq details p{margin:0 0 18px;color:var(--ink-2);font-size:15.5px}
+/* Tools strip */
+.toolstrip{display:grid;gap:14px}
+@media (min-width:700px){.toolstrip{grid-template-columns:repeat(2,1fr)}}
+@media (min-width:1080px){.toolstrip{grid-template-columns:repeat(4,1fr)}}
+.ts{display:flex;flex-direction:column;gap:8px;padding:20px;border-radius:16px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);color:#fff;text-decoration:none;transition:background .2s,transform .2s}
+.ts:hover{background:rgba(51,191,180,.14);transform:translateY(-3px)}
+.ts b{font:800 16px var(--display)}
+.ts span{color:#C9D4E5;font-size:14px}
+.ts em{font-style:normal;font:800 13px var(--display);color:var(--teal);margin-top:auto}
+/* Scroll progress */
+.progress{position:fixed;left:0;top:0;height:3px;background:var(--teal);width:0;z-index:100;transition:width .1s linear}
+
 /* Footer */
 footer{background:#081426;color:var(--on-dark-2);padding-block:56px 40px;font-size:15px}
 .foot{display:grid;grid-template-columns:1.4fr repeat(3,1fr);gap:32px}
@@ -256,24 +366,28 @@ footer{background:#081426;color:var(--on-dark-2);padding-block:56px 40px;font-si
 @media (prefers-reduced-motion:no-preference){.view{animation:fade .35s ease}@keyframes fade{from{opacity:.4;transform:translateY(6px)}to{opacity:1;transform:none}}}
 </style>
 
+<div class="progress" id="progress" aria-hidden="true"></div>
 <header class="site">
   <div class="wrap bar">
     <a class="brand" href="#home" aria-label="SIPCONSULTS home">
-      <svg width="48" height="48" viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="11" fill="#fff" fill-opacity=".1"/><rect x="9" y="21" width="5.5" height="10" rx="2.75" fill="#fff"/><rect x="17.25" y="15" width="5.5" height="16" rx="2.75" fill="#fff"/><rect x="25.5" y="9" width="5.5" height="22" rx="2.75" fill="#33BFB4"/></svg>
+      <svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="11" fill="#fff" fill-opacity=".1"/><rect x="9" y="21" width="5.5" height="10" rx="2.75" fill="#fff"/><rect x="17.25" y="15" width="5.5" height="16" rx="2.75" fill="#fff"/><rect x="25.5" y="9" width="5.5" height="22" rx="2.75" fill="#33BFB4"/></svg>
       <span><b>SIPCONSULTS</b><small>COMPANY LIMITED</small></span>
     </a>
-    <button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="mainNav">MENU</button>
+    <button class="menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="mainNav"><span class="bars" aria-hidden="true"><i></i><i></i><i></i></span>Menu</button>
     <nav class="main" id="mainNav" aria-label="Main">
-      <a href="#companies">Companies</a>
-      <a href="#faith-and-finance">Faith and Finance</a>
-      <a href="#writing">Writing</a>
-      <a href="#brands">Brands</a>
-      <a href="#library">Library</a>
-      <a href="#about">About</a>
-      <a href="#gallery">Gallery</a>
-      <a href="desk/" style="color:#33BFB4">Free Tools</a>
-      <a href="#contact">Contact</a>
+      <ul class="menu">
+      <li class="has-mega"><button class="top" type="button" aria-expanded="false" aria-controls="mm-companies">Companies<svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
+        <div class="mega" id="mm-companies"><div class="mega-in"><div class="items "><p class="eyebrow-m">Our companies</p><a class="mi" href="#companies"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2M3 13h18"/></svg></span><div><b>SIP Business Services</b><span>Registration, annual returns, SCUML, TIN and every change after registration</span></div></a><a class="mi" href="#companies"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg></span><div><b>SIP Data and Research</b><span>Training, consulting, company structuring, business plans and proposals</span></div></a><a class="mi" href="#companies"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9V3h12v6M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="7"/></svg></span><div><b>SIPBrands and Prints</b><span>Logos, brand kits, printing and book publishing</span></div></a><a class="mi" href="#register"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></svg></span><div><b>Register a business online</b><span>Business name, Ltd or NGO. We reply the same working day.</span></div></a></div><div class="promo"><span class="k">PACKAGES</span><h4>Register from ₦40,000</h4><p>Business name, limited company and NGO packages, from simple registration to a complete brand and website.</p><a href="#register">Start my registration</a></div></div></div></li>
+      <li class="has-mega"><button class="top" type="button" aria-expanded="false" aria-controls="mm-tools">Free Tools<span class="new">NEW</span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
+        <div class="mega" id="mm-tools"><div class="mega-in"><div class="items "><p class="eyebrow-m">SIP Business Desk · free, no sign-up</p><a class="mi" href="desk/#check"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg></span><div><b>Compliance Check</b><span>Your CAC and tax score in 2 minutes</span></div></a><a class="mi" href="desk/#letterhead"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 2h9l5 5v15H6z"/><path d="M15 2v5h5M9 13h7M9 17h7"/></svg></span><div><b>Letterhead Maker</b><span>RC number and directors’ names, CAC-ready</span></div></a><a class="mi" href="desk/#invoice"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 2h14v20l-3-2-2 2-2-2-2 2-2-2-3 2z"/><path d="M9 7h6M9 11h6M9 15h4"/></svg></span><div><b>Invoice, Quote and Receipt</b><span>VAT, totals and amount in words</span></div></a><a class="mi" href="desk/#resolution"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 21h16M6 17l9-9 3 3-9 9H6z"/><path d="M13 6l3-3 5 5-3 3"/></svg></span><div><b>Board Resolution Maker</b><span>Seven ready resolutions for the CAC</span></div></a><a class="mi" href="desk/#plan"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></svg></span><div><b>One-Page Business Plan</b><span>For banks, grants and investors</span></div></a><a class="mi" href="desk/#calc"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="2" width="16" height="20" rx="2"/><path d="M8 6h8M8 11h.01M12 11h.01M16 11h.01M8 15h.01M12 15h.01M16 15h.01M8 19h8"/></svg></span><div><b>Business Calculators</b><span>Pricing, profit, VAT, loans, break-even</span></div></a><a class="mi" href="desk/#marketing"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11v2a1 1 0 0 0 1 1h3l5 4V6L7 10H4a1 1 0 0 0-1 1z"/><path d="M16 9a4 4 0 0 1 0 6"/></svg></span><div><b>Marketing Prompt Builder</b><span>Captions, broadcasts and AI prompts</span></div></a><a class="mi" href="desk/#guide"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.7M12 17h.01"/></svg></span><div><b>How to use the tools</b><span>Step-by-step guide and answers</span></div></a></div><div class="promo"><span class="k">NEW · SIP BUSINESS DESK</span><h4>Run your business properly, from your phone</h4><p>Free tools that keep you compliant and professional. Your details stay on your own device.</p><a href="desk/">Open the Business Desk</a></div></div></div></li>
+      <li class="has-mega"><button class="top" type="button" aria-expanded="false" aria-controls="mm-faith">Faith and Finance<svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
+        <div class="mega" id="mm-faith"><div class="mega-in"><div class="items "><p class="eyebrow-m">Money education</p><a class="mi" href="#faith-and-finance"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M14.5 9.5c-.5-.9-1.5-1.5-2.5-1.5-1.7 0-3 1-3 2.2 0 2.8 6 1.4 6 4.3 0 1.2-1.3 2.2-3 2.2-1.1 0-2.1-.6-2.6-1.5M12 6v2M12 16v2"/></svg></span><div><b>Faith and Finance with Peejay</b><span>Daily, practical money lessons rooted in stewardship</span></div></a><a class="mi" href="#" data-link="mmc" target="_blank" rel="noopener"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/></svg></span><div><b>Monday Money Conversation</b><span>Free WhatsApp community, Mondays at 8:00 PM</span></div></a><a class="mi" href="files/The_Monthly_Money_Map.pdf" target="_blank" rel="noopener"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4L3 6v14l6-2 6 2 6-2V4l-6 2z"/><path d="M9 4v14M15 6v14"/></svg></span><div><b>The Monthly Money Map</b><span>Free 7-page planner (PDF)</span></div></a><a class="mi" href="#writing"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16z"/></svg></span><div><b>Writing</b><span>Articles on money, compliance and leadership</span></div></a></div><div class="promo"><span class="k">EVERY MONDAY · 8:00 PM</span><h4>The Monday Money Conversation</h4><p>Join a free community going deeper into each week’s money lesson.</p><a href="#" data-link="mmc" target="_blank" rel="noopener">Join on WhatsApp</a></div></div></div></li>
+      <li><a class="top" href="#library">Library</a></li>
+      <li class="has-mega"><button class="top" type="button" aria-expanded="false" aria-controls="mm-about">About<svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
+        <div class="mega" id="mm-about"><div class="mega-in"><div class="items "><p class="eyebrow-m">Peejay and the group</p><a class="mi" href="#about"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg></span><div><b>About Peejay</b><span>The story, the mission and the work</span></div></a><a class="mi" href="#brands"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"/></svg></span><div><b>Our brands</b><span>Communities, platforms and causes we lead</span></div></a><a class="mi" href="#gallery"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2"/><path d="M21 16l-5-5L5 20"/></svg></span><div><b>Gallery</b><span>Moments from talks, classes and events</span></div></a><a class="mi" href="#contact"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.5c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg></span><div><b>Contact</b><span>Call, WhatsApp, email or visit the office</span></div></a></div><div class="promo"><span class="k">TALK TO US</span><h4>No. 7 MCC Road, Owerri</h4><p>Call or WhatsApp 0810 305 9416. We reply fast.</p><a href="https://wa.me/2348103059416" target="_blank" rel="noopener">Chat on WhatsApp</a></div></div></div></li>
+      </ul>
       <a class="cta" href="#register">Register a business</a>
+      <a class="wa-cta" href="https://wa.me/2348103059416" target="_blank" rel="noopener">Chat with us on WhatsApp</a>
     </nav>
   </div>
 </header>
@@ -307,6 +421,31 @@ footer{background:#081426;color:var(--on-dark-2);padding-block:56px 40px;font-si
         <div class="card"><p class="tag">Registration and compliance</p><h3>SIP Business Services Ltd</h3><p>Company and business name registration, NGOs and churches, annual returns, SCUML, TIN, trademarks and every change a company makes after it is born.</p><a class="more" href="#companies">See services</a></div>
         <div class="card"><p class="tag">Training and structure</p><h3>SIP Data and Research</h3><p>Training, management consulting, company structuring, business plans, proposals and research for organisations that want to run properly.</p><a class="more" href="#companies">See services</a></div>
         <div class="card"><p class="tag">Publishing and print</p><h3>SIPBrands and Prints</h3><p>Book publishing, brand identity and printing, from logos and stationery to banners, brochures and finished books.</p><a class="more" href="#companies">See services</a></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="alt" id="packages-home">
+    <div class="wrap px">
+      <div class="sec-head" style="margin-bottom:0"><p class="eyebrow">Packages and prices</p><h2>Pick the package that fits your next step.</h2><p class="lead">Tap a type of registration, then tap a package to see exactly what you get. Every package includes everything in the one before it.</p></div>
+      <div class="seg" role="tablist" aria-label="Type of registration" data-px-tabs>
+        <button role="tab" type="button" aria-selected="true" data-t="bn">Business name</button>
+        <button role="tab" type="button" aria-selected="false" data-t="ltd">Limited company</button>
+        <button role="tab" type="button" aria-selected="false" data-t="ngo">NGO, church or association</button>
+      </div>
+      <div class="pks" data-px-cards></div>
+      <div class="pxbar" data-px-bar></div>
+    </div>
+  </section>
+
+  <section class="dark">
+    <div class="wrap">
+      <div class="sec-head"><p class="eyebrow">Free tools</p><h2 style="color:#fff">Do it yourself, free, in minutes.</h2><p class="lead">The SIP Business Desk gives every business owner the tools we use every day. No sign-up, and your details stay on your phone.</p></div>
+      <div class="toolstrip">
+        <a class="ts" href="desk/#check"><b>Compliance Check</b><span>Your CAC and tax score in 2 minutes.</span><em>Check now →</em></a>
+        <a class="ts" href="desk/#letterhead"><b>Letterhead Maker</b><span>RC number and directors' names, CAC-ready.</span><em>Make one →</em></a>
+        <a class="ts" href="desk/#invoice"><b>Invoice and Receipt</b><span>VAT, totals and amount in words.</span><em>Create →</em></a>
+        <a class="ts" href="desk/#plan"><b>One-Page Business Plan</b><span>For banks, grants and investors.</span><em>Start →</em></a>
       </div>
     </div>
   </section>
@@ -394,6 +533,32 @@ footer{background:#081426;color:var(--on-dark-2);padding-block:56px 40px;font-si
           </ul>
           <div class="go"><a href="#contact" data-service="Branding, publishing or printing">Request a quote</a></div>
         </div>
+      </div>
+    </div>
+  </section>
+  <section class="alt" id="packages-companies">
+    <div class="wrap px">
+      <div class="sec-head" style="margin-bottom:0"><p class="eyebrow">Packages and prices</p><h2>Pick the package that fits your next step.</h2><p class="lead">Tap a type of registration, then tap a package to see exactly what you get. Every package includes everything in the one before it.</p></div>
+      <div class="seg" role="tablist" aria-label="Type of registration" data-px-tabs>
+        <button role="tab" type="button" aria-selected="true" data-t="bn">Business name</button>
+        <button role="tab" type="button" aria-selected="false" data-t="ltd">Limited company</button>
+        <button role="tab" type="button" aria-selected="false" data-t="ngo">NGO, church or association</button>
+      </div>
+      <div class="pks" data-px-cards></div>
+      <div class="pxbar" data-px-bar></div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <div class="sec-head"><p class="eyebrow">Questions</p><h2>What people ask before they start</h2></div>
+      <div class="faq">
+        <details><summary>Business name or limited company: which should I register?</summary><p>A business name suits one person or partners starting small; in law, you and the business are the same. A limited company is a separate legal person: it protects your personal assets, wins bigger contracts and can qualify for 0% company income tax if it is small. If you plan to grow, hire, or work with banks and government, choose a limited company.</p></details>
+        <details><summary>What do you need from me to register?</summary><p>Two name choices, what the business will do, the business address, and for each owner, director or trustee: full name, phone, email, home address, date of birth, a valid ID with NIN, a passport photo and a signature. You send ID documents privately on WhatsApp after we speak, never in public.</p></details>
+        <details><summary>How long does registration take?</summary><p>Once your details and documents are complete, a business name is usually ready within a few working days; companies and NGOs take longer. CAC timelines can change, so we give you a realistic date at the start and keep you updated until your certificate is ready.</p></details>
+        <details><summary>What are annual returns and why do they matter?</summary><p>Every registered business must file annual returns with the CAC every year, even if it made no money. Unfiled years attract penalties and can get a company marked inactive or struck off. Use our free Compliance Check to see if you may be owing.</p></details>
+        <details><summary>Do I need a SCUML certificate?</summary><p>Some businesses must register with SCUML by law, including real estate, car dealers, hotels, jewellers, lawyers, accountants and NGOs. Banks often ask for it before opening or running a business account.</p></details>
+        <details><summary>How do I pay, and can I start online?</summary><p>Yes. Fill the online registration form and we reply on WhatsApp, usually the same working day, with the exact amount and payment details. You pay only after we confirm everything with you.</p></details>
       </div>
     </div>
   </section>
@@ -803,13 +968,30 @@ const nav = $('#mainNav'), btn = $('#menuBtn');
 function route(){
   const h = location.hash.slice(1); const v = views.includes(h) ? h : 'home';
   views.forEach(n => { $('#v-'+n).hidden = n !== v; });
-  nav.querySelectorAll('a').forEach(a => { if (a.getAttribute('href') === '#'+v) a.setAttribute('aria-current','page'); else a.removeAttribute('aria-current'); });
-  nav.classList.remove('open'); btn.setAttribute('aria-expanded','false');
+  const groupOf = {companies:'companies',register:'companies','faith-and-finance':'faith',writing:'faith',library:'library',about:'about',brands:'about',gallery:'about',contact:'about'};
+  nav.querySelectorAll('.top').forEach(t => { const li = t.closest('li'); const g = li.classList.contains('has-mega') ? li.querySelector('.mega').id.slice(3) : 'library'; if (groupOf[v] === g) t.setAttribute('aria-current','page'); else t.removeAttribute('aria-current'); });
+  if (typeof setMenu === 'function') setMenu(false);
   if (!reader.hidden) closePost();
   window.scrollTo(0,0);
 }
-window.addEventListener('hashchange', route); route();
-btn.addEventListener('click', () => { const o = nav.classList.toggle('open'); btn.setAttribute('aria-expanded', String(o)); });
+window.addEventListener('hashchange', route);
+function setMenu(o){ nav.classList.toggle('open', o); btn.setAttribute('aria-expanded', String(o)); document.body.classList.toggle('menu-open', o && !desk.matches); if (!o) closeMegas(); }
+btn.addEventListener('click', () => setMenu(!nav.classList.contains('open')));
+const desk = matchMedia('(min-width:1080px)'), hoverable = matchMedia('(hover:hover) and (min-width:1080px)');
+const megas = [...nav.querySelectorAll('li.has-mega')];
+function closeMegas(except){ megas.forEach(li => { if (li !== except) { li.classList.remove('open'); li.querySelector('.top').setAttribute('aria-expanded','false'); } }); }
+function openMega(li){ closeMegas(li); li.classList.add('open'); li.querySelector('.top').setAttribute('aria-expanded','true'); }
+megas.forEach(li => {
+  const top = li.querySelector('.top'); let t;
+  top.addEventListener('click', () => li.classList.contains('open') ? closeMegas() : openMega(li));
+  li.addEventListener('mouseenter', () => { if (!hoverable.matches) return; clearTimeout(t); t = setTimeout(() => openMega(li), 70); });
+  li.addEventListener('mouseleave', () => { if (!hoverable.matches) return; clearTimeout(t); t = setTimeout(() => { li.classList.remove('open'); top.setAttribute('aria-expanded','false'); }, 160); });
+});
+nav.addEventListener('click', e => { if (e.target.closest('a')) { setMenu(false); } });
+document.addEventListener('click', e => { if (!e.target.closest('header.site')) closeMegas(); });
+document.addEventListener('keydown', e => { if (e.key === 'Escape') { closeMegas(); if (nav.classList.contains('open')) { setMenu(false); btn.focus(); } } });
+desk.addEventListener('change', () => { setMenu(false); });
+route();
 
 $('#enquiry').addEventListener('submit', e => {
   e.preventDefault();
@@ -996,4 +1178,46 @@ $('#chatClose').addEventListener('click', closeChat);
 $('#chatForm').addEventListener('submit', e => { e.preventDefault(); const i = $('#chatIn'); ask(i.value); i.value = ''; });
 document.addEventListener('keydown', e => { if (e.key === 'Escape' && !chat.hidden) closeChat(); });
 
+
+/* ===================== Interactive layer ===================== */
+const PX = {
+  names: ['Starter','Secure','Tax-Ready','Brand','Growth','Complete'],
+  items: {bn:'CAC registration and certificate', ltd:'CAC incorporation and company documents', ngo:'CAC registration, constitution and certificate'},
+  rest: ['SCUML certificate','TIN validation and TaxPro-Max setup','Brand kit: logo, letterhead, card, mock-ups','Business consulting session','Professional website'],
+  price: {bn:[40000,80000,100000,150000,200000,350000], ltd:[100000,150000,170000,250000,350000,450000], ngo:[145000,185000,205000,255000,305000,455000]},
+  label: {bn:'Business name', ltd:'Limited company', ngo:'NGO, church or association'}
+};
+const TICK = '<svg width="18" height="18" viewBox="0 0 24 24"><circle cx="12" cy="12" r="11" fill="currentColor" opacity=".15"/><path d="M7 12.5l3.2 3.2L17 9" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+const DOT = '<svg width="18" height="18" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5" fill="none" stroke="currentColor" stroke-width="1.5" opacity=".5"/></svg>';
+const ngn = n => '₦' + n.toLocaleString('en-NG');
+document.querySelectorAll('.px').forEach(root => {
+  let t = 'bn', sel = 2;
+  const tabs = root.querySelector('[data-px-tabs]'), cards = root.querySelector('[data-px-cards]'), bar = root.querySelector('[data-px-bar]');
+  function draw(){
+    const list = [PX.items[t], ...PX.rest];
+    cards.innerHTML = PX.names.map((n, i) => `<button type="button" class="pk ${i===5?'top':''}" aria-pressed="${i===sel}" data-i="${i}">${i===2?'<span class="rec">RECOMMENDED</span>':''}<span class="n"><i>${i+1}</i>${n}</span><span class="pr">${ngn(PX.price[t][i])}</span><ul>${list.map((x, j) => `<li class="${j<=i?'on':'off'}">${j<=i?TICK:DOT}<span>${x}</span></li>`).join('')}</ul></button>`).join('');
+    bar.innerHTML = `<div><b>${PX.label[t]} · ${PX.names[sel]}: ${ngn(PX.price[t][sel])}</b><br><span>${sel === 0 ? 'Registration only.' : 'Includes: ' + list.slice(0, sel + 1).join(' · ') + '.'}</span></div><a class="btn btn-teal" href="#register" data-px-go>Start with ${PX.names[sel]}</a>`;
+  }
+  tabs.addEventListener('click', e => { const b = e.target.closest('[data-t]'); if (!b) return; t = b.dataset.t; tabs.querySelectorAll('button').forEach(x => x.setAttribute('aria-selected', String(x === b))); draw(); });
+  cards.addEventListener('click', e => { const c = e.target.closest('.pk'); if (!c) return; sel = +c.dataset.i; draw(); if (matchMedia('(max-width:899px)').matches) bar.scrollIntoView({behavior:'smooth', block:'nearest'}); });
+  bar.addEventListener('click', e => {
+    if (!e.target.closest('[data-px-go]')) return;
+    setTimeout(() => {
+      const r = document.querySelector(`#regForm input[name="svc"][value="${t}"]`);
+      if (r) { r.checked = true; if (typeof applySvc === 'function') applySvc(); }
+      const notes = document.querySelector('#regForm textarea[name="Notes"]');
+      if (notes) notes.value = `Package: ${PX.names[sel]} (${ngn(PX.price[t][sel])}). ` + notes.value.replace(/^Package: [^)]*\)\. /, '');
+    }, 60);
+  });
+  draw();
+});
+/* Scroll reveal */
+(function(){
+  if (!('IntersectionObserver' in window) || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), {rootMargin: '0px 0px -8% 0px', threshold: .08});
+  const tag = () => document.querySelectorAll('main .sec-head, main .card, main .co, main .facts > div, main .ts, main .faq details, main .px .seg, main .pxbar').forEach((el, i) => { if (!el.classList.contains('rv')) { el.classList.add('rv'); el.style.transitionDelay = (i % 3) * 70 + 'ms'; io.observe(el); } });
+  tag(); window.addEventListener('hashchange', () => setTimeout(tag, 30));
+})();
+/* Scroll progress */
+(function(){ const p = document.getElementById('progress'); const f = () => { const h = document.documentElement.scrollHeight - innerHeight; p.style.width = (h > 0 ? scrollY / h * 100 : 0) + '%'; }; addEventListener('scroll', f, {passive:true}); f(); })();
 </script>

@@ -43,28 +43,29 @@ button{font:inherit;cursor:pointer}
 
 /* ===================== Header ===================== */
 header.top{position:sticky;top:0;z-index:40;background:var(--navy);color:#fff;padding-top:env(safe-area-inset-top,0px)}
-.bar{display:flex;align-items:center;gap:12px;height:60px}
+.bar{display:flex;align-items:center;gap:12px;height:64px}
 .brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:#fff;min-width:0}
 .brand b{font:900 16px var(--display);display:block;white-space:nowrap}
 .brand small{font:700 9.5px var(--display);letter-spacing:.2em;color:var(--teal);display:block}
 .topnav{display:none;margin-left:auto;gap:4px}
-.topnav a{color:#D5DEEA;text-decoration:none;font:700 14px var(--display);padding:9px 12px;border-radius:9px;white-space:nowrap}
+.topnav a{color:#D5DEEA;text-decoration:none;font:700 15px var(--display);padding:9px 12px;border-radius:9px;white-space:nowrap}
 .topnav a:hover,.topnav a[aria-current="page"]{background:rgba(255,255,255,.1);color:#fff}
 .back{margin-left:auto;color:#fff;text-decoration:none;font:700 13px var(--display);border:1.5px solid rgba(255,255,255,.3);padding:7px 12px;border-radius:999px;white-space:nowrap}
 .theme{background:none;border:0;color:#fff;padding:8px;border-radius:8px;display:flex}
 @media (min-width:1080px){
   body{padding-bottom:0}
-  .bar{height:72px}
-  .brand b{font-size:19px}
+  .bar{height:84px}
+  .brand b{font-size:21px}
   .topnav{display:flex}
   .back{margin-left:8px}
 }
 
 /* ===================== Mobile tab bar ===================== */
-nav.tabs{position:fixed;left:0;right:0;bottom:0;z-index:45;background:var(--surface);border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(6,1fr);padding-bottom:env(safe-area-inset-bottom,0px);height:calc(var(--tabbar) + env(safe-area-inset-bottom,0px))}
-nav.tabs a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;text-decoration:none;color:var(--ink-2);font:700 10.5px var(--display)}
-nav.tabs a svg{width:22px;height:22px}
+nav.tabs{position:fixed;left:0;right:0;bottom:0;z-index:90;background:var(--surface);border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(5,1fr);padding-bottom:env(safe-area-inset-bottom,0px);height:calc(var(--tabbar) + env(safe-area-inset-bottom,0px))}
+nav.tabs a,nav.tabs button{background:none;border:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;text-decoration:none;color:var(--ink-2);font:700 10.5px var(--display)}
+nav.tabs a svg,nav.tabs button svg{width:22px;height:22px}
 nav.tabs a[aria-current="page"]{color:var(--teal-ink)}
+nav.tabs button{font:700 10.5px var(--display);color:var(--ink-2);flex-direction:column;align-items:center;justify-content:center;gap:3px;cursor:pointer}
 @media (min-width:1080px){nav.tabs{display:none}}
 
 /* ===================== Common ===================== */
@@ -230,6 +231,62 @@ legend{font:800 12px var(--display);letter-spacing:.16em;text-transform:uppercas
 .outhead{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:18px 0 8px}
 .outhead h3{font-size:15px;font-weight:800}
 
+
+/* How-to panels */
+details.how{background:color-mix(in srgb,var(--teal) 8%,var(--surface));border:1px solid color-mix(in srgb,var(--teal) 35%,var(--line));border-radius:14px;padding:0 16px;margin-bottom:18px}
+details.how summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:10px;padding:14px 0;font:800 15px var(--display);color:var(--teal-ink)}
+details.how summary::-webkit-details-marker{display:none}
+details.how summary:after{content:"+";margin-left:auto;font:400 24px var(--display);transition:transform .25s}
+details.how[open] summary:after{transform:rotate(45deg)}
+details.how ol{margin:0 0 16px;padding-left:22px;display:grid;gap:8px;font-size:15px}
+/* Calculators */
+.calcs{display:grid;gap:18px}
+@media (min-width:900px){.calcs{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.calc h3{font-size:18px;font-weight:900;margin-bottom:4px}
+.calc .ans{margin-top:16px;border-radius:12px;background:var(--navy);color:#fff;padding:16px;display:grid;gap:6px}
+:root[data-theme="dark"] .calc .ans{background:#0A1220}
+.calc .ans div{display:flex;justify-content:space-between;gap:12px;font-size:14.5px;color:#C9D4E5}
+.calc .ans div b{color:#fff;font:800 15px var(--display)}
+.calc .ans .big b{font-size:22px;color:var(--teal)}
+/* Guide */
+.guide{display:grid;gap:14px}
+@media (min-width:900px){.guide{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.guide .card h3{font-size:18px;font-weight:900;display:flex;gap:10px;align-items:center}
+.guide ol{margin:10px 0 0;padding-left:22px;display:grid;gap:7px;font-size:15px;color:var(--ink-2)}
+.faqd{display:grid;gap:10px;margin-top:18px}
+.faqd details{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:0 18px}
+.faqd summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;gap:12px;padding:16px 0;font:800 15.5px var(--display)}
+.faqd summary::-webkit-details-marker{display:none}
+.faqd summary:after{content:"+";font:400 24px var(--display);color:var(--teal-ink);transition:transform .25s}
+.faqd details[open] summary:after{transform:rotate(45deg)}
+.faqd p{margin:0 0 16px;color:var(--ink-2)}
+/* More sheet (mobile) */
+.sheet{position:fixed;inset:0;z-index:85;background:rgba(5,12,24,.55);display:flex;align-items:flex-end}
+.sheet .in{background:var(--surface);width:100%;border-radius:22px 22px 0 0;padding:10px 16px calc(var(--tabbar) + 16px + env(safe-area-inset-bottom,0px));max-height:85vh;overflow-y:auto;animation:up .28s cubic-bezier(.2,.8,.2,1)}
+@keyframes up{from{transform:translateY(30%);opacity:.4}to{transform:none;opacity:1}}
+.sheet .grab{width:44px;height:5px;border-radius:5px;background:var(--line);margin:4px auto 14px}
+.sheet a{display:flex;gap:14px;align-items:center;padding:13px 6px;text-decoration:none;color:var(--ink);border-bottom:1px solid var(--line)}
+.sheet a:last-child{border-bottom:0}
+.sheet a b{display:block;font:800 15.5px var(--display)}
+.sheet a span{font-size:13.5px;color:var(--ink-2)}
+.sheet .ic,.dd .ic{flex:none;width:40px;height:40px;border-radius:11px;display:grid;place-items:center;background:color-mix(in srgb,var(--teal) 15%,transparent);color:var(--teal-ink)}
+.sheet .ic svg,.dd .ic svg{width:21px;height:21px}
+/* Desktop tools dropdown */
+.ddw{position:relative}
+.ddb{display:flex;align-items:center;gap:6px;background:none;border:0;color:#D5DEEA;font:700 15px var(--display);padding:10px 12px;border-radius:9px;cursor:pointer}
+.ddb:hover,.ddw.open .ddb{background:rgba(255,255,255,.1);color:#fff}
+.ddb svg{width:14px;height:14px;transition:transform .2s}
+.ddw.open .ddb svg{transform:rotate(180deg)}
+.dd{position:absolute;right:0;top:calc(100% + 10px);width:640px;background:var(--surface);color:var(--ink);border:1px solid var(--line);border-radius:18px;box-shadow:0 30px 70px -24px rgba(5,12,24,.5);padding:14px;display:grid;grid-template-columns:1fr 1fr;gap:4px;opacity:0;visibility:hidden;transform:translateY(-6px);transition:.18s}
+.ddw.open .dd{opacity:1;visibility:visible;transform:none}
+.dd a{display:flex;gap:12px;align-items:flex-start;padding:12px;border-radius:12px;text-decoration:none;color:var(--ink)}
+.dd a:hover{background:color-mix(in srgb,var(--teal) 9%,transparent)}
+.topnav .dd a{white-space:normal;color:var(--ink);font:400 14px var(--body);padding:12px;border-radius:12px}
+.topnav .dd a:hover,.topnav .dd a[aria-current="page"]{background:color-mix(in srgb,var(--teal) 9%,transparent);color:var(--ink)}
+.dd a b{display:block;font:800 14.5px var(--display)}
+.dd a span{font-size:13px;color:var(--ink-2)}
+@media (prefers-reduced-motion:no-preference){.tool,.card,.flag{animation:rise .45s ease both}@keyframes rise{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}}
+
 footer.site{background:var(--navy);color:#C9D4E5;padding:28px 0;font-size:14px;margin-top:20px}
 footer.site b{color:#fff}
 footer.site a{color:var(--teal)}
@@ -266,8 +323,8 @@ footer.site a{color:var(--teal)}
       <a href="#check" data-v="check">Compliance Check</a>
       <a href="#letterhead" data-v="letterhead">Letterhead</a>
       <a href="#invoice" data-v="invoice">Invoice</a>
-      <a href="#resolution" data-v="resolution">Resolution</a>
-      <a href="#marketing" data-v="marketing">Marketing</a>
+      <div class="ddw" id="ddw"><button class="ddb" type="button" aria-expanded="false" aria-controls="dd">All tools<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button><div class="dd" id="dd"><a href="#check" data-v="check"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg></span><div><b>Compliance Check</b><span>Your CAC and tax score in 2 minutes</span></div></a><a href="#letterhead" data-v="letterhead"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 2h9l5 5v15H6z"/><path d="M15 2v5h5M9 13h7M9 17h7"/></svg></span><div><b>Letterhead and Letters</b><span>CAC-ready letterhead plus 6 letter templates</span></div></a><a href="#invoice" data-v="invoice"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 2h14v20l-3-2-2 2-2-2-2 2-2-2-3 2z"/><path d="M9 7h6M9 11h6M9 15h4"/></svg></span><div><b>Invoice, Quote and Receipt</b><span>VAT, totals and amount in words</span></div></a><a href="#resolution" data-v="resolution"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 21h16M6 17l9-9 3 3-9 9H6z"/><path d="M13 6l3-3 5 5-3 3"/></svg></span><div><b>Board Resolution Maker</b><span>Seven ready resolutions</span></div></a><a href="#plan" data-v="plan"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></svg></span><div><b>One-Page Business Plan</b><span>For banks, grants and investors</span></div></a><a href="#calc" data-v="calc"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="2" width="16" height="20" rx="2"/><path d="M8 6h8M8 11h.01M12 11h.01M16 11h.01M8 15h.01M12 15h.01M16 15h.01M8 19h8"/></svg></span><div><b>Business Calculators</b><span>Pricing, profit, VAT, loans, break-even</span></div></a><a href="#marketing" data-v="marketing"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11v2a1 1 0 0 0 1 1h3l5 4V6L7 10H4a1 1 0 0 0-1 1z"/><path d="M16 9a4 4 0 0 1 0 6"/></svg></span><div><b>Marketing Prompt Builder</b><span>Captions, broadcasts and AI prompts</span></div></a><a href="#guide" data-v="guide"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.7M12 17h.01"/></svg></span><div><b>How to use the Desk</b><span>Steps, tips and answers</span></div></a></div></div>
+      <a href="#guide" data-v="guide">How to use</a>
     </nav>
     <button class="theme" id="themeBtn" type="button" aria-label="Switch light or dark mode"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></button>
     <a class="back" href="../">SIPCONSULTS</a>
@@ -275,13 +332,9 @@ footer.site a{color:var(--teal)}
 </header>
 
 <nav class="tabs" aria-label="Tools">
-  <a href="#home" data-v="home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>Home</a>
-  <a href="#check" data-v="check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg>Check</a>
-  <a href="#letterhead" data-v="letterhead"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 2h9l5 5v15H6z"/><path d="M15 2v5h5M9 13h7M9 17h7M9 9h3"/></svg>Letter</a>
-  <a href="#invoice" data-v="invoice"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 2h14v20l-3-2-2 2-2-2-2 2-2-2-3 2z"/><path d="M9 7h6M9 11h6M9 15h4"/></svg>Invoice</a>
-  <a href="#resolution" data-v="resolution"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 21h16M6 17l9-9 3 3-9 9H6z"/><path d="M13 6l3-3 5 5-3 3"/></svg>Resolve</a>
-  <a href="#marketing" data-v="marketing"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11v2a1 1 0 0 0 1 1h3l5 4V6L7 10H4a1 1 0 0 0-1 1z"/><path d="M16 9a4 4 0 0 1 0 6M19 6a8 8 0 0 1 0 12"/></svg>Market</a>
+  <a href="#home" data-v="home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>Home</a><a href="#check" data-v="check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg>Check</a><a href="#letterhead" data-v="letterhead"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 2h9l5 5v15H6z"/><path d="M15 2v5h5M9 13h7M9 17h7"/></svg>Letter</a><a href="#invoice" data-v="invoice"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 2h14v20l-3-2-2 2-2-2-2 2-2-2-3 2z"/><path d="M9 7h6M9 11h6M9 15h4"/></svg>Invoice</a><button type="button" id="moreBtn" aria-controls="sheet" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>More</button>
 </nav>
+<div class="sheet" id="sheet" hidden><div class="in" role="dialog" aria-label="All tools"><div class="grab"></div><a href="#check" data-v="check"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg></span><div><b>Compliance Check</b><span>Your CAC and tax score in 2 minutes</span></div></a><a href="#letterhead" data-v="letterhead"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 2h9l5 5v15H6z"/><path d="M15 2v5h5M9 13h7M9 17h7"/></svg></span><div><b>Letterhead and Letters</b><span>CAC-ready letterhead plus 6 letter templates</span></div></a><a href="#invoice" data-v="invoice"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 2h14v20l-3-2-2 2-2-2-2 2-2-2-3 2z"/><path d="M9 7h6M9 11h6M9 15h4"/></svg></span><div><b>Invoice, Quote and Receipt</b><span>VAT, totals and amount in words</span></div></a><a href="#resolution" data-v="resolution"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 21h16M6 17l9-9 3 3-9 9H6z"/><path d="M13 6l3-3 5 5-3 3"/></svg></span><div><b>Board Resolution Maker</b><span>Seven ready resolutions</span></div></a><a href="#plan" data-v="plan"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></svg></span><div><b>One-Page Business Plan</b><span>For banks, grants and investors</span></div></a><a href="#calc" data-v="calc"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="2" width="16" height="20" rx="2"/><path d="M8 6h8M8 11h.01M12 11h.01M16 11h.01M8 15h.01M12 15h.01M16 15h.01M8 19h8"/></svg></span><div><b>Business Calculators</b><span>Pricing, profit, VAT, loans, break-even</span></div></a><a href="#marketing" data-v="marketing"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11v2a1 1 0 0 0 1 1h3l5 4V6L7 10H4a1 1 0 0 0-1 1z"/><path d="M16 9a4 4 0 0 1 0 6"/></svg></span><div><b>Marketing Prompt Builder</b><span>Captions, broadcasts and AI prompts</span></div></a><a href="#guide" data-v="guide"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.7M12 17h.01"/></svg></span><div><b>How to use the Desk</b><span>Steps, tips and answers</span></div></a></div></div>
 
 <main>
 <!-- ===================== HOME ===================== -->
@@ -328,6 +381,24 @@ footer.site a{color:var(--teal)}
         <p>Describe your business once and get a powerful AI prompt plus ready captions and a WhatsApp broadcast.</p>
         <span class="go">Get my content →</span>
       </a>
+      <a class="tool" href="#plan">
+        <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></svg></span>
+        <h3>One-Page Business Plan</h3>
+        <p>Answer simple questions and get a clean, printable business plan for your bank, a grant or an investor.</p>
+        <span class="go">Build my plan →</span>
+      </a>
+      <a class="tool" href="#calc">
+        <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="2" width="16" height="20" rx="2"/><path d="M8 6h8M8 11h.01M12 11h.01M16 11h.01M8 15h.01M12 15h.01M16 15h.01M8 19h8"/></svg></span>
+        <h3>Business Calculators</h3>
+        <p>Price your products for profit, add or remove VAT, plan a loan and find your break-even point.</p>
+        <span class="go">Open calculators →</span>
+      </a>
+      <a class="tool" href="#guide">
+        <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.7M12 17h.01"/></svg></span>
+        <h3>How to use the Desk</h3>
+        <p>Step-by-step guides for every tool, how to save a PDF on your phone, and answers to common questions.</p>
+        <span class="go">Read the guide →</span>
+      </a>
       <a class="tool" href="../#register">
         <span class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg></span>
         <h3>Need a person?</h3>
@@ -370,6 +441,7 @@ footer.site a{color:var(--teal)}
       <h1>Is your business safe from penalties?</h1>
       <p>Answer honestly. Your answers stay on your phone. You'll get a score and a clear list of what to fix first.</p>
     </div>
+    <details class="how"><summary>How to use this tool</summary><ol><li>Tap the answer that fits for each question. Some questions appear only when they apply to you.</li><li>Tap <b>See my result</b>. You get a score out of 100 and a list sorted from most urgent.</li><li>Red means fix now, amber means attention, green means you are fine.</li><li>Tap any button under a result to fix it, or <b>Send my result to SIP</b> to get help on WhatsApp.</li></ol></details>
     <div class="split">
       <form class="card" id="checkForm">
         <div class="q"><h3>1. What are you running?</h3><p>Pick the one that matches your CAC registration.</p>
@@ -437,6 +509,7 @@ footer.site a{color:var(--teal)}
       <h1>A letterhead the CAC won't query</h1>
       <p>Your company name, RC number, address and every director's name, on a clean A4 page. Write your letter on it, or save it blank.</p>
     </div>
+    <details class="how"><summary>How to use this tool</summary><ol><li>Tap <b>Add details</b> and enter your business name, RC number, address and every director exactly as on your CAC record. Add your logo and colour if you like.</li><li>Pick a design, then choose a letter template or write your own letter.</li><li>Watch the A4 page build itself as you type.</li><li>Tap <b>Save PDF / Print</b>, then choose <b>Save as PDF</b>. Share the PDF on WhatsApp or print it.</li></ol></details>
     <div class="split">
       <div class="card">
         <div class="profilebar" data-profilebar></div>
@@ -450,6 +523,7 @@ footer.site a{color:var(--teal)}
             <label class="check"><input type="checkbox" name="blank"> Blank letterhead only (no letter)</label>
           </fieldset>
           <fieldset class="stack sec" data-letter><legend>Your letter</legend>
+            <label class="f">Start from a template<i>Fills the subject and letter for you. Replace the words in [brackets].</i><select id="lhTpl"><option value="">Choose a template</option><option value="offer">Employment offer letter</option><option value="bank">Introduction letter to a bank</option><option value="remind">Payment reminder to a client</option><option value="auth">Letter of authority</option><option value="quote">Quotation cover letter</option><option value="ref">Reference letter for a staff member</option></select></label>
             <div class="grid2">
               <label class="f">Date<input name="date" type="date"></label>
               <label class="f">Our reference<i>Optional</i><input name="ref" placeholder="SIP/2027/001"></label>
@@ -483,6 +557,7 @@ footer.site a{color:var(--teal)}
       <h1>Get paid like a serious business</h1>
       <p>Add your items and the page does the sums: VAT if you need it, discount, total and the amount in words.</p>
     </div>
+    <details class="how"><summary>How to use this tool</summary><ol><li>Make sure your business details are added (top of this form).</li><li>Choose Invoice, Quotation or Receipt, then add your client and items.</li><li>Tick VAT only if your business is registered to charge it. Add your bank details so clients can pay.</li><li>Tap <b>Save PDF / Print</b>. Use <b>Next number</b> before your next invoice.</li></ol></details>
     <div class="split">
       <div class="card">
         <div class="profilebar" data-profilebar></div>
@@ -538,6 +613,7 @@ footer.site a{color:var(--teal)}
       <h1>The resolution the CAC asks for, drafted in seconds</h1>
       <p>Choose what the board decided, fill in the details, and get a clean extract of the resolution on your letterhead, ready for the directors to sign.</p>
     </div>
+    <details class="how"><summary>How to use this tool</summary><ol><li>Add your company details and every director in your business details.</li><li>Choose what the board decided and fill the details.</li><li>Check the draft carefully. Each director signs on their own line after printing.</li><li>For a CAC filing, send it to SIP to check before you upload.</li></ol></details>
     <div class="split">
       <div class="card">
         <div class="profilebar" data-profilebar></div>
@@ -578,6 +654,7 @@ footer.site a{color:var(--teal)}
       <h1>Content that sells, in your own voice</h1>
       <p>Describe your business once. You'll get a powerful prompt for ChatGPT, Claude or Gemini, plus five captions and a WhatsApp broadcast you can post today.</p>
     </div>
+    <details class="how"><summary>How to use this tool</summary><ol><li>Describe your business, customers, offer and what makes you different.</li><li>Copy the AI prompt and paste it into ChatGPT, Claude or Gemini for a full week of posts.</li><li>Or use the five ready captions and the WhatsApp broadcast straight away.</li></ol></details>
     <div class="split">
       <form class="card stack" id="mkForm">
         <label class="f">Business name<input name="name" placeholder="Ada's Kitchen"></label>
@@ -606,6 +683,101 @@ footer.site a{color:var(--teal)}
           <div class="out" id="mkWa"></div>
         </div>
       </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== BUSINESS PLAN ===================== -->
+<section class="view" id="v-plan" hidden>
+  <div class="wrap">
+    <div class="head">
+      <p class="eyebrow">One-Page Business Plan</p>
+      <h1>Your whole business on one page</h1>
+      <p>Banks, grant programmes and investors want to see that you understand your business. Answer these questions in plain words and get a clean one-page plan on your letterhead.</p>
+    </div>
+    <details class="how"><summary>How to use this tool</summary><ol><li>Add your business details first, so the plan carries your name and RC number.</li><li>Answer each question in one or two short sentences. Be specific: numbers beat adjectives.</li><li>List your start-up costs; the total adds itself.</li><li>Tap <b>Save PDF / Print</b> and attach it to your loan or grant application.</li></ol></details>
+    <div class="split">
+      <div class="card">
+        <div class="profilebar" data-profilebar></div>
+        <form id="planForm" class="stack">
+          <label class="f">The problem you solve<i>What pain do your customers have?</i><textarea name="problem" rows="2" style="min-height:72px" placeholder="Busy workers in Owerri have no time to cook healthy meals."></textarea></label>
+          <label class="f">Your solution<textarea name="solution" rows="2" style="min-height:72px" placeholder="Fresh home-cooked soups delivered within 2 hours."></textarea></label>
+          <label class="f">Your customers<input name="customers" placeholder="Workers and families aged 25 to 50 in Owerri"></label>
+          <label class="f">Your competitors<input name="competitors" placeholder="Restaurants and roadside canteens"></label>
+          <label class="f">Why customers will choose you<input name="edge" placeholder="Cooked fresh daily, cheaper than restaurants, delivered fast"></label>
+          <label class="f">How you make money<input name="revenue" placeholder="Soup bowls from ₦6,500; monthly meal plans"></label>
+          <label class="f">How you will get customers<input name="marketing" placeholder="WhatsApp status, Facebook, office partnerships"></label>
+          <label class="f">Your team<input name="team" placeholder="Founder (10 years cooking), 2 cooks, 1 rider"></label>
+          <div class="grid2">
+            <label class="f">Monthly sales goal (₦)<input name="goal" type="number" min="0" inputmode="numeric" placeholder="1500000"></label>
+            <label class="f">Funding needed (₦)<input name="ask" type="number" min="0" inputmode="numeric" placeholder="2000000"></label>
+          </div>
+          <fieldset class="stack sec"><legend>Start-up costs</legend>
+            <div class="items" id="costs"></div>
+            <button class="btn btn-ghost btn-sm" type="button" id="addCost" style="justify-self:start">+ Add cost</button>
+          </fieldset>
+          <label class="f">Goals for the next 12 months<i>One per line</i><textarea name="goals" rows="3" placeholder="Reach 300 regular customers&#10;Open a second kitchen"></textarea></label>
+        </form>
+      </div>
+      <div class="pv">
+        <div class="pvbar"><b>Live A4 preview</b><div class="row"><button class="btn btn-dark btn-sm" type="button" data-print="planPaper">Save PDF / Print</button></div></div>
+        <div class="stage"><div class="scaler"><div class="paper" id="planPaper"></div></div></div>
+      </div>
+    </div>
+    <div class="mobile-actions"><button class="btn btn-dark" type="button" data-print="planPaper">Save PDF / Print</button></div>
+  </div>
+</section>
+
+<!-- ===================== CALCULATORS ===================== -->
+<section class="view" id="v-calc" hidden>
+  <div class="wrap">
+    <div class="head">
+      <p class="eyebrow">Business Calculators</p>
+      <h1>Know your numbers before you decide</h1>
+      <p>Four quick calculators every business owner needs. Results update as you type.</p>
+    </div>
+    <div class="calcs">
+      <form class="card calc" id="cPrice"><h3>Pricing and profit</h3><p class="muted small" style="margin:0 0 14px">Set a selling price that actually makes profit.</p>
+        <div class="grid2"><label class="f">Cost per item (₦)<input name="cost" type="number" min="0" inputmode="decimal" value="4000"></label><label class="f">Profit margin you want (%)<input name="m" type="number" min="0" max="95" inputmode="decimal" value="35"></label></div>
+        <div class="ans" data-out></div></form>
+      <form class="card calc" id="cVat"><h3>VAT at 7.5%</h3><p class="muted small" style="margin:0 0 14px">Add VAT to a price, or find the VAT inside a total.</p>
+        <div class="grid2"><label class="f">Amount (₦)<input name="amt" type="number" min="0" inputmode="decimal" value="100000"></label><label class="f">The amount is<select name="mode"><option value="add">Before VAT</option><option value="inc">Including VAT</option></select></label></div>
+        <div class="ans" data-out></div></form>
+      <form class="card calc" id="cLoan"><h3>Loan repayment</h3><p class="muted small" style="margin:0 0 14px">See the real cost of a loan before you sign.</p>
+        <div class="grid2"><label class="f">Loan amount (₦)<input name="p" type="number" min="0" inputmode="decimal" value="1000000"></label><label class="f">Interest rate per year (%)<input name="r" type="number" min="0" inputmode="decimal" value="30"></label></div>
+        <label class="f" style="margin-top:14px">Months to repay<input name="n" type="number" min="1" inputmode="numeric" value="12"></label>
+        <div class="ans" data-out></div></form>
+      <form class="card calc" id="cBe"><h3>Break-even point</h3><p class="muted small" style="margin:0 0 14px">How many sales you need each month before you make profit.</p>
+        <div class="grid2"><label class="f">Monthly fixed costs (₦)<i>Rent, salaries, data, fuel</i><input name="fixed" type="number" min="0" inputmode="decimal" value="350000"></label><label class="f">Selling price per item (₦)<input name="price" type="number" min="0" inputmode="decimal" value="6500"></label></div>
+        <label class="f" style="margin-top:14px">Cost per item (₦)<input name="var" type="number" min="0" inputmode="decimal" value="4000"></label>
+        <div class="ans" data-out></div></form>
+    </div>
+    <p class="small muted" style="margin-top:16px">Results are estimates for planning. Loan figures assume equal monthly payments; your lender's terms may differ.</p>
+  </div>
+</section>
+
+<!-- ===================== GUIDE ===================== -->
+<section class="view" id="v-guide" hidden>
+  <div class="wrap">
+    <div class="head">
+      <p class="eyebrow">How to use the Business Desk</p>
+      <h1>Everything you need, step by step</h1>
+      <p>The Desk works in your phone's browser. Nothing to install, no account. Start here.</p>
+    </div>
+    <div class="guide">
+      <div class="card"><h3><span class="ic" style="width:36px;height:36px;border-radius:10px;display:grid;place-items:center;background:color-mix(in srgb,var(--teal) 15%,transparent);color:var(--teal-ink)">1</span>Add your business details once</h3><ol><li>Open Letterhead, Invoice, Resolution or Business Plan.</li><li>Tap <b>Add details</b> at the top.</li><li>Enter your registered name, RC or BN number, address, phone and email.</li><li>Add every director (or proprietor, or trustee) exactly as on your CAC record. Add a foreign director's nationality.</li><li>Tap <b>Save details</b>. Every tool now uses them.</li></ol></div>
+      <div class="card"><h3><span class="ic" style="width:36px;height:36px;border-radius:10px;display:grid;place-items:center;background:color-mix(in srgb,var(--teal) 15%,transparent);color:var(--teal-ink)">2</span>Save a PDF on your phone</h3><ol><li>Tap <b>Save PDF / Print</b>.</li><li>On Android: choose <b>Save as PDF</b> as the printer, then tap the PDF button.</li><li>On iPhone: tap the share icon, then <b>Save to Files</b> or send it on WhatsApp.</li><li>On a laptop: choose <b>Save as PDF</b> and set paper to A4.</li></ol></div>
+      <div class="card"><h3><span class="ic" style="width:36px;height:36px;border-radius:10px;display:grid;place-items:center;background:color-mix(in srgb,var(--teal) 15%,transparent);color:var(--teal-ink)">3</span>Check your compliance</h3><ol><li>Open <b>Compliance Check</b> and answer the questions.</li><li>Fix red items first; they cost money the longest you wait.</li><li>Tap <b>Send my result to SIP</b> if you want us to fix anything for you.</li><li>Sign up for WhatsApp reminders on the home page so you never miss a date.</li></ol></div>
+      <div class="card"><h3><span class="ic" style="width:36px;height:36px;border-radius:10px;display:grid;place-items:center;background:color-mix(in srgb,var(--teal) 15%,transparent);color:var(--teal-ink)">4</span>Get the best from each tool</h3><ol><li><b>Letterhead:</b> start from a template, then edit the words in [brackets].</li><li><b>Invoice:</b> tap <b>Next number</b> before each new invoice so numbers never repeat.</li><li><b>Resolution:</b> print, let each director sign, then scan or photograph it clearly.</li><li><b>Business Plan:</b> use real numbers; banks trust specifics.</li><li><b>Marketing:</b> paste the AI prompt into ChatGPT, Claude or Gemini.</li></ol></div>
+    </div>
+    <h2 style="font-size:clamp(22px,4vw,28px);font-weight:900;margin-top:36px">Questions</h2>
+    <div class="faqd">
+      <details><summary>Is it really free?</summary><p>Yes. Every tool on the Business Desk is free. If you want a person to do the work for you, SIP Business Services offers paid packages.</p></details>
+      <details><summary>Where are my details saved?</summary><p>Only in this browser on your own device. We do not store your business details on any server. If you clear your browser or change phones, you will need to enter them again.</p></details>
+      <details><summary>Can I use these documents for CAC filings?</summary><p>They are professional drafts based on common practice. For anything you will file with the CAC or the tax authority, ask SIP to check it first so it is not queried.</p></details>
+      <details><summary>Why must my letterhead show my directors' names?</summary><p>The CAC requires company letterheads to show the names of all directors, with the nationality of any foreign director. Documents without them can be queried and attract a penalty for each director.</p></details>
+      <details><summary>Is the compliance check legal or tax advice?</summary><p>No. It is general guidance from your answers, based on the Nigeria Tax Act 2025, CAC rules and NRS e-invoicing dates. Rules change; we confirm everything before any filing.</p></details>
+      <details><summary>The Save PDF button does nothing. What do I do?</summary><p>Some in-app browsers (inside Facebook or Instagram) block printing. Tap the three dots and choose <b>Open in Chrome</b> or <b>Open in browser</b>, then try again.</p></details>
     </div>
   </div>
 </section>
@@ -715,13 +887,15 @@ const sharesText = n => `${fmtInt(n)} (${numWords(n)})`;
 })();
 
 /* ===================== Router ===================== */
-const VIEWS = ['home', 'check', 'letterhead', 'invoice', 'resolution', 'marketing'];
+const VIEWS = ['home', 'check', 'letterhead', 'invoice', 'resolution', 'plan', 'calc', 'marketing', 'guide'];
 function route() {
   const v = VIEWS.includes(location.hash.slice(1)) ? location.hash.slice(1) : 'home';
   VIEWS.forEach(x => { $('#v-' + x).hidden = x !== v; });
   $$('[data-v]').forEach(a => { if (a.dataset.v === v) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
   window.scrollTo(0, 0);
-  if (['letterhead', 'invoice', 'resolution'].includes(v)) { renderAll(); if (!profile.name) openDrawer(); }
+  if (['letterhead', 'invoice', 'resolution', 'plan'].includes(v)) { renderAll(); if (!profile.name) openDrawer(); }
+  closeSheet(); $('#ddw').classList.remove('open'); $('.ddb').setAttribute('aria-expanded','false');
+  $('#moreBtn').toggleAttribute('data-on', ['resolution','plan','calc','marketing','guide'].includes(v)); $('#moreBtn').style.color = ['resolution','plan','calc','marketing','guide'].includes(v) ? 'var(--teal-ink)' : '';
   requestAnimationFrame(fitAll);
 }
 window.addEventListener('hashchange', route);
@@ -948,7 +1122,7 @@ $$('[data-print]').forEach(b => b.addEventListener('click', () => {
 }));
 window.addEventListener('afterprint', () => { $('#printRoot').innerHTML = ''; });
 
-function renderAll() { renderProfileBars(); renderLetter(); renderInvoice(); renderRes(); requestAnimationFrame(fitAll); }
+function renderAll() { renderProfileBars(); renderLetter(); renderInvoice(); renderRes(); if (typeof renderPlan === 'function') renderPlan(); requestAnimationFrame(fitAll); }
 
 /* ===================== Compliance checker ===================== */
 const ck = $('#checkForm');
@@ -1101,8 +1275,79 @@ $$('[data-copy]').forEach(b => b.addEventListener('click', async () => {
   catch (_) { const r = document.createRange(); r.selectNodeContents(document.getElementById(b.dataset.copy)); const s = getSelection(); s.removeAllRanges(); s.addRange(r); toast('Selected: press copy'); }
 }));
 
+
+/* ===================== Tools menu + mobile sheet ===================== */
+const ddw = $('#ddw'), ddb = $('.ddb', ddw);
+let ddT;
+ddb.addEventListener('click', e => { e.stopPropagation(); const o = ddw.classList.toggle('open'); ddb.setAttribute('aria-expanded', String(o)); });
+ddw.addEventListener('mouseenter', () => { if (!matchMedia('(hover:hover)').matches) return; clearTimeout(ddT); ddw.classList.add('open'); ddb.setAttribute('aria-expanded', 'true'); });
+ddw.addEventListener('mouseleave', () => { if (!matchMedia('(hover:hover)').matches) return; ddT = setTimeout(() => { ddw.classList.remove('open'); ddb.setAttribute('aria-expanded', 'false'); }, 180); });
+document.addEventListener('click', e => { if (!e.target.closest('#ddw')) { ddw.classList.remove('open'); ddb.setAttribute('aria-expanded', 'false'); } });
+function openSheet() { $('#sheet').hidden = false; $('#moreBtn').setAttribute('aria-expanded', 'true'); }
+function closeSheet() { $('#sheet').hidden = true; $('#moreBtn').setAttribute('aria-expanded', 'false'); }
+$('#moreBtn').addEventListener('click', () => $('#sheet').hidden ? openSheet() : closeSheet());
+$('#sheet').addEventListener('click', e => { if (e.target.id === 'sheet') closeSheet(); });
+document.addEventListener('keydown', e => { if (e.key === 'Escape') { closeSheet(); ddw.classList.remove('open'); } });
+
+/* ===================== Letter templates ===================== */
+const LT = {
+  offer: {to: '[Full name]\n[Address]', subj: 'OFFER OF EMPLOYMENT', body: 'We are pleased to offer you the position of [job title] at {CO}, with effect from [start date].\n\nYour monthly salary will be [₦ amount], paid on or before the [day] of each month. You will work [days and hours], and you will report to [manager or role].\n\nThis offer is subject to a probation period of [three] months, satisfactory references and your acceptance of the company\'s policies.\n\nPlease sign and return a copy of this letter by [date] to confirm your acceptance. We look forward to working with you.', role: 'Managing Director'},
+  bank: {to: 'The Branch Manager\n[Bank name]\n[Branch address]', subj: 'INTRODUCTION OF {CO}', body: 'We write to introduce {CO}, a company duly registered with the Corporate Affairs Commission with registration number {RC}.\n\nWe wish to [open a corporate account / update our account records] with your bank. Enclosed are our CAC documents, the means of identification of our directors and the board resolution authorising this request.\n\nKindly treat this request at your earliest convenience. Thank you.', role: 'Director'},
+  remind: {to: '[Client name]\n[Client address]', subj: 'REMINDER: OUTSTANDING PAYMENT FOR INVOICE [number]', body: 'We trust this finds you well.\n\nThis is a friendly reminder that payment of [₦ amount] for invoice [number], dated [date], was due on [due date] and remains outstanding.\n\nKindly make payment to the account on the invoice, or let us know if there is any issue we can help resolve. If you have already paid, please accept our thanks and send us the payment confirmation.', role: 'Accounts'},
+  auth: {to: 'To whom it may concern', subj: 'LETTER OF AUTHORITY', body: 'We, {CO}, hereby authorise [full name], holder of [ID type and number], to act on our behalf to [describe the task, for example: collect our documents from the Corporate Affairs Commission].\n\nThis authority is valid from [date] to [date]. Kindly give the bearer the necessary assistance.', role: 'Director'},
+  quote: {to: '[Client name]\n[Client address]', subj: 'QUOTATION FOR [SERVICE OR PRODUCT]', body: 'Thank you for your enquiry. We are pleased to submit our quotation for [service or product] as requested.\n\nThe attached quotation sets out the items, quantities and prices. It is valid for [14] days from the date of this letter. Delivery will take [timeline] after confirmation and payment of [percentage] deposit.\n\nWe look forward to serving you.', role: 'Sales'},
+  ref: {to: 'To whom it may concern', subj: 'LETTER OF REFERENCE: [STAFF NAME]', body: 'This is to confirm that [staff name] worked with {CO} as [job title] from [start date] to [end date].\n\nDuring this time, [he/she] was [describe qualities: reliable, honest, hardworking]. [His/Her] main duties included [list duties].\n\nWe recommend [him/her] without reservation. Please contact us if you need further information.', role: 'Managing Director'}
+};
+$('#lhTpl').addEventListener('change', e => {
+  const t = LT[e.target.value]; if (!t) return;
+  const f = lhF.elements, has = f.body.value.trim();
+  if (has && !confirm('Replace the letter you have typed with this template?')) { e.target.value = ''; return; }
+  const fill = x => x.replace(/\{CO\}/g, profile.name || '[company name]').replace(/\{RC\}/g, profile.rc || '[RC number]');
+  f.to.value = t.to; f.subject.value = fill(t.subj); f.body.value = fill(t.body); f.role.value = t.role; f.blank.checked = false;
+  renderLetter(); requestAnimationFrame(fitAll); toast('Template added. Edit the words in [brackets].');
+});
+
+/* ===================== Business plan ===================== */
+const plF = $('#planForm');
+let costs = store.get('costs', [{d: 'Equipment', p: 0}, {d: 'First stock', p: 0}]);
+Object.entries(store.get('plan', {})).forEach(([k, v]) => { if (plF.elements[k]) plF.elements[k].value = v; });
+function costRow(c, i) { const r = document.createElement('div'); r.className = 'item'; r.style.gridTemplateColumns = '1fr 130px 36px'; r.dataset.i = i; r.innerHTML = `<input data-k="d" placeholder="What it is" aria-label="Cost item" value="${esc(c.d)}"><input data-k="p" type="number" min="0" inputmode="decimal" aria-label="Amount" placeholder="₦" value="${esc(c.p || '')}"><button class="x" type="button" aria-label="Remove">×</button>`; return r; }
+function drawCosts() { $('#costs').innerHTML = ''; costs.forEach((c, i) => $('#costs').appendChild(costRow(c, i))); }
+$('#costs').addEventListener('input', e => { const r = e.target.closest('.item'); costs[+r.dataset.i][e.target.dataset.k] = e.target.value; renderPlan(); });
+$('#costs').addEventListener('click', e => { if (!e.target.classList.contains('x')) return; costs.splice(+e.target.closest('.item').dataset.i, 1); if (!costs.length) costs.push({d: '', p: 0}); drawCosts(); renderPlan(); });
+$('#addCost').addEventListener('click', () => { costs.push({d: '', p: 0}); drawCosts(); $$('#costs .item').at(-1).querySelector('input').focus(); });
+function renderPlan() {
+  const g = k => plF.elements[k].value.trim();
+  const sec = (h, v) => `<div style="break-inside:avoid;margin-bottom:12px"><div style="font:800 11px Montserrat,Arial;letter-spacing:.12em;color:var(--pc);text-transform:uppercase;margin-bottom:3px">${h}</div><div style="font-size:12.5px">${v ? esc(v).replace(/\n/g, '<br>') : '<span style="color:#aaa">Not filled yet</span>'}</div></div>`;
+  const items = costs.filter(c => c.d || +c.p), total = items.reduce((s, c) => s + (+c.p || 0), 0);
+  const inner = `<div style="text-align:center;margin-bottom:16px"><div style="font:900 22px Montserrat,Arial;color:var(--pc)">ONE-PAGE BUSINESS PLAN</div><div style="font-size:12px;color:#555">${esc(longDate(today()))}</div></div>`
+    + `<div style="display:grid;grid-template-columns:1fr 1fr;gap:4px 28px">${sec('The problem', g('problem'))}${sec('Our solution', g('solution'))}${sec('Our customers', g('customers'))}${sec('Competitors', g('competitors'))}${sec('Why customers choose us', g('edge'))}${sec('How we make money', g('revenue'))}${sec('How we get customers', g('marketing'))}${sec('Our team', g('team'))}</div>`
+    + `<div style="display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:6px"><div>${sec('12-month goals', g('goals'))}<div style="display:flex;gap:10px;margin-top:6px"><div style="flex:1;border:1px solid #ddd;border-radius:8px;padding:10px"><div style="font:800 10px Montserrat,Arial;letter-spacing:.1em;color:#777">MONTHLY SALES GOAL</div><div style="font:800 16px Montserrat,Arial;color:var(--pc)">${g('goal') ? naira(+g('goal')) : 'Not set'}</div></div><div style="flex:1;border:1px solid #ddd;border-radius:8px;padding:10px"><div style="font:800 10px Montserrat,Arial;letter-spacing:.1em;color:#777">FUNDING NEEDED</div><div style="font:800 16px Montserrat,Arial;color:var(--pc)">${g('ask') ? naira(+g('ask')) : 'Not set'}</div></div></div></div>`
+    + `<div><div style="font:800 11px Montserrat,Arial;letter-spacing:.12em;color:var(--pc);margin-bottom:4px">START-UP COSTS</div><table class="inv" style="margin:0"><tbody>${items.length ? items.map(c => `<tr><td>${esc(c.d)}</td><td class="num">${naira(+c.p || 0)}</td></tr>`).join('') : '<tr><td style="color:#aaa">Add your costs</td><td></td></tr>'}<tr><td><b>Total</b></td><td class="num"><b>${naira(total)}</b></td></tr></tbody></table></div></div>`;
+  setPaper($('#planPaper'), 'classic', inner);
+  const save = {}; [...plF.elements].forEach(el => { if (el.name) save[el.name] = el.value; }); store.set('plan', save); store.set('costs', costs);
+}
+plF.addEventListener('input', e => { if (!e.target.closest('#costs')) renderPlan(); });
+
+/* ===================== Calculators ===================== */
+const num = (f, k) => Math.max(0, parseFloat(f.elements[k].value) || 0);
+const line = (a, b, cls = '') => `<div class="${cls}"><span>${a}</span><b>${b}</b></div>`;
+function calcAll() {
+  let f = $('#cPrice'), c = num(f, 'cost'), m = Math.min(num(f, 'm'), 95), price = c / (1 - m / 100);
+  $('[data-out]', f).innerHTML = line('Sell at', naira(price), 'big') + line('Profit per item', naira(price - c)) + line('Markup on cost', (c ? ((price - c) / c * 100) : 0).toFixed(1) + '%');
+  f = $('#cVat'); const a = num(f, 'amt'), inc = f.elements.mode.value === 'inc';
+  const net = inc ? a / 1.075 : a, vat = net * 0.075;
+  $('[data-out]', f).innerHTML = line('Amount before VAT', naira(net)) + line('VAT (7.5%)', naira(vat)) + line('Total with VAT', naira(net + vat), 'big');
+  f = $('#cLoan'); const P = num(f, 'p'), r = num(f, 'r') / 1200, n = Math.max(1, Math.round(num(f, 'n')));
+  const pay = r ? P * r / (1 - Math.pow(1 + r, -n)) : P / n;
+  $('[data-out]', f).innerHTML = line('Monthly payment', naira(pay), 'big') + line('Total you repay', naira(pay * n)) + line('Total interest', naira(pay * n - P));
+  f = $('#cBe'); const fx = num(f, 'fixed'), pr = num(f, 'price'), vc = num(f, 'var'), unit = pr - vc;
+  $('[data-out]', f).innerHTML = unit > 0 ? line('Sales needed per month', Math.ceil(fx / unit).toLocaleString('en-NG') + ' items', 'big') + line('Break-even sales value', naira(Math.ceil(fx / unit) * pr)) + line('Profit per item', naira(unit)) : line('Check your numbers', 'Price must be above cost', 'big');
+}
+$$('.calc').forEach(f => { f.addEventListener('input', calcAll); f.addEventListener('change', calcAll); f.addEventListener('submit', e => e.preventDefault()); });
+
 /* ===================== Start ===================== */
-drawItems(); drawResFields(); fillProfileForm(); renderMk(); renderAll(); route();
+drawItems(); drawResFields(); drawCosts(); fillProfileForm(); renderMk(); calcAll(); renderAll(); route();
 </script>
 </body>
 </html>
