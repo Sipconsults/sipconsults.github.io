@@ -39,11 +39,11 @@ header.site{position:sticky;top:env(safe-area-inset-top,0px);z-index:50;backgrou
 .brand b{font-family:var(--display);font-weight:900;font-size:23px;letter-spacing:.04em;display:block;line-height:1}
 .brand small{font-family:var(--display);font-size:10.5px;font-weight:700;letter-spacing:.3em;color:var(--teal);display:block;margin-top:5px}
 nav.main{display:flex;gap:4px;align-items:center}
-nav.main a{font-family:var(--display);font-weight:700;font-size:15px;text-decoration:none;color:#DCE3EE;padding:10px 12px;border-radius:9px;white-space:nowrap}
+nav.main a{font-family:var(--display);font-weight:700;font-size:14px;text-decoration:none;color:#DCE3EE;padding:10px 8px;border-radius:9px;white-space:nowrap}
 nav.main a:hover,nav.main a[aria-current="page"]{color:#fff;background:rgba(255,255,255,.08)}
 nav.main a.cta{background:var(--teal);color:var(--navy);margin-left:8px;font-weight:800;padding:12px 18px}
 .menu-btn{display:none;background:none;border:0;color:#fff;font:700 14px var(--display);letter-spacing:.1em;cursor:pointer;padding:10px}
-@media (max-width:1279px){
+@media (max-width:1365px){
   nav.main{display:none;position:absolute;left:0;right:0;top:86px;background:var(--navy);flex-direction:column;align-items:stretch;padding:10px max(20px,env(safe-area-inset-right,0px)) 20px max(20px,env(safe-area-inset-left,0px));border-top:1px solid rgba(255,255,255,.1)}
   nav.main.open{display:flex}
   nav.main a{padding:13px 10px;font-size:16px}
@@ -271,6 +271,7 @@ footer{background:#081426;color:var(--on-dark-2);padding-block:56px 40px;font-si
       <a href="#library">Library</a>
       <a href="#about">About</a>
       <a href="#gallery">Gallery</a>
+      <a href="desk/" style="color:#33BFB4">Free Tools</a>
       <a href="#contact">Contact</a>
       <a class="cta" href="#register">Register a business</a>
     </nav>
@@ -721,7 +722,7 @@ footer{background:#081426;color:var(--on-dark-2);padding-block:56px 40px;font-si
       </div>
       <div><h4>Companies</h4><a href="#companies">SIP Business Services</a><a href="#companies">SIP Data and Research</a><a href="#companies">SIPBrands and Prints</a></div>
       <div><h4>Platforms</h4><a href="#faith-and-finance">Faith and Finance</a><a href="#writing">Writing</a><a href="#brands">Brands</a><a href="#library">Library</a><a href="https://sipconsults.github.io/peejayhub/" target="_blank" rel="noopener">PeejayHub</a></div>
-      <div><h4>Group</h4><a href="#about">About</a><a href="#gallery">Gallery</a><a href="#contact">Contact</a><a data-link="facebook" target="_blank" rel="noopener">Facebook</a><a data-link="linkedin" target="_blank" rel="noopener">LinkedIn</a><a data-link="youtube" target="_blank" rel="noopener">YouTube</a></div>
+      <div><h4>Group</h4><a href="desk/">Free Business Tools</a><a href="#about">About</a><a href="#gallery">Gallery</a><a href="#contact">Contact</a><a data-link="facebook" target="_blank" rel="noopener">Facebook</a><a data-link="linkedin" target="_blank" rel="noopener">LinkedIn</a><a data-link="youtube" target="_blank" rel="noopener">YouTube</a></div>
     </div>
     <div class="legal"><span>&copy; 2026 SIPCONSULTS Company Limited. RC 3250262. All rights reserved.</span><span>Faith and Finance content is education, not investment advice.</span></div>
   </div>
@@ -921,7 +922,7 @@ const KB = [
   {k:['hello','hi ','hey','good morning','good afternoon','good evening','howfa','how far'], a:'Hello, you are welcome to SIPCONSULTS. What can I help you with today?', c:'start'},
   {w:2,k:['business name or','difference','which one','company or business','bn or','ltd or','enterprise or','better'], a:'A business name is for one person or partners trading under a name. In law, you and the business are the same, so your personal property is at risk if the business owes.\n\nA limited company is a separate legal person. It can own property, sign contracts and win bigger jobs, and your personal assets are protected.\n\nIf you plan to grow, bid for contracts, get investors or work with banks, a limited company is usually the better choice.', go:['register','price']},
   {w:2,k:['document','requirement','what do i need','what i need','needed','require','id card','nin'], a:'For a new registration we need:\n• Two name choices\n• What the business will do\n• The business address\n• For every owner, director or trustee: full name, phone, email, home address, date of birth, a valid ID with NIN, a passport photo and a signature\n\nYou will send ID documents privately on WhatsApp after we speak. Never post them in a public place.', go:['register','person']},
-  {w:2,k:['how much','price','cost','fee','charge','amount','pay','naira','₦'], a:'Here are our prices:\n• Business name registration: ₦35,000\n• Limited company (₦1m share capital): ₦75,000\n• NGO, church or association: ₦135,000\n• Annual returns: ₦20,000 per year\n• SCUML certificate: ₦45,000\n\nFor overdue annual returns, the CAC may also charge late-filing penalties. Changes after registration are quoted on request. We confirm the full amount before you pay anything.', go:['register','person']},
+  {w:2,k:['how much','price','cost','fee','charge','amount','pay','naira','₦'], a:'Here are our prices:\n• Business name registration: from ₦40,000\n• Limited company (₦1m share capital): from ₦100,000\n• NGO, church or association: from ₦145,000\n• Annual returns: ₦20,000 per year\n• SCUML certificate: ₦45,000\n\nFor overdue annual returns, the CAC may also charge late-filing penalties. Changes after registration are quoted on request. We confirm the full amount before you pay anything.', go:['register','person']},
   {w:2,k:['how long','how many days','duration','timeline','when will','fast','quick','urgent'], a:'Once your details and documents are complete, a business name is usually ready within a few working days. A company or NGO takes longer. CAC timelines can change, so we give you a realistic date at the start and keep you updated until your certificate is ready.', go:['register','person']},
   {k:['annual return','returns','yearly','file every year'], a:'Every company and business name on the CAC register must file annual returns every year, even if the business made no money that year.\n\nIf you don\'t, the CAC adds penalties, marks you inactive and can strike the company off. In 2025 alone it removed more than 400,000 companies from the register.\n\nWe file current and overdue years for you.', go:['ar','person']},
   {k:['struck','inactive','strike off','deregister','removed','restore','revive'], a:'Don\'t panic. An inactive status can usually be fixed by filing the outstanding annual returns and paying the penalties. If the company has already been struck off, restoring it is often still possible, but it takes more work.\n\nSend us your company name and RC number and we will check your status.', go:['ar','person']},
