@@ -8,13 +8,28 @@
 <meta name="theme-color" content="#0E1F3A">
 <meta property="og:title" content="SIP Student Desk: study smart, graduate strong, go global">
 <meta property="og:description" content="CGPA, projects, defence, SIWES, NYSC, CV, jobs, scholarships and study abroad. Free.">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='11' fill='%230E1F3A'/%3E%3Cpath d='M32 17L20 11 8 17l12 6 12-6z' fill='%2333BFB4'/%3E%3Cpath d='M13 20v6c4 3 10 3 14 0v-6' stroke='white' stroke-width='2.4' fill='none'/%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='11' fill='%230E1F3A'/%3E%3Cpath d='M32 17L20 11 8 17l12 6 12-6z' fill='%237C5CFF'/%3E%3Cpath d='M13 20v6c4 3 10 3 14 0v-6' stroke='white' stroke-width='2.4' fill='none'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&family=Montserrat:wght@600;700;800;900&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../assets/sip-desk.css">
 <style>
 /* ===================== Student Desk ===================== */
+/* ===================== Student Desk accent: violet ===================== */
+:root{--teal:#7C5CFF;--teal-ink:#5B3FD6;--vio-lt:#B9A8FF}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--teal-ink:#B9A8FF}}
+:root[data-theme="dark"]{--teal-ink:#B9A8FF}
+.btn-primary,.segbar a.on,.stg.on .si,.h3s .num,.qs:hover span,.fyt .ic{color:#fff}
+.fyt .ic{background:rgba(255,255,255,.18)}
+:root[data-theme="dark"] .steps-nav button.on,:root[data-theme="dark"] .chips input:checked+span{color:#fff}
+.ck.done .box:after{border-color:#fff}
+.hero h1 em,.brand .cap,.brand small,.tool.feature .go,.tool.feature .ic,.kpi.dark b,.ans-s .big,footer.site a{color:var(--vio-lt)}
+.pill{color:#D3C8FF}
+.ans-s .big.pos{color:#7FE0B5}.ans-s .big.neg{color:#F59A92}
+.foryou{background:linear-gradient(150deg,#6A4BEF,#3B2A9E)}
+.foryou .eyebrow{color:#DCD3FF}.fyt span{color:#E6DFFF}
+.segbar a.on{background:#7C5CFF;border-color:#7C5CFF}
+
 .brand .cap{width:36px;height:36px;border-radius:11px;background:rgba(255,255,255,.1);display:grid;place-items:center;color:var(--teal);flex:none}
 .brand .cap svg{width:22px;height:22px}
 .st-hero{display:grid;gap:22px;align-items:center;padding-bottom:0}
