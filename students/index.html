@@ -1,0 +1,1327 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>SIP Student Desk: free tools for students</title>
+<meta name="description" content="Free tools for students in Nigeria and worldwide: CGPA calculator, project topics, defence practice, SIWES, NYSC, CV maker, jobs, scholarships and study abroad. By SIPCONSULTS.">
+<meta name="theme-color" content="#0E1F3A">
+<meta property="og:title" content="SIP Student Desk: study smart, graduate strong, go global">
+<meta property="og:description" content="CGPA, projects, defence, SIWES, NYSC, CV, jobs, scholarships and study abroad. Free.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='11' fill='%230E1F3A'/%3E%3Cpath d='M32 17L20 11 8 17l12 6 12-6z' fill='%2333BFB4'/%3E%3Cpath d='M13 20v6c4 3 10 3 14 0v-6' stroke='white' stroke-width='2.4' fill='none'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&family=Montserrat:wght@600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/sip-desk.css">
+<style>
+/* ===================== Student Desk ===================== */
+.brand .cap{width:36px;height:36px;border-radius:11px;background:rgba(255,255,255,.1);display:grid;place-items:center;color:var(--teal);flex:none}
+.brand .cap svg{width:22px;height:22px}
+.st-hero{display:grid;gap:22px;align-items:center;padding-bottom:0}
+.st-hero .ph{position:relative;margin:0 -22px;height:220px;overflow:hidden;border-radius:0 0 22px 22px}
+.st-hero .ph img{width:100%;height:100%;object-fit:cover;object-position:center 30%;display:block}
+.st-hero .ph:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(14,31,58,.9) 0%,rgba(14,31,58,0) 45%)}
+.st-hero .ph figcaption{position:absolute;left:16px;bottom:12px;right:16px;color:#fff;font:700 12.5px var(--display);text-shadow:0 1px 6px rgba(0,0,0,.6);z-index:1}
+@media (min-width:1080px){.st-hero{grid-template-columns:1.25fr 1fr;padding-bottom:56px}.st-hero .ph{margin:0;height:400px;border-radius:18px;transform:rotate(1.5deg);box-shadow:0 30px 60px -30px rgba(0,0,0,.6)}.st-hero .ph:after{background:linear-gradient(0deg,rgba(14,31,58,.75) 0%,rgba(14,31,58,0) 50%)}}
+.stagebox{margin-top:22px;border-width:2px;border-color:color-mix(in srgb,var(--teal) 45%,var(--line))}
+.sbh{display:flex;justify-content:space-between;gap:12px;align-items:flex-start}
+.sbh h2{font-size:clamp(21px,4vw,28px);font-weight:900;margin-top:6px}
+.stages{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:16px}
+@media (min-width:720px){.stages{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (min-width:1080px){.stages{grid-template-columns:repeat(5,minmax(0,1fr))}}
+.stg{display:grid;gap:4px;justify-items:start;text-align:left;padding:14px;border-radius:14px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer;transition:transform .18s,border-color .18s,box-shadow .18s,background .18s;min-width:0}
+.stg:hover{transform:translateY(-2px);border-color:var(--teal)}
+.stg .si{width:38px;height:38px;border-radius:11px;display:grid;place-items:center;background:color-mix(in srgb,var(--teal) 16%,transparent);color:var(--teal-ink);margin-bottom:4px}
+.stg .si svg{width:20px;height:20px}
+.stg b{font:800 14.5px/1.25 var(--display)}
+.stg small{font-size:12.5px;color:var(--ink-2);line-height:1.35}
+.stg.on{background:var(--navy);border-color:var(--navy);color:#fff;box-shadow:0 14px 30px -16px rgba(14,31,58,.6)}
+.stg.on small{color:#AFC0D6}.stg.on .si{background:var(--teal);color:var(--navy)}
+:root[data-theme="dark"] .stg.on{background:#24365A}
+.foryou{display:grid;gap:16px;margin-top:18px;background:linear-gradient(150deg,var(--teal-ink),#0B5E58);color:#fff;border-radius:20px;padding:22px;animation:rise .45s ease both}
+.foryou h2{font-size:clamp(18px,3.4vw,23px);font-weight:800;line-height:1.35;margin-top:8px}
+.foryou .eyebrow{color:#B5F0EA}
+.foryou .btn-ghost{color:#fff;border-color:rgba(255,255,255,.4)}
+.fy-tools{display:grid;gap:10px}
+.fyt{display:flex;align-items:center;gap:12px;padding:12px 14px;border-radius:14px;background:rgba(255,255,255,.12);color:#fff;text-decoration:none;transition:background .18s,transform .18s}
+.fyt:hover{background:rgba(255,255,255,.2);transform:translateX(3px)}
+.fyt .ic{width:38px;height:38px;border-radius:11px;background:#fff;color:var(--teal-ink);display:grid;place-items:center;flex:none}
+.fyt .ic svg{width:20px;height:20px}
+.fyt b{display:block;font:800 15px var(--display)}.fyt span{font-size:13px;color:#D6F5F1}
+.fyt em{margin-left:auto;font-style:normal;font-weight:900}
+@media (min-width:900px){.foryou{grid-template-columns:1.2fr 1fr;align-items:center;padding:30px}}
+.book-feature{display:grid;gap:20px;align-items:center;margin-top:28px}
+.bf-cover{display:block;width:150px;justify-self:center;perspective:900px}
+.bf-cover img{width:100%;height:auto;border-radius:6px;box-shadow:0 20px 40px -18px rgba(0,0,0,.55);transition:transform .45s cubic-bezier(.2,.8,.2,1)}
+.bf-cover:hover img{transform:rotateY(-14deg) translateY(-6px)}
+.book-feature h2{font-size:clamp(22px,4vw,30px);font-weight:900;margin-top:6px}
+@media (min-width:720px){.book-feature{grid-template-columns:170px 1fr}.bf-cover{width:170px}}
+.headimg{position:relative;border-radius:18px;overflow:hidden;height:160px;margin:-4px 0 20px}
+.headimg img{width:100%;height:100%;object-fit:cover;display:block}
+.headimg:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(14,31,58,.85),rgba(14,31,58,.1))}
+.headimg p{position:absolute;left:20px;bottom:16px;right:20px;margin:0;color:#fff;font:800 clamp(15px,3vw,19px)/1.35 var(--display);z-index:1;max-width:520px}
+@media (min-width:900px){.headimg{height:200px}}
+.checks{display:grid;gap:8px}
+.ck{display:grid;grid-template-columns:24px minmax(0,1fr) auto;gap:12px;align-items:center;padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:var(--bg);cursor:pointer;transition:border-color .18s,background .18s}
+.ck input{position:absolute;opacity:0;width:1px;height:1px}
+.ck .box{width:24px;height:24px;border-radius:7px;border:2px solid var(--line);display:grid;place-items:center;transition:background .18s,border-color .18s}
+.ck.done .box{background:var(--teal);border-color:var(--teal)}
+.ck.done .box:after{content:"";width:6px;height:11px;border:solid var(--navy);border-width:0 2.5px 2.5px 0;transform:rotate(45deg) translate(-1px,-1px)}
+.ck .tx{font-size:14.5px;line-height:1.45}
+.ck.done .tx{color:var(--ink-2)}
+.ck input:focus-visible+.box{outline:3px solid var(--teal);outline-offset:2px}
+.ck:hover{border-color:var(--teal)}
+.go-s{font:800 13px var(--display);color:var(--teal-ink);text-decoration:none;white-space:nowrap}
+.progress-s{height:8px;border-radius:8px;background:var(--line);overflow:hidden}
+.progress-s i{display:block;height:100%;background:linear-gradient(90deg,var(--teal),var(--teal-ink));border-radius:8px;transition:width .5s cubic-bezier(.2,.8,.2,1)}
+.rm-stages{gap:8px}
+.ans-s{margin-top:14px;border-radius:14px;background:var(--navy);color:#C9D4E5;padding:18px}
+:root[data-theme="dark"] .ans-s{background:#0A1220}
+.ans-s p{margin:6px 0 0;font-size:14.5px}
+.ans-s .big{font:900 clamp(28px,6vw,40px) var(--display);color:var(--teal)}
+.ans-s .big.neg{color:#F59A92}.ans-s .big.pos{color:#7FE0B5}
+.kv-s{display:grid;grid-template-columns:1fr auto;gap:6px 14px;font-size:14.5px;margin-bottom:12px}
+.kv-s b{color:#fff;font:800 15px var(--display);text-align:right}
+.sem{border:1px solid var(--line);border-radius:14px;padding:12px;background:var(--bg)}
+.semname{font:800 15px var(--display);border:0;background:transparent;padding:4px 0;width:auto;flex:1;min-width:0}
+.cgrow{display:grid;grid-template-columns:minmax(0,1fr) 64px 104px 32px;gap:6px;align-items:center;margin-bottom:6px}
+.cgrow input,.cgrow select{padding:9px 8px;font-size:15px}
+.cgrow.head{font:700 11.5px var(--display);color:var(--ink-2);margin-bottom:4px}
+.cgrow .x{background:none;border:0;color:var(--bad);font-size:22px;line-height:1;padding:4px}
+table.gt{width:100%;border-collapse:collapse;font-size:13.5px;margin-top:8px}
+table.gt th{text-align:left;font:800 11px var(--display);letter-spacing:.08em;text-transform:uppercase;color:var(--ink-2);padding:6px 8px;border-bottom:2px solid var(--line)}
+table.gt td{padding:7px 8px;border-bottom:1px solid var(--line)}
+.timer{font:900 clamp(44px,12vw,64px)/1 var(--display);text-align:center;margin:14px 0;letter-spacing:.02em;font-variant-numeric:tabular-nums;color:var(--ink)}
+.timer.small{font-size:40px}
+.timer.rest{color:var(--teal-ink)}.timer.late{color:var(--bad)}
+.plan{display:grid;gap:8px;max-height:560px;overflow:auto;padding-right:4px}
+.pd{display:grid;grid-template-columns:64px minmax(0,1fr);gap:10px;align-items:start;padding:10px;border-radius:12px;border:1px solid var(--line);background:var(--bg)}
+.pd.today{border-color:var(--teal);box-shadow:0 0 0 3px color-mix(in srgb,var(--teal) 25%,transparent)}
+.pdh b{display:block;font:800 13.5px var(--display)}.pdh small{font-size:12px;color:var(--ink-2)}
+.pds{display:flex;flex-wrap:wrap;gap:6px}
+.sess{font:700 12.5px var(--display);padding:6px 10px;border-radius:999px;background:color-mix(in srgb,var(--teal) 15%,transparent);color:var(--teal-ink)}
+.sess.exam{background:var(--bad-bg);color:var(--bad)}.sess.rest{background:var(--line);color:var(--ink-2)}
+ol.tips{margin:10px 0 0;padding-left:20px;display:grid;gap:8px;font-size:14.5px;color:var(--ink-2)}
+ol.tips b{color:var(--ink)}
+.h3s{font-size:17px;font-weight:900;display:flex;align-items:center;gap:10px}
+.h3s .num{width:30px;height:30px;border-radius:9px;display:grid;place-items:center;background:var(--teal);color:var(--navy);font-size:15px}
+.grid3{display:grid;gap:14px}
+@media (min-width:900px){.grid3{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.steps-nav{display:flex;gap:8px;overflow-x:auto;padding:2px 2px 12px;scrollbar-width:none;margin-bottom:4px}
+.steps-nav::-webkit-scrollbar{display:none}
+.steps-nav button{flex:none;border:1.5px solid var(--line);background:var(--surface);color:var(--ink);border-radius:999px;padding:10px 16px;font:800 14px var(--display);cursor:pointer;transition:background .18s,border-color .18s}
+.steps-nav button.on{background:var(--navy);border-color:var(--navy);color:#fff}
+:root[data-theme="dark"] .steps-nav button.on{background:var(--teal);color:var(--navy)}
+.chap{border-left:4px solid var(--teal);padding:4px 0 4px 14px;margin:14px 0}
+.chap h4{font:900 15.5px var(--display)}
+.chap ul{margin:6px 0 0;padding-left:18px;color:var(--ink-2);font-size:14.5px;display:grid;gap:3px}
+button.li.idea{width:100%;text-align:left;cursor:pointer;font:inherit;color:inherit;transition:border-color .18s,transform .18s}
+button.li.idea:hover{border-color:var(--teal);transform:translateX(3px)}
+.mock{border-radius:16px;background:linear-gradient(160deg,var(--navy),var(--navy-2));color:#fff;padding:22px 18px}
+.mq{font:800 clamp(17px,3.4vw,21px)/1.4 var(--display);text-align:center;min-height:60px;margin:0}
+.mq.pop{animation:rise .35s ease both}
+.mock .timer{color:#fff}.mock .timer.late{color:#F59A92}
+.mock .btn-ghost{color:#fff;border-color:rgba(255,255,255,.35)}
+.mock .note-s{color:#AFC0D6}
+.formula{margin-top:16px;border:1.5px dashed color-mix(in srgb,var(--teal) 55%,var(--line));border-radius:14px;padding:14px 16px}
+.formula b{font-family:var(--display)}
+.formula ol{margin:8px 0 0;padding-left:20px;display:grid;gap:6px;font-size:14.5px;color:var(--ink-2)}
+.ctys{display:grid;gap:14px}
+@media (min-width:720px){.ctys{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (min-width:1180px){.ctys{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.cty{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:18px;display:flex;flex-direction:column;gap:10px;transition:transform .18s,border-color .18s,box-shadow .18s}
+.cty:hover{transform:translateY(-3px);border-color:var(--teal);box-shadow:0 18px 34px -22px rgba(14,31,58,.5)}
+.cty.warn-c{border-color:color-mix(in srgb,var(--warn) 55%,var(--line))}
+.cth{display:flex;gap:12px;align-items:center}
+.cth h3{font-size:17px;font-weight:900}.cth small{color:var(--ink-2);font-size:13px}
+.flag-s{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;background:var(--navy);color:var(--teal);font:900 13px var(--display);flex:none;letter-spacing:.04em}
+.flag-s svg{width:22px;height:22px}
+.cty ul{margin:0;padding-left:18px;font-size:14px;color:var(--ink-2);display:grid;gap:6px}
+.cty .go-s{margin-top:auto}
+.tl{position:relative;display:grid;gap:4px;margin-top:8px;padding-left:22px}
+.tl:before{content:"";position:absolute;left:7px;top:6px;bottom:6px;width:2px;background:var(--line)}
+.tli{position:relative;padding:8px 0}
+.tli:before{content:"";position:absolute;left:-21px;top:13px;width:14px;height:14px;border-radius:50%;background:var(--surface);border:3px solid var(--teal)}
+.tli.past:before{background:var(--teal)}
+.tli b{font:800 14px var(--display);color:var(--teal-ink)}
+.tli p{margin:2px 0 0;font-size:14.5px}
+.tli.past p{color:var(--ink-2)}
+.docs{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.dchip{position:relative;font:700 12px var(--display);padding:6px 10px;border-radius:999px;border:1.5px solid var(--line);cursor:pointer;color:var(--ink-2)}
+.dchip input{position:absolute;opacity:0;width:1px;height:1px}
+.dchip.on{background:var(--good-bg);border-color:var(--good);color:var(--good)}
+.rowcard{display:grid;gap:8px;border:1px solid var(--line);border-radius:12px;padding:12px;background:var(--bg)}
+.rowcard input,.rowcard textarea{padding:10px}
+.rowcard .del{justify-self:end;margin:0}
+.chip-btn{border:1.5px solid var(--line);background:var(--surface);color:var(--ink);border-radius:999px;padding:7px 12px;font:700 12.5px var(--display);cursor:pointer}
+.chip-btn:hover{border-color:var(--teal);color:var(--teal-ink)}
+.sip-card{display:grid;gap:14px;align-items:center;border-color:color-mix(in srgb,var(--teal) 45%,var(--line));background:color-mix(in srgb,var(--teal) 7%,var(--surface))}
+@media (min-width:720px){.sip-card{grid-template-columns:1fr auto}}
+.h3s+.muted{margin-top:6px}
+/* letter paper */
+.paper.sp{font:400 13.5px/1.7 'DM Sans',Arial,sans-serif}
+.sp-pad{padding:64px 72px 30px;flex:1}
+.sp-from{text-align:right;margin-bottom:18px;font-size:13px}
+.sp-subj{font:800 13.5px 'Montserrat',Arial,sans-serif;text-decoration:underline;text-transform:uppercase}
+.sp-ln{width:200px;height:34px;border-bottom:1px solid #333}
+.sp-wm{font-size:9.5px;color:#999;text-align:center;padding:0 0 12px}
+/* CV paper */
+.paper.cvp{--pc:#0E1F3A;font:400 12.5px/1.55 'DM Sans',Arial,sans-serif;color:#1d2433}
+.cvp .cvh{padding:46px 56px 18px}
+.cvp .cvh h1{font:900 30px/1.1 'Montserrat',Arial,sans-serif;color:var(--pc);margin:0;letter-spacing:-.01em}
+.cvp .cvtitle{margin:6px 0 0;font:700 14px 'Montserrat',Arial,sans-serif;color:#444}
+.cvp .cvc{margin:8px 0 0;font-size:12px;color:#555}
+.cvp .cv-body{padding:0 56px 20px;flex:1}
+.cvp .cvs{margin-top:16px;break-inside:avoid}
+.cvp .cvs h3{font:800 11px 'Montserrat',Arial,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:var(--pc);border-bottom:1.5px solid var(--pc);padding-bottom:4px;margin:0 0 8px}
+.cvp .cvs p{margin:0 0 4px}
+.cvp .cvi{margin-bottom:10px}
+.cvp .cvt{display:flex;justify-content:space-between;gap:12px}
+.cvp .cvt b{font:800 13px 'Montserrat',Arial,sans-serif}.cvp .cvt span{color:#666;font-size:11.5px;white-space:nowrap}
+.cvp .cvo{color:#555;font-size:12px}
+.cvp ul{margin:4px 0 0;padding-left:16px}
+.cvp li{margin-bottom:2px}
+.cvp .sk{display:flex;flex-wrap:wrap;gap:6px}
+.cvp .sk span{border:1px solid #ccd;border-radius:999px;padding:3px 9px;font-size:11.5px}
+.cv-classic .cvh{text-align:center;border-bottom:3px double var(--pc);margin:0 56px;padding:46px 0 14px}
+.cv-classic .cvh h1{font-family:Georgia,'Times New Roman',serif;font-weight:700;letter-spacing:.04em}
+.cv-classic .cv-body{padding-top:4px}
+.cv-classic .cvs h3{text-align:center;border:0;letter-spacing:.24em}
+.cv-bold .cvh{background:var(--pc);color:#fff;padding:40px 56px 24px}
+.cv-bold .cvh h1{color:#fff}.cv-bold .cvtitle{color:rgba(255,255,255,.85)}.cv-bold .cvc{color:rgba(255,255,255,.8)}
+.cv-bold .cv-body{padding-top:6px}
+.cv-side .cv-grid{display:grid;grid-template-columns:250px 1fr;flex:1}
+.cv-side aside{background:var(--pc);color:#E8EDF5;padding:0 24px 24px}
+.cv-side aside .cvh{padding:46px 0 10px}
+.cv-side aside .cvh h1{color:#fff;font-size:25px}
+.cv-side aside .cvtitle{color:rgba(255,255,255,.85)}
+.cv-side aside .cvc{color:rgba(255,255,255,.75);line-height:1.8}
+.cv-side aside .cvs h3{color:#fff;border-color:rgba(255,255,255,.4)}
+.cv-side aside .sk span{border-color:rgba(255,255,255,.35);color:#fff}
+.cv-side .cv-main{padding:30px 34px 20px}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap bar">
+    <a class="brand" href="#home" aria-label="SIP Student Desk home"><span class="cap"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 10L12 5 2 10l10 5 10-5z"/><path d="M6 12v5c3 2 9 2 12 0v-5"/></svg></span><span><b>SIP Student Desk</b><small>BY SIPCONSULTS</small></span></a>
+    <nav class="topnav" aria-label="Tools">
+      <a href="#cgpa" data-v="cgpa">CGPA</a>
+      <a href="#project" data-v="project">Projects</a>
+      <a href="#jobs" data-v="jobs">NYSC and Jobs</a>
+      <a href="#abroad" data-v="abroad">Study Abroad</a>
+      <div class="ddw" id="ddw"><button class="ddb" type="button" aria-expanded="false" aria-controls="dd">All tools<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button><div class="dd" id="dd"></div></div>
+      <a href="#guide" data-v="guide">How to use</a>
+    </nav>
+    <button class="theme" id="themeBtn" type="button" aria-label="Switch light or dark mode"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></button>
+    <a class="back" href="../">SIPCONSULTS</a>
+  </div>
+</header>
+<nav class="segbar" aria-label="SIP Desk sections"><div class="wrap"><span class="lab">SIP Desk</span><a href="../desk/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg>Business</a><a href="../students/" class="on" aria-current="page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 10L12 5 2 10l10 5 10-5z"/><path d="M6 12v5c3 2 9 2 12 0v-5"/></svg>Students</a><span class="soon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2l3 6 6 .9-4.5 4.3 1 6.3L12 16.5 6.5 19.5l1-6.3L3 8.9 9 8z"/></svg>Leaders <i>soon</i></span></div></nav>
+<nav class="tabs" aria-label="Tools">
+  <a href="#home" data-v="home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>Home</a><a href="#cgpa" data-v="cgpa"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>CGPA</a><a href="#project" data-v="project"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5z"/><path d="M4 19.5V21h16v-4"/><path d="M9 7h7M9 11h5"/></svg>Project</a><a href="#abroad" data-v="abroad"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15 15 0 0 1 0 20M12 2a15 15 0 0 0 0 20"/></svg>Abroad</a><button type="button" id="moreBtn" aria-controls="sheet" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>More</button>
+</nav>
+<div class="sheet" id="sheet" hidden><div class="in" role="dialog" aria-label="All tools" id="sheetIn"></div></div>
+<main>
+<!-- ===================== HOME ===================== -->
+<section class="view" id="v-home">
+  <div class="wrap">
+    <div class="hero st-hero">
+      <div>
+      <span class="pill">FREE FOR STUDENTS · NIGERIA AND THE WORLD</span>
+      <h1>Study smart. Graduate strong. <em>Go global.</em></h1>
+      <p>From JAMB and JUPEB to your master's and PhD: grades, projects, defence, SIWES, NYSC, your first job and study abroad, all in one place. Free, private and built for you.</p>
+      <div class="row">
+        <a class="btn btn-primary" href="#cgpa">Calculate my CGPA</a>
+        <a class="btn btn-ghost" style="color:#fff;border-color:rgba(255,255,255,.35)" href="#project">Plan my project</a>
+        <a class="btn btn-ghost" style="color:#fff;border-color:rgba(255,255,255,.35)" href="#abroad">Study abroad</a>
+      </div>
+      </div>
+      <figure class="ph"><img src="../img/students.jpg" alt="Ukanwa James with student leaders at a leadership event" loading="eager"><figcaption>Ukanwa James with student leaders. Built from years of mentoring students.</figcaption></figure>
+    </div>
+
+    <div class="card stagebox" id="stageBox">
+      <div class="sbh"><div><p class="eyebrow">Step 1 · Your stage</p><h2>Where are you right now?</h2><p class="muted" style="margin:6px 0 0">Choose one. The Desk shows what matters most for you, and you can change it any time.</p></div><span class="stage-now" id="stageNow"></span></div>
+      <div class="stages" id="stages"></div>
+    </div>
+
+    <div id="forYou"></div>
+
+    <div class="quick"><p class="eyebrow">What do you need today?</p><div class="qsr" id="quickRow"></div></div>
+
+    <div id="toolGroups"></div>
+
+    <div class="card book-feature">
+      <a class="bf-cover" href="https://selar.com/13vlkd870f" target="_blank" rel="noopener"><img src="../img/book-students.jpg" alt="Cover of Why Students Fail by Ukanwa James" loading="lazy"></a>
+      <div>
+        <p class="eyebrow">The book behind this Desk</p>
+        <h2>Why Students Fail</h2>
+        <p class="muted">Most students do not fail because they are not smart. They fail because of habits, beliefs and blind spots nobody told them about. Ukanwa James wrote this book to name each one and show you exactly how to fix it, from your first semester to your final defence.</p>
+        <div class="row" style="margin-top:14px"><a class="btn btn-primary" href="https://selar.com/13vlkd870f" target="_blank" rel="noopener">Get the book</a><a class="btn btn-ghost" href="https://sipconsults.github.io/peejayhub/students.html" target="_blank" rel="noopener">Read more about it</a></div>
+      </div>
+    </div>
+
+    <div class="grouph"><h2>SIP for students</h2><span>When you want a person to help</span></div>
+    <div class="tools" id="sipServices"></div>
+    <p class="note-s" style="margin-top:12px">SIP teaches, coaches and reviews. We do not write projects, theses or exams for anyone. Your work stays yours.</p>
+
+    <div class="card remind" style="margin-top:22px">
+      <div>
+        <p class="eyebrow">Your records</p>
+        <h2 style="font-size:clamp(22px,4vw,30px);font-weight:900;margin-top:8px">Everything stays on your phone</h2>
+        <p class="muted">Your grades, plans, CV and trackers are saved only in this browser. Back them up now and then, and restore them on a new phone.</p>
+      </div>
+      <div class="stack">
+        <button class="btn btn-dark" type="button" data-backup>Back up my records</button>
+        <label class="btn btn-ghost" style="cursor:pointer">Restore from a backup<input type="file" accept="application/json,.json" data-restore hidden></label>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== ROADMAP ===================== -->
+<section class="view" id="v-roadmap" hidden>
+  <div class="wrap">
+    <figure class="headimg"><img src="../img/conversation.jpg" alt="Ukanwa James in conversation with young people" loading="lazy"><p>Students who plan ahead rarely fail. Here is your plan, one step at a time.</p></figure>
+    <div class="head"><p class="eyebrow">My Roadmap</p><h1>Your step-by-step path, stage by stage</h1><p>A clear checklist for where you are now and what comes next. Tick each step as you do it. Your progress is saved on your phone.</p></div>
+    <details class="how"><summary>How to use this tool</summary><ol><li>Pick your stage at the top. It matches the stage you chose on the home page.</li><li>Read each step and tap it when you have done it.</li><li>Look one stage ahead so nothing catches you by surprise.</li><li>Steps with a button take you straight to the tool that helps.</li></ol></details>
+    <div class="chips rm-stages" id="rmStages"></div>
+    <div class="card" style="margin-top:16px">
+      <div class="listhead"><h3 id="rmTitle"></h3><span class="badge info" id="rmPct"></span></div>
+      <div class="progress-s"><i id="rmBar"></i></div>
+      <p class="muted small" id="rmIntro" style="margin:10px 0 14px"></p>
+      <div class="checks" id="rmList"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== CGPA ===================== -->
+<section class="view" id="v-cgpa" hidden>
+  <div class="wrap">
+    <div class="head"><p class="eyebrow">CGPA Calculator and Target Planner</p><h1>Know your class of degree, and how to raise it</h1><p>Works for Nigerian universities (5-point), polytechnics (4-point) and the 4.0 scale used abroad. Add your semesters, and the planner shows the GPA you need to reach your target.</p></div>
+    <details class="how"><summary>How to use this tool</summary><ol><li>Choose your grading scale. Nigerian universities use 5 points, polytechnics use 4 points.</li><li>Add each course with its credit units and grade. Add a new semester for each one you have done.</li><li>Your GPA for each semester, your CGPA and your class show at once.</li><li>Under <b>Target planner</b>, enter the CGPA you want and the units you still have left. You will see the average GPA you need from now on.</li></ol></details>
+    <div class="kpis" id="cgKpis"></div>
+    <div class="split">
+      <div class="card">
+        <div class="grid2"><label class="f">Grading scale<select id="cgScale"><option value="ng5">Nigerian university (5-point, NUC)</option><option value="ng4">Nigerian polytechnic (4-point, NBTE)</option><option value="us4">4.0 scale (US and many others)</option></select></label><label class="f">Previous CGPA<i>Optional. If you already know it</i><input id="cgPrev" type="number" min="0" max="5" step="0.01" inputmode="decimal" placeholder="e.g. 3.62"></label></div>
+        <label class="f" id="cgPrevUnitsWrap" style="margin-top:12px">Units already counted in that CGPA<input id="cgPrevUnits" type="number" min="0" step="1" inputmode="numeric" placeholder="e.g. 96"></label>
+        <div id="cgSems" class="stack" style="margin-top:16px"></div>
+        <div class="toolbar"><button class="btn btn-ghost btn-sm" type="button" id="cgAddSem">+ Add semester</button><button class="btn btn-ghost btn-sm" type="button" id="cgClear">Start again</button></div>
+      </div>
+      <div class="pv">
+        <div class="card">
+          <h3 style="font-size:17px;font-weight:900">Target planner</h3>
+          <div class="grid2" style="margin-top:12px"><label class="f">CGPA I want<input id="cgTarget" type="number" min="0" step="0.01" inputmode="decimal" placeholder="e.g. 4.50"></label><label class="f">Units I still have left<input id="cgLeft" type="number" min="0" step="1" inputmode="numeric" placeholder="e.g. 60"></label></div>
+          <div class="ans-s" id="cgPlan"></div>
+          <h3 style="font-size:17px;font-weight:900;margin-top:22px">Grade table</h3>
+          <div id="cgTable"></div>
+          <p class="note-s">Class bands follow the NUC and NBTE scales. Your school's handbook is final. Some schools still treat 40 to 44 as a pass grade; tick the box if yours does.</p>
+          <label class="check" style="margin-top:8px"><input type="checkbox" id="cgE"> My university counts E (40 to 44) as a pass</label>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== PLANNER ===================== -->
+<section class="view" id="v-planner" hidden>
+  <div class="wrap">
+    <div class="head"><p class="eyebrow">Exam Countdown and Study Planner</p><h1>Beat your exams with a plan, not panic</h1><p>Add your exams and the hours you can study each day. You get a countdown for every paper, a day-by-day revision plan, and a focus timer to keep you going.</p></div>
+    <details class="how"><summary>How to use this tool</summary><ol><li>Add each exam or test with its date. Mark the hard ones.</li><li>Choose how many hours you can study each day.</li><li>Your revision plan shares those hours across your papers, giving more time to hard papers and the ones coming soon.</li><li>Use the <b>Focus timer</b>: 25 minutes of study, 5 minutes of rest. After four rounds, take a long break.</li></ol></details>
+    <div class="split">
+      <div class="card">
+        <form id="exForm" class="stack" novalidate>
+          <div class="grid2"><label class="f">Course or exam<input name="name" placeholder="ECO 301 or IELTS"></label><label class="f">Date<input name="date" type="date"></label></div>
+          <label class="check"><input type="checkbox" name="hard"> This one is hard for me</label>
+          <button class="btn btn-primary" type="submit">Add exam</button>
+        </form>
+        <div class="list" id="exList" style="margin-top:16px"></div>
+        <div class="sec">
+          <div class="listhead"><h3>Focus timer</h3><span class="badge info" id="pmRound">Round 1</span></div>
+          <div class="timer" id="pmTimer">25:00</div>
+          <div class="row" style="justify-content:center"><button class="btn btn-primary btn-sm" type="button" id="pmStart">Start</button><button class="btn btn-ghost btn-sm" type="button" id="pmReset">Reset</button></div>
+        </div>
+      </div>
+      <div class="pv">
+        <div class="card">
+          <div class="listhead"><h3>My revision plan</h3><label class="minirow" style="font:700 13px var(--display)">Hours a day <select id="exHours" style="width:auto;padding:8px 10px"><option>2</option><option selected>3</option><option>4</option><option>5</option><option>6</option><option>8</option></select></label></div>
+          <div id="exPlan"></div>
+        </div>
+        <div class="card" style="margin-top:16px">
+          <h3 style="font-size:17px;font-weight:900">How top students revise</h3>
+          <ol class="tips">
+            <li><b>Test yourself, do not just read.</b> Close the book and write what you remember. Then check.</li>
+            <li><b>Space it out.</b> Revisit each topic after 1 day, 3 days and 7 days.</li>
+            <li><b>Past questions first.</b> They show you what lecturers ask and how they ask it.</li>
+            <li><b>Teach it.</b> Explain a topic to a friend in simple words. Gaps show quickly.</li>
+            <li><b>Sleep is revision.</b> Your brain stores what you learned while you sleep. Do not trade sleep for night reading before a paper.</li>
+          </ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== PROJECT LAB ===================== -->
+<section class="view" id="v-project" hidden>
+  <div class="wrap">
+    <div class="head"><p class="eyebrow">Project and Thesis Lab</p><h1>Choose a strong topic and plan every chapter</h1><p>For undergraduate projects, HND projects, master's dissertations and PhD theses. Find topic ideas, test them, get a chapter-by-chapter outline and a proposal plan.</p></div>
+    <details class="how"><summary>How to use this tool</summary><ol><li>In <b>Step 1</b>, enter your course, an area you care about, a place or organisation, and how you plan to get data. Tap <b>Show topic ideas</b>.</li><li>Pick one idea and refine the words. Run it through the <b>topic test</b> in Step 2. Aim for 7 or more.</li><li>Step 3 gives you the chapters for your kind of project and what goes in each.</li><li>Take your best two or three topics to your supervisor. Never start writing before your topic is approved.</li></ol></details>
+    <div class="steps-nav" id="pjNav"><button class="on" type="button" data-pj="1">1. Topic ideas</button><button type="button" data-pj="2">2. Topic test</button><button type="button" data-pj="3">3. Chapters</button><button type="button" data-pj="4">4. Tips and help</button></div>
+    <div class="card" data-pjstep="1">
+      <form id="pjForm" class="stack" novalidate>
+        <div class="grid2"><label class="f">Your course<input name="course" placeholder="Economics, Computer Science, Nursing"></label><label class="f">Level<select name="level"><option value="ug">ND, HND or bachelor's project</option><option value="msc">Master's dissertation</option><option value="phd">PhD thesis</option></select></label></div>
+        <label class="f">An area you care about<i>One idea in a few words</i><input name="area" placeholder="youth unemployment, mobile banking, malaria, solar power"></label>
+        <div class="grid2"><label class="f">Place or organisation<input name="place" placeholder="Owerri, Imo State or First Bank Plc"></label><label class="f">Type of project<select name="kind"><option value="social">Survey or questionnaire</option><option value="secondary">Secondary data (records, reports, CBN, NBS)</option><option value="lab">Laboratory or field experiment</option><option value="system">Design and build (software, device, system)</option><option value="case">Case study or interviews</option></select></label></div>
+        <label class="f">Who or what you will study<i>Optional</i><input name="pop" placeholder="SMEs, secondary school students, farmers, nurses"></label>
+        <button class="btn btn-primary" type="submit">Show topic ideas</button>
+      </form>
+      <div id="pjIdeas" style="margin-top:16px"></div>
+    </div>
+    <div class="card" data-pjstep="2" hidden>
+      <h3 style="font-size:17px;font-weight:900">Topic test</h3>
+      <p class="muted small">Tick every statement that is true for your topic.</p>
+      <label class="f" style="margin:10px 0">Your topic<input id="pjTopic" placeholder="Paste or type your topic"></label>
+      <div class="checks" id="pjTest"></div>
+      <div class="ans-s" id="pjScore"></div>
+    </div>
+    <div class="card" data-pjstep="3" hidden>
+      <div class="listhead"><h3>Chapter plan</h3><select id="pjType" style="width:auto"><option value="social">Survey or social science</option><option value="secondary">Secondary data or economics</option><option value="lab">Science or laboratory</option><option value="system">Engineering or computing (design and build)</option><option value="case">Case study or qualitative</option></select></div>
+      <div id="pjChapters"></div>
+      <div class="toolbar"><button class="btn btn-ghost btn-sm" type="button" id="pjCopy">Copy outline</button></div>
+    </div>
+    <div class="card" data-pjstep="4" hidden>
+      <div class="guide">
+        <div><h3 class="h3s">Working with your supervisor</h3><ol class="tips"><li>Meet at least every two weeks, even for 10 minutes. Bring a written question each time.</li><li>Submit one chapter at a time. Fix corrections within a week.</li><li>Keep every corrected copy. It protects you if comments change.</li><li>Agree your timeline in the first month: proposal, data, analysis, final draft, defence.</li></ol></div>
+        <div><h3 class="h3s">Referencing and honesty</h3><ol class="tips"><li>Use one style all through, usually APA 7th edition unless your school says otherwise.</li><li>Record every source as you read: author, year, title, journal, pages.</li><li>Check your similarity score before submission and stay within your school's limit.</li><li>AI tools can help you understand and plan. Your words, data and analysis must be your own. Undeclared AI writing can fail you.</li></ol></div>
+        <div><h3 class="h3s">Data that defends well</h3><ol class="tips"><li>Calculate your sample size with a known formula, such as Taro Yamane, and show the working.</li><li>Pilot your questionnaire on a few people before the main survey.</li><li>Keep raw data, consent notes and output files. Panels can ask for them.</li><li>Choose the analysis that fits your hypotheses, not the one that looks impressive.</li></ol></div>
+        <div><h3 class="h3s">Where to find good sources</h3><ol class="tips"><li>Google Scholar, ResearchGate and your school library portal.</li><li>Open-access journals such as those on DOAJ and AJOL (African Journals Online).</li><li>Official data: NBS, CBN statistical bulletin, World Bank Open Data.</li><li>Recent projects in your department library, to see the expected standard.</li></ol></div>
+      </div>
+      <div class="card sip-card" style="margin-top:16px"><div><p class="eyebrow">SIP Data and Research</p><h3 style="font-size:18px;font-weight:900;margin-top:6px">Stuck with analysis or formatting?</h3><p class="muted small" style="margin:6px 0 0">We coach you through SPSS, Excel and EViews analysis, explain your results so you can defend them, edit and format your work, and print and bind your final copies. We teach; we do not write it for you.</p></div><a class="btn btn-wa" data-wa="Hello SIP, I am a student and I need help with my project analysis or formatting. My course is: " href="#">Talk to SIP on WhatsApp</a></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== DEFENCE ===================== -->
+<section class="view" id="v-defence" hidden>
+  <div class="wrap">
+    <figure class="headimg"><img src="../img/hall.jpg" alt="Ukanwa James teaching students in a school hall" loading="lazy"><p>Every panel is just people asking about your work. Know it well, and you will speak with confidence.</p></figure>
+    <div class="head"><p class="eyebrow">Defence Prep</p><h1>Walk in calm. Walk out with a pass.</h1><p>For project, seminar, SIWES, proposal, master's and PhD defences. Practise with real questions against the clock, build your slides, and know exactly what to do on the day.</p></div>
+    <details class="how"><summary>How to use this tool</summary><ol><li>Choose your project type, then tap <b>Ask me a question</b>. Answer out loud before the timer ends.</li><li>Use the answer formula under the timer. Practise until it feels natural.</li><li>Build your slides with the 12-slide plan. Keep words few and numbers clear.</li><li>Read the day-of checklist the night before.</li></ol></details>
+    <div class="split">
+      <div class="card">
+        <div class="listhead"><h3>Mock defence</h3><select id="dfType" style="width:auto"><option value="all">Any project</option><option value="social">Survey or social science</option><option value="system">Engineering or computing</option><option value="lab">Science or lab</option><option value="pg">Master's or PhD</option><option value="siwes">SIWES or IT report</option></select></div>
+        <div class="mock"><p class="mq" id="dfQ">Tap the button to get your first question.</p><div class="timer small" id="dfTimer">1:30</div><div class="row" style="justify-content:center"><button class="btn btn-primary" type="button" id="dfAsk">Ask me a question</button><button class="btn btn-ghost" type="button" id="dfStop">Stop</button></div><p class="note-s" id="dfCount" style="text-align:center"></p></div>
+        <div class="formula"><b>The answer formula</b><ol><li><b>Thank and restate.</b> "Thank you. You asked why I used a survey."</li><li><b>Answer in one line.</b> Give the direct answer first.</li><li><b>Back it up.</b> A number, a source or a page in your work.</li><li><b>Link back.</b> Tie it to your objectives. Then stop talking.</li></ol></div>
+        <div class="sec"><h3 class="h3s">When you do not know the answer</h3><p class="muted small" style="margin:6px 0 0">Say: "That is a good point I did not cover. Based on my findings, I would expect... and I will note it as an area for further study." Never argue, never guess wildly, never blame your supervisor.</p></div>
+      </div>
+      <div class="pv">
+        <div class="card"><h3 class="h3s">The 12-slide plan</h3><ol class="tips" id="dfSlides"></ol><p class="note-s">One idea per slide. Large font. Show tables and charts, not paragraphs. Aim for about one minute per slide.</p></div>
+        <div class="card" style="margin-top:16px"><h3 class="h3s">The day before and the day of</h3><div class="checks" id="dfChecks"></div></div>
+        <div class="card" style="margin-top:16px"><h3 class="h3s">After the defence</h3><ol class="tips"><li>Write down every correction while it is fresh. Ask the secretary for the official list.</li><li>Fix corrections fast and get your supervisor to sign off.</li><li>Submit bound copies and your soft copy as your department directs.</li><li>Thank your supervisor and panel. These are future referees.</li></ol></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== SIWES ===================== -->
+<section class="view" id="v-siwes" hidden>
+  <div class="wrap">
+    <div class="head"><p class="eyebrow">SIWES and Industrial Training</p><h1>Get a placement that builds your career</h1><p>Find the right kind of place for your course, write a strong placement request letter, keep a logbook that impresses, and write and defend your report.</p></div>
+    <details class="how"><summary>How to use this tool</summary><ol><li>Pick your course under <b>Where to apply</b> to see the kinds of organisations that fit.</li><li>Fill the letter form. Your request letter builds on an A4 page. Save it as PDF, share it on WhatsApp or copy the text for email.</li><li>Follow the before, during and after steps. Tick them as you go.</li><li>Your school's SIWES unit has the final word on forms and dates.</li></ol></details>
+    <div class="split">
+      <div class="card">
+        <h3 class="h3s">Where to apply</h3>
+        <label class="f" style="margin-top:10px">Your course<select id="swCourse"></select></label>
+        <div id="swPlaces" style="margin-top:12px"></div>
+        <div class="sec">
+          <h3 class="h3s">Placement request letter</h3>
+          <form id="swForm" class="stack" novalidate style="margin-top:10px">
+            <div class="grid2"><label class="f">Your full name<input name="name"></label><label class="f">Matric number<input name="mat"></label></div>
+            <div class="grid2"><label class="f">Your school<input name="school" placeholder="Federal Polytechnic Nekede"></label><label class="f">Course and level<input name="course" placeholder="HND 1, Accountancy"></label></div>
+            <div class="grid2"><label class="f">Phone<input name="phone" type="tel" inputmode="tel"></label><label class="f">Email<input name="email" type="email" inputmode="email"></label></div>
+            <label class="f">Your address<input name="addr"></label>
+            <label class="f">Company name<input name="co" placeholder="The Human Resources Manager, Zenith Bank Plc"></label>
+            <label class="f">Company address<textarea name="coaddr" rows="2" style="min-height:70px"></textarea></label>
+            <div class="grid2"><label class="f">Duration<select name="dur"><option>three (3) months</option><option selected>six (6) months</option><option>four (4) months</option><option>one (1) year</option></select></label><label class="f">Start date<input name="start" type="date"></label></div>
+            <label class="f">Skills you bring<i>One line</i><input name="skills" placeholder="Microsoft Excel, bookkeeping basics and good communication"></label>
+          </form>
+        </div>
+      </div>
+      <div class="pv">
+        <div class="pvbar"><b>Live A4 preview</b><div class="row"><button class="btn btn-ghost btn-sm" type="button" id="swCopy">Copy text</button><button class="btn btn-wa btn-sm" type="button" data-share="swPaper">Share on WhatsApp</button><button class="btn btn-dark btn-sm" type="button" data-print="swPaper">Save PDF / Print</button></div></div>
+        <div class="stage"><div class="scaler"><div class="paper sp" id="swPaper"></div></div></div>
+      </div>
+    </div>
+    <div class="mobile-actions"><button class="btn btn-wa" type="button" data-share="swPaper">Share on WhatsApp</button><button class="btn btn-dark" type="button" data-print="swPaper">Save PDF</button></div>
+    <div class="grid3" style="margin-top:22px" id="swSteps"></div>
+    <div class="card" style="margin-top:16px"><h3 class="h3s">SIWES or IT report: the usual structure</h3><ol class="tips" style="columns:2;column-gap:28px" id="swReport"></ol><p class="note-s">Use your department's format if it gives one. Many ask for the report within weeks of returning to school, with your endorsed logbook and ITF forms.</p></div>
+  </div>
+</section>
+
+<!-- ===================== CV ===================== -->
+<section class="view" id="v-cv" hidden>
+  <div class="wrap">
+    <div class="head"><p class="eyebrow">CV and Cover Letter Maker</p><h1>A CV that gets you called for interview</h1><p>Clean, one or two pages, easy for recruiters and hiring software to read. Choose from 4 designs, then send it on WhatsApp or save it as a PDF. Write a matching cover letter in a minute.</p></div>
+    <details class="how"><summary>How to use this tool</summary><ol><li>Fill your details. Start with your contacts and a short profile. Use the profile starters if you are stuck.</li><li>Add education, experience (SIWES, NYSC, jobs, volunteering) and skills. Start each line with an action word: Led, Built, Grew, Managed.</li><li>Add numbers wherever you can: "Served 40 customers a day", "Raised ₦120,000".</li><li>Pick a design, then tap <b>Save PDF</b> or <b>Share on WhatsApp</b>. Name the file with your name.</li></ol></details>
+    <div class="split">
+      <div class="card">
+        <form id="cvForm" class="stack" novalidate>
+          <fieldset class="stack"><legend>Design</legend><div class="chips" id="cvDesign"><label><input type="radio" name="design" value="clean" checked><span>Clean</span></label><label><input type="radio" name="design" value="side"><span>Sidebar</span></label><label><input type="radio" name="design" value="classic"><span>Classic</span></label><label><input type="radio" name="design" value="bold"><span>Bold header</span></label></div><label class="f">Accent colour<input name="color" type="color" value="#0E1F3A"></label></fieldset>
+          <fieldset class="stack sec"><legend>You</legend>
+            <div class="grid2"><label class="f">Full name<input name="name" placeholder="Chiamaka Obi"></label><label class="f">Headline<input name="title" placeholder="Accounting graduate · ICAN student"></label></div>
+            <div class="grid2"><label class="f">Phone<input name="phone" type="tel" inputmode="tel"></label><label class="f">Email<input name="email" type="email" inputmode="email"></label></div>
+            <div class="grid2"><label class="f">City and country<input name="loc" placeholder="Owerri, Nigeria"></label><label class="f">LinkedIn or portfolio<input name="link" placeholder="linkedin.com/in/yourname"></label></div>
+            <label class="f">Profile<i>Three lines about who you are and what you offer</i><textarea name="profile" rows="4"></textarea></label>
+            <div class="minirow" id="cvStarters"></div>
+          </fieldset>
+          <fieldset class="stack sec"><legend>Education</legend><div class="stack" id="cvEdu"></div><button class="btn btn-ghost btn-sm" type="button" id="cvAddEdu" style="justify-self:start">+ Add education</button></fieldset>
+          <fieldset class="stack sec"><legend>Experience</legend><p class="small muted" style="margin:0">Include SIWES, NYSC, part-time work, campus roles and volunteering.</p><div class="stack" id="cvExp"></div><button class="btn btn-ghost btn-sm" type="button" id="cvAddExp" style="justify-self:start">+ Add experience</button></fieldset>
+          <fieldset class="stack sec"><legend>Skills and more</legend>
+            <label class="f">Skills<i>Separate with commas</i><input name="skills" placeholder="Excel, Sage, Data analysis, Public speaking"></label>
+            <label class="f">Certifications<i>One per line</i><textarea name="certs" rows="2" style="min-height:70px"></textarea></label>
+            <label class="f">Leadership and awards<i>One per line</i><textarea name="lead" rows="2" style="min-height:70px"></textarea></label>
+            <div class="grid2"><label class="f">NYSC status<select name="nysc"><option value="">Leave out</option><option>Completed</option><option>Serving</option><option>Awaiting mobilisation</option><option>Exempted</option><option>Not applicable</option></select></label><label class="f">Languages<input name="lang" placeholder="English, Igbo"></label></div>
+            <label class="f">Referees<input name="refs" value="Available on request"></label>
+          </fieldset>
+        </form>
+      </div>
+      <div class="pv">
+        <div class="pvbar"><b>Live A4 preview</b><div class="row"><button class="btn btn-wa btn-sm" type="button" data-share="cvPaper">Share on WhatsApp</button><button class="btn btn-dark btn-sm" type="button" data-print="cvPaper">Save PDF / Print</button></div></div>
+        <div class="stage"><div class="scaler"><div class="paper cvp" id="cvPaper"></div></div></div>
+        <div class="card" style="margin-top:16px">
+          <h3 class="h3s">Cover letter in one minute</h3>
+          <div class="grid2" style="margin-top:10px"><label class="f">Job title<input id="clRole" placeholder="Graduate Trainee"></label><label class="f">Company<input id="clCo" placeholder="Access Bank Plc"></label></div>
+          <label class="f" style="margin-top:12px">Why you want this job<input id="clWhy" placeholder="I want to build a career in retail banking"></label>
+          <label class="f" style="margin-top:12px">Your best proof<input id="clProof" placeholder="During SIWES at Zenith Bank I handled 40 customers a day"></label>
+          <div class="out" id="clOut" style="margin-top:12px"></div>
+          <div class="toolbar"><button class="btn btn-ghost btn-sm" type="button" id="clCopy">Copy letter</button><button class="btn btn-ghost btn-sm" type="button" id="clMail">Open in email</button></div>
+        </div>
+      </div>
+    </div>
+    <div class="mobile-actions"><button class="btn btn-wa" type="button" data-share="cvPaper">Share on WhatsApp</button><button class="btn btn-dark" type="button" data-print="cvPaper">Save PDF</button></div>
+  </div>
+</section>
+
+<!-- ===================== JOBS and NYSC ===================== -->
+<section class="view" id="v-jobs" hidden>
+  <div class="wrap">
+    <figure class="headimg"><img src="../img/speaking.jpg" alt="Ukanwa James speaking at a leadership programme" loading="lazy"><p>Your degree opens the door. Your skills, network and preparation get you the job.</p></figure>
+    <div class="head"><p class="eyebrow">NYSC, Jobs and Interviews</p><h1>From graduation to your first great job</h1><p>Everything about NYSC mobilisation and service, a 30-day job search plan, an application tracker, interview practice and how to spot job scams.</p></div>
+    <details class="how"><summary>How to use this tool</summary><ol><li>Open <b>NYSC</b> to check you are eligible and ready before mobilisation.</li><li>Follow the <b>30-day plan</b>. Small daily steps beat random applications.</li><li>Add every application to the <b>tracker</b> and follow up after a week.</li><li>Practise interview questions out loud with the timer, using the STAR method.</li></ol></details>
+    <div class="steps-nav" id="jbNav"><button class="on" type="button" data-jb="nysc">NYSC</button><button type="button" data-jb="plan">30-day plan</button><button type="button" data-jb="track">Tracker</button><button type="button" data-jb="interview">Interviews</button><button type="button" data-jb="scam">Avoid scams</button></div>
+    <div data-jbstep="nysc">
+      <div class="grid3" id="nyscCards"></div>
+      <div class="card" style="margin-top:16px"><h3 class="h3s">Before mobilisation: am I ready?</h3><div class="checks" id="nyscChecks"></div><p class="note-s">Always follow the official NYSC portal and your school's student affairs unit. Rules and dates are set by NYSC and can change.</p></div>
+    </div>
+    <div data-jbstep="plan" hidden><div class="card"><h3 class="h3s">Your 30-day job search plan</h3><div class="checks" id="jbPlan"></div></div></div>
+    <div data-jbstep="track" hidden>
+      <div class="kpis" id="apKpis"></div>
+      <div class="split">
+        <div class="card"><form id="apForm" class="stack" novalidate><div class="grid2"><label class="f">Company<input name="co"></label><label class="f">Role<input name="role"></label></div><div class="grid2"><label class="f">Date applied<input name="date" type="date"></label><label class="f">Status<select name="status"><option>Applied</option><option>Test</option><option>Interview</option><option>Offer</option><option>Rejected</option></select></label></div><label class="f">Link or contact<i>Optional</i><input name="link"></label><button class="btn btn-primary" type="submit">Add application</button></form></div>
+        <div class="pv"><div class="card"><div class="listhead"><h3>My applications</h3></div><div class="list" id="apList"></div></div></div>
+      </div>
+    </div>
+    <div data-jbstep="interview" hidden>
+      <div class="split">
+        <div class="card"><div class="mock"><p class="mq" id="ivQ">Tap the button for an interview question.</p><div class="timer small" id="ivTimer">2:00</div><div class="row" style="justify-content:center"><button class="btn btn-primary" type="button" id="ivAsk">Ask me a question</button><button class="btn btn-ghost" type="button" id="ivStop">Stop</button></div></div>
+          <div class="formula"><b>The STAR method</b><ol><li><b>Situation.</b> Where were you?</li><li><b>Task.</b> What needed doing?</li><li><b>Action.</b> What did you do? Say "I", not "we".</li><li><b>Result.</b> What changed? Use a number.</li></ol></div></div>
+        <div class="pv"><div class="card"><h3 class="h3s">Interview day</h3><ol class="tips"><li>Research the company: what it sells, recent news, its values.</li><li>Arrive 20 minutes early, or log in 10 minutes early for online interviews with your camera at eye level.</li><li>Bring copies of your CV, certificates and a pen.</li><li>Prepare two questions for them, such as "What does success look like in this role after six months?"</li><li>Send a short thank-you email the same day.</li></ol></div></div>
+      </div>
+    </div>
+    <div data-jbstep="scam" hidden><div class="card"><h3 class="h3s">Red flags: walk away if you see these</h3><ol class="tips" id="scamList"></ol></div></div>
+  </div>
+</section>
+
+<!-- ===================== STUDY ABROAD ===================== -->
+<section class="view" id="v-abroad" hidden>
+  <div class="wrap">
+    <div class="head"><p class="eyebrow">Study Abroad and Global Opportunities</p><h1>Your plan for a master's, PhD or degree abroad</h1><p>Country guides with the 2026 rules, a 12 to 18 month timeline, scholarships to target, a statement of purpose builder and how to avoid agents who cheat students.</p></div>
+    <details class="how"><summary>How to use this tool</summary><ol><li>Start with <b>Am I ready?</b> and tick what you already have.</li><li>Read the country guides. Each shows the money you must prove, work rights and the latest rule changes.</li><li>Use the <b>timeline</b> to plan backwards from your intake.</li><li>Draft your statement of purpose with the builder, then save scholarships you will apply for in the <b>Scholarship Tracker</b>.</li></ol></details>
+    <div class="notice" style="margin-bottom:16px">Visa rules change often. Facts here were checked in December 2026. Always confirm on the official government website before you pay or apply.</div>
+    <div class="steps-nav" id="abNav"><button class="on" type="button" data-ab="ready">Am I ready?</button><button type="button" data-ab="countries">Countries</button><button type="button" data-ab="time">Timeline</button><button type="button" data-ab="schol">Scholarships</button><button type="button" data-ab="sop">Statement of purpose</button><button type="button" data-ab="safe">Stay safe</button></div>
+    <div data-abstep="ready"><div class="card"><div class="listhead"><h3>Readiness checklist</h3><span class="badge info" id="abPct"></span></div><div class="progress-s"><i id="abBar"></i></div><div class="checks" id="abReady" style="margin-top:12px"></div></div></div>
+    <div data-abstep="countries" hidden><div class="ctys" id="abCountries"></div></div>
+    <div data-abstep="time" hidden><div class="card"><div class="listhead"><h3>Plan backwards from your intake</h3><label class="minirow" style="font:700 13px var(--display)">Intake <input type="month" id="abIntake" style="width:auto;padding:8px 10px"></label></div><div class="tl" id="abTimeline"></div></div></div>
+    <div data-abstep="schol" hidden><div class="ctys" id="abSchol"></div><p class="note-s">Windows are typical and move each year. Open the official site, confirm the date, then add it to your Scholarship Tracker.</p></div>
+    <div data-abstep="sop" hidden>
+      <div class="split">
+        <div class="card"><form id="sopForm" class="stack" novalidate>
+          <label class="f">The course and university<input name="course" placeholder="MSc Public Health, University of Leeds"></label>
+          <label class="f">The moment you became interested<i>A real story, one or two lines</i><textarea name="hook" rows="2" style="min-height:70px"></textarea></label>
+          <label class="f">What you studied and your best result<input name="study" placeholder="BSc Microbiology, Second Class Upper, project on water safety"></label>
+          <label class="f">Experience that prepared you<input name="exp" placeholder="NYSC at a primary health centre, volunteer with an NGO"></label>
+          <label class="f">Why this course and university<input name="why" placeholder="Its module on epidemiology and its research centre on..."></label>
+          <label class="f">Your plan after the course<input name="plan" placeholder="Return to lead disease surveillance in Imo State"></label>
+        </form></div>
+        <div class="pv"><div class="card"><div class="listhead"><h3>Your draft structure</h3><button class="btn btn-ghost btn-sm" type="button" id="sopCopy">Copy</button></div><div class="out" id="sopOut"></div><p class="note-s">This is a structure to build on. Write the final words yourself, in your own voice. Admissions teams and scholarship panels can spot copied and AI-written statements.</p></div></div>
+      </div>
+    </div>
+    <div data-abstep="safe" hidden><div class="card"><h3 class="h3s">Protect your money and your future</h3><ol class="tips" id="abSafe"></ol></div></div>
+  </div>
+</section>
+
+<!-- ===================== SCHOLARSHIP TRACKER ===================== -->
+<section class="view" id="v-scholar" hidden>
+  <div class="wrap">
+    <div class="head"><p class="eyebrow">Scholarship and Admission Tracker</p><h1>Never miss a deadline again</h1><p>Save every scholarship, admission and fellowship you are applying for. See what is due first, and tick off documents for each one.</p></div>
+    <details class="how"><summary>How to use this tool</summary><ol><li>Add each application with its deadline and link. Tap <b>Add popular ones</b> to start from a list, then set the real dates.</li><li>The closest deadlines show first, with days left.</li><li>Tick the documents you have ready for each application.</li><li>Change the status as you go: Preparing, Submitted, Interview, Won or Not selected.</li></ol></details>
+    <div class="kpis" id="scKpis"></div>
+    <div class="split">
+      <div class="card">
+        <form id="scForm" class="stack" novalidate>
+          <label class="f">Name<input name="name" placeholder="Chevening Scholarship"></label>
+          <div class="grid2"><label class="f">Country<input name="country" placeholder="United Kingdom"></label><label class="f">Deadline<input name="due" type="date"></label></div>
+          <label class="f">Official link<input name="link" placeholder="https://"></label>
+          <button class="btn btn-primary" type="submit">Add to tracker</button>
+        </form>
+        <button class="btn btn-ghost btn-sm" type="button" id="scSeed" style="margin-top:12px">Add popular ones</button>
+      </div>
+      <div class="pv"><div class="card"><div class="listhead"><h3>My applications</h3></div><div class="list" id="scList"></div></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== BUDGET ===================== -->
+<section class="view" id="v-budget" hidden>
+  <div class="wrap">
+    <div class="head"><p class="eyebrow">Student Budget</p><h1>Make your allowance last the whole month</h1><p>Enter what you have and what you must pay. See how much you can spend each day until your next allowance, and where your money goes.</p></div>
+    <details class="how"><summary>How to use this tool</summary><ol><li>Enter the money you have for the month: allowance, NELFUND upkeep, part-time pay.</li><li>List your must-pay costs: rent share, transport, data, food, handouts.</li><li>Set your next allowance date. You will see your safe daily spend.</li><li>Save a little first, even ₦500. Saving is a habit, not an amount.</li></ol></details>
+    <div class="split">
+      <div class="card">
+        <form id="bgForm" class="stack" novalidate>
+          <label class="f">Money I have this month (₦)<input name="have" type="number" min="0" step="any" inputmode="decimal" placeholder="0"></label>
+          <label class="f">Next allowance date<input name="next" type="date"></label>
+          <label class="f">I will save first (₦)<input name="save" type="number" min="0" step="any" inputmode="decimal" placeholder="0"></label>
+        </form>
+        <div class="sec"><div class="listhead"><h3>Must-pay costs</h3></div><div class="stack" id="bgCosts"></div><button class="btn btn-ghost btn-sm" type="button" id="bgAdd" style="margin-top:10px">+ Add cost</button></div>
+      </div>
+      <div class="pv">
+        <div class="card"><div class="ans-s" id="bgOut"></div></div>
+        <div class="card sip-card" style="margin-top:16px"><div><p class="eyebrow">Faith and Finance with Peejay</p><h3 style="font-size:18px;font-weight:900;margin-top:6px">Learn money the right way, early</h3><p class="muted small" style="margin:6px 0 0">Get the free Monthly Money Map planner and join the Monday Money Conversation on WhatsApp.</p></div><div class="row"><a class="btn btn-primary btn-sm" href="../files/The_Monthly_Money_Map.pdf" target="_blank" rel="noopener">Get the Money Map</a><a class="btn btn-ghost btn-sm" href="../#faith-and-finance">Faith and Finance</a></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== GUIDE ===================== -->
+<section class="view" id="v-guide" hidden>
+  <div class="wrap">
+    <div class="head"><p class="eyebrow">How to use the Student Desk</p><h1>Everything you need, step by step</h1><p>It works in your phone's browser. Nothing to install, no account, no cost.</p></div>
+    <div class="guide">
+      <div class="card"><h3 class="h3s">1. Choose your stage</h3><ol class="tips"><li>On the home page, tap the stage that fits you: pre-admission, polytechnic, undergraduate, part-time, final year, NYSC, job seeker, master's, PhD or other.</li><li>The Desk shows your most useful tools first and opens the right roadmap.</li><li>Change it any time as you move forward.</li></ol></div>
+      <div class="card"><h3 class="h3s">2. Use the tools</h3><ol class="tips"><li>Every tool has a <b>How to use this tool</b> panel at the top. Tap it.</li><li>Your work saves as you type. Close the page and it is still there.</li><li>Documents (CV, letters) can be saved as PDF or shared on WhatsApp.</li></ol></div>
+      <div class="card"><h3 class="h3s">3. Save a PDF on your phone</h3><ol class="tips"><li>Tap <b>Save PDF / Print</b>.</li><li>Android: choose <b>Save as PDF</b> as the printer, then tap the PDF button.</li><li>iPhone: tap the share icon, then <b>Save to Files</b>.</li><li>Laptop: choose <b>Save as PDF</b> and set paper to A4.</li></ol></div>
+      <div class="card"><h3 class="h3s">4. Keep your records safe</h3><ol class="tips"><li>Everything is saved only on your phone. No one else can see it.</li><li>Tap <b>Back up my records</b> on the home page every few weeks.</li><li>On a new phone, tap <b>Restore from a backup</b> and choose the file.</li></ol></div>
+    </div>
+    <h2 style="font-size:clamp(22px,4vw,28px);font-weight:900;margin-top:36px">Questions</h2>
+    <div class="faqd" id="faqList"></div>
+  </div>
+</section>
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    <p style="margin:0 0 6px"><b>SIP Student Desk</b> by SIP Data and Research, a subsidiary of SIPCONSULTS Company Limited · RC 3250262</p>
+    <p style="margin:0 0 6px">No. 7 MCC Road, Owerri, Imo State · <a href="https://wa.me/2348103059416" target="_blank" rel="noopener">0810 305 9416</a> · sipconsultsgroup@gmail.com</p>
+    <p style="margin:0;font-size:13px;opacity:.8">General guidance for students, checked in December 2026. Always confirm visa, NYSC and admission rules on official websites. Your records are saved only in this browser.</p>
+  </div>
+</footer>
+<div class="ready" id="ready" hidden role="dialog" aria-modal="true" aria-label="Your document is ready"><div class="in">
+  <h3>Your document is ready</h3>
+  <img class="thumb" id="readyImg" alt="Preview of your document">
+  <p class="note-s" id="readyHint" style="text-align:center;margin:0 0 12px"></p>
+  <div class="stack">
+    <button class="btn btn-wa" type="button" id="readyShare">Send on WhatsApp</button>
+    <button class="btn btn-wa" type="button" id="readyOpenWa">Download and open WhatsApp</button>
+    <div class="grid2"><button class="btn btn-ghost" type="button" id="readyDl">Download image</button><button class="btn btn-ghost" type="button" id="readyPdf">Save as PDF</button></div>
+    <button class="linkbtn" type="button" id="readyClose" style="justify-self:center">Close</button>
+  </div>
+</div></div>
+<div id="printRoot"></div>
+<div class="toast" id="toast" hidden role="status"></div>
+<script>
+/* ===================== Student Desk: content data ===================== */
+const IC = {
+  roadmap: '<path d="M3 6l6-3 6 3 6-3v15l-6 3-6-3-6 3z"/><path d="M9 3v15M15 6v15"/>',
+  cgpa: '<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>',
+  planner: '<rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18M8 14h3M8 18h6"/>',
+  project: '<path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5z"/><path d="M4 19.5V21h16v-4"/><path d="M9 7h7M9 11h5"/>',
+  defence: '<rect x="2" y="3" width="20" height="13" rx="2"/><path d="M8 21h8M12 16v5M7 12l3-3 2 2 4-4"/>',
+  siwes: '<path d="M2 20h20M5 20V8l7-5 7 5v12"/><path d="M9 20v-6h6v6"/>',
+  cv: '<rect x="4" y="2" width="16" height="20" rx="2"/><circle cx="12" cy="9" r="3"/><path d="M8 17c1-2 2.5-3 4-3s3 1 4 3"/>',
+  jobs: '<rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2M2 13h20"/>',
+  abroad: '<circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15 15 0 0 1 0 20M12 2a15 15 0 0 0 0 20"/>',
+  scholar: '<path d="M22 10L12 5 2 10l10 5 10-5z"/><path d="M6 12v5c3 2 9 2 12 0v-5"/>',
+  budget: '<rect x="2" y="6" width="20" height="14" rx="2"/><path d="M2 10h20M16 15h2"/>',
+  guide: '<circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.7M12 17h.01"/>',
+  home: '<path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/>',
+  more: '<rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/>',
+  pre: '<path d="M12 20h9M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/>',
+  poly: '<path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.5 2.5-2.4-.6-.6-2.4z"/>',
+  ug: '<path d="M22 10L12 5 2 10l10 5 10-5z"/><path d="M6 12v5c3 2 9 2 12 0v-5"/>',
+  pt: '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
+  final: '<path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0z"/><path d="M17 5h3v2a3 3 0 0 1-3 3M7 5H4v2a3 3 0 0 0 3 3"/>',
+  nysc: '<path d="M4 22V4a1 1 0 0 1 1-1h13l-3 5 3 5H5"/>',
+  job: '<circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/>',
+  msc: '<path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/>',
+  phd: '<path d="M9 2v6L4 18a2 2 0 0 0 2 3h12a2 2 0 0 0 2-3l-5-10V2"/><path d="M8 2h8M7 14h10"/>',
+  other: '<circle cx="12" cy="12" r="9"/><path d="M8 12h8M12 8v8"/>'
+};
+const svgI = (k, w) => `<svg${w ? ` width="${w}" height="${w}"` : ''} viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${IC[k] || IC.other}</svg>`;
+
+const TOOLS = {
+  roadmap: ['My Roadmap', 'Your checklist for every stage', 'A clear, tick-as-you-go path for where you are now and what comes next, from JAMB to PhD.', 'Open my roadmap'],
+  cgpa: ['CGPA Calculator', 'Class of degree and target planner', 'Nigerian 5-point and 4-point scales plus 4.0, with the GPA you need to reach your target class.', 'Calculate my CGPA'],
+  planner: ['Exam Countdown and Planner', 'Revision plan and focus timer', 'Countdowns for every paper, a day-by-day revision plan and a 25-minute focus timer.', 'Plan my exams'],
+  project: ['Project and Thesis Lab', 'Topics, topic test, chapter plan', 'Find strong topic ideas, test them, and get a chapter-by-chapter plan for your kind of project.', 'Plan my project'],
+  defence: ['Defence Prep', 'Mock questions against the clock', 'Practise with real defence questions, build a 12-slide deck and follow a day-of checklist.', 'Practise my defence'],
+  siwes: ['SIWES and IT', 'Placements, letter, logbook, report', 'Where to apply for your course, a placement request letter, and how to ace your logbook and report.', 'Get a placement'],
+  cv: ['CV and Cover Letter', '4 designs, PDF and WhatsApp', 'A recruiter-friendly CV with SIWES and NYSC, plus a matching cover letter in a minute.', 'Build my CV'],
+  jobs: ['NYSC, Jobs and Interviews', 'Mobilisation, job plan, tracker', 'NYSC readiness, a 30-day job search plan, an application tracker and interview practice.', 'Start my job search'],
+  abroad: ['Study Abroad', 'Countries, timeline, SOP', '2026 rules for the UK, Canada, Germany, the US and more, a timeline and a statement of purpose builder.', 'Plan my move'],
+  scholar: ['Scholarship Tracker', 'Deadlines and documents', 'Track every scholarship and admission with days left and a document checklist for each.', 'Track my applications'],
+  budget: ['Student Budget', 'Your safe daily spend', 'Make your allowance last: see what you can spend each day until your next money comes.', 'Plan my money'],
+  guide: ['How to use the Desk', 'Steps, tips and answers', 'Step-by-step help for every tool, saving PDFs, backing up and common questions.', 'Read the guide']
+};
+const GROUPS = [
+  ['Study and grades', 'Do well every semester', ['roadmap', 'cgpa', 'planner']],
+  ['Projects and defence', 'From topic to a clean pass', ['project', 'defence', 'siwes']],
+  ['Work and career', 'Get hired, or hire yourself', ['cv', 'jobs', 'budget']],
+  ['Go global', 'Study and grow abroad', ['abroad', 'scholar', 'guide']]
+];
+
+const STAGES = {
+  pre: {n: 'Pre-admission', d: 'JAMB, JUPEB, IJMB, pre-degree, A-levels', tools: ['roadmap', 'planner', 'budget'], focus: 'Your goal now is a strong score and the right course. Plan your study, check your O-level subjects, and pick a course with a future.'},
+  poly: {n: 'Polytechnic ND or HND', d: 'National and Higher National Diploma', tools: ['cgpa', 'siwes', 'project'], focus: 'Your CGPA (4-point), your SIWES and IT placement, and your HND project decide your next step. Federal polytechnics can now award B.Tech degrees in approved programmes.'},
+  ug: {n: 'Undergraduate, full-time', d: '100 to 400 level, bachelor\u2019s degree', tools: ['cgpa', 'planner', 'siwes'], focus: 'Protect your CGPA from year one, build one skill each year, and get a SIWES placement that fits your career.'},
+  pt: {n: 'Part-time, sandwich or distance', d: 'Weekend, evening, sandwich, NOUN, online', tools: ['planner', 'cgpa', 'project'], focus: 'You juggle work, family and school. Plan short, focused study blocks, protect your CGPA, and turn your job into your project data.'},
+  final: {n: 'Final year', d: 'Project, defence, clearance', tools: ['project', 'defence', 'cv'], focus: 'This year is about your project, your defence, your CGPA and getting ready for NYSC and work. Start your project early.'},
+  nysc: {n: 'NYSC', d: 'Mobilisation and service year', tools: ['jobs', 'cv', 'abroad'], focus: 'Choose a place of primary assignment that builds your career, save part of your allowance, and job hunt every month of service.'},
+  job: {n: 'Graduate job seeker', d: 'After school or after NYSC', tools: ['cv', 'jobs', 'scholar'], focus: 'Treat the job search like a job: a strong CV, a daily plan, a tracker and interview practice.'},
+  msc: {n: 'Master\u2019s student or applicant', d: 'MSc, MBA, MA, MPH, LLM', tools: ['project', 'abroad', 'scholar'], focus: 'Choose a dissertation that opens doors, publish if you can, and plan scholarships and admissions 12 to 18 months ahead.'},
+  phd: {n: 'PhD student or applicant', d: 'Doctoral research', tools: ['project', 'defence', 'scholar'], focus: 'Your proposal, your publications and your network matter as much as your thesis. Plan conferences, funding and your viva.'},
+  other: {n: 'Others', d: 'Professional exams, short courses, gap year', tools: ['planner', 'cv', 'abroad'], focus: 'Whatever you are studying, plan your hours, track your deadlines and keep building your CV.'}
+};
+
+const ROADMAP = {
+  pre: {t: 'Pre-admission: JAMB, JUPEB, IJMB, pre-degree, A-levels', i: 'UTME takes you to 100 level. JUPEB, IJMB and A-levels can take you to 200 level through Direct Entry. Pick your route early.', s: [
+    'Choose a course you can grow in. Look at jobs and income five years from now, not only what your friends choose.',
+    'Check the five O-level credits your course needs, including English and Mathematics, in no more than two sittings.',
+    'Check the UTME subject combination for your course on the JAMB brochure before you register.',
+    'Make sure your name and date of birth are the same on your birth certificate, WAEC or NECO result and NIN.',
+    'If you go the JUPEB, IJMB or A-level route, confirm the university and course accept it for Direct Entry.',
+    ['Build a daily study plan and practise past questions under time.', 'planner'],
+    'Register only on the official JAMB portal and accredited centres. Never pay anyone to "upgrade" a score.',
+    'Prepare for post-UTME or screening: past questions, documents and the school\u2019s cut-off mark.',
+    ['Read Why Students Fail before you resume, so you start right.', 'book']]},
+  poly: {t: 'Polytechnic: ND, IT year and HND', i: 'Polytechnics grade on a 4-point CGPA. Most ND programmes include SIWES, and many HND programmes ask for a year of industrial training after ND.', s: [
+    ['Learn the 4-point scale: Distinction 3.50+, Upper Credit 3.00 to 3.49, Lower Credit 2.50 to 2.99, Pass 2.00 to 2.49.', 'cgpa'],
+    'Aim for at least Upper Credit at ND. Many HND and degree routes ask for Lower Credit or better.',
+    ['Get your SIWES placement early and keep your logbook daily.', 'siwes'],
+    'Use your IT year to gain skills and a reference letter you can use for HND admission and jobs.',
+    'Choose an HND project linked to the industry you trained in. It makes data collection easier.',
+    ['Prepare for your project defence.', 'defence'],
+    'HND graduates under the age limit are mobilised for NYSC. Make sure your records match.',
+    'Ask about the new B.Tech route: federal polytechnics can now award B.Tech degrees in approved programmes.',
+    ['Build your CV and start applying before your result is out.', 'cv']]},
+  ug: {t: 'Undergraduate: year one to final year', i: 'Your first-year grades count towards your class of degree. Start strong, then build skills and experience every year.', s: [
+    ['Set a CGPA target from your first semester and track it.', 'cgpa'],
+    'Attend every class in your first semester. Find your best study method early.',
+    'Apply for the NELFUND student loan if you are in a public institution and qualify, through the official NELFUND portal only.',
+    'Join one academic association and one skill or leadership group.',
+    'Learn one skill each year: Excel, design, coding, writing, public speaking or data analysis.',
+    'Open a professional email and a LinkedIn profile with a clear photo.',
+    ['Get a SIWES placement that fits your career, three months before it starts.', 'siwes'],
+    'Ask a lecturer you respect to mentor you. Referees matter later.',
+    ['Build your CV from year two and update it every semester.', 'cv']]},
+  pt: {t: 'Part-time, sandwich and distance learning', i: 'You have less time, so you must use it better. These steps protect your grades while you work.', s: [
+    ['Plan study in short blocks: 45 minutes on weekdays, longer on weekends.', 'planner'],
+    'Agree study days with your employer or family early. Put exam dates on the wall.',
+    'Join or form a study group with classmates. Share notes and past questions.',
+    ['Track your CGPA every semester. Part-time results count the same.', 'cgpa'],
+    'Use your workplace for your project data, with your manager\u2019s written permission.',
+    'NOUN and distance students: check NYSC eligibility rules for your programme and age, as they are under review.',
+    'Keep receipts and records of fees, results and course registration every semester.',
+    ['Update your CV with your degree in progress. It can earn you a promotion now.', 'cv']]},
+  final: {t: 'Final year: project, defence and clearance', i: 'The busiest year. Start your project in the first month and do not leave clearance till the end.', s: [
+    ['Choose and get your project topic approved in the first month.', 'project'],
+    'Meet your supervisor every two weeks and keep every corrected draft.',
+    'Collect data early. Questionnaires and lab work always take longer than planned.',
+    ['Practise your defence with timed questions.', 'defence'],
+    'Check there are no outstanding courses, fees or carry-overs on your record.',
+    'Confirm your name, date of birth and matric number match across WAEC, JAMB and school records before the NYSC list is sent.',
+    'Complete any NERD verification your school asks for. NYSC made it compulsory for mobilisation in 2026.',
+    ['Build your CV and LinkedIn and apply to graduate programmes before you finish.', 'cv'],
+    ['Thinking of a master\u2019s abroad? Start the 12 to 18 month plan now.', 'abroad']]},
+  nysc: {t: 'NYSC: mobilisation and service year', i: 'Graduates who were under 30 at graduation are mobilised for a year of service. Use the year to build your career, not only to wait.', s: [
+    ['Check your readiness: age, records, NERD verification and documents.', 'jobs'],
+    'Register on the official NYSC portal only, with your own email and phone number.',
+    'Pack for camp with the official list. Keep copies of all documents.',
+    'Choose skills at camp (SAED) that can earn money: digital, fashion, agro or catering.',
+    'Push for a place of primary assignment in your field, or one that builds a skill employers want.',
+    'Pick a CDS group where you can lead a visible project.',
+    'Save part of your monthly allowance every month.',
+    ['Apply for jobs every month of service. Many offers come before the year ends.', 'jobs'],
+    'Ask your PPA boss for a reference letter before you leave.']},
+  job: {t: 'Graduate job seeker', i: 'The search is a job. These steps turn random applications into interviews.', s: [
+    ['Make a one-page targeted CV for each kind of role.', 'cv'],
+    ['Follow the 30-day plan and track every application.', 'jobs'],
+    'Set up job alerts on LinkedIn and trusted job boards.',
+    'Message five professionals in your field every week. Ask for advice, not a job.',
+    'Earn one certification that matches the jobs you want.',
+    ['Practise interview answers with the STAR method.', 'jobs'],
+    'Learn to spot job scams: no real employer asks you to pay to get hired.',
+    'Consider self-employment. A registered business name opens contracts and bank accounts.',
+    ['Plan a master\u2019s or scholarship if it fits your career.', 'scholar']]},
+  msc: {t: 'Master\u2019s: applying and studying', i: 'A master\u2019s is short. Plan admissions and funding 12 to 18 months ahead, and pick a dissertation that opens doors.', s: [
+    ['Shortlist five programmes and two scholarships that fit your goal.', 'scholar'],
+    'Request transcripts and reference letters early. Schools can take weeks.',
+    ['Write your statement of purpose in your own voice.', 'abroad'],
+    'Prepare for an English test if your chosen schools ask for one.',
+    ['Choose a dissertation topic with a clear method and available data.', 'project'],
+    'Turn your dissertation into a journal article or conference paper.',
+    'Network with lecturers and alumni. Ask about research assistant roles.',
+    ['Plan your next step: job, PhD or business.', 'cv']]},
+  phd: {t: 'PhD: proposal to viva', i: 'Your thesis is one part. Publications, teaching, conferences and funding shape your career.', s: [
+    ['Write a sharp proposal: the gap, the question, the method and the contribution.', 'project'],
+    'Agree a written timeline and meeting rhythm with your supervisors.',
+    'Publish at least one paper before you submit, if your field expects it.',
+    'Present at one conference each year. Apply for travel grants.',
+    ['Track funding, fellowships and postdoc deadlines.', 'scholar'],
+    'Keep your data, code and lab books organised and backed up.',
+    'Teach or tutor if you can. It builds your CV for academic jobs.',
+    ['Prepare for your viva with mock questions.', 'defence']]},
+  other: {t: 'Professional exams, short courses and gap years', i: 'ICAN, CIPM, CIBN, ACCA, CFA, coding bootcamps and short courses all reward planning.', s: [
+    ['Put exam dates in your planner and count down.', 'planner'],
+    'Study with past questions and the official study texts.',
+    'Join a study group or class for accountability.',
+    ['Add every certification to your CV the day you pass.', 'cv'],
+    ['Track deadlines for exams, courses and scholarships.', 'scholar'],
+    'Use a gap year to work, volunteer or build a skill, and be ready to explain it.']}
+};
+const STAGE_ORDER = ['pre', 'poly', 'ug', 'pt', 'final', 'nysc', 'job', 'msc', 'phd', 'other'];
+
+const SCALES = {
+  ng5: {max: 5, grades: [['A', 5, '70 to 100'], ['B', 4, '60 to 69'], ['C', 3, '50 to 59'], ['D', 2, '45 to 49'], ['E', 1, '40 to 44'], ['F', 0, '0 to 39']],
+    classes: [[4.5, 'First Class'], [3.5, 'Second Class Upper'], [2.4, 'Second Class Lower'], [1.5, 'Third Class'], [1.0, 'Pass'], [0, 'Below pass']]},
+  ng4: {max: 4, grades: [['A', 4, '75 to 100'], ['AB', 3.5, '70 to 74'], ['B', 3.25, '65 to 69'], ['BC', 3, '60 to 64'], ['C', 2.75, '55 to 59'], ['CD', 2.5, '50 to 54'], ['D', 2.25, '45 to 49'], ['E', 2, '40 to 44'], ['F', 0, '0 to 39']],
+    classes: [[3.5, 'Distinction'], [3.0, 'Upper Credit'], [2.5, 'Lower Credit'], [2.0, 'Pass'], [0, 'Fail']]},
+  us4: {max: 4, grades: [['A', 4, '93 to 100'], ['A-', 3.7, '90 to 92'], ['B+', 3.3, '87 to 89'], ['B', 3, '83 to 86'], ['B-', 2.7, '80 to 82'], ['C+', 2.3, '77 to 79'], ['C', 2, '73 to 76'], ['C-', 1.7, '70 to 72'], ['D', 1, '60 to 69'], ['F', 0, '0 to 59']],
+    classes: [[3.7, 'Excellent (often summa or magna cum laude)'], [3.3, 'Very good'], [3.0, 'Good'], [2.0, 'Satisfactory'], [0, 'Below standard']]}
+};
+
+const TOPIC_TEST = ['I find this area genuinely interesting.', 'I can get the data or materials within my time and budget.', 'The topic has clear variables or a clear system to build.', 'It fits my course and my supervisor\u2019s area.', 'It is not copied from a past project in my department.', 'It is narrow enough: one place, one group or one problem.', 'It solves a real problem someone cares about.', 'I can explain it to a non-expert in one sentence.', 'It raises no ethical risk I cannot handle (consent, safety, privacy).', 'It can help my career after school.'];
+
+const CHAPTERS = {
+  social: [['Chapter One: Introduction', ['Background to the study', 'Statement of the problem', 'Objectives of the study', 'Research questions', 'Research hypotheses', 'Significance of the study', 'Scope and limitations', 'Definition of terms']], ['Chapter Two: Literature Review', ['Conceptual review', 'Theoretical framework', 'Empirical review', 'Summary of literature and gap']], ['Chapter Three: Research Methodology', ['Research design', 'Population of the study', 'Sample size and sampling technique', 'Instrument for data collection', 'Validity and reliability of the instrument', 'Method of data collection', 'Method of data analysis']], ['Chapter Four: Data Presentation and Analysis', ['Response rate', 'Demographic data', 'Analysis by research question', 'Test of hypotheses', 'Discussion of findings']], ['Chapter Five: Summary, Conclusion and Recommendations', ['Summary of findings', 'Conclusion', 'Recommendations', 'Contribution to knowledge', 'Suggestions for further study']]],
+  secondary: [['Chapter One: Introduction', ['Background', 'Statement of the problem', 'Objectives', 'Research questions and hypotheses', 'Significance', 'Scope (period and variables)']], ['Chapter Two: Literature Review', ['Conceptual review of each variable', 'Theoretical framework', 'Empirical review (studies, methods, findings)', 'Gap in literature']], ['Chapter Three: Methodology', ['Research design (ex post facto)', 'Sources of data (CBN, NBS, World Bank)', 'Model specification', 'Description of variables and a priori expectations', 'Estimation techniques (unit root, cointegration, regression or ARDL)', 'Diagnostic tests']], ['Chapter Four: Results and Discussion', ['Descriptive statistics', 'Unit root and cointegration results', 'Regression or model results', 'Diagnostic test results', 'Test of hypotheses', 'Discussion of findings']], ['Chapter Five: Summary, Conclusion and Policy Recommendations', ['Summary', 'Conclusion', 'Policy recommendations', 'Contribution and further study']]],
+  lab: [['Chapter One: Introduction', ['Background', 'Statement of the problem', 'Aim and objectives', 'Justification', 'Scope']], ['Chapter Two: Literature Review', ['Review of the organism, material or process', 'Previous studies and methods', 'Gap']], ['Chapter Three: Materials and Methods', ['Study area and sample collection', 'Materials and reagents', 'Experimental design', 'Procedures step by step', 'Statistical analysis']], ['Chapter Four: Results', ['Tables and figures', 'Statistical outcomes']], ['Chapter Five: Discussion, Conclusion and Recommendations', ['Discussion against previous studies', 'Conclusion', 'Recommendations', 'Further study']]],
+  system: [['Chapter One: Introduction', ['Background', 'Problem statement', 'Aim and objectives', 'Significance', 'Scope and limitations', 'Definition of terms']], ['Chapter Two: Literature Review', ['Review of related concepts', 'Review of existing systems and their weaknesses', 'Technologies and tools', 'Gap the new system fills']], ['Chapter Three: System Analysis and Design', ['Analysis of the existing system', 'Requirements (functional and non-functional)', 'Proposed system design', 'Diagrams: block, flowchart, use case, database or circuit', 'Choice of materials, tools or programming language']], ['Chapter Four: Implementation and Testing', ['Implementation and build', 'Testing method and test cases', 'Results and performance', 'User guide', 'Cost estimate']], ['Chapter Five: Summary, Conclusion and Recommendations', ['Summary', 'Conclusion', 'Recommendations', 'Future improvements']]],
+  case: [['Chapter One: Introduction', ['Background', 'Problem statement', 'Objectives', 'Research questions', 'Significance', 'Scope']], ['Chapter Two: Literature Review', ['Concepts', 'Theory', 'Related studies', 'Gap']], ['Chapter Three: Methodology', ['Qualitative design and case selection', 'Participants and sampling', 'Interview or observation guide', 'Data collection', 'Thematic analysis method', 'Trustworthiness and ethics']], ['Chapter Four: Findings', ['Profile of the case', 'Themes with quotations', 'Discussion']], ['Chapter Five: Summary, Conclusion and Recommendations', ['Summary', 'Conclusion', 'Recommendations', 'Further study']]]
+};
+
+const DEF_Q = {
+  all: ['Tell us about your work in two minutes.', 'Why did you choose this topic?', 'What problem does your study solve, and for whom?', 'What gap in knowledge did you fill?', 'What is your contribution to knowledge?', 'What are your main findings in one sentence each?', 'If you were to start again, what would you change?', 'What are the limitations of your study?', 'Who should act on your recommendations, and how?', 'Suggest two areas for further study.', 'Your abstract says one thing and chapter four says another. Explain.', 'Explain this term you used on page 12.', 'Which source shaped your work the most, and why?', 'How do your findings compare with previous studies?'],
+  social: ['Why did you choose a survey design?', 'How did you arrive at your sample size?', 'Why this sampling technique?', 'How did you test the validity and reliability of your questionnaire?', 'What was your response rate, and is it enough?', 'Why did you use this statistical tool?', 'Interpret this table for us.', 'What does your p-value mean in plain words?', 'Why did you accept or reject this hypothesis?', 'Which theory underpins your study, and why that one?'],
+  system: ['Why did you choose this programming language or material?', 'How is your system better than existing ones?', 'How did you test the system? Show us your test cases.', 'What happens if the power or network fails?', 'How secure is your system?', 'What would it cost to deploy this for real?', 'Walk us through your flowchart or circuit.', 'What did you build yourself and what did you reuse?'],
+  lab: ['Why did you choose this method or test?', 'How did you avoid contamination or error?', 'Why this sample size and these replicates?', 'What statistical test did you use, and why?', 'How do your results compare with standard values?', 'What would change your results if you repeated the work?'],
+  pg: ['What is the research gap, exactly?', 'What is original about your work?', 'Defend your choice of theory and method.', 'How generalisable are your findings?', 'What are the threats to validity in your design?', 'Which of your results surprised you, and why?', 'How does your work move the field forward?', 'What publications have come from this work?', 'Where do you see this research in five years?'],
+  siwes: ['Describe the organisation where you trained.', 'What were your main duties?', 'What skill did you learn that you did not have before?', 'How does your training relate to your course?', 'What challenge did you face and how did you solve it?', 'What would you advise the next student going there?', 'Show us a logbook entry and explain it.']
+};
+const DEF_SLIDES = ['Title: topic, your name, matric number, supervisor', 'Introduction and background', 'Statement of the problem', 'Objectives and research questions or hypotheses', 'Literature in brief and the gap', 'Methodology or system design', 'Data and analysis approach', 'Key results (charts and tables)', 'Test of hypotheses or system performance', 'Discussion of findings', 'Conclusion and recommendations', 'Contribution to knowledge, then thank you and questions'];
+const DEF_CHECK = ['Practise your full presentation out loud three times, timed.', 'Print two copies of your work and bring your soft copy on two devices.', 'Read your abstract, objectives and findings until you can say them without notes.', 'Prepare answers for the ten most likely questions.', 'Sleep early. Eat before you go.', 'Dress formal and comfortable.', 'Arrive early and test the projector or screen.', 'Bring a pen and notebook to write corrections.', 'Stand straight, look at the panel, speak slowly.', 'Thank the panel at the start and the end.'];
+
+const PLACES = {
+  'Accounting, Banking and Finance': 'Audit and tax firms, commercial and microfinance banks, ministries of finance, state internal revenue services, insurance companies and finance departments of manufacturing companies.',
+  'Business Administration and Management': 'Manufacturing and FMCG companies, banks, telecom companies, logistics firms, hotels and growing SMEs with an HR or operations unit.',
+  'Marketing and Purchasing': 'FMCG sales teams, advertising and digital agencies, retail chains, telecoms and procurement units of large companies.',
+  'Computer Science, IT and Software': 'Software and fintech companies, IT departments of banks, telecom companies, data centres, cybersecurity firms and ICT units of universities and hospitals.',
+  'Electrical and Electronic Engineering': 'Power distribution and transmission companies, telecom tower and network firms, manufacturing plants, solar installers and electrical contractors.',
+  'Mechanical and Production Engineering': 'Manufacturing plants, breweries, oil and gas service companies, automobile workshops and machine fabrication firms.',
+  'Civil Engineering, Building and Quantity Surveying': 'Construction companies, ministries of works, real estate developers, consulting engineers and quantity surveying firms.',
+  'Chemical and Petroleum Engineering': 'Refineries, oil and gas companies, chemical and paint factories, breweries, water treatment plants and fertiliser companies.',
+  'Mass Communication and Journalism': 'TV and radio stations, newspapers, public relations agencies, digital media companies and corporate communications units.',
+  'Microbiology, Biochemistry and Science Lab Technology': 'Hospital laboratories, food and beverage quality control labs, pharmaceutical companies, research institutes and water boards.',
+  'Agriculture and Food Science': 'Agricultural research institutes, agro-processing companies, commercial farms, agricultural development programmes and food factories.',
+  'Estate Management and Urban Planning': 'Estate surveyors and valuers, town planning authorities, property developers and facility management companies.',
+  'Economics and Statistics': 'Research and consulting firms, statistics offices, bank research units, development organisations and planning ministries.',
+  'Office Technology and Management': 'Corporate offices, law firms, ministries and parastatals, schools and hospital administration units.',
+  'Hospitality and Tourism': 'Hotels, restaurants, travel agencies, event companies and airline ground services.',
+  'Library and Information Science': 'University and public libraries, archives, documentation centres and records units of large organisations.',
+  'Other courses': 'Organisations where your daily work would use what you study. Ask your SIWES coordinator for the list of approved employers, and ask past students where they trained.'
+};
+const SW_STEPS = [['Before', ['Attend your school\u2019s SIWES orientation and collect your forms and logbook.', 'Shortlist three to five organisations that fit your course.', 'Apply with a request letter and your CV, two to three months early.', 'Get a written acceptance letter and submit it to your SIWES unit.', 'Confirm transport, accommodation and the start date.']], ['During', ['Write in your logbook every day: what you did, tools used, what you learned.', 'Get your industry supervisor to sign weekly.', 'Ask to rotate across units. Ask questions.', 'Keep copies of anything you produced, if allowed.', 'Be early, dress right and build relationships. Placements become job offers.']], ['After', ['Get your logbook endorsed and your employer\u2019s assessment completed.', 'Ask your supervisor for a reference letter.', 'Write your report within the time your school gives.', 'Submit the logbook, report and required ITF forms on time.', 'Prepare for your SIWES presentation or defence.']]];
+const SW_REPORT = ['Title page', 'Certification and dedication', 'Acknowledgement', 'Abstract', 'Table of contents', 'Chapter 1: Introduction to SIWES, aims and objectives', 'Chapter 2: Brief history and structure of the organisation', 'Chapter 3: Work done and experience gained, unit by unit', 'Chapter 4: Problems encountered and how you solved them', 'Chapter 5: Summary, conclusion and recommendations', 'References and appendices'];
+
+const NYSC_CARDS = [['Who is mobilised', 'Graduates of accredited institutions who were under 30 at graduation, on the list your school sends to NYSC. HND holders serve; ND holders do not.'], ['NERD verification', 'NYSC made verification on the Nigeria Education Repository and Databank (NERD) compulsory for mobilisation in 2026. Your school uploads your records; follow its instructions early.'], ['Allowance', 'The approved monthly allowance for corps members is \u20a677,000. Some states and places of assignment add more.'], ['Exemption or exclusion', 'Graduates 30 or older at graduation, part-time graduates and some others receive a certificate of exclusion. Some, such as those who served in the armed forces, receive an exemption certificate.'], ['Your records', 'Your name, date of birth and course must match across WAEC or NECO, JAMB and school records. A mismatch is the most common reason for delays.'], ['The service year', 'Orientation camp, a place of primary assignment (PPA), community development service (CDS) and monthly clearance. Your certificate of national service is needed for most jobs.']];
+const NYSC_CHECKS = ['I graduated before my 30th birthday.', 'My name and date of birth match on WAEC or NECO, JAMB and school records.', 'My school has cleared me and my name is on the approved list.', 'I have done the NERD verification my school asked for.', 'I have a working email and phone number in my own name.', 'I have scanned copies of my statement of result, ID and passport photo.', 'I have read the official camp packing list.', 'I know the SAED skill I want to learn at camp.'];
+const JB_PLAN = ['Day 1: List 3 job titles you want and 20 target employers.', 'Day 2: Rewrite your CV for those titles. One page if you are a fresh graduate.', 'Day 3: Polish your LinkedIn: photo, headline, about, education and skills.', 'Day 4: Set job alerts on LinkedIn and two trusted job boards.', 'Day 5: Write a cover letter template you can adapt in 10 minutes.', 'Days 6 to 10: Apply to 2 good-fit roles every day. Track each one.', 'Day 11: Message 5 people working where you want to work. Ask for 15 minutes of advice.', 'Day 12: Practise 10 interview questions out loud with the timer.', 'Days 13 to 17: Keep applying daily. Follow up on applications older than a week.', 'Day 18: Learn one in-demand skill for 1 hour a day (Excel, data, sales, design).', 'Day 19: Ask two lecturers or supervisors to be your referees.', 'Days 20 to 25: Apply, follow up and attend any career fair or webinar.', 'Day 26: Review what is working. More interviews? Keep going. None? Fix your CV.', 'Days 27 to 30: Keep going. Consistency wins. Celebrate every interview.'];
+const IV_Q = ['Tell me about yourself.', 'Why do you want to work here?', 'Why should we hire you over other graduates?', 'What is your greatest strength?', 'What is one weakness you are working on?', 'Tell me about a time you solved a difficult problem.', 'Tell me about a time you worked in a team that disagreed.', 'Describe a time you failed and what you learned.', 'Where do you see yourself in five years?', 'How do you handle pressure and deadlines?', 'What did you learn during SIWES or NYSC?', 'What are your salary expectations?', 'Why did you choose your course?', 'What do you know about our company?', 'Do you have any questions for us?'];
+const SCAMS = ['They ask you to pay for a form, training, medical test or "processing" before you are hired.', 'The offer comes without any interview, or after a short chat on WhatsApp only.', 'The email comes from a free address (like Gmail) for a big company.', 'The salary is far above what the role normally pays.', 'They pressure you to decide or pay today.', 'They ask for your BVN, bank login or ATM PIN.', 'The interview location is a hotel room, a private home or keeps changing.', 'Check the company on its official website and LinkedIn. Call its official number to confirm the job.'];
+
+const AB_READY = ['Valid international passport (at least 18 months left).', 'Final transcript or statement of result.', 'Degree certificate or notification of result.', 'Two or three reference letters from lecturers or employers.', 'A clear goal: course, country and career plan.', 'English test plan (IELTS, TOEFL, PTE or a waiver from the university).', 'A draft statement of purpose.', 'A CV written for admissions.', 'A funding plan: scholarship, savings, sponsor or loan.', 'Proof of funds you can genuinely show, from a legal source.', 'NYSC certificate or exemption letter, if your school or employer asks.', 'A shortlist of 5 universities and 3 scholarships.'];
+const COUNTRIES = [
+  {n: 'United Kingdom', f: 'GB', s: 'One-year master\u2019s, strong global brand', p: ['Graduate Route work visa after your degree: 2 years if you apply by 31 December 2026, then 18 months for applications from 1 January 2027. PhD graduates get 3 years.', 'Proof of living costs for the visa: \u00a31,529 a month in London and \u00a31,171 a month elsewhere, for up to 9 months, plus unpaid tuition.', 'Students can usually work 20 hours a week during term.', 'Most taught master\u2019s students can no longer bring dependants. Research degrees are treated differently.', 'Many universities accept WAEC or NECO English for some courses. Ask each university.'], l: 'https://www.gov.uk/student-visa'},
+  {n: 'Canada', f: 'CA', s: 'Work and stay pathways, high living costs', p: ['A national cap limits new study permits. The 2026 plan allows about 408,000 study permits, including 155,000 for new students.', 'Since 1 January 2026, master\u2019s and PhD students at public institutions do not need a provincial attestation letter (PAL).', 'From 1 September 2026, a single applicant must show CA$23,448 for living costs, plus first-year tuition and travel.', 'Choose programmes that qualify for a post-graduation work permit, and check the latest field-of-study rules.'], l: 'https://www.canada.ca/en/immigration-refugees-citizenship/services/study-canada.html'},
+  {n: 'Germany', f: 'DE', s: 'Low or no tuition at many public universities', p: ['You usually need a blocked account with \u20ac11,904 for one year (\u20ac992 a month) for the student visa in 2026.', 'Most public universities charge little or no tuition, but some states charge non-EU students. Check each university.', 'Many master\u2019s programmes are taught in English. German skills help with jobs.', 'Graduates can stay to look for work after their studies. DAAD lists scholarships.'], l: 'https://www.daad.de/en/'},
+  {n: 'United States', f: 'US', s: 'Paused for most new Nigerian student visas', p: ['Since 1 January 2026, Presidential Proclamation 10998 has partly suspended new F, M and J student and exchange visas for Nigerian nationals. It was still in force in December 2026.', 'Students who already held valid visas before 1 January 2026 were not affected by the proclamation.', 'You can still apply and attend an interview, but a visa may not be issued unless an exception applies.', 'All student visa applicants must make their social media profiles public for vetting.', 'Watch the official US Mission in Nigeria website for changes, and consider other countries meanwhile.'], l: 'https://ng.usembassy.gov/visas/'},
+  {n: 'Ireland', f: 'IE', s: 'English-speaking, tech and pharma hub', p: ['One-year master\u2019s programmes are common.', 'Graduates of eligible master\u2019s programmes can apply to stay to work after study under the Third Level Graduate Programme.', 'Check proof-of-funds and fee rules on the official Irish immigration website.'], l: 'https://www.irishimmigration.ie/'},
+  {n: 'Other strong options', f: 'EU', s: 'Netherlands, France, Sweden, Hungary, Asia', p: ['Erasmus Mundus joint master\u2019s let you study in two or more European countries, often fully funded.', 'Hungary\u2019s Stipendium Hungaricum and France\u2019s Eiffel scholarships attract many Nigerian applicants.', 'Korea (GKS), Japan (MEXT) and China offer government scholarships each year.', 'Ghana, Rwanda and South Africa have strong universities closer to home.'], l: 'https://www.study.eu/'}
+];
+const SCHOL = [
+  {n: 'Chevening (UK)', w: 'Opens early August, closes early October', d: 'Fully funded one-year master\u2019s. Needs about 2 years of work experience. The 2027/28 round closed on 6 October 2026.', l: 'https://www.chevening.org/', m: 9},
+  {n: 'Commonwealth Master\u2019s (UK)', w: 'Usually October to December', d: 'Fully funded master\u2019s for development-focused applicants. Nigerians usually apply through the Federal Ministry of Education\u2019s nomination process.', l: 'https://cscuk.fcdo.gov.uk/', m: 11},
+  {n: 'DAAD (Germany)', w: 'Often October to November', d: 'Master\u2019s and PhD scholarships, including development-related postgraduate courses.', l: 'https://www.daad.de/en/', m: 10},
+  {n: 'Erasmus Mundus (Europe)', w: 'Mostly October to February', d: 'Joint master\u2019s across European universities, many fully funded. Each programme has its own deadline.', l: 'https://www.eacea.ec.europa.eu/scholarships/erasmus-mundus-catalogue_en', m: 1},
+  {n: 'Eiffel Excellence (France)', w: 'Usually early January (applied through the university)', d: 'Master\u2019s and PhD scholarships for top international students.', l: 'https://www.campusfrance.org/en/eiffel-scholarship-program-of-excellence', m: 1},
+  {n: 'Stipendium Hungaricum (Hungary)', w: 'Usually mid-January', d: 'Bachelor\u2019s, master\u2019s and PhD study in Hungary, tuition plus a monthly stipend.', l: 'https://stipendiumhungaricum.hu/', m: 1},
+  {n: 'Swedish Institute (Sweden)', w: 'Usually February, after university admission', d: 'Master\u2019s scholarships for future global leaders from eligible countries.', l: 'https://si.se/en/apply/scholarships/', m: 2},
+  {n: 'Gates Cambridge and Clarendon (Oxford)', w: 'December or January, with your course application', d: 'Highly competitive full awards for postgraduate study at Cambridge and Oxford.', l: 'https://www.gatescambridge.org/', m: 12},
+  {n: 'Global Korea Scholarship (Korea)', w: 'Usually February to March', d: 'Government scholarship covering language study and a full degree.', l: 'https://www.studyinkorea.go.kr/', m: 3},
+  {n: 'Mastercard Foundation Scholars', w: 'Varies by partner university', d: 'Full scholarships at partner universities in Africa and abroad for talented young people with financial need.', l: 'https://mastercardfdn.org/', m: 0}
+];
+const AB_SAFE = ['Never pay anyone who "guarantees" a visa or admission. Only embassies decide visas.', 'Never use fake or borrowed bank statements. Fraud can get you banned for years.', 'Apply on official university and government websites. Check the web address carefully.', 'Pay tuition deposits only to the university\u2019s official account, confirmed on its website.', 'Read the agent\u2019s contract. Good agents are paid by universities and are listed on the university\u2019s site.', 'Keep copies of every document and receipt.', 'Watch out for "jobs abroad" that ask for money upfront. Real employers sponsor visas themselves.'];
+const FAQ = [['Is the Student Desk free?', 'Yes. Every tool is free. If you want a person to help, SIP offers coaching, analysis training, CV review, printing and binding.'], ['Where is my data saved?', 'Only in this browser on your own phone. We cannot see it. Use Back up my records on the home page to keep a copy.'], ['Can SIP write my project for me?', 'No. We coach you, teach you analysis, explain your results and edit for clarity and format. Your work must be your own. That is how you pass your defence with confidence.'], ['Is the CGPA calculator exact for my school?', 'It follows the NUC and NBTE scales. A few schools have local rules, such as how carry-overs count. Your school\u2019s handbook is final.'], ['Are the visa and NYSC facts up to date?', 'They were checked in December 2026 from official and reputable sources. Rules change, so always confirm on the official website before you act.'], ['Can I use this outside Nigeria?', 'Yes. The planner, project lab, defence prep, CV maker, budget and study abroad tools work anywhere. Use the 4.0 scale in the CGPA calculator.'], ['The Save PDF button does nothing. What do I do?', 'Some in-app browsers, like the one inside Facebook or Instagram, block printing. Open the page in Chrome or Safari and try again.']];
+const SIP_SERVICES = [['Project analysis coaching', 'Learn SPSS, Excel or EViews on your own data, and understand your results well enough to defend them.', 'Hello SIP, I need project analysis coaching. My course is: '], ['CV and LinkedIn review', 'A professional review of your CV and LinkedIn profile, with clear changes to make.', 'Hello SIP, I would like a CV and LinkedIn review.'], ['Printing and binding', 'Project, thesis and report printing and binding by SIPBrands and Prints, Owerri.', 'Hello SIPBrands, I need my project printed and bound.'], ['Register your student business', 'Turn your side hustle into a registered business name. From \u20a640,000.', 'Hello SIP, I am a student and I want to register my business name.']];
+const QUICK = [['cgpa', 'Calculate my CGPA'], ['project', 'Find a project topic'], ['defence', 'Practise my defence'], ['siwes', 'Get a SIWES placement'], ['cv', 'Build my CV'], ['jobs', 'NYSC and jobs'], ['abroad', 'Study abroad'], ['planner', 'Plan my exams']];
+
+/* ===================== Helpers ===================== */
+const $ = (s, r = document) => r.querySelector(s);
+const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[c]));
+const WA = '2348103059416';
+const waLink = t => `https://wa.me/${WA}?text=${encodeURIComponent(t)}`;
+const store = {
+  get(k, d) { try { const v = localStorage.getItem('sipstudent.' + k); return v ? JSON.parse(v) : d; } catch (_) { return d; } },
+  set(k, v) { try { localStorage.setItem('sipstudent.' + k, JSON.stringify(v)); return true; } catch (_) { return false; } }
+};
+const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+const isoDay = d => new Date(d.getTime() - d.getTimezoneOffset() * 6e4).toISOString().slice(0, 10);
+const today = () => isoDay(new Date());
+const longDate = iso => { if (!iso) return ''; const [y, m, d] = iso.split('-').map(Number); const sfx = (d % 10 === 1 && d !== 11) ? 'st' : (d % 10 === 2 && d !== 12) ? 'nd' : (d % 10 === 3 && d !== 13) ? 'rd' : 'th'; return `${d}${sfx} ${MONTHS[m - 1]}, ${y}`; };
+const shortDate = iso => { if (!iso) return ''; const [y, m, d] = iso.split('-').map(Number); return `${d} ${MONTHS[m - 1].slice(0, 3)}${y !== new Date().getFullYear() ? ' ' + y : ''}`; };
+const dayDiff = (a, b) => Math.round((Date.UTC(...b.split('-').map((x, i) => i === 1 ? x - 1 : +x)) - Date.UTC(...a.split('-').map((x, i) => i === 1 ? x - 1 : +x))) / 864e5);
+const naira = n => '₦' + (Math.round(n * 100) / 100).toLocaleString('en-NG', {minimumFractionDigits: 0, maximumFractionDigits: 2});
+const amt = v => Math.max(0, parseFloat(v) || 0);
+const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
+let toastT;
+function toast(msg) { const t = $('#toast'); t.textContent = msg; t.hidden = false; clearTimeout(toastT); toastT = setTimeout(() => t.hidden = true, 2600); }
+function download(name, content, type) { const b = content instanceof Blob ? content : new Blob([content], {type: type || 'text/plain'}); const a = document.createElement('a'); a.href = URL.createObjectURL(b); a.download = name; document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 4000); }
+function copyText(t, ok) { (navigator.clipboard ? navigator.clipboard.writeText(t) : Promise.reject()).then(() => toast(ok || 'Copied'), () => { const ta = document.createElement('textarea'); ta.value = t; document.body.appendChild(ta); ta.select(); try { document.execCommand('copy'); toast(ok || 'Copied'); } catch (_) { toast('Select the text and copy it'); } ta.remove(); }); }
+function confirmDel(btn, fn) { if (btn.classList.contains('sure')) { fn(); return; } btn.classList.add('sure'); const t = btn.textContent; btn.textContent = 'Tap again to delete'; setTimeout(() => { if (btn.isConnected) { btn.classList.remove('sure'); btn.textContent = t; } }, 3000); }
+const checkRow = (id, txt, on, extra = '') => `<label class="ck ${on ? 'done' : ''}"><input type="checkbox" data-ck="${id}" ${on ? 'checked' : ''}><span class="box"></span><span class="tx">${txt}</span>${extra}</label>`;
+
+/* ===================== Theme (shared with Business Desk) ===================== */
+(function () {
+  let t = null; try { t = JSON.parse(localStorage.getItem('sipdesk.theme')); } catch (_) {}
+  if (t) document.documentElement.dataset.theme = t;
+  $('#themeBtn').addEventListener('click', () => {
+    const dark = document.documentElement.dataset.theme ? document.documentElement.dataset.theme === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches;
+    document.documentElement.dataset.theme = dark ? 'light' : 'dark';
+    try { localStorage.setItem('sipdesk.theme', JSON.stringify(document.documentElement.dataset.theme)); } catch (_) {}
+  });
+})();
+
+/* ===================== Menus ===================== */
+const VIEWS = ['home', 'roadmap', 'cgpa', 'planner', 'project', 'defence', 'siwes', 'cv', 'jobs', 'abroad', 'scholar', 'budget', 'guide'];
+const toolLink = k => `<a href="#${k}" data-v="${k}"><span class="ic">${svgI(k)}</span><div><b>${TOOLS[k][0]}</b><span>${TOOLS[k][1]}</span></div></a>`;
+$('#dd').innerHTML = GROUPS.map(([g, , ks]) => `<div class="ddcol"><p class="gh">${g}</p>${ks.map(toolLink).join('')}</div>`).join('');
+$('#sheetIn').innerHTML = '<div class="grab"></div>' + GROUPS.map(([g, , ks]) => `<p class="gh">${g}</p>${ks.map(toolLink).join('')}`).join('');
+const ddw = $('#ddw'), ddb = $('.ddb', ddw); let ddT;
+ddb.addEventListener('click', e => { e.stopPropagation(); const o = ddw.classList.toggle('open'); ddb.setAttribute('aria-expanded', String(o)); });
+ddw.addEventListener('mouseenter', () => { if (!matchMedia('(hover:hover)').matches) return; clearTimeout(ddT); ddw.classList.add('open'); ddb.setAttribute('aria-expanded', 'true'); });
+ddw.addEventListener('mouseleave', () => { if (!matchMedia('(hover:hover)').matches) return; ddT = setTimeout(() => { ddw.classList.remove('open'); ddb.setAttribute('aria-expanded', 'false'); }, 180); });
+document.addEventListener('click', e => { if (!ddw.contains(e.target)) { ddw.classList.remove('open'); ddb.setAttribute('aria-expanded', 'false'); } });
+function openSheet() { $('#sheet').hidden = false; $('#moreBtn').setAttribute('aria-expanded', 'true'); }
+function closeSheet() { $('#sheet').hidden = true; $('#moreBtn').setAttribute('aria-expanded', 'false'); }
+$('#moreBtn').addEventListener('click', () => $('#sheet').hidden ? openSheet() : closeSheet());
+$('#sheet').addEventListener('click', e => { if (e.target.id === 'sheet') closeSheet(); });
+document.addEventListener('keydown', e => { if (e.key === 'Escape') { closeSheet(); ddw.classList.remove('open'); closeReady(); } });
+
+function route() {
+  const v = VIEWS.includes(location.hash.slice(1)) ? location.hash.slice(1) : 'home';
+  VIEWS.forEach(x => { $('#v-' + x).hidden = x !== v; });
+  $$('[data-v]').forEach(a => { if (a.dataset.v === v) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
+  window.scrollTo(0, 0); closeSheet(); ddw.classList.remove('open');
+  const inMore = !['home', 'cgpa', 'project', 'abroad'].includes(v); $('#moreBtn').style.color = inMore ? 'var(--teal-ink)' : '';
+  ({roadmap: renderRoadmap, cgpa: renderCgpa, planner: renderPlan, scholar: renderSchol, jobs: renderApps, budget: renderBudget}[v] || (() => {}))();
+  requestAnimationFrame(fitAll);
+}
+window.addEventListener('hashchange', route);
+
+/* ===================== Home and stages ===================== */
+let stage = store.get('stage', '');
+function renderHome() {
+  $('#stages').innerHTML = STAGE_ORDER.map(k => `<button type="button" class="stg ${stage === k ? 'on' : ''}" data-stage="${k}"><span class="si">${svgI(k)}</span><b>${STAGES[k].n}</b><small>${STAGES[k].d}</small></button>`).join('');
+  $('#stageNow').innerHTML = stage ? `<span class="badge good">${esc(STAGES[stage].n)}</span>` : '';
+  const s = STAGES[stage];
+  $('#forYou').innerHTML = s ? `<div class="foryou"><div class="fy-text"><p class="eyebrow">For you · ${esc(s.n)}</p><h2>${esc(s.focus)}</h2><div class="row" style="margin-top:14px"><a class="btn btn-primary" href="#roadmap">Open my roadmap</a><a class="btn btn-ghost" href="#guide">How to use</a></div></div><div class="fy-tools">${s.tools.map(k => `<a class="fyt" href="#${k}"><span class="ic">${svgI(k)}</span><div><b>${TOOLS[k][0]}</b><span>${TOOLS[k][1]}</span></div><em>→</em></a>`).join('')}</div></div>` : '';
+  $('#quickRow').innerHTML = QUICK.map(([k, t]) => `<a class="qs" href="#${k}"><span>${svgI(k)}</span>${t}</a>`).join('');
+  $('#toolGroups').innerHTML = GROUPS.map(([g, sub, ks], gi) => `<div class="grouph"><h2>${g}</h2><span>${sub}</span></div><div class="tools">${ks.map((k, j) => `<a class="tool${gi === 0 && j === 0 ? ' feature' : ''}" href="#${k}"><span class="ic">${svgI(k, 24)}</span><h3>${TOOLS[k][0]}</h3><p>${TOOLS[k][2]}</p><span class="go">${TOOLS[k][3]} →</span></a>`).join('')}</div>`).join('');
+  $('#sipServices').innerHTML = SIP_SERVICES.map(([t, d, m]) => `<a class="tool" href="${waLink(m)}" target="_blank" rel="noopener"><span class="ic">${svgI('guide', 24)}</span><h3>${t}</h3><p>${d}</p><span class="go">Talk to SIP on WhatsApp →</span></a>`).join('');
+}
+$('#stages').addEventListener('click', e => { const b = e.target.closest('[data-stage]'); if (!b) return; stage = b.dataset.stage; store.set('stage', stage); rmStage = stage; renderHome(); toast(`Stage set: ${STAGES[stage].n}`); $('#forYou').scrollIntoView({behavior: 'smooth', block: 'start'}); });
+
+/* ===================== Roadmap ===================== */
+let rmStage = stage || 'ug', rmDone = store.get('roadmap', {});
+function renderRoadmap() {
+  $('#rmStages').innerHTML = STAGE_ORDER.map(k => `<label><input type="radio" name="rm" value="${k}" ${rmStage === k ? 'checked' : ''}><span>${STAGES[k].n}</span></label>`).join('');
+  const r = ROADMAP[rmStage];
+  $('#rmTitle').textContent = r.t; $('#rmIntro').textContent = r.i;
+  const done = r.s.filter((_, i) => rmDone[rmStage + i]).length, pct = Math.round(done / r.s.length * 100);
+  $('#rmPct').textContent = `${done} of ${r.s.length} done`; $('#rmBar').style.width = pct + '%';
+  $('#rmList').innerHTML = r.s.map((st, i) => { const [txt, link] = Array.isArray(st) ? st : [st, '']; const go = link === 'book' ? `<a class="go-s" href="https://selar.com/13vlkd870f" target="_blank" rel="noopener">Get the book →</a>` : link ? `<a class="go-s" href="#${link}">Open tool →</a>` : ''; return checkRow(rmStage + i, esc(txt), rmDone[rmStage + i], go); }).join('');
+}
+$('#rmStages').addEventListener('change', e => { rmStage = e.target.value; renderRoadmap(); });
+$('#rmList').addEventListener('change', e => { const c = e.target.dataset.ck; if (!c) return; rmDone[c] = e.target.checked; store.set('roadmap', rmDone); renderRoadmap(); if (e.target.checked) toast('Nice. One step closer.'); });
+
+/* ===================== CGPA ===================== */
+let cg = store.get('cgpa', {scale: 'ng5', e: true, sems: [{name: 'Semester 1', rows: [{c: '', u: 3, g: ''}, {c: '', u: 3, g: ''}, {c: '', u: 2, g: ''}]}], prev: '', prevU: '', target: '', left: ''});
+const SC = () => SCALES[cg.scale];
+const gpOf = g => { const s = SC().grades.find(x => x[0] === g); if (!s) return null; if (cg.scale === 'ng5' && g === 'E' && !cg.e) return 0; return s[1]; };
+const classOf = v => (SC().classes.find(([min]) => v >= min) || SC().classes.at(-1))[1];
+function semStats(s) { let u = 0, p = 0; s.rows.forEach(r => { const gp = gpOf(r.g), un = amt(r.u); if (gp === null || !un) return; u += un; p += un * gp; }); return {u, p, gpa: u ? p / u : 0}; }
+function cgTotals() { let u = amt(cg.prevU), p = amt(cg.prev) * amt(cg.prevU); cg.sems.forEach(s => { const t = semStats(s); u += t.u; p += t.p; }); return {u, p, cgpa: u ? p / u : 0}; }
+function drawSems() {
+  const opts = '<option value="">Grade</option>' + SC().grades.map(([g, pt]) => `<option value="${g}">${g} (${pt})</option>`).join('');
+  $('#cgSems').innerHTML = cg.sems.map((s, si) => `<div class="sem" data-si="${si}"><div class="listhead" style="margin:0 0 8px"><input class="semname" value="${esc(s.name)}" aria-label="Semester name"><span class="badge info" data-gpa></span><button class="del" type="button" data-semdel>Remove</button></div>
+    <div class="cgrow head" aria-hidden="true"><span>Course</span><span>Units</span><span>Grade</span><span></span></div>
+    ${s.rows.map((r, ri) => `<div class="cgrow" data-ri="${ri}"><input data-k="c" placeholder="ECO 101" value="${esc(r.c)}" aria-label="Course code"><input data-k="u" type="number" min="0" step="1" inputmode="numeric" value="${esc(r.u)}" aria-label="Credit units"><select data-k="g" aria-label="Grade">${opts}</select><button class="x" type="button" aria-label="Remove course">×</button></div>`).join('')}
+    <button class="btn btn-ghost btn-sm" type="button" data-addrow>+ Add course</button></div>`).join('');
+  $$('#cgSems .sem').forEach((el, si) => $$('.cgrow[data-ri]', el).forEach((r, ri) => $('select', r).value = cg.sems[si].rows[ri].g));
+}
+function renderCgpa() {
+  $('#cgScale').value = cg.scale; $('#cgE').checked = cg.e; $('#cgE').closest('label').hidden = cg.scale !== 'ng5';
+  $('#cgPrev').value = cg.prev; $('#cgPrevUnits').value = cg.prevU; $('#cgTarget').value = cg.target; $('#cgLeft').value = cg.left;
+  $('#cgPrev').max = SC().max;
+  if (!$('#cgSems .sem')) drawSems();
+  updateCgpa();
+  $('#cgTable').innerHTML = `<table class="gt"><thead><tr><th>Score</th><th>Grade</th><th>Point</th></tr></thead><tbody>${SC().grades.map(([g, p, r]) => `<tr><td>${r}</td><td>${g}</td><td>${p}</td></tr>`).join('')}</tbody></table><table class="gt" style="margin-top:10px"><thead><tr><th>CGPA from</th><th>Class</th></tr></thead><tbody>${SC().classes.map(([m, c]) => `<tr><td>${m.toFixed(2)}</td><td>${c}</td></tr>`).join('')}</tbody></table>`;
+}
+function updateCgpa() {
+  $$('#cgSems .sem').forEach((el, si) => { const t = semStats(cg.sems[si]); $('[data-gpa]', el).textContent = t.u ? `GPA ${t.gpa.toFixed(2)} · ${t.u} units` : 'No grades yet'; });
+  const T = cgTotals(), mx = SC().max;
+  const next = SC().classes.slice().reverse().find(([m]) => m > T.cgpa);
+  $('#cgKpis').innerHTML = `<div class="kpi dark"><span>My CGPA</span><b>${T.u ? T.cgpa.toFixed(2) : '0.00'} <small style="color:#AFC0D6;font-size:14px">/ ${mx}</small></b><small>${T.u} units counted</small></div><div class="kpi"><span>Class</span><b style="font-size:clamp(16px,4vw,21px)">${T.u ? classOf(T.cgpa) : 'No grades yet'}</b><small>${next && T.u ? `${(next[0] - T.cgpa).toFixed(2)} below ${next[1]}` : T.u ? 'Top class. Keep it.' : ''}</small></div><div class="kpi"><span>Last semester</span><b>${(() => { const s = [...cg.sems].reverse().find(x => semStats(x).u); return s ? semStats(s).gpa.toFixed(2) : '0.00'; })()}</b><small>GPA</small></div><div class="kpi"><span>Semesters</span><b>${cg.sems.filter(s => semStats(s).u).length}</b><small>with grades</small></div>`;
+  const tg = amt(cg.target), lf = amt(cg.left);
+  let plan = '<p class="muted small" style="margin:0">Enter a target CGPA and the units you have left.</p>';
+  if (tg && lf) {
+    const need = (tg * (T.u + lf) - T.p) / lf;
+    plan = need > mx ? `<div class="big neg">Not reachable</div><p>Even a perfect ${mx.toFixed(2)} on your remaining ${lf} units gets you to ${((T.p + mx * lf) / (T.u + lf)).toFixed(2)}. Aim for the class just below and push hard.</p>`
+      : need <= 0 ? `<div class="big pos">Already there</div><p>You will stay at or above ${tg.toFixed(2)} as long as you keep passing. Protect it.</p>`
+      : `<div class="big">${need.toFixed(2)}</div><p>That is the average GPA you need on your remaining ${lf} units to finish with ${tg.toFixed(2)} (${classOf(tg)}). ${need > mx * 0.9 ? 'It is tough but possible: no carry-overs, and every test counts.' : need > mx * 0.7 ? 'Very possible with steady work every week.' : 'Comfortable. Stay consistent.'}</p>`;
+  }
+  $('#cgPlan').innerHTML = plan;
+  store.set('cgpa', cg);
+}
+$('#cgScale').addEventListener('change', e => { cg.scale = e.target.value; cg.sems.forEach(s => s.rows.forEach(r => r.g = '')); drawSems(); renderCgpa(); toast('Scale changed. Re-enter your grades.'); });
+$('#cgE').addEventListener('change', e => { cg.e = e.target.checked; updateCgpa(); });
+[['#cgPrev', 'prev'], ['#cgPrevUnits', 'prevU'], ['#cgTarget', 'target'], ['#cgLeft', 'left']].forEach(([s, k]) => $(s).addEventListener('input', e => { cg[k] = e.target.value; updateCgpa(); }));
+$('#cgSems').addEventListener('input', e => { const sem = e.target.closest('.sem'); if (!sem) return; const si = +sem.dataset.si; if (e.target.classList.contains('semname')) { cg.sems[si].name = e.target.value; store.set('cgpa', cg); return; } const r = e.target.closest('.cgrow[data-ri]'); if (!r) return; cg.sems[si].rows[+r.dataset.ri][e.target.dataset.k] = e.target.value; updateCgpa(); });
+$('#cgSems').addEventListener('change', e => { if (e.target.tagName === 'SELECT') { const sem = e.target.closest('.sem'), r = e.target.closest('.cgrow'); cg.sems[+sem.dataset.si].rows[+r.dataset.ri].g = e.target.value; updateCgpa(); } });
+$('#cgSems').addEventListener('click', e => {
+  const sem = e.target.closest('.sem'); if (!sem) return; const si = +sem.dataset.si;
+  if (e.target.closest('[data-addrow]')) { cg.sems[si].rows.push({c: '', u: 3, g: ''}); drawSems(); updateCgpa(); }
+  else if (e.target.classList.contains('x')) { const ri = +e.target.closest('.cgrow').dataset.ri; cg.sems[si].rows.splice(ri, 1); if (!cg.sems[si].rows.length) cg.sems[si].rows.push({c: '', u: 3, g: ''}); drawSems(); updateCgpa(); }
+  else if (e.target.closest('[data-semdel]')) confirmDel(e.target.closest('[data-semdel]'), () => { cg.sems.splice(si, 1); if (!cg.sems.length) cg.sems.push({name: 'Semester 1', rows: [{c: '', u: 3, g: ''}]}); drawSems(); updateCgpa(); });
+});
+$('#cgAddSem').addEventListener('click', () => { cg.sems.push({name: `Semester ${cg.sems.length + 1}`, rows: [{c: '', u: 3, g: ''}, {c: '', u: 3, g: ''}, {c: '', u: 2, g: ''}]}); drawSems(); updateCgpa(); $$('#cgSems .sem').at(-1).scrollIntoView({behavior: 'smooth', block: 'center'}); });
+$('#cgClear').addEventListener('click', e => confirmDel(e.target, () => { cg.sems = [{name: 'Semester 1', rows: [{c: '', u: 3, g: ''}, {c: '', u: 3, g: ''}, {c: '', u: 2, g: ''}]}]; cg.prev = cg.prevU = ''; drawSems(); renderCgpa(); toast('Cleared'); }));
+
+/* ===================== Exam planner ===================== */
+let exams = store.get('exams', []);
+const exF = $('#exForm');
+function renderPlan() {
+  const td = today(), up = exams.filter(x => x.date >= td).sort((a, b) => a.date.localeCompare(b.date));
+  $('#exList').innerHTML = exams.length ? exams.slice().sort((a, b) => a.date.localeCompare(b.date)).map(x => { const n = dayDiff(td, x.date); return `<div class="li" data-id="${x.id}"><div><b>${esc(x.name)}</b>${x.hard ? '<span class="badge warn">Hard</span>' : ''}<br><small>${esc(longDate(x.date))}</small></div><div class="amt ${n < 0 ? '' : n <= 3 ? 'neg' : ''}">${n < 0 ? 'Done' : n === 0 ? 'Today' : n + (n === 1 ? ' day' : ' days')}</div><div class="acts" style="margin-top:0"><button class="del" type="button" data-exdel>Delete</button></div></div>`; }).join('') : '<div class="empty">Add your first exam to start the countdown.</div>';
+  const hrs = +$('#exHours').value;
+  if (!up.length) { $('#exPlan').innerHTML = '<div class="empty">Your plan appears here once you add upcoming exams.</div>'; return; }
+  const last = up.at(-1).date, days = Math.min(dayDiff(td, last) + 1, 42), out = [];
+  for (let i = 0; i < days; i++) {
+    const d = new Date(); d.setDate(d.getDate() + i); const iso = isoDay(d);
+    const live = up.filter(x => x.date > iso || (x.date === iso));
+    const due = up.filter(x => x.date === iso);
+    const pool = live.filter(x => x.date > iso);
+    if (!pool.length) { out.push({iso, due, sess: []}); continue; }
+    const w = pool.map(x => ({x, w: (x.hard ? 1.6 : 1) / Math.max(1, dayDiff(iso, x.date))}));
+    const tot = w.reduce((s, a) => s + a.w, 0);
+    let sess = w.map(a => ({n: a.x.name, h: Math.round(a.w / tot * hrs * 2) / 2})).filter(a => a.h >= 0.5).sort((a, b) => b.h - a.h);
+    const sum = sess.reduce((s, a) => s + a.h, 0); if (sess.length && sum !== hrs) sess[0].h = Math.max(0.5, sess[0].h + (hrs - sum));
+    out.push({iso, due, sess});
+  }
+  $('#exPlan').innerHTML = `<div class="plan">${out.map(d => `<div class="pd ${d.iso === td ? 'today' : ''}"><div class="pdh"><b>${d.iso === td ? 'Today' : shortDate(d.iso)}</b><small>${['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'][new Date(d.iso + 'T12:00').getDay()]}</small></div><div class="pds">${d.due.map(x => `<span class="sess exam">Exam: ${esc(x.name)}</span>`).join('')}${d.sess.map(s => `<span class="sess">${esc(s.n)} · ${s.h}h</span>`).join('') || (d.due.length ? '' : '<span class="sess rest">Rest and light review</span>')}</div></div>`).join('')}</div>${days === 42 ? '<p class="note-s">Showing the next 6 weeks.</p>' : ''}`;
+}
+exF.addEventListener('submit', e => { e.preventDefault(); const f = exF.elements; if (!f.name.value.trim() || !f.date.value) { toast('Add the exam name and date'); return; } exams.push({id: uid(), name: f.name.value.trim(), date: f.date.value, hard: f.hard.checked}); store.set('exams', exams); exF.reset(); renderPlan(); toast('Exam added'); });
+$('#exList').addEventListener('click', e => { const b = e.target.closest('[data-exdel]'); if (b) confirmDel(b, () => { exams = exams.filter(x => x.id !== b.closest('.li').dataset.id); store.set('exams', exams); renderPlan(); }); });
+$('#exHours').addEventListener('change', renderPlan);
+// focus timer
+let pm = {left: 1500, run: false, round: 1, rest: false, t: null};
+const pmShow = () => { $('#pmTimer').textContent = `${String(Math.floor(pm.left / 60)).padStart(2, '0')}:${String(pm.left % 60).padStart(2, '0')}`; $('#pmRound').textContent = pm.rest ? 'Break' : `Round ${pm.round}`; $('#pmTimer').classList.toggle('rest', pm.rest); };
+$('#pmStart').addEventListener('click', () => {
+  if (pm.run) { clearInterval(pm.t); pm.run = false; $('#pmStart').textContent = 'Resume'; return; }
+  pm.run = true; $('#pmStart').textContent = 'Pause';
+  pm.t = setInterval(() => { pm.left--; if (pm.left <= 0) { if (!pm.rest) { pm.rest = true; pm.left = pm.round % 4 === 0 ? 900 : 300; toast(pm.round % 4 === 0 ? 'Great work. Take a 15-minute break.' : 'Round done. Take 5 minutes.'); } else { pm.rest = false; pm.round++; pm.left = 1500; toast('Back to focus.'); } try { navigator.vibrate && navigator.vibrate(200); } catch (_) {} } pmShow(); }, 1000);
+});
+$('#pmReset').addEventListener('click', () => { clearInterval(pm.t); pm = {left: 1500, run: false, round: 1, rest: false, t: null}; $('#pmStart').textContent = 'Start'; pmShow(); });
+
+/* ===================== Project Lab ===================== */
+function pjStep(n) { $$('#pjNav button').forEach(b => b.classList.toggle('on', b.dataset.pj === String(n))); $$('[data-pjstep]').forEach(c => c.hidden = c.dataset.pjstep !== String(n)); }
+$('#pjNav').addEventListener('click', e => { const b = e.target.closest('[data-pj]'); if (b) pjStep(+b.dataset.pj); });
+const pjF = $('#pjForm');
+Object.entries(store.get('pj', {})).forEach(([k, v]) => { if (pjF.elements[k]) pjF.elements[k].value = v; });
+const cap = s => s ? s.charAt(0).toUpperCase() + s.slice(1) : s;
+function topicIdeas() {
+  const f = pjF.elements, area = f.area.value.trim() || 'your area', place = f.place.value.trim() || 'a chosen location', pop = f.pop.value.trim(), kind = f.kind.value, lvl = f.level.value, A = cap(area);
+  const T = {
+    social: [`Effect of ${area} on ${pop || 'performance'}: a study of ${place}`, `Assessment of ${area} among ${pop || 'selected respondents'} in ${place}`, `Factors influencing ${area} in ${place}`, `${A} and its impact on ${pop ? pop + '\u2019s ' : ''}productivity in ${place}`, `Perception of ${pop || 'stakeholders'} towards ${area} in ${place}`, `Challenges and prospects of ${area} in ${place}`],
+    secondary: [`Impact of ${area} on economic growth in Nigeria (1990 to 2025)`, `${A} and ${pop || 'performance'}: an empirical analysis of ${place}`, `Determinants of ${area} in Nigeria: an ARDL approach`, `Effect of ${area} on ${pop || 'unemployment'} in Nigeria`, `Analysis of trends in ${area} in ${place} over two decades`, `Relationship between ${area} and inflation in Nigeria`],
+    lab: [`Evaluation of ${area} in samples from ${place}`, `Comparative analysis of ${area} in ${pop || 'selected samples'} from ${place}`, `Effect of ${area} on ${pop || 'growth and yield'}`, `Isolation and identification of ${area} from ${place}`, `Physicochemical and microbial quality of ${area} in ${place}`, `Effectiveness of ${area} under laboratory conditions`],
+    system: [`Design and implementation of a ${area} system for ${place}`, `Development of a web-based ${area} platform for ${pop || 'users'} in ${place}`, `Design and construction of an automated ${area} device`, `A mobile application for ${area}: a case of ${place}`, `Design of a low-cost ${area} system using locally available materials`, `Smart ${area} monitoring system with SMS alerts`],
+    case: [`${A} in ${place}: a qualitative case study`, `Lived experiences of ${pop || 'participants'} with ${area} in ${place}`, `How ${place} manages ${area}: lessons and practices`, `Stakeholder views on ${area} in ${place}`, `The role of leadership in ${area}: a case study of ${place}`, `Barriers to ${area} among ${pop || 'participants'} in ${place}`]
+  }[kind];
+  const pg = lvl === 'ug' ? [] : lvl === 'msc' ? [`Moderating role of ${pop || 'firm size'} in the relationship between ${area} and performance in ${place}`] : [`Towards a framework for ${area} in sub-Saharan Africa: evidence from ${place}`, `A multi-level analysis of ${area} and its outcomes in ${place}`];
+  return T.concat(pg);
+}
+pjF.addEventListener('submit', e => {
+  e.preventDefault(); const f = pjF.elements;
+  if (!f.area.value.trim()) { toast('Type an area you care about'); f.area.focus(); return; }
+  const save = {}; [...pjF.elements].forEach(el => { if (el.name) save[el.name] = el.value; }); store.set('pj', save);
+  $('#pjType').value = f.kind.value; drawChapters();
+  $('#pjIdeas').innerHTML = `<div class="listhead"><h3>Topic ideas</h3><span class="small muted">Tap one to test it</span></div><div class="list">${topicIdeas().map(t => `<button class="li idea" type="button" data-topic="${esc(t)}"><div><b>${esc(t)}</b></div><span class="go-s">Test →</span></button>`).join('')}</div><p class="note-s">These are starting points. Make the words precise for your study, then agree the final topic with your supervisor.</p>`;
+});
+$('#pjIdeas').addEventListener('click', e => { const b = e.target.closest('[data-topic]'); if (!b) return; $('#pjTopic').value = b.dataset.topic; store.set('pjTopic', b.dataset.topic); pjStep(2); window.scrollTo({top: $('#pjNav').offsetTop - 90, behavior: 'smooth'}); });
+let pjTest = store.get('pjTest', {});
+$('#pjTopic').value = store.get('pjTopic', '');
+$('#pjTopic').addEventListener('input', e => store.set('pjTopic', e.target.value));
+function drawTest() {
+  $('#pjTest').innerHTML = TOPIC_TEST.map((t, i) => checkRow('t' + i, esc(t), pjTest['t' + i])).join('');
+  const n = TOPIC_TEST.filter((_, i) => pjTest['t' + i]).length;
+  $('#pjScore').innerHTML = `<div class="big ${n >= 7 ? 'pos' : n >= 5 ? '' : 'neg'}">${n} / 10</div><p>${n >= 8 ? 'Strong topic. Take it to your supervisor with confidence.' : n >= 7 ? 'Good topic. Fix the unticked points before you present it.' : n >= 5 ? 'Workable, but risky. Narrow it or change the data source.' : 'Weak. Try another idea from Step 1 or narrow this one.'}</p>`;
+}
+$('#pjTest').addEventListener('change', e => { const c = e.target.dataset.ck; if (!c) return; pjTest[c] = e.target.checked; store.set('pjTest', pjTest); drawTest(); });
+function drawChapters() { const ch = CHAPTERS[$('#pjType').value]; $('#pjChapters').innerHTML = ch.map(([h, items]) => `<div class="chap"><h4>${h}</h4><ul>${items.map(i => `<li>${i}</li>`).join('')}</ul></div>`).join('') + `<div class="chap"><h4>Back matter</h4><ul><li>References (one style, usually APA 7th)</li><li>Appendices: questionnaire, interview guide, code, data output, letters</li></ul></div>`; }
+$('#pjType').addEventListener('change', drawChapters);
+$('#pjCopy').addEventListener('click', () => copyText(($('#pjTopic').value ? 'TOPIC: ' + $('#pjTopic').value + '\n\n' : '') + CHAPTERS[$('#pjType').value].map(([h, i]) => h + '\n' + i.map(x => '  - ' + x).join('\n')).join('\n\n'), 'Outline copied'));
+
+/* ===================== Defence ===================== */
+let dfTimer = null, dfAsked = 0;
+function runTimer(el, secs, onEnd) { let left = secs; const show = () => { el.textContent = `${Math.floor(left / 60)}:${String(left % 60).padStart(2, '0')}`; el.classList.toggle('late', left <= 15); }; show(); return setInterval(() => { left--; show(); if (left <= 0) { onEnd && onEnd(); } }, 1000); }
+function ask(qs, qEl, tEl, secs, handleKey) {
+  clearInterval(window[handleKey]); const q = qs[Math.floor(Math.random() * qs.length)];
+  qEl.textContent = q; qEl.classList.remove('pop'); void qEl.offsetWidth; qEl.classList.add('pop');
+  window[handleKey] = runTimer(tEl, secs, () => { clearInterval(window[handleKey]); tEl.textContent = 'Time'; toast('Time up. Short, clear answers win.'); });
+}
+$('#dfAsk').addEventListener('click', () => { const t = $('#dfType').value; const qs = t === 'all' ? DEF_Q.all : DEF_Q[t].concat(DEF_Q.all.slice(0, 6)); ask(qs, $('#dfQ'), $('#dfTimer'), 90, '__df'); dfAsked++; $('#dfCount').textContent = `${dfAsked} question${dfAsked > 1 ? 's' : ''} practised this session`; });
+$('#dfStop').addEventListener('click', () => { clearInterval(window.__df); $('#dfTimer').textContent = '1:30'; $('#dfTimer').classList.remove('late'); });
+$('#dfSlides').innerHTML = DEF_SLIDES.map(s => `<li>${s}</li>`).join('');
+let dfDone = store.get('dfcheck', {});
+function drawDfChecks() { $('#dfChecks').innerHTML = DEF_CHECK.map((t, i) => checkRow('d' + i, t, dfDone['d' + i])).join(''); }
+$('#dfChecks').addEventListener('change', e => { const c = e.target.dataset.ck; if (!c) return; dfDone[c] = e.target.checked; store.set('dfcheck', dfDone); drawDfChecks(); });
+
+/* ===================== SIWES ===================== */
+$('#swCourse').innerHTML = Object.keys(PLACES).map(k => `<option>${k}</option>`).join('');
+$('#swCourse').value = store.get('swCourse', Object.keys(PLACES)[0]);
+const drawPlaces = () => { $('#swPlaces').innerHTML = `<div class="notice" style="margin:0">${esc(PLACES[$('#swCourse').value])}</div><p class="note-s">Tip: apply to three to five places at once, and visit in person with a printed letter and CV where you can.</p>`; store.set('swCourse', $('#swCourse').value); };
+$('#swCourse').addEventListener('change', drawPlaces);
+$('#swSteps').innerHTML = SW_STEPS.map(([h, items], i) => `<div class="card"><h3 class="h3s"><span class="num">${i + 1}</span>${h}</h3><ol class="tips">${items.map(x => `<li>${x}</li>`).join('')}</ol></div>`).join('');
+$('#swReport').innerHTML = SW_REPORT.map(x => `<li>${x}</li>`).join('');
+const swF = $('#swForm');
+Object.entries(store.get('sw', {})).forEach(([k, v]) => { if (swF.elements[k]) swF.elements[k].value = v; });
+function swText() {
+  const f = swF.elements, g = k => f[k].value.trim();
+  return {head: [g('name') || 'Your Name', g('addr'), g('phone'), g('email')].filter(Boolean), date: longDate(today()), to: [g('co') || 'The Human Resources Manager', ...g('coaddr').split('\n')].filter(Boolean),
+    subj: 'APPLICATION FOR STUDENTS INDUSTRIAL WORK EXPERIENCE SCHEME (SIWES) PLACEMENT',
+    body: [`I am ${g('name') || '[your name]'}, a ${g('course') || '[level and course]'} student of ${g('school') || '[your school]'}, with matriculation number ${g('mat') || '[matric number]'}. I write to apply for a ${g('dur')} Students Industrial Work Experience Scheme (SIWES) placement in your organisation${g('start') ? `, starting from ${longDate(g('start'))}` : ''}.`,
+      `SIWES is a compulsory part of my programme, designed by the Industrial Training Fund to give students practical experience in their field. Your organisation is a leader in this field, and I believe training with your team will prepare me well for my career.`,
+      `I bring ${g('skills') || 'a willingness to learn, good communication and basic computer skills'}. I am punctual, teachable and ready to contribute to your work from the first day.`,
+      `Attached are my letter of introduction from my institution and my CV. I will be grateful for the opportunity, and I am available for an interview at your convenience.`],
+    close: 'Yours faithfully,', sign: g('name') || 'Your Name'};
+}
+function renderSw() {
+  const t = swText();
+  $('#swPaper').innerHTML = `<div class="sp-pad"><div class="sp-from">${t.head.map(esc).join('<br>')}</div><p>${esc(t.date)}</p><p>${t.to.map(esc).join('<br>')}</p><p>Dear Sir/Madam,</p><p class="sp-subj">${t.subj}</p>${t.body.map(p => `<p>${esc(p)}</p>`).join('')}<p style="margin-top:26px">${t.close}</p><div class="sp-ln"></div><p><b>${esc(t.sign)}</b></p></div><div class="sp-wm">Made with SIP Student Desk · sipconsults.github.io/students</div>`;
+  const save = {}; [...swF.elements].forEach(el => { if (el.name) save[el.name] = el.value; }); store.set('sw', save);
+}
+swF.addEventListener('input', renderSw); swF.addEventListener('change', renderSw);
+$('#swCopy').addEventListener('click', () => { const t = swText(); copyText([...t.head, '', t.date, '', ...t.to, '', 'Dear Sir/Madam,', '', t.subj, '', ...t.body.flatMap(p => [p, '']), t.close, '', t.sign].join('\n'), 'Letter copied'); });
+
+/* ===================== CV ===================== */
+const cvF = $('#cvForm');
+let cvEdu = store.get('cvEdu', [{s: '', q: '', y: '', c: ''}]), cvExp = store.get('cvExp', [{r: '', o: '', y: '', b: ''}]);
+Object.entries(store.get('cv', {})).forEach(([k, v]) => { if (k === 'design') { $$('input[name="design"]', cvF).forEach(r => r.checked = r.value === v); return; } if (cvF.elements[k] && cvF.elements[k].type !== 'radio') cvF.elements[k].value = v; });
+const STARTERS = {'Fresh graduate': 'Hardworking [course] graduate with [class of degree] from [school]. Trained at [SIWES place], where I [one result]. Skilled in [2 to 3 skills], and eager to grow in [field].', 'NYSC member': 'Serving corps member and [course] graduate, currently at [PPA], where I [one achievement]. Strong in [2 to 3 skills]. Seeking a graduate role in [field] from [month].', 'Career changer': 'Professional with [number] years in [old field], moving into [new field]. I bring [transferable skill] and have completed [course or certification]. Ready to add value in [role].', 'Master\u2019s applicant': '[Course] graduate with [class] and research interest in [area]. My project on [topic] found [finding]. I seek a master\u2019s in [course] to [goal].'};
+$('#cvStarters').innerHTML = '<span class="small muted" style="font:700 12px var(--display)">Profile starters:</span>' + Object.keys(STARTERS).map(k => `<button class="chip-btn" type="button" data-starter="${esc(k)}">${esc(k)}</button>`).join('');
+$('#cvStarters').addEventListener('click', e => { const b = e.target.closest('[data-starter]'); if (!b) return; cvF.elements.profile.value = STARTERS[b.dataset.starter]; renderCv(); toast('Starter added. Replace the words in [brackets].'); });
+function eduRow(x, i) { return `<div class="rowcard" data-i="${i}"><div class="grid2"><input data-k="s" placeholder="School" value="${esc(x.s)}"><input data-k="q" placeholder="Degree, e.g. BSc Accounting" value="${esc(x.q)}"></div><div class="grid2"><input data-k="c" placeholder="Class or CGPA" value="${esc(x.c)}"><input data-k="y" placeholder="Years, e.g. 2021 to 2025" value="${esc(x.y)}"></div><button class="del" type="button" data-rm>Remove</button></div>`; }
+function expRow(x, i) { return `<div class="rowcard" data-i="${i}"><div class="grid2"><input data-k="r" placeholder="Role, e.g. SIWES Intern" value="${esc(x.r)}"><input data-k="o" placeholder="Organisation" value="${esc(x.o)}"></div><input data-k="y" placeholder="Dates, e.g. Apr to Sep 2024" value="${esc(x.y)}"><textarea data-k="b" rows="3" placeholder="One achievement per line. Start with an action word." style="min-height:80px">${esc(x.b)}</textarea><button class="del" type="button" data-rm>Remove</button></div>`; }
+function drawCvRows() { $('#cvEdu').innerHTML = cvEdu.map(eduRow).join(''); $('#cvExp').innerHTML = cvExp.map(expRow).join(''); }
+function bindRows(box, arr, key) {
+  box.addEventListener('input', e => { const r = e.target.closest('.rowcard'); if (!r) return; arr()[+r.dataset.i][e.target.dataset.k] = e.target.value; store.set(key, arr()); renderCv(); });
+  box.addEventListener('click', e => { if (!e.target.closest('[data-rm]')) return; const i = +e.target.closest('.rowcard').dataset.i; arr().splice(i, 1); if (!arr().length) arr().push({}); store.set(key, arr()); drawCvRows(); renderCv(); });
+}
+bindRows($('#cvEdu'), () => cvEdu, 'cvEdu'); bindRows($('#cvExp'), () => cvExp, 'cvExp');
+$('#cvAddEdu').addEventListener('click', () => { cvEdu.push({s: '', q: '', y: '', c: ''}); drawCvRows(); });
+$('#cvAddExp').addEventListener('click', () => { cvExp.push({r: '', o: '', y: '', b: ''}); drawCvRows(); });
+function renderCv() {
+  const f = cvF.elements, g = k => (f[k].value || '').trim(), d = $('input[name="design"]:checked', cvF).value;
+  const p = $('#cvPaper'); p.className = 'paper cvp cv-' + d; p.style.setProperty('--pc', g('color') || '#0E1F3A');
+  const sec = (h, inner) => inner ? `<section class="cvs"><h3>${h}</h3>${inner}</section>` : '';
+  const lines = t => t.split('\n').map(x => x.trim()).filter(Boolean);
+  const contact = [g('phone'), g('email'), g('loc'), g('link')].filter(Boolean).map(esc);
+  const edu = cvEdu.filter(x => x.s || x.q).map(x => `<div class="cvi"><div class="cvt"><b>${esc(x.q || '')}</b><span>${esc(x.y || '')}</span></div><div class="cvo">${esc(x.s || '')}${x.c ? ' · ' + esc(x.c) : ''}</div></div>`).join('');
+  const exp = cvExp.filter(x => x.r || x.o).map(x => `<div class="cvi"><div class="cvt"><b>${esc(x.r || '')}</b><span>${esc(x.y || '')}</span></div><div class="cvo">${esc(x.o || '')}</div>${lines(x.b || '').length ? `<ul>${lines(x.b).map(l => `<li>${esc(l.replace(/^[-•]\s*/, ''))}</li>`).join('')}</ul>` : ''}</div>`).join('');
+  const skills = g('skills').split(',').map(s => s.trim()).filter(Boolean);
+  const side = sec('Skills', skills.length ? `<div class="sk">${skills.map(s => `<span>${esc(s)}</span>`).join('')}</div>` : '') + sec('Certifications', lines(g('certs')).map(l => `<p>${esc(l)}</p>`).join('')) + sec('Languages', g('lang') ? `<p>${esc(g('lang'))}</p>` : '') + (g('nysc') ? sec('NYSC', `<p>${esc(g('nysc'))}</p>`) : '');
+  const main = sec('Profile', g('profile') ? `<p>${esc(g('profile'))}</p>` : '') + sec('Experience', exp) + sec('Education', edu) + sec('Leadership and awards', lines(g('lead')).length ? `<ul>${lines(g('lead')).map(l => `<li>${esc(l)}</li>`).join('')}</ul>` : '') + sec('Referees', g('refs') ? `<p>${esc(g('refs'))}</p>` : '');
+  const head = `<header class="cvh"><h1>${esc(g('name') || 'Your Name')}</h1>${g('title') ? `<p class="cvtitle">${esc(g('title'))}</p>` : ''}<p class="cvc">${contact.join(' &nbsp;·&nbsp; ') || 'Phone · Email · City · LinkedIn'}</p></header>`;
+  p.innerHTML = d === 'side' ? `<div class="cv-grid"><aside>${head}${side}</aside><div class="cv-main">${main}</div></div><div class="sp-wm">Made with SIP Student Desk</div>` : `${head}<div class="cv-body">${main}${side}</div><div class="sp-wm">Made with SIP Student Desk</div>`;
+  const save = {design: d}; [...cvF.elements].forEach(el => { if (el.name && el.type !== 'radio') save[el.name] = el.value; }); store.set('cv', save);
+  renderCl();
+}
+cvF.addEventListener('input', e => { if (!e.target.closest('.rowcard')) renderCv(); }); cvF.addEventListener('change', e => { if (!e.target.closest('.rowcard')) renderCv(); });
+function clText() {
+  const f = cvF.elements, nm = f.name.value.trim() || '[Your name]', role = $('#clRole').value.trim() || '[job title]', co = $('#clCo').value.trim() || '[company]';
+  const edu = cvEdu.find(x => x.q) || {};
+  return `Dear Hiring Manager,\n\nI am writing to apply for the ${role} role at ${co}. ${$('#clWhy').value.trim() ? $('#clWhy').value.trim().replace(/\.?$/, '.') : `I admire the work ${co} does and want to build my career with your team.`}\n\n${edu.q ? `I hold a ${edu.q}${edu.s ? ' from ' + edu.s : ''}${edu.c ? ' (' + edu.c + ')' : ''}. ` : ''}${$('#clProof').value.trim() ? $('#clProof').value.trim().replace(/\.?$/, '.') : 'In my training and work so far, I have learned to deliver results under pressure and to learn fast.'} ${f.skills.value.trim() ? 'My skills include ' + f.skills.value.trim().replace(/,\s*([^,]*)$/, ' and $1') + '.' : ''}\n\nI would welcome the chance to discuss how I can contribute to ${co}. Thank you for your time and consideration.\n\nYours sincerely,\n${nm}\n${[f.phone.value.trim(), f.email.value.trim()].filter(Boolean).join(' · ')}`;
+}
+function renderCl() { $('#clOut').textContent = clText(); store.set('cl', {role: $('#clRole').value, co: $('#clCo').value, why: $('#clWhy').value, proof: $('#clProof').value}); }
+(function () { const c = store.get('cl', {}); $('#clRole').value = c.role || ''; $('#clCo').value = c.co || ''; $('#clWhy').value = c.why || ''; $('#clProof').value = c.proof || ''; })();
+['#clRole', '#clCo', '#clWhy', '#clProof'].forEach(s => $(s).addEventListener('input', renderCl));
+$('#clCopy').addEventListener('click', () => copyText(clText(), 'Cover letter copied'));
+$('#clMail').addEventListener('click', () => { location.href = `mailto:?subject=${encodeURIComponent('Application for ' + ($('#clRole').value || 'the role'))}&body=${encodeURIComponent(clText())}`; });
+
+/* ===================== Jobs and NYSC ===================== */
+function tabs(navSel, attr, stepAttr) { $(navSel).addEventListener('click', e => { const b = e.target.closest(`[${attr}]`); if (!b) return; $$(navSel + ' button').forEach(x => x.classList.toggle('on', x === b)); $$(`[${stepAttr}]`).forEach(c => c.hidden = c.getAttribute(stepAttr) !== b.getAttribute(attr)); if (b.getAttribute(attr) === 'track') renderApps(); }); }
+tabs('#jbNav', 'data-jb', 'data-jbstep'); tabs('#abNav', 'data-ab', 'data-abstep');
+$('#nyscCards').innerHTML = NYSC_CARDS.map(([h, p]) => `<div class="card"><h3 class="h3s">${h}</h3><p class="muted small" style="margin:6px 0 0">${p}</p></div>`).join('');
+let ckStore = store.get('checks', {});
+function drawChecks(box, items, prefix) { $(box).innerHTML = items.map((t, i) => checkRow(prefix + i, esc(t), ckStore[prefix + i])).join(''); }
+function bindChecks(box, items, prefix, after) { $(box).addEventListener('change', e => { const c = e.target.dataset.ck; if (!c) return; ckStore[c] = e.target.checked; store.set('checks', ckStore); drawChecks(box, items, prefix); after && after(); }); }
+let apps = store.get('apps', []);
+const apF = $('#apForm');
+function renderApps() {
+  const by = s => apps.filter(a => a.status === s).length;
+  $('#apKpis').innerHTML = `<div class="kpi dark"><span>Applications</span><b>${apps.length}</b><small>Keep going</small></div><div class="kpi"><span>Tests</span><b>${by('Test')}</b><small>Aptitude or skills</small></div><div class="kpi"><span>Interviews</span><b class="pos">${by('Interview')}</b><small>Prepare well</small></div><div class="kpi"><span>Offers</span><b class="pos">${by('Offer')}</b><small>Well done</small></div>`;
+  const td = today();
+  $('#apList').innerHTML = apps.length ? apps.slice().sort((a, b) => (b.date || '').localeCompare(a.date || '')).map(a => { const n = a.date ? dayDiff(a.date, td) : 0; const follow = a.status === 'Applied' && n >= 7; return `<div class="li" data-id="${a.id}"><div><b>${esc(a.role || 'Role')}</b> <small>at ${esc(a.co || '')}</small>${follow ? '<span class="badge warn">Follow up</span>' : ''}<br><small>${esc(shortDate(a.date))}${a.link ? ' · ' + esc(a.link) : ''}</small></div><select data-st aria-label="Status" style="width:auto;padding:8px">${['Applied', 'Test', 'Interview', 'Offer', 'Rejected'].map(s => `<option ${s === a.status ? 'selected' : ''}>${s}</option>`).join('')}</select><div class="acts" style="margin-top:0"><button class="del" type="button" data-apdel>Delete</button></div></div>`; }).join('') : '<div class="empty">Add every job you apply for. Follow up after 7 days.</div>';
+}
+apF.addEventListener('submit', e => { e.preventDefault(); const f = apF.elements; if (!f.co.value.trim()) { toast('Add the company'); return; } apps.push({id: uid(), co: f.co.value.trim(), role: f.role.value.trim(), date: f.date.value || today(), status: f.status.value, link: f.link.value.trim()}); store.set('apps', apps); apF.reset(); f.date.value = today(); renderApps(); toast('Application added'); });
+$('#apList').addEventListener('change', e => { if (!e.target.matches('[data-st]')) return; const a = apps.find(x => x.id === e.target.closest('.li').dataset.id); a.status = e.target.value; store.set('apps', apps); renderApps(); if (a.status === 'Offer') toast('Congratulations!'); });
+$('#apList').addEventListener('click', e => { const b = e.target.closest('[data-apdel]'); if (b) confirmDel(b, () => { apps = apps.filter(x => x.id !== b.closest('.li').dataset.id); store.set('apps', apps); renderApps(); }); });
+$('#ivAsk').addEventListener('click', () => ask(IV_Q, $('#ivQ'), $('#ivTimer'), 120, '__iv'));
+$('#ivStop').addEventListener('click', () => { clearInterval(window.__iv); $('#ivTimer').textContent = '2:00'; $('#ivTimer').classList.remove('late'); });
+$('#scamList').innerHTML = SCAMS.map(s => `<li>${s}</li>`).join('');
+
+/* ===================== Study abroad ===================== */
+function drawReady() { drawChecks('#abReady', AB_READY, 'ab'); const n = AB_READY.filter((_, i) => ckStore['ab' + i]).length; $('#abPct').textContent = `${n} of ${AB_READY.length} ready`; $('#abBar').style.width = Math.round(n / AB_READY.length * 100) + '%'; }
+$('#abCountries').innerHTML = COUNTRIES.map(c => `<article class="cty ${c.f === 'US' ? 'warn-c' : ''}"><div class="cth"><span class="flag-s">${c.f}</span><div><h3>${c.n}</h3><small>${c.s}</small></div></div><ul>${c.p.map(x => `<li>${x}</li>`).join('')}</ul><a class="go-s" href="${c.l}" target="_blank" rel="noopener">Official information →</a></article>`).join('');
+$('#abSchol').innerHTML = SCHOL.map((s, i) => `<article class="cty"><div class="cth"><span class="flag-s">${svgI('scholar')}</span><div><h3>${s.n}</h3><small>${s.w}</small></div></div><p class="muted small">${s.d}</p><div class="row"><a class="go-s" href="${s.l}" target="_blank" rel="noopener">Official site →</a><button class="linkbtn" type="button" data-addsch="${i}">Add to my tracker</button></div></article>`).join('');
+$('#abSchol').addEventListener('click', e => { const b = e.target.closest('[data-addsch]'); if (!b) return; addSchol(SCHOL[+b.dataset.addsch]); });
+$('#abSafe').innerHTML = AB_SAFE.map(s => `<li>${s}</li>`).join('');
+function drawTimeline() {
+  const v = $('#abIntake').value; if (!v) return; store.set('intake', v);
+  const [y, m] = v.split('-').map(Number), at = k => { const d = new Date(y, m - 1 - k, 1); return `${MONTHS[d.getMonth()]} ${d.getFullYear()}`; };
+  const steps = [[18, 'Decide your course, countries and budget. Start saving and research scholarships.'], [15, 'Take or book your English test if needed. Ask referees early.'], [13, 'Shortlist 5 universities. Note every deadline in your tracker.'], [12, 'Draft your statement of purpose and admissions CV. Request transcripts.'], [11, 'Apply for scholarships that open now (many close 8 to 12 months before intake).'], [9, 'Submit university applications.'], [6, 'Receive offers. Accept one. Pay the deposit only to the university\u2019s official account.'], [5, 'Arrange proof of funds or confirm your scholarship.'], [4, 'Apply for your visa as soon as you are allowed.'], [2, 'Book flights and accommodation. Get health insurance and medical tests if required.'], [1, 'Pack, print documents, join the university\u2019s orientation groups.'], [0, 'Arrive, register and settle in. Start building your network from week one.']];
+  const nowIdx = (new Date().getFullYear() - y) * 12 + new Date().getMonth() - (m - 1);
+  $('#abTimeline').innerHTML = steps.map(([k, t]) => `<div class="tli ${-k <= nowIdx ? 'past' : ''}"><b>${at(k)}</b><p>${t}</p></div>`).join('');
+}
+$('#abIntake').addEventListener('change', drawTimeline);
+const sopF = $('#sopForm');
+Object.entries(store.get('sop', {})).forEach(([k, v]) => { if (sopF.elements[k]) sopF.elements[k].value = v; });
+function renderSop() {
+  const g = k => sopF.elements[k].value.trim() || `[${k}]`;
+  $('#sopOut').textContent = `Paragraph 1: Your hook\n${g('hook')}\nTell this moment in 3 or 4 sentences, then say what it made you want to solve.\n\nParagraph 2: Your academic foundation\n${g('study')}\nShow what you learned and one result you are proud of. Link it to the course.\n\nParagraph 3: Your experience\n${g('exp')}\nGive one example with a number or outcome. What did it teach you?\n\nParagraph 4: Why this course and university\n${g('course')}: ${g('why')}\nName specific modules, researchers or facilities. Show you did your research.\n\nParagraph 5: Your plan after\n${g('plan')}\nBe specific about the role, the place and the impact. End with confidence.`;
+  const s = {}; [...sopF.elements].forEach(el => { if (el.name) s[el.name] = el.value; }); store.set('sop', s);
+}
+sopF.addEventListener('input', renderSop);
+$('#sopCopy').addEventListener('click', () => copyText($('#sopOut').textContent, 'Structure copied'));
+
+/* ===================== Scholarship tracker ===================== */
+let schol = store.get('schol', []);
+const scF = $('#scForm');
+const DOCS = ['Transcript', 'Statement of purpose', 'CV', 'References', 'English test', 'Passport'];
+function addSchol(s) { if (schol.some(x => x.name === s.n)) { toast('Already in your tracker'); return; } const y = new Date().getFullYear(); let due = ''; if (s.m) { const d = new Date(y, s.m - 1, 15); if (d < new Date()) d.setFullYear(y + 1); due = isoDay(d); } schol.push({id: uid(), name: s.n, country: '', due, link: s.l, status: 'Preparing', docs: {}, est: !!due}); store.set('schol', schol); toast(`${s.n} added. Set the real deadline.`); renderSchol(); }
+function renderSchol() {
+  const td = today(), open = schol.filter(s => !['Won', 'Not selected'].includes(s.status));
+  const soon = open.filter(s => s.due && dayDiff(td, s.due) >= 0 && dayDiff(td, s.due) <= 30).length;
+  $('#scKpis').innerHTML = `<div class="kpi dark"><span>Tracking</span><b>${schol.length}</b><small>Applications</small></div><div class="kpi"><span>Due in 30 days</span><b class="${soon ? 'neg' : ''}">${soon}</b><small>Act now</small></div><div class="kpi"><span>Submitted</span><b>${schol.filter(s => s.status === 'Submitted' || s.status === 'Interview').length}</b><small>Waiting</small></div><div class="kpi"><span>Won</span><b class="pos">${schol.filter(s => s.status === 'Won').length}</b><small>Celebrate</small></div>`;
+  $('#scList').innerHTML = schol.length ? schol.slice().sort((a, b) => (a.due || '9999').localeCompare(b.due || '9999')).map(s => { const n = s.due ? dayDiff(td, s.due) : null; const docsDone = DOCS.filter(d => s.docs[d]).length; return `<div class="li" data-id="${s.id}"><div><b>${esc(s.name)}</b>${n === null ? '<span class="badge info">No date</span>' : n < 0 ? '<span class="badge">Closed</span>' : `<span class="badge ${n <= 14 ? 'bad' : n <= 30 ? 'warn' : 'info'}">${n} days left</span>`}${s.est ? '<span class="badge warn">Estimated date</span>' : ''}<br><small>${s.due ? esc(longDate(s.due)) : 'Set the deadline'}${s.link ? ` · <a href="${esc(s.link)}" target="_blank" rel="noopener">official link</a>` : ''}</small></div><select data-sst aria-label="Status" style="width:auto;padding:8px">${['Preparing', 'Submitted', 'Interview', 'Won', 'Not selected'].map(x => `<option ${x === s.status ? 'selected' : ''}>${x}</option>`).join('')}</select><div class="acts"><input type="date" value="${esc(s.due)}" data-sdue aria-label="Deadline" style="width:auto;padding:8px 10px"><span class="small muted">Documents ${docsDone}/${DOCS.length}</span><button class="del" type="button" data-sdel>Delete</button></div><div class="docs">${DOCS.map(d => `<label class="dchip ${s.docs[d] ? 'on' : ''}"><input type="checkbox" data-doc="${d}" ${s.docs[d] ? 'checked' : ''}>${d}</label>`).join('')}</div></div>`; }).join('') : '<div class="empty">Add your first scholarship or tap Add popular ones.</div>';
+}
+scF.addEventListener('submit', e => { e.preventDefault(); const f = scF.elements; if (!f.name.value.trim()) { toast('Add a name'); return; } schol.push({id: uid(), name: f.name.value.trim(), country: f.country.value.trim(), due: f.due.value, link: f.link.value.trim(), status: 'Preparing', docs: {}}); store.set('schol', schol); scF.reset(); renderSchol(); toast('Added to tracker'); });
+$('#scSeed').addEventListener('click', () => { SCHOL.forEach(s => { if (!schol.some(x => x.name === s.n)) { const y = new Date().getFullYear(); let due = ''; if (s.m) { const d = new Date(y, s.m - 1, 15); if (d < new Date()) d.setFullYear(y + 1); due = isoDay(d); } schol.push({id: uid(), name: s.n, country: '', due, link: s.l, status: 'Preparing', docs: {}, est: !!due}); } }); store.set('schol', schol); renderSchol(); toast('Added. Dates are estimates: confirm each on the official site.'); });
+$('#scList').addEventListener('change', e => { const row = e.target.closest('.li'); if (!row) return; const s = schol.find(x => x.id === row.dataset.id); if (e.target.matches('[data-sst]')) { s.status = e.target.value; if (s.status === 'Won') toast('Congratulations! You did it.'); } else if (e.target.matches('[data-sdue]')) { s.due = e.target.value; s.est = false; } else if (e.target.matches('[data-doc]')) s.docs[e.target.dataset.doc] = e.target.checked; store.set('schol', schol); renderSchol(); });
+$('#scList').addEventListener('click', e => { const b = e.target.closest('[data-sdel]'); if (b) confirmDel(b, () => { schol = schol.filter(x => x.id !== b.closest('.li').dataset.id); store.set('schol', schol); renderSchol(); }); });
+
+/* ===================== Budget ===================== */
+const bgF = $('#bgForm');
+let bgCosts = store.get('bgCosts', [{d: 'Transport', a: ''}, {d: 'Food', a: ''}, {d: 'Data and airtime', a: ''}]);
+Object.entries(store.get('bg', {})).forEach(([k, v]) => { if (bgF.elements[k]) bgF.elements[k].value = v; });
+function drawBgCosts() { $('#bgCosts').innerHTML = bgCosts.map((c, i) => `<div class="cgrow" style="grid-template-columns:1fr 120px 36px" data-i="${i}"><input data-k="d" value="${esc(c.d)}" placeholder="What" aria-label="Cost"><input data-k="a" type="number" min="0" step="any" inputmode="decimal" value="${esc(c.a)}" placeholder="₦" aria-label="Amount"><button class="x" type="button" aria-label="Remove">×</button></div>`).join(''); }
+function renderBudget() {
+  const f = bgF.elements, have = amt(f.have.value), save = amt(f.save.value), costs = bgCosts.reduce((s, c) => s + amt(c.a), 0), left = have - save - costs;
+  const days = f.next.value ? Math.max(1, dayDiff(today(), f.next.value)) : 30;
+  $('#bgOut').innerHTML = `<div class="kv-s"><span>Money for the month</span><b>${naira(have)}</b><span>Saved first</span><b class="pos">${naira(save)}</b><span>Must-pay costs</span><b>${naira(costs)}</b><span>Free to spend</span><b class="${left < 0 ? 'neg' : ''}">${naira(left)}</b></div><div class="big ${left < 0 ? 'neg' : ''}">${left < 0 ? 'Short by ' + naira(-left) : naira(left / days) + ' a day'}</div><p>${left < 0 ? 'Cut one cost or find extra income. Start with data and food outside campus.' : `That is what you can spend each day for the next ${days} day${days > 1 ? 's' : ''} without running out.`}</p>`;
+  const s = {}; [...bgF.elements].forEach(el => { if (el.name) s[el.name] = el.value; }); store.set('bg', s); store.set('bgCosts', bgCosts);
+}
+bgF.addEventListener('input', renderBudget);
+$('#bgCosts').addEventListener('input', e => { const r = e.target.closest('[data-i]'); if (!r) return; bgCosts[+r.dataset.i][e.target.dataset.k] = e.target.value; renderBudget(); });
+$('#bgCosts').addEventListener('click', e => { if (!e.target.classList.contains('x')) return; bgCosts.splice(+e.target.closest('[data-i]').dataset.i, 1); drawBgCosts(); renderBudget(); });
+$('#bgAdd').addEventListener('click', () => { bgCosts.push({d: '', a: ''}); drawBgCosts(); $$('#bgCosts input').at(-2).focus(); });
+
+/* ===================== Guide ===================== */
+$('#faqList').innerHTML = FAQ.map(([q, a]) => `<details><summary>${q}</summary><p>${a}</p></details>`).join('');
+$$('[data-wa]').forEach(a => { a.href = waLink(a.dataset.wa); a.target = '_blank'; a.rel = 'noopener'; });
+
+/* ===================== Papers: fit, print, share ===================== */
+function fitAll() { $$('.stage').forEach(st => { if (!st.offsetParent) return; const sc = $('.scaler', st), paper = $('.paper', st); const s = Math.min(1, (st.clientWidth - 24) / 794); sc.style.transform = `scale(${s})`; st.style.height = (paper.offsetHeight * s + 24) + 'px'; }); }
+window.addEventListener('resize', fitAll);
+if ('ResizeObserver' in window) new ResizeObserver(fitAll).observe(document.body);
+function printPaper(id) { $('#printRoot').innerHTML = document.getElementById(id).outerHTML; $('#printRoot .paper').removeAttribute('id'); setTimeout(() => window.print(), 60); }
+$$('[data-print]').forEach(b => b.addEventListener('click', () => printPaper(b.dataset.print)));
+window.addEventListener('afterprint', () => { $('#printRoot').innerHTML = ''; });
+let h2cP = null;
+const loadH2C = () => window.html2canvas ? Promise.resolve() : (h2cP || (h2cP = new Promise((res, rej) => { const s = document.createElement('script'); s.src = '../desk/vendor/html2canvas.min.js'; s.onload = res; s.onerror = () => { h2cP = null; rej(); }; document.head.appendChild(s); })));
+async function paperBlob(id) {
+  await loadH2C(); const holder = document.createElement('div'); holder.style.cssText = 'position:absolute;left:-12000px;top:0;width:794px;background:#fff';
+  const clone = document.getElementById(id).cloneNode(true); clone.removeAttribute('id'); holder.appendChild(clone); document.body.appendChild(holder);
+  try { if (document.fonts && document.fonts.ready) await document.fonts.ready; const c = await window.html2canvas(clone, {scale: 2, backgroundColor: '#ffffff', logging: false}); return await new Promise(r => c.toBlob(r, 'image/jpeg', 0.92)); } finally { holder.remove(); }
+}
+let ready = null;
+async function openReady(id) {
+  const nm = id === 'cvPaper' ? 'CV ' + (cvF.elements.name.value || '') : 'SIWES letter ' + (swF.elements.name.value || '');
+  toast('Preparing your document…'); let blob = null; try { blob = await paperBlob(id); } catch (_) {}
+  if (!blob) { toast('Could not prepare the image. Use Save PDF instead.'); return; }
+  if (ready && ready.url) URL.revokeObjectURL(ready.url);
+  const file = new File([blob], nm.trim().replace(/[^\w\s.-]+/g, '').replace(/\s+/g, '-') + '.jpg', {type: 'image/jpeg'});
+  ready = {id, blob, file, url: URL.createObjectURL(blob)};
+  let can = false; try { can = !!(navigator.canShare && navigator.canShare({files: [file]})); } catch (_) {}
+  $('#readyImg').src = ready.url; $('#readyShare').hidden = !can; $('#readyOpenWa').hidden = can;
+  $('#readyHint').textContent = can ? 'Tap Send on WhatsApp, choose WhatsApp, then pick the chat.' : 'Your image will download and WhatsApp will open. Attach the image in the chat.';
+  $('#toast').hidden = true; $('#ready').hidden = false; document.body.classList.add('ready-open');
+}
+function closeReady() { const r = $('#ready'); if (r) { r.hidden = true; document.body.classList.remove('ready-open'); } }
+$('#readyShare').addEventListener('click', async () => { try { await navigator.share({files: [ready.file], title: ready.file.name}); closeReady(); } catch (e) { if (e && e.name === 'AbortError') return; download(ready.file.name, ready.blob); window.open('https://wa.me/', '_blank', 'noopener'); } });
+$('#readyOpenWa').addEventListener('click', () => { download(ready.file.name, ready.blob); window.open('https://wa.me/', '_blank', 'noopener'); toast('Image downloaded. Attach it in the chat.'); });
+$('#readyDl').addEventListener('click', () => { download(ready.file.name, ready.blob); toast('Image saved'); });
+$('#readyPdf').addEventListener('click', () => { const id = ready.id; closeReady(); printPaper(id); });
+$('#readyClose').addEventListener('click', closeReady);
+$('#ready').addEventListener('click', e => { if (e.target.id === 'ready') closeReady(); });
+document.addEventListener('click', e => { const b = e.target.closest('[data-share]'); if (b) openReady(b.dataset.share); });
+
+/* ===================== Backup ===================== */
+document.addEventListener('click', e => { if (!e.target.closest('[data-backup]')) return; const data = {}; try { for (let i = 0; i < localStorage.length; i++) { const k = localStorage.key(i); if (k && k.startsWith('sipstudent.')) data[k] = localStorage.getItem(k); } } catch (_) {} download(`sip-student-desk-backup-${today()}.json`, JSON.stringify({app: 'SIP Student Desk', v: 1, saved: new Date().toISOString(), data}), 'application/json'); toast('Backup downloaded. Keep it in Google Drive or WhatsApp "Message yourself".'); });
+document.addEventListener('change', e => { const inp = e.target.closest('[data-restore]'); if (!inp || !inp.files[0]) return; const rd = new FileReader(); rd.onload = () => { try { const j = JSON.parse(rd.result); if (!j || !j.data) throw 0; Object.entries(j.data).forEach(([k, v]) => { if (k.startsWith('sipstudent.')) localStorage.setItem(k, v); }); toast('Records restored'); setTimeout(() => location.reload(), 800); } catch (_) { toast('That file is not a Student Desk backup'); } }; rd.readAsText(inp.files[0]); });
+
+/* ===================== Start ===================== */
+renderHome(); drawSems(); drawTest(); drawChapters(); drawDfChecks(); drawPlaces(); renderSw(); drawCvRows(); renderCv(); drawBgCosts();
+drawChecks('#nyscChecks', NYSC_CHECKS, 'ny'); bindChecks('#nyscChecks', NYSC_CHECKS, 'ny');
+drawChecks('#jbPlan', JB_PLAN, 'jp'); bindChecks('#jbPlan', JB_PLAN, 'jp');
+drawReady(); bindChecks('#abReady', AB_READY, 'ab', drawReady);
+$('#abIntake').value = store.get('intake', (() => { const d = new Date(); return `${d.getFullYear() + 1}-09`; })()); drawTimeline();
+exF.elements.date.min = today(); apF.elements.date.value = today(); renderSop(); pmShow();
+route();
+
+</script>
+</body>
+</html>
