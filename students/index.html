@@ -14,6 +14,24 @@
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&family=Montserrat:wght@600;700;800;900&family=Playfair+Display:wght@700&family=Lora:wght@400;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../assets/sip-desk.css">
 <style>
+/* Personal statement */
+@media (min-width:1000px){#v-statement .split{grid-template-columns:minmax(0,1.35fr) minmax(0,1fr)}}
+.ps-sec{border:1px solid var(--line);border-radius:16px;padding:16px;background:var(--surface)}
+.ps-q{display:flex;gap:10px;align-items:flex-start;font-family:var(--display);font-size:15.5px;line-height:1.35}
+.ps-n{flex:none;width:28px;height:28px;border-radius:9px;display:grid;place-items:center;background:var(--teal);color:#fff;font-weight:800;font-size:14px}
+.ps-tips{margin:10px 0 10px 4px;padding-left:20px;color:var(--ink-2);font-size:14px;line-height:1.5}
+.ps-tips li{margin:3px 0}
+.ps-meta{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:8px;font-size:13px;color:var(--ink-2)}
+.ps-meta b.ok{color:#178A5B}.ps-meta b.warn{color:#C0392B}
+.ps-total .row{flex-wrap:wrap;gap:8px}
+.ps-paper{padding:64px 72px;box-sizing:border-box;font-family:'Lora',Georgia,serif;color:#1d2433;font-size:14.5px;line-height:1.65}
+.ps-paper .ps-h{border-bottom:2px solid #5B3FD6;padding-bottom:12px;margin-bottom:18px}
+.ps-paper .ps-t{font:800 24px Montserrat,'DM Sans',sans-serif;color:#0E1F3A}
+.ps-paper .ps-sub{font:600 13px 'DM Sans',sans-serif;color:#5b6474;margin-top:4px}
+.ps-paper h4{font:700 13.5px 'DM Sans',sans-serif;color:#5B3FD6;margin:16px 0 6px}
+.ps-paper p{margin:0 0 10px;text-align:justify}
+.ps-paper .ps-empty{color:#98a0ad;font-style:italic}
+
 /* ===================== Student Desk ===================== */
 /* ===================== Student Desk accent: violet ===================== */
 :root{--teal:#7C5CFF;--teal-ink:#5B3FD6;--vio-lt:#B9A8FF}
@@ -636,27 +654,41 @@ button.li.idea:hover{border-color:var(--teal);transform:translateX(3px)}
 <section class="view" id="v-abroad" hidden>
   <div class="wrap">
     <div class="head"><p class="eyebrow">Study Abroad and Global Opportunities</p><h1>Your plan for a master's, PhD or degree abroad</h1><p>Country guides with the 2026 rules, a 12 to 18 month timeline, scholarships to target, a statement of purpose builder and how to avoid agents who cheat students.</p></div>
-    <details class="how"><summary>How to use this tool</summary><ol><li>Start with <b>Am I ready?</b> and tick what you already have.</li><li>Read the country guides. Each shows the money you must prove, work rights and the latest rule changes.</li><li>Use the <b>timeline</b> to plan backwards from your intake.</li><li>Draft your statement of purpose with the builder, then save scholarships you will apply for in the <b>Scholarship Tracker</b>.</li></ol></details>
+    <details class="how"><summary>How to use this tool</summary><ol><li>Start with <b>Am I ready?</b> and tick what you already have.</li><li>Read the country guides. Each shows the money you must prove, work rights and the latest rule changes.</li><li>Use the <b>timeline</b> to plan backwards from your intake.</li><li>Write your personal statement or statement of purpose in the <a href="#statement">Personal Statement Writer</a>, then save scholarships you will apply for in the <b>Scholarship Tracker</b>.</li></ol></details>
     <div class="notice" style="margin-bottom:16px">Visa rules change often. Facts here were checked in December 2026. Always confirm on the official government website before you pay or apply.</div>
-    <div class="steps-nav" id="abNav"><button class="on" type="button" data-ab="ready">Am I ready?</button><button type="button" data-ab="countries">Countries</button><button type="button" data-ab="time">Timeline</button><button type="button" data-ab="schol">Scholarships</button><button type="button" data-ab="sop">Statement of purpose</button><button type="button" data-ab="safe">Stay safe</button></div>
-    <div data-abstep="ready"><div class="card"><div class="listhead"><h3>Readiness checklist</h3><span class="badge info" id="abPct"></span></div><div class="progress-s"><i id="abBar"></i></div><div class="checks" id="abReady" style="margin-top:12px"></div></div></div>
+    <div class="steps-nav" id="abNav"><button class="on" type="button" data-ab="ready">Am I ready?</button><button type="button" data-ab="countries">Countries</button><button type="button" data-ab="time">Timeline</button><button type="button" data-ab="schol">Scholarships</button><button type="button" data-ab="sop">Personal statement</button><button type="button" data-ab="safe">Stay safe</button></div>
+    <div data-abstep="ready"><div class="card"><div class="listhead"><h3>Readiness checklist</h3><span class="badge info" id="abPct"></span></div><div class="progress-s"><i id="abBar"></i></div><div class="checks" id="abReady" style="margin-top:12px"></div><a class="btn btn-primary btn-sm" href="#statement" style="margin-top:14px">Write my personal statement now</a></div></div>
     <div data-abstep="countries" hidden><div class="ctys" id="abCountries"></div></div>
     <div data-abstep="time" hidden><div class="card"><div class="listhead"><h3>Plan backwards from your intake</h3><label class="minirow" style="font:700 13px var(--display)">Intake <input type="month" id="abIntake" style="width:auto;padding:8px 10px"></label></div><div class="tl" id="abTimeline"></div></div></div>
     <div data-abstep="schol" hidden><div class="ctys" id="abSchol"></div><p class="note-s">Windows are typical and move each year. Open the official site, confirm the date, then add it to your Scholarship Tracker.</p></div>
-    <div data-abstep="sop" hidden>
-      <div class="split">
-        <div class="card"><form id="sopForm" class="stack" novalidate>
-          <label class="f">The course and university<input name="course" placeholder="MSc Public Health, University of Leeds"></label>
-          <label class="f">The moment you became interested<i>A real story, one or two lines</i><textarea name="hook" rows="2" style="min-height:70px"></textarea></label>
-          <label class="f">What you studied and your best result<input name="study" placeholder="BSc Microbiology, Second Class Upper, project on water safety"></label>
-          <label class="f">Experience that prepared you<input name="exp" placeholder="NYSC at a primary health centre, volunteer with an NGO"></label>
-          <label class="f">Why this course and university<input name="why" placeholder="Its module on epidemiology and its research centre on..."></label>
-          <label class="f">Your plan after the course<input name="plan" placeholder="Return to lead disease surveillance in Imo State"></label>
-        </form></div>
-        <div class="pv"><div class="card"><div class="listhead"><h3>Your draft structure</h3><button class="btn btn-ghost btn-sm" type="button" id="sopCopy">Copy</button></div><div class="out" id="sopOut"></div><p class="note-s">This is a structure to build on. Write the final words yourself, in your own voice. Admissions teams and scholarship panels can spot copied and AI-written statements.</p></div></div>
+    <div data-abstep="sop" hidden><div class="card"><h3 class="h3s">Write your statement of purpose</h3><p class="muted">The full Personal Statement Writer has guiding questions for every paragraph, live word and character counts, the 2026 UCAS three-question format and scholarship essays.</p><a class="btn btn-primary" href="#statement" style="margin-top:10px">Open the Personal Statement Writer</a></div></div>
+    <div data-abstep="safe" hidden><div class="card"><h3 class="h3s">Protect your money and your future</h3><ol class="tips" id="abSafe"></ol></div></div>
+  </div>
+</section>
+
+<!-- ===================== PERSONAL STATEMENT ===================== -->
+<section class="view" id="v-statement" hidden>
+  <div class="wrap">
+    <div class="head"><p class="eyebrow">Personal Statement Writer</p><h1>Write a personal statement that sounds like you</h1><p>For UK universities (UCAS), master’s and PhD statements of purpose, and scholarship essays. Answer the guiding questions in your own words, watch the counters, and copy your finished statement into the application.</p></div>
+    <details class="how"><summary>How to use this tool</summary><ol><li>Choose the kind of statement you are writing.</li><li>Type your name and the course. For each part, read the guiding questions, then write your answer in the box in your own words. Tap <b>Start me off</b> if you are stuck on the first line.</li><li>Watch the counters. UCAS counts characters, spaces included. Master’s and scholarships usually count words.</li><li>Read your full statement on the right. Copy it, download it, save it as PDF, or send it to SIP for a review.</li><li>Go through the final checklist before you submit. Your work saves on this phone or computer only.</li></ol></details>
+    <div class="notice" style="margin-bottom:16px"><b>Write it yourself.</b> Universities want your own story. UCAS checks statements for copying and asks you to confirm the statement is your own work, and many schools and scholarship panels check for AI writing. A coach can guide and edit; the words and facts must be yours.</div>
+    <div class="steps-nav" id="psType"><button class="on" type="button" data-pst="ucas">UK undergraduate (UCAS)</button><button type="button" data-pst="sop">Master’s or PhD (SOP)</button><button type="button" data-pst="schol">Scholarship</button></div>
+    <p class="muted small" id="psDesc" style="margin:0 0 14px"></p>
+    <div class="split">
+      <div class="card">
+        <div class="grid2"><label class="f">Your full name<input id="psName" placeholder="Chiamaka Okafor"></label><label class="f">Course and university<input id="psCourse" placeholder="BSc Nursing, University of Leeds"></label></div>
+        <label class="f" id="psLimitBox" style="margin-top:10px">Limit set by the school<span class="minirow"><input id="psLimit" type="number" min="100" step="50" inputmode="numeric" style="width:120px"> <span id="psUnit">words</span></span></label>
+        <div id="psSecs" class="stack" style="margin-top:14px"></div>
+      </div>
+      <div class="pv">
+        <div class="card ps-total"><div class="listhead"><h3>Your statement</h3><span class="badge info" id="psCount"></span></div><div class="progress-s"><i id="psBar"></i></div><p class="note-s" id="psMsg"></p>
+          <div class="row" style="margin:10px 0"><button class="btn btn-primary btn-sm" type="button" id="psCopy">Copy statement</button><button class="btn btn-ghost btn-sm" type="button" id="psTxt">Download (.txt)</button><button class="btn btn-dark btn-sm" type="button" data-print="psPaper">Save PDF</button></div>
+          <a class="btn btn-wa btn-sm" id="psReview" target="_blank" rel="noopener" href="#" style="width:100%">Ask SIP to review my statement</a>
+        </div>
+        <div class="stage" style="margin-top:14px"><div class="scaler"><div class="paper sp" id="psPaper"></div></div></div>
       </div>
     </div>
-    <div data-abstep="safe" hidden><div class="card"><h3 class="h3s">Protect your money and your future</h3><ol class="tips" id="abSafe"></ol></div></div>
+    <div class="card" style="margin-top:18px"><div class="listhead"><h3>Final checklist before you submit</h3><span class="badge info" id="psChkPct"></span></div><div class="checks" id="psChecks" style="margin-top:10px"></div></div>
   </div>
 </section>
 
@@ -750,6 +782,7 @@ const IC = {
   siwes: '<path d="M2 20h20M5 20V8l7-5 7 5v12"/><path d="M9 20v-6h6v6"/>',
   cv: '<rect x="4" y="2" width="16" height="20" rx="2"/><circle cx="12" cy="9" r="3"/><path d="M8 17c1-2 2.5-3 4-3s3 1 4 3"/>',
   jobs: '<rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2M2 13h20"/>',
+  statement: '<path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/>',
   abroad: '<circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15 15 0 0 1 0 20M12 2a15 15 0 0 0 0 20"/>',
   scholar: '<path d="M22 10L12 5 2 10l10 5 10-5z"/><path d="M6 12v5c3 2 9 2 12 0v-5"/>',
   budget: '<rect x="2" y="6" width="20" height="14" rx="2"/><path d="M2 10h20M16 15h2"/>',
@@ -776,9 +809,10 @@ const TOOLS = {
   project: ['Project and Thesis Lab', 'Topics, topic test, chapter plan', 'Find strong topic ideas, test them, and get a chapter-by-chapter plan for your kind of project.', 'Plan my project'],
   defence: ['Defence Prep', 'Mock questions against the clock', 'Practise with real defence questions, build a 12-slide deck and follow a day-of checklist.', 'Practise my defence'],
   siwes: ['SIWES and IT', 'Placements, letter, logbook, report', 'Where to apply for your course, a placement request letter, and how to ace your logbook and report.', 'Get a placement'],
-  cv: ['CV and Cover Letter', '4 designs, PDF and WhatsApp', 'A recruiter-friendly CV with SIWES and NYSC, plus a matching cover letter in a minute.', 'Build my CV'],
+  cv: ['CV and Cover Letter', '12 designs, PDF and WhatsApp', 'A recruiter-friendly CV with SIWES and NYSC, plus a matching cover letter in a minute.', 'Build my CV'],
   jobs: ['NYSC, Jobs and Interviews', 'Mobilisation, job plan, tracker', 'NYSC readiness, a 30-day job search plan, an application tracker and interview practice.', 'Start my job search'],
-  abroad: ['Study Abroad', 'Countries, timeline, SOP', '2026 rules for the UK, Canada, Germany, the US and more, a timeline and a statement of purpose builder.', 'Plan my move'],
+  statement: ['Personal Statement Writer', 'UCAS, SOP and scholarship essays', 'Write your own personal statement step by step, with guiding questions, live word and character counts and the 2026 UCAS format.', 'Write my statement'],
+  abroad: ['Study Abroad', 'Countries, timeline, rules', '2026 rules for the UK, Canada, Germany, the US and more, a readiness check and a timeline.', 'Plan my move'],
   scholar: ['Scholarship Tracker', 'Deadlines and documents', 'Track every scholarship and admission with days left and a document checklist for each.', 'Track my applications'],
   budget: ['Student Budget', 'Your safe daily spend', 'Make your allowance last: see what you can spend each day until your next money comes.', 'Plan my money'],
   guide: ['How to use the Desk', 'Steps, tips and answers', 'Step-by-step help for every tool, saving PDFs, backing up and common questions.', 'Read the guide']
@@ -787,7 +821,7 @@ const GROUPS = [
   ['Study and grades', 'Do well every semester', ['roadmap', 'cgpa', 'planner']],
   ['Projects and defence', 'From topic to a clean pass', ['project', 'defence', 'siwes']],
   ['Work and career', 'Get hired, or hire yourself', ['cv', 'jobs', 'budget']],
-  ['Go global', 'Study and grow abroad', ['abroad', 'scholar', 'guide']]
+  ['Go global', 'Study and grow abroad', ['abroad', 'statement', 'scholar']]
 ];
 
 const STAGES = {
@@ -798,7 +832,7 @@ const STAGES = {
   final: {n: 'Final year', d: 'Project, defence, clearance', tools: ['project', 'defence', 'cv'], focus: 'This year is about your project, your defence, your CGPA and getting ready for NYSC and work. Start your project early.'},
   nysc: {n: 'NYSC', d: 'Mobilisation and service year', tools: ['jobs', 'cv', 'abroad'], focus: 'Choose a place of primary assignment that builds your career, save part of your allowance, and job hunt every month of service.'},
   job: {n: 'Graduate job seeker', d: 'After school or after NYSC', tools: ['cv', 'jobs', 'scholar'], focus: 'Treat the job search like a job: a strong CV, a daily plan, a tracker and interview practice.'},
-  msc: {n: 'Master\u2019s student or applicant', d: 'MSc, MBA, MA, MPH, LLM', tools: ['project', 'abroad', 'scholar'], focus: 'Choose a dissertation that opens doors, publish if you can, and plan scholarships and admissions 12 to 18 months ahead.'},
+  msc: {n: 'Master\u2019s student or applicant', d: 'MSc, MBA, MA, MPH, LLM', tools: ['project', 'statement', 'scholar'], focus: 'Choose a dissertation that opens doors, publish if you can, and plan scholarships and admissions 12 to 18 months ahead.'},
   phd: {n: 'PhD student or applicant', d: 'Doctoral research', tools: ['project', 'defence', 'scholar'], focus: 'Your proposal, your publications and your network matter as much as your thesis. Plan conferences, funding and your viva.'},
   other: {n: 'Others', d: 'Professional exams, short courses, gap year', tools: ['planner', 'cv', 'abroad'], focus: 'Whatever you are studying, plan your hours, track your deadlines and keep building your CV.'}
 };
@@ -876,7 +910,7 @@ const ROADMAP = {
   msc: {t: 'Master\u2019s: applying and studying', i: 'A master\u2019s is short. Plan admissions and funding 12 to 18 months ahead, and pick a dissertation that opens doors.', s: [
     ['Shortlist five programmes and two scholarships that fit your goal.', 'scholar'],
     'Request transcripts and reference letters early. Schools can take weeks.',
-    ['Write your statement of purpose in your own voice.', 'abroad'],
+    ['Write your statement of purpose in your own voice.', 'statement'],
     'Prepare for an English test if your chosen schools ask for one.',
     ['Choose a dissertation topic with a clear method and available data.', 'project'],
     'Turn your dissertation into a journal article or conference paper.',
@@ -983,7 +1017,33 @@ const SCHOL = [
 const AB_SAFE = ['Never pay anyone who "guarantees" a visa or admission. Only embassies decide visas.', 'Never use fake or borrowed bank statements. Fraud can get you banned for years.', 'Apply on official university and government websites. Check the web address carefully.', 'Pay tuition deposits only to the university\u2019s official account, confirmed on its website.', 'Read the agent\u2019s contract. Good agents are paid by universities and are listed on the university\u2019s site.', 'Keep copies of every document and receipt.', 'Watch out for "jobs abroad" that ask for money upfront. Real employers sponsor visas themselves.'];
 const FAQ = [['Is the Student Desk free?', 'Yes. Every tool is free. If you want a person to help, SIP offers coaching, analysis training, CV review, printing and binding.'], ['Where is my data saved?', 'Only in this browser on your own phone. We cannot see it. Use Back up my records on the home page to keep a copy.'], ['Can SIP write my project for me?', 'No. We coach you, teach you analysis, explain your results and edit for clarity and format. Your work must be your own. That is how you pass your defence with confidence.'], ['Is the CGPA calculator exact for my school?', 'It follows the NUC and NBTE scales. A few schools have local rules, such as how carry-overs count. Your school\u2019s handbook is final.'], ['Are the visa and NYSC facts up to date?', 'They were checked in December 2026 from official and reputable sources. Rules change, so always confirm on the official website before you act.'], ['Can I use this outside Nigeria?', 'Yes. The planner, project lab, defence prep, CV maker, budget and study abroad tools work anywhere. Use the 4.0 scale in the CGPA calculator.'], ['The Save PDF button does nothing. What do I do?', 'Some in-app browsers, like the one inside Facebook or Instagram, block printing. Open the page in Chrome or Safari and try again.']];
 const SIP_SERVICES = [['Project analysis coaching', 'Learn SPSS, Excel or EViews on your own data, and understand your results well enough to defend them.', 'Hello SIP, I need project analysis coaching. My course is: '], ['CV and LinkedIn review', 'A professional review of your CV and LinkedIn profile, with clear changes to make.', 'Hello SIP, I would like a CV and LinkedIn review.'], ['Printing and binding', 'Project, thesis and report printing and binding by SIPBrands and Prints, Owerri.', 'Hello SIPBrands, I need my project printed and bound.'], ['Register your student business', 'Turn your side hustle into a registered business name. From \u20a640,000.', 'Hello SIP, I am a student and I want to register my business name.']];
-const QUICK = [['cgpa', 'Calculate my CGPA'], ['project', 'Find a project topic'], ['defence', 'Practise my defence'], ['siwes', 'Get a SIWES placement'], ['cv', 'Build my CV'], ['jobs', 'NYSC and jobs'], ['abroad', 'Study abroad'], ['planner', 'Plan my exams']];
+const QUICK = [['cgpa', 'Calculate my CGPA'], ['project', 'Find a project topic'], ['defence', 'Practise my defence'], ['siwes', 'Get a SIWES placement'], ['cv', 'Build my CV'], ['jobs', 'NYSC and jobs'], ['abroad', 'Study abroad'], ['statement', 'Write my personal statement']];
+
+/* Personal statement types (UCAS facts checked Dec 2026) */
+const PS_TYPES = {
+  ucas: {n: 'UK undergraduate (UCAS)', short: 'UCAS', d: 'Three set questions. At least 350 characters each, 4,000 characters in total, spaces included.', unit: 'chars', limit: 4000, min: 350,
+    secs: [
+      ['Why do you want to study this course or subject?', ['What first made you curious about this subject? Tell the real moment.', 'What have you read, watched or done on your own to explore it?', 'What do you want to understand, build or solve with it?'], 'In secondary school, I noticed that...'],
+      ['How have your qualifications and studies helped you prepare for this course or subject?', ['Which subjects (WAEC, NECO, A levels, JUPEB, IB) link to this course, and how?', 'One project, practical or assignment you are proud of, and what it taught you.', 'Skills from school that will help you: research, lab work, essays, maths.'], 'Studying Biology and Chemistry taught me...'],
+      ['What else have you done to prepare outside of education, and why are these experiences useful?', ['Work, volunteering, church or community roles, clubs, competitions, online courses.', 'One example with a result or a number.', 'What each experience taught you that you will use on this course.'], 'Outside school, I volunteer at...']
+    ]},
+  sop: {n: 'Master\u2019s or PhD statement of purpose', short: 'SOP', d: 'One essay, usually 500 to 1,000 words or 1 to 2 pages. Use the limit your university gives.', unit: 'words', limit: 1000, min: 0,
+    secs: [
+      ['Your hook: why this field', ['A real moment or problem that pulled you to this field.', 'What did it make you want to solve?'], 'While serving as a corps member at a health centre in...'],
+      ['Your academic foundation', ['Your degree, class or CGPA, and your strongest courses.', 'Your final-year project: the question, the method, what you found.'], 'My BSc in Microbiology at...'],
+      ['Your experience', ['SIWES, NYSC, jobs, research or volunteering that prepared you.', 'One result with a number. What did it teach you?'], 'During my NYSC year, I...'],
+      ['Why this course and this university', ['Name two or three modules, researchers, labs or centres.', 'How they fit the exact gap in your skills.'], 'The MSc at ... stands out because...'],
+      ['Your plan after the course', ['The role you want, the place and the impact.', 'How you will use the degree at home or in your field.'], 'After the programme, I plan to...']
+    ]},
+  schol: {n: 'Scholarship personal statement', short: 'Scholarship', d: 'Each scholarship sets its own questions and limits. Copy their exact questions into the boxes if they give them.', unit: 'words', limit: 1000, min: 0,
+    secs: [
+      ['Who you are and what drives you', ['Your background and the challenge or purpose that shapes you.', 'Keep it honest and specific, not sad for its own sake.'], 'I grew up in...'],
+      ['Leadership and influence', ['A time you led people or started something. What happened because of you?', 'Use numbers: people reached, money raised, time saved.'], 'In 2025, I started...'],
+      ['Why this course and university', ['How this course closes a gap in your skills.', 'Named modules or people that fit your goal.'], 'To lead this work well, I need...'],
+      ['Your impact back home', ['Your career plan for the next 5 to 10 years.', 'How your country or community benefits, and how you will stay connected to the scholarship network.'], 'When I return, I will...']
+    ]}
+};
+const PS_CHECKS = ['Every fact is true and I can explain it in an interview.', 'It is written in my own voice. Someone who knows me would recognise me in it.', 'I answered the exact question or prompt the school or scholarship set.', 'I named the course, and for a master\u2019s, specific modules or people.', 'Each claim has an example or a number behind it.', 'No copied lines from the internet, samples or another student.', 'No long quotes, no clich\u00e9s like "since I was a child" or "passion".', 'I am within the limit, and each UCAS answer has at least 350 characters.', 'I read it aloud and fixed every sentence that sounded strange.', 'A teacher, lecturer or coach has read it and I made their changes.', 'Spelling and grammar checked, in UK or US English to match the country.', 'I kept a copy of the final version and the date I submitted it.'];
 
 /* ===================== Helpers ===================== */
 const $ = (s, r = document) => r.querySelector(s);
@@ -1023,7 +1083,7 @@ const checkRow = (id, txt, on, extra = '') => `<label class="ck ${on ? 'done' : 
 })();
 
 /* ===================== Menus ===================== */
-const VIEWS = ['home', 'roadmap', 'cgpa', 'planner', 'project', 'defence', 'siwes', 'cv', 'jobs', 'abroad', 'scholar', 'budget', 'guide'];
+const VIEWS = ['home', 'roadmap', 'cgpa', 'planner', 'project', 'defence', 'siwes', 'cv', 'jobs', 'abroad', 'statement', 'scholar', 'budget', 'guide'];
 const toolLink = k => `<a href="#${k}" data-v="${k}"><span class="ic">${svgI(k)}</span><div><b>${TOOLS[k][0]}</b><span>${TOOLS[k][1]}</span></div></a>`;
 $('#dd').innerHTML = GROUPS.map(([g, , ks]) => `<div class="ddcol"><p class="gh">${g}</p>${ks.map(toolLink).join('')}</div>`).join('');
 $('#sheetIn').innerHTML = '<div class="grab"></div>' + GROUPS.map(([g, , ks]) => `<p class="gh">${g}</p>${ks.map(toolLink).join('')}`).join('');
@@ -1337,15 +1397,57 @@ function drawTimeline() {
   $('#abTimeline').innerHTML = steps.map(([k, t]) => `<div class="tli ${-k <= nowIdx ? 'past' : ''}"><b>${at(k)}</b><p>${t}</p></div>`).join('');
 }
 $('#abIntake').addEventListener('change', drawTimeline);
-const sopF = $('#sopForm');
-Object.entries(store.get('sop', {})).forEach(([k, v]) => { if (sopF.elements[k]) sopF.elements[k].value = v; });
-function renderSop() {
-  const g = k => sopF.elements[k].value.trim() || `[${k}]`;
-  $('#sopOut').textContent = `Paragraph 1: Your hook\n${g('hook')}\nTell this moment in 3 or 4 sentences, then say what it made you want to solve.\n\nParagraph 2: Your academic foundation\n${g('study')}\nShow what you learned and one result you are proud of. Link it to the course.\n\nParagraph 3: Your experience\n${g('exp')}\nGive one example with a number or outcome. What did it teach you?\n\nParagraph 4: Why this course and university\n${g('course')}: ${g('why')}\nName specific modules, researchers or facilities. Show you did your research.\n\nParagraph 5: Your plan after\n${g('plan')}\nBe specific about the role, the place and the impact. End with confidence.`;
-  const s = {}; [...sopF.elements].forEach(el => { if (el.name) s[el.name] = el.value; }); store.set('sop', s);
+/* ---------- Personal Statement Writer ---------- */
+const psAll = store.get('ps', {});
+(() => { const old = store.get('sop', null); if (old && !psAll.sop) { psAll.sop = {course: old.course || '', s: [old.hook || '', old.study || '', old.exp || '', old.why || '', old.plan || '']}; } })();
+let psT = store.get('psType', 'ucas'); if (!PS_TYPES[psT]) psT = 'ucas';
+const psChars = t => t.length;
+const psWords = t => (t.trim().match(/\S+/g) || []).length;
+function psState() { const s = psAll[psT] || (psAll[psT] = {course: '', s: [], limit: 0}); return s; }
+function psSave() { store.set('ps', psAll); store.set('psType', psT); store.set('psName', $('#psName').value); }
+function psDraw() {
+  const T = PS_TYPES[psT], S = psState();
+  $$('#psType [data-pst]').forEach(b => b.classList.toggle('on', b.dataset.pst === psT));
+  $('#psDesc').textContent = T.d;
+  $('#psCourse').value = S.course || '';
+  $('#psLimitBox').hidden = psT === 'ucas'; $('#psLimit').value = S.limit || T.limit; $('#psUnit').textContent = T.unit;
+  $('#psSecs').innerHTML = T.secs.map(([q, tips, start], i) => `<div class="ps-sec"><div class="ps-q"><span class="ps-n">${i + 1}</span><b>${esc(q)}</b></div><ul class="ps-tips">${tips.map(t => `<li>${esc(t)}</li>`).join('')}</ul><textarea rows="6" data-psi="${i}" placeholder="Write your answer here, in your own words." style="min-height:150px">${esc(S.s[i] || '')}</textarea><div class="ps-meta"><button class="btn btn-ghost btn-sm" type="button" data-psstart="${i}">Start me off</button><span data-pscount="${i}"></span></div></div>`).join('');
+  psRender();
 }
-sopF.addEventListener('input', renderSop);
-$('#sopCopy').addEventListener('click', () => copyText($('#sopOut').textContent, 'Structure copied'));
+function psRender() {
+  const T = PS_TYPES[psT], S = psState();
+  const lim = psT === 'ucas' ? T.limit : (+$('#psLimit').value || T.limit);
+  const cnt = T.unit === 'chars' ? psChars : psWords;
+  let total = 0;
+  T.secs.forEach((_, i) => { const t = S.s[i] || ''; const c = cnt(t); total += c; const el = $(`[data-pscount="${i}"]`); if (!el) return;
+    if (T.unit === 'chars') { const ok = c >= T.min; el.innerHTML = `<b class="${ok ? 'ok' : 'warn'}">${c.toLocaleString()}</b> characters${ok ? '' : ` · at least ${T.min}`}`; }
+    else el.innerHTML = `<b>${c.toLocaleString()}</b> words · ${psChars(t).toLocaleString()} characters`; });
+  const pct = Math.min(100, Math.round(total / lim * 100)); const over = total > lim;
+  $('#psCount').textContent = `${total.toLocaleString()} / ${lim.toLocaleString()} ${T.unit === 'chars' ? 'characters' : 'words'}`;
+  $('#psCount').className = 'badge ' + (over ? 'bad' : total >= lim * 0.85 ? 'good' : 'info');
+  $('#psBar').style.width = pct + '%'; $('#psBar').style.background = over ? '#D64545' : '';
+  const short = T.unit === 'chars' ? T.secs.filter((_, i) => psChars(S.s[i] || '') < T.min).length : 0;
+  $('#psMsg').textContent = over ? `You are ${(total - lim).toLocaleString()} ${T.unit === 'chars' ? 'characters' : 'words'} over. Cut repeated ideas and long sentences.`
+    : short ? `${short} answer${short > 1 ? 's are' : ' is'} under ${T.min} characters. UCAS needs at least ${T.min} in each.`
+    : total === 0 ? 'Start with part 1. Write freely first, then cut.' : total < lim * 0.7 ? 'Good start. Add one more example with a result.' : 'Looking good. Now read it aloud and polish.';
+  const nm = $('#psName').value.trim(), course = S.course.trim();
+  const body = T.secs.map(([q], i) => { const t = (S.s[i] || '').trim(); if (!t) return ''; return (psT === 'sop' ? '' : `<h4>${esc(q)}</h4>`) + t.split(/\n+/).map(p => `<p>${esc(p)}</p>`).join(''); }).join('');
+  $('#psPaper').innerHTML = `<div class="ps-paper"><div class="ps-h"><div class="ps-t">${psT === 'sop' ? 'Statement of Purpose' : 'Personal Statement'}</div>${nm || course ? `<div class="ps-sub">${esc(nm)}${nm && course ? ' · ' : ''}${esc(course)}</div>` : ''}</div>${body || '<p class="ps-empty">Your statement will appear here as you write.</p>'}</div>`;
+  $('#psReview').href = waLink(`Hello SIP, I would like a review of my ${T.short} personal statement${course ? ' for ' + course : ''}. It is ${total} ${T.unit === 'chars' ? 'characters' : 'words'} now.`);
+  requestAnimationFrame(() => typeof fitAll === 'function' && fitAll());
+}
+function psText() { const T = PS_TYPES[psT], S = psState(); return T.secs.map(([q], i) => { const t = (S.s[i] || '').trim(); return t ? (psT === 'sop' ? t : q + '\n' + t) : ''; }).filter(Boolean).join('\n\n'); }
+$('#psType').addEventListener('click', e => { const b = e.target.closest('[data-pst]'); if (!b) return; psT = b.dataset.pst; psSave(); psDraw(); });
+$('#psSecs').addEventListener('input', e => { const i = e.target.dataset.psi; if (i === undefined) return; psState().s[+i] = e.target.value; psSave(); psRender(); });
+$('#psSecs').addEventListener('click', e => { const b = e.target.closest('[data-psstart]'); if (!b) return; const i = +b.dataset.psstart; const ta = $(`[data-psi="${i}"]`); const st = PS_TYPES[psT].secs[i][2]; if (!ta.value.trim()) { ta.value = st; psState().s[i] = st; psSave(); psRender(); } ta.focus(); ta.setSelectionRange(ta.value.length, ta.value.length); });
+$('#psCourse').addEventListener('input', e => { psState().course = e.target.value; psSave(); psRender(); });
+$('#psName').addEventListener('input', () => { psSave(); psRender(); });
+$('#psLimit').addEventListener('input', e => { psState().limit = +e.target.value || 0; psSave(); psRender(); });
+$('#psCopy').addEventListener('click', () => { const t = psText(); if (!t) { toast('Write something first'); return; } copyText(t, 'Statement copied. Paste it into your application.'); });
+$('#psTxt').addEventListener('click', () => { const t = psText(); if (!t) { toast('Write something first'); return; } download(('Personal-statement-' + ($('#psName').value.trim() || 'draft')).replace(/[^\w.-]+/g, '-') + '.txt', new Blob([t], {type: 'text/plain'})); });
+function psChecksDraw() { drawChecks('#psChecks', PS_CHECKS, 'ps'); $('#psChkPct').textContent = `${PS_CHECKS.filter((_, i) => ckStore['ps' + i]).length} of ${PS_CHECKS.length}`; }
+$('#psName').value = store.get('psName', '');
+psDraw(); psChecksDraw(); bindChecks('#psChecks', PS_CHECKS, 'ps', () => $('#psChkPct').textContent = `${PS_CHECKS.filter((_, i) => ckStore['ps' + i]).length} of ${PS_CHECKS.length}`);
 
 /* ===================== Scholarship tracker ===================== */
 let schol = store.get('schol', []);
@@ -1429,7 +1531,7 @@ drawChecks('#nyscChecks', NYSC_CHECKS, 'ny'); bindChecks('#nyscChecks', NYSC_CHE
 drawChecks('#jbPlan', JB_PLAN, 'jp'); bindChecks('#jbPlan', JB_PLAN, 'jp');
 drawReady(); bindChecks('#abReady', AB_READY, 'ab', drawReady);
 $('#abIntake').value = store.get('intake', (() => { const d = new Date(); return `${d.getFullYear() + 1}-09`; })()); drawTimeline();
-exF.elements.date.min = today(); apF.elements.date.value = today(); renderSop(); pmShow();
+exF.elements.date.min = today(); apF.elements.date.value = today(); pmShow();
 route();
 
 </script>
