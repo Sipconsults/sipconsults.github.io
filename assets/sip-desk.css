@@ -563,3 +563,7 @@ body.no-profile .mobile-actions{display:none}
 .profilebar.empty{border:2px solid var(--teal);background:color-mix(in srgb,var(--teal) 9%,var(--surface))}
 .profilebar.empty b,.profilebar.empty span{white-space:normal;overflow:visible;text-overflow:clip}
 @media (max-width:600px){.profilebar.empty{flex-direction:column;align-items:stretch;gap:12px}.profilebar.empty .btn{width:100%}}
+
+/* Initials badge when there is no logo */
+.lh .mono{display:grid;place-items:center;flex:none;width:56px;height:56px;border-radius:14px;background:var(--pc,#0E1F3A);color:#fff;font:800 21px/1 Montserrat,'DM Sans',sans-serif;letter-spacing:.5px;box-shadow:inset 0 -4px 0 var(--ac,#33BFB4)}
+.paper.banner .lh .mono,.paper.split .lh .mono{background:#fff;color:var(--pc,#0E1F3A)}

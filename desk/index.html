@@ -210,7 +210,7 @@
       <h1>A letterhead that makes you look established</h1>
       <p>Your business name, logo and contacts on a clean A4 page, in 11 designs. Registered with the CAC? Your RC number and every director are added, so your letters are never queried.</p>
     </div>
-    <details class="how"><summary>How to use this tool</summary><ol><li>Tap <b>Add details</b> and enter your business name, RC number, address and every director exactly as on your CAC record. Add your logo and colour if you like.</li><li>Pick a design, then choose a letter template or write your own letter.</li><li>Watch the A4 page build itself as you type.</li><li>Tap <b>Save PDF / Print</b>, then choose <b>Save as PDF</b>. Share the PDF on WhatsApp or print it.</li></ol></details>
+    <details class="how"><summary>How to use this tool</summary><ol><li>Tap <b>Add details</b> and enter your business name, RC number, address and every director exactly as on your CAC record. A logo is optional: no logo yet, and your initials are shown instead. Pick your colour if you like.</li><li>Pick a design, then choose a letter template or write your own letter.</li><li>Watch the A4 page build itself as you type.</li><li>Tap <b>Save PDF / Print</b>, then choose <b>Save as PDF</b>. Share the PDF on WhatsApp or print it.</li></ol></details>
     <div class="split">
       <div class="card">
         <div class="profilebar" data-profilebar></div>
@@ -829,7 +829,8 @@
           <label class="f">Main colour<input name="color" type="color" value="#0E1F3A"></label>
           <label class="f">Second colour<i>For accents in the designs</i><input name="ac" type="color" value="#33BFB4"></label>
         </div>
-        <label class="f">Logo<i>PNG or JPG, optional</i><input name="logo" type="file" accept="image/*"></label>
+        <label class="f">Logo (optional)<i>No logo yet? No problem. Your documents still look neat. We show your initials in your brand colour until you add one.</i><input name="logo" type="file" accept="image/*"></label>
+        <label class="chk" style="display:flex;gap:8px;align-items:center;font-size:14px"><input type="checkbox" id="monoChk" checked> Show my initials when I have no logo</label>
         <button class="btn btn-ghost btn-sm" type="button" id="clearLogo" style="justify-self:start" hidden>Remove logo</button>
       </fieldset>
       <div class="save-bar"><button class="btn btn-primary" type="button" id="drawerSave">Save details</button></div>
@@ -988,7 +989,7 @@ function fillProfileForm() {
   $('#people').innerHTML = '';
   (profile.people.length ? profile.people : [{name: '', nat: ''}]).forEach(p => $('#people').appendChild(personRow(p)));
   syncProfileLabels();
-  $('#clearLogo').hidden = !profile.logo;
+  $('#clearLogo').hidden = !profile.logo; $('#monoChk').checked = profile.mono !== false;
 }
 function syncProfileLabels() {
   const t = pf.elements.type.value, c = pf.elements.country.value, l = labelsFor(t, c);
@@ -1014,18 +1015,25 @@ pf.elements.logo.addEventListener('change', e => {
   rd.onload = () => { img.onload = () => { const s = Math.min(1, 400 / Math.max(img.width, img.height)); const c = document.createElement('canvas'); c.width = Math.round(img.width * s); c.height = Math.round(img.height * s); c.getContext('2d').drawImage(img, 0, 0, c.width, c.height); profile.logo = c.toDataURL('image/png'); if (!store.set('profile', profile)) toast('Logo is too large to save, but it will show until you leave.'); $('#clearLogo').hidden = false; renderAll(); }; img.src = rd.result; };
   rd.readAsDataURL(f);
 });
+$('#monoChk').addEventListener('change', e => { profile.mono = e.target.checked; store.set('profile', profile); renderAll(); });
 $('#clearLogo').addEventListener('click', () => { profile.logo = ''; pf.elements.logo.value = ''; store.set('profile', profile); $('#clearLogo').hidden = true; renderAll(); });
 let detailsReturn = 'home';
 function openDrawer() { const cur = location.hash.slice(1); if (cur && cur !== 'details') detailsReturn = cur; fillProfileForm(); location.hash = 'details'; setTimeout(() => pf.elements.name.focus(), 120); }
 function closeDrawer() { readProfileForm(); renderAll(); location.hash = detailsReturn || 'home'; }
 $('#drawerClose').addEventListener('click', closeDrawer);
 $('#drawerSave').addEventListener('click', () => { closeDrawer(); toast('Business details saved on this device'); });
+function initialsOf(n) {
+  const skip = /^(ltd|limited|plc|enterprise|enterprises|ventures|nig|nigeria|and|&|the|of|co|company|global|services|int'?l)\.?$/i;
+  let w = String(n || '').replace(/[^\p{L}\p{N}&' ]+/gu, ' ').split(/\s+/).filter(Boolean);
+  const k = w.filter(x => !skip.test(x)); if (k.length) w = k;
+  return (w.length > 1 ? w[0][0] + w[1][0] : (w[0] || '?').slice(0, 2)).toUpperCase();
+}
 function renderProfileBars() {
   document.body.classList.toggle('no-profile', !profile.name);
   $$('[data-profilebar]').forEach(b => {
     b.classList.toggle('empty', !profile.name);
     const l = L();
-    const sub = !profile.name ? 'Your name, logo and contacts go on every document. Registered or not.'
+    const sub = !profile.name ? 'Only your business name is needed to start. Logo, RC number and the rest are optional.'
       : l.unreg ? 'Not registered yet' : `${l.rcp} ${profile.rc || '(add number)'} · ${profile.people.filter(p => p.name).length} ${l.people.toLowerCase()}`;
     b.innerHTML = `<div><b>${esc(profile.name || 'Add your business details')}</b><span>${esc(sub)}${profile.name && l.unreg && isNG() ? ' · <a href="../#register" style="color:var(--teal-ink);font-weight:800;text-decoration:none">Register from ₦40,000 →</a>' : ''}</span></div><button class="btn btn-dark btn-sm" type="button">${profile.name ? 'Edit' : 'Add details'}</button>`;
     $('button', b).onclick = openDrawer;
@@ -1043,7 +1051,7 @@ const showRc = () => !L().unreg && (isNG() || !!profile.rc);
 function lhHead(design) {
   const nm = esc(profile.name || 'YOUR BUSINESS NAME');
   const ct = [profile.addr, profile.phone, profile.email, profile.web].filter(Boolean).map(esc).join('<br>');
-  return `<div class="lh"><div class="id">${profile.logo ? `<img src="${profile.logo}" alt="">` : ''}<div><div class="nm">${nm}</div>${profile.tag ? `<div class="tg">${esc(profile.tag)}</div>` : ''}${showRc() ? `<div class="rc">${L().rcp}: ${esc(profile.rc || '_______')}</div>` : ''}</div></div><div class="ct">${ct || 'Address · Phone · Email'}</div></div>`;
+  return `<div class="lh"><div class="id">${profile.logo ? `<img src="${profile.logo}" alt="">` : (profile.name && profile.mono !== false ? `<span class="mono" aria-hidden="true">${esc(initialsOf(profile.name))}</span>` : '')}<div><div class="nm">${nm}</div>${profile.tag ? `<div class="tg">${esc(profile.tag)}</div>` : ''}${showRc() ? `<div class="rc">${L().rcp}: ${esc(profile.rc || '_______')}</div>` : ''}</div></div><div class="ct">${ct || 'Address · Phone · Email'}</div></div>`;
 }
 function lhFoot() {
   const pl = peopleLine();
