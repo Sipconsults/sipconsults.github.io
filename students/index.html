@@ -14,6 +14,17 @@
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&family=Montserrat:wght@600;700;800;900&family=Playfair+Display:wght@700&family=Lora:wght@400;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../assets/sip-desk.css">
 <style>
+/* Study abroad clarity */
+.ab-how{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;background:color-mix(in srgb,var(--teal) 8%,var(--surface));border:1px solid color-mix(in srgb,var(--teal) 30%,transparent);border-radius:14px;padding:12px 16px;margin-bottom:14px;font-size:14.5px}
+.ab-how b{font-family:var(--display)}
+.ab-next{border:2px solid var(--teal)}
+.ab-next h3{font-size:20px;margin:4px 0 6px}
+.ab-next .row{flex-wrap:wrap;gap:10px;margin-top:12px}
+.ab-row{display:flex;flex-direction:column;gap:0}
+.ab-row .ck{margin:0}
+.ab-help{display:block;margin:-4px 0 6px;padding:10px 16px 12px 52px;border:1px solid var(--line);border-top:0;border-radius:0 0 14px 14px;background:var(--surface);font-size:13.5px;color:var(--ink-2);line-height:1.5}
+.ab-help .go-s{white-space:normal;display:inline-block;margin-top:4px}
+.ab-nextbtn{display:flex;justify-content:flex-end;margin-top:14px}
 /* Personal statement */
 @media (min-width:1000px){#v-statement .split{grid-template-columns:minmax(0,1.35fr) minmax(0,1fr)}}
 .ps-sec{border:1px solid var(--line);border-radius:16px;padding:16px;background:var(--surface)}
@@ -659,12 +670,12 @@ button.li.idea:hover{border-color:var(--teal);transform:translateX(3px)}
     <details class="how"><summary>How to use this tool</summary><ol><li>Start with <b>Am I ready?</b> and tick what you already have.</li><li>Read the country guides. Each shows the money you must prove, work rights and the latest rule changes.</li><li>Use the <b>timeline</b> to plan backwards from your intake.</li><li>Write your personal statement or statement of purpose in the <a href="#statement">Personal Statement Writer</a>, then save scholarships you will apply for in the <b>Scholarship Tracker</b>.</li></ol></details>
     <div class="notice" style="margin-bottom:16px">Visa rules change often. Facts here were checked in December 2026. Always confirm on the official government website before you pay or apply.</div>
     <div class="steps-nav" id="abNav"><button class="on" type="button" data-ab="ready">Am I ready?</button><button type="button" data-ab="countries">Countries</button><button type="button" data-ab="time">Timeline</button><button type="button" data-ab="schol">Scholarships</button><button type="button" data-ab="sop">Personal statement</button><button type="button" data-ab="safe">Stay safe</button></div>
-    <div data-abstep="ready"><div class="card"><div class="listhead"><h3>Readiness checklist</h3><span class="badge info" id="abPct"></span></div><div class="progress-s"><i id="abBar"></i></div><div class="checks" id="abReady" style="margin-top:12px"></div><a class="btn btn-primary btn-sm" href="#statement" style="margin-top:14px">Write my personal statement now</a></div></div>
-    <div data-abstep="countries" hidden><div class="ctys" id="abCountries"></div></div>
-    <div data-abstep="time" hidden><div class="card"><div class="listhead"><h3>Plan backwards from your intake</h3><label class="minirow" style="font:700 13px var(--display)">Intake <input type="month" id="abIntake" style="width:auto;padding:8px 10px"></label></div><div class="tl" id="abTimeline"></div></div></div>
-    <div data-abstep="schol" hidden><div class="ctys" id="abSchol"></div><p class="note-s">Windows are typical and move each year. Open the official site, confirm the date, then add it to your Scholarship Tracker.</p></div>
-    <div data-abstep="sop" hidden><div class="card"><h3 class="h3s">Write your statement of purpose</h3><p class="muted">The full Personal Statement Writer has guiding questions for every paragraph, live word and character counts, the 2026 UCAS three-question format and scholarship essays.</p><a class="btn btn-primary" href="#statement" style="margin-top:10px">Open the Personal Statement Writer</a></div></div>
-    <div data-abstep="safe" hidden><div class="card"><h3 class="h3s">Protect your money and your future</h3><ol class="tips" id="abSafe"></ol></div></div>
+    <div data-abstep="ready"><div class="ab-how"><b>How this works:</b> <span>1. Tick what you already have.</span> <span>2. For anything not ticked, follow the tip or tap the button under it.</span> <span>3. When all 12 are ticked, open your timeline.</span></div><div class="card ab-next" id="abNext"></div><div class="card" style="margin-top:14px"><div class="listhead"><h3>Readiness checklist</h3><span class="badge info" id="abPct"></span></div><div class="progress-s"><i id="abBar"></i></div><div class="checks" id="abReady" style="margin-top:12px"></div></div><div class="ab-nextbtn"><button class="btn btn-ghost" type="button" data-abnext="countries">Next: compare countries →</button></div></div>
+    <div data-abstep="countries" hidden><div class="ctys" id="abCountries"></div><div class="ab-nextbtn"><button class="btn btn-ghost" type="button" data-abnext="time">Next: plan my timeline →</button></div></div>
+    <div data-abstep="time" hidden><div class="card"><div class="listhead"><h3>Plan backwards from your intake</h3><label class="minirow" style="font:700 13px var(--display)">Intake <input type="month" id="abIntake" style="width:auto;padding:8px 10px"></label></div><div class="tl" id="abTimeline"></div></div><div class="ab-nextbtn"><button class="btn btn-ghost" type="button" data-abnext="schol">Next: find scholarships →</button></div></div>
+    <div data-abstep="schol" hidden><div class="ctys" id="abSchol"></div><p class="note-s">Windows are typical and move each year. Open the official site, confirm the date, then add it to your Scholarship Tracker.</p><div class="ab-nextbtn"><button class="btn btn-ghost" type="button" data-abnext="sop">Next: my personal statement →</button></div></div>
+    <div data-abstep="sop" hidden><div class="card"><h3 class="h3s">Write your statement of purpose</h3><p class="muted">The full Personal Statement Writer has guiding questions for every paragraph, live word and character counts, the 2026 UCAS three-question format and scholarship essays.</p><a class="btn btn-primary" href="#statement" style="margin-top:10px">Open the Personal Statement Writer</a></div><div class="ab-nextbtn"><button class="btn btn-ghost" type="button" data-abnext="safe">Next: stay safe from fake agents →</button></div></div>
+    <div data-abstep="safe" hidden><div class="card"><h3 class="h3s">Protect your money and your future</h3><ol class="tips" id="abSafe"></ol></div><div class="ab-nextbtn"><button class="btn btn-ghost" type="button" data-abnext="ready">Back to my checklist →</button></div></div>
   </div>
 </section>
 
@@ -996,6 +1007,21 @@ const IV_Q = ['Tell me about yourself.', 'Why do you want to work here?', 'Why s
 const SCAMS = ['They ask you to pay for a form, training, medical test or "processing" before you are hired.', 'The offer comes without any interview, or after a short chat on WhatsApp only.', 'The email comes from a free address (like Gmail) for a big company.', 'The salary is far above what the role normally pays.', 'They pressure you to decide or pay today.', 'They ask for your BVN, bank login or ATM PIN.', 'The interview location is a hotel room, a private home or keeps changing.', 'Check the company on its official website and LinkedIn. Call its official number to confirm the job.'];
 
 const AB_READY = ['Valid international passport (at least 18 months left).', 'Final transcript or statement of result.', 'Degree certificate or notification of result.', 'Two or three reference letters from lecturers or employers.', 'A clear goal: course, country and career plan.', 'English test plan (IELTS, TOEFL, PTE or a waiver from the university).', 'A draft statement of purpose.', 'A CV written for admissions.', 'A funding plan: scholarship, savings, sponsor or loan.', 'Proof of funds you can genuinely show, from a legal source.', 'NYSC certificate or exemption letter, if your school or employer asks.', 'A shortlist of 5 universities and 3 scholarships.'];
+/* What to do for each readiness item: [how-to tip, action type, target, button label] */
+const AB_HELP = [
+  ['Apply or renew on the Nigeria Immigration Service portal, then book your capture date. Allow 4 to 8 weeks.', 'url', 'https://passport.immigration.gov.ng/', 'NIS passport portal'],
+  ['Ask your school\u2019s Exams and Records or Academic Office. Many schools send it straight to the university for a fee. Start early: it can take weeks.', '', '', ''],
+  ['If your certificate is not ready, a notification or statement of result is usually accepted for admission.', '', '', ''],
+  ['Ask two lecturers (or a lecturer and your boss) who know your work. Give them your CV and statement so they can write well. Ask at least a month before the deadline.', '', '', ''],
+  ['Decide the course, the country and the job you want after. Compare the countries first.', 'step', 'countries', 'Compare countries'],
+  ['Check each course page. Many UK universities accept an English waiver letter from your Nigerian school. If not, book IELTS, TOEFL or PTE.', '', '', ''],
+  ['Write it in your own words, part by part, with live word counts.', 'tool', 'statement', 'Write my statement'],
+  ['Make a clean CV with your education, projects, SIWES, NYSC and skills.', 'tool', 'cv', 'Build my CV'],
+  ['Look at fully funded scholarships first, then savings, a sponsor or a loan.', 'step', 'schol', 'See scholarships'],
+  ['Each country sets how much money you must show and for how long. See the amounts in the country guides.', 'step', 'countries', 'See the amounts'],
+  ['Only if your school or employer asks for it. Keep a scanned copy ready.', '', '', ''],
+  ['Save the universities and scholarships you will apply to, with their deadlines.', 'tool', 'scholar', 'Open my tracker']
+];
 const COUNTRIES = [
   {n: 'United Kingdom', f: 'GB', s: 'One-year master\u2019s, strong global brand', p: ['Graduate Route work visa after your degree: 2 years if you apply by 31 December 2026, then 18 months for applications from 1 January 2027. PhD graduates get 3 years.', 'Proof of living costs for the visa: \u00a31,529 a month in London and \u00a31,171 a month elsewhere, for up to 9 months, plus unpaid tuition.', 'Students can usually work 20 hours a week during term.', 'Most taught master\u2019s students can no longer bring dependants. Research degrees are treated differently.', 'Many universities accept WAEC or NECO English for some courses. Ask each university.'], l: 'https://www.gov.uk/student-visa'},
   {n: 'Canada', f: 'CA', s: 'Work and stay pathways, high living costs', p: ['A national cap limits new study permits. The 2026 plan allows about 408,000 study permits, including 155,000 for new students.', 'Since 1 January 2026, master\u2019s and PhD students at public institutions do not need a provincial attestation letter (PAL).', 'From 1 September 2026, a single applicant must show CA$23,448 for living costs, plus first-year tuition and travel.', 'Choose programmes that qualify for a post-graduation work permit, and check the latest field-of-study rules.'], l: 'https://www.canada.ca/en/immigration-refugees-citizenship/services/study-canada.html'},
@@ -1386,7 +1412,16 @@ $('#ivStop').addEventListener('click', () => { clearInterval(window.__iv); $('#i
 $('#scamList').innerHTML = SCAMS.map(s => `<li>${s}</li>`).join('');
 
 /* ===================== Study abroad ===================== */
-function drawReady() { drawChecks('#abReady', AB_READY, 'ab'); const n = AB_READY.filter((_, i) => ckStore['ab' + i]).length; $('#abPct').textContent = `${n} of ${AB_READY.length} ready`; $('#abBar').style.width = Math.round(n / AB_READY.length * 100) + '%'; }
+function abAct(i, big) { const [, t, to, lab] = AB_HELP[i]; if (!t) return ''; const cls = big ? 'btn btn-primary' : 'go-s'; return t === 'url' ? `<a class="${cls}" href="${to}" target="_blank" rel="noopener">${lab} →</a>` : t === 'step' ? `<a class="${cls}" href="#abroad" data-goab="${to}">${lab} →</a>` : `<a class="${cls}" href="#${to}">${lab} →</a>`; }
+function drawReady() {
+  $('#abReady').innerHTML = AB_READY.map((t, i) => `<div class="ab-row">${checkRow('ab' + i, esc(t), ckStore['ab' + i])}${ckStore['ab' + i] ? '' : `<div class="ab-help">${esc(AB_HELP[i][0])} ${abAct(i)}</div>`}</div>`).join('');
+  const n = AB_READY.filter((_, i) => ckStore['ab' + i]).length; $('#abPct').textContent = `${n} of ${AB_READY.length} ready`; $('#abBar').style.width = Math.round(n / AB_READY.length * 100) + '%';
+  const nx = AB_READY.findIndex((_, i) => !ckStore['ab' + i]);
+  $('#abNext').innerHTML = nx < 0 ? `<p class="eyebrow">You are ready</p><h3>All 12 done. Well done.</h3><p class="muted">Now plan your dates backwards from your intake, so nothing is late.</p><a class="btn btn-primary" href="#abroad" data-goab="time">Open my timeline →</a>`
+    : `<p class="eyebrow">Your next step · ${n} of ${AB_READY.length} done</p><h3>${esc(AB_READY[nx])}</h3><p class="muted">${esc(AB_HELP[nx][0])}</p><div class="row">${abAct(nx, true)}<button class="btn btn-ghost" type="button" data-abdone="${nx}">I have this, tick it</button></div>`;
+}
+function goAb(step) { const b = $(`#abNav [data-ab="${step}"]`); if (b) { b.click(); $('#abNav').scrollIntoView({behavior: 'smooth', block: 'start'}); } }
+document.addEventListener('click', e => { const a = e.target.closest('[data-goab]'); if (a) { e.preventDefault(); goAb(a.dataset.goab); } const d = e.target.closest('[data-abdone]'); if (d) { ckStore['ab' + d.dataset.abdone] = true; store.set('checks', ckStore); drawReady(); } const nb = e.target.closest('[data-abnext]'); if (nb) goAb(nb.dataset.abnext); });
 $('#abCountries').innerHTML = COUNTRIES.map(c => `<article class="cty ${c.f === 'US' ? 'warn-c' : ''}"><div class="cth"><span class="flag-s">${c.f}</span><div><h3>${c.n}</h3><small>${c.s}</small></div></div><ul>${c.p.map(x => `<li>${x}</li>`).join('')}</ul><a class="go-s" href="${c.l}" target="_blank" rel="noopener">Official information →</a></article>`).join('');
 $('#abSchol').innerHTML = SCHOL.map((s, i) => `<article class="cty"><div class="cth"><span class="flag-s">${svgI('scholar')}</span><div><h3>${s.n}</h3><small>${s.w}</small></div></div><p class="muted small">${s.d}</p><div class="row"><a class="go-s" href="${s.l}" target="_blank" rel="noopener">Official site →</a><button class="linkbtn" type="button" data-addsch="${i}">Add to my tracker</button></div></article>`).join('');
 $('#abSchol').addEventListener('click', e => { const b = e.target.closest('[data-addsch]'); if (!b) return; addSchol(SCHOL[+b.dataset.addsch]); });
