@@ -11,7 +11,7 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='11' fill='%230E1F3A'/%3E%3Cpath d='M32 17L20 11 8 17l12 6 12-6z' fill='%237C5CFF'/%3E%3Cpath d='M13 20v6c4 3 10 3 14 0v-6' stroke='white' stroke-width='2.4' fill='none'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&family=Montserrat:wght@600;700;800;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&family=Montserrat:wght@600;700;800;900&family=Playfair+Display:wght@700&family=Lora:wght@400;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../assets/sip-desk.css">
 <style>
 /* ===================== Student Desk ===================== */
@@ -173,6 +173,7 @@ button.li.idea:hover{border-color:var(--teal);transform:translateX(3px)}
 .sip-card{display:grid;gap:14px;align-items:center;border-color:color-mix(in srgb,var(--teal) 45%,var(--line));background:color-mix(in srgb,var(--teal) 7%,var(--surface))}
 @media (min-width:720px){.sip-card{grid-template-columns:1fr auto}}
 .h3s+.muted{margin-top:6px}
+
 /* letter paper */
 .paper.sp{font:400 13.5px/1.7 'DM Sans',Arial,sans-serif}
 .sp-pad{padding:64px 72px 30px;flex:1}
@@ -214,6 +215,83 @@ button.li.idea:hover{border-color:var(--teal);transform:translateX(3px)}
 .cv-side aside .cvs h3{color:#fff;border-color:rgba(255,255,255,.4)}
 .cv-side aside .sk span{border-color:rgba(255,255,255,.35);color:#fff}
 .cv-side .cv-main{padding:30px 34px 20px}
+
+/* CV gallery */
+.cvg{display:grid;grid-auto-flow:column;grid-auto-columns:78px;gap:10px;overflow-x:auto;padding:2px 2px 8px;scroll-snap-type:x mandatory;scrollbar-width:thin}
+@media (min-width:1080px){.cvg{grid-auto-flow:row;grid-template-columns:repeat(4,minmax(0,1fr));overflow:visible}}
+.cvo-t{position:relative;display:grid;gap:6px;justify-items:center;cursor:pointer;scroll-snap-align:start}
+.cvo-t input{position:absolute;opacity:0;width:1px;height:1px}
+.cvo-t em{font:700 11.5px var(--display);font-style:normal;color:var(--ink-2);text-align:center}
+.cvo-t input:checked~em{color:var(--teal-ink)}
+.cvth{--c:#0E1F3A;width:72px;height:96px;background:#fff;border:2px solid var(--line);border-radius:6px;position:relative;overflow:hidden;display:block;box-shadow:0 4px 12px -6px rgba(14,31,58,.35);transition:transform .2s,border-color .2s}
+.cvo-t:hover .cvth{transform:translateY(-3px)}
+.cvo-t input:checked+.cvth{border-color:var(--teal);box-shadow:0 0 0 3px color-mix(in srgb,var(--teal) 35%,transparent)}
+.cvth i,.cvth b,.cvth u,.cvth s{position:absolute;display:block;text-decoration:none}
+.cvth b{left:8px;top:9px;width:34px;height:6px;border-radius:3px;background:var(--c)}
+.cvth u{left:8px;right:8px;top:21px;height:2px;background:var(--c);opacity:.7}
+.cvth s{left:8px;right:12px;top:30px;height:52px;background:repeating-linear-gradient(#DCE2EA 0 3px,transparent 3px 8px)}
+.cvth-side i{left:0;top:0;bottom:0;width:22px;background:var(--c)}.cvth-side b{left:28px;width:30px}.cvth-side u,.cvth-side s{left:28px}
+.cvth-right i{right:0;top:0;bottom:0;width:20px;background:color-mix(in srgb,var(--c) 18%,#fff)}.cvth-right s{right:26px}
+.cvth-classic b{left:19px}.cvth-classic u{height:3px;border-top:1px solid var(--c);border-bottom:1px solid var(--c);background:none}
+.cvth-bold i{left:0;right:0;top:0;height:24px;background:var(--c)}.cvth-bold b{background:#fff;top:8px}.cvth-bold u{display:none}
+.cvth-executive u{height:4px;border-top:1px solid var(--c);border-bottom:1px solid var(--c);background:none}.cvth-executive b{height:5px;width:40px}
+.cvth-timeline i{left:10px;top:28px;bottom:10px;width:2px;background:var(--c)}.cvth-timeline s{left:16px}
+.cvth-minimal b{background:#333;height:5px}.cvth-minimal u{background:#ccc;height:1px}
+.cvth-creative i{left:-14px;top:-14px;width:40px;height:40px;border-radius:50%;background:var(--c)}.cvth-creative b{left:30px;width:30px}.cvth-creative u{left:30px}
+.cvth-compact s{top:26px;height:62px;background:repeating-linear-gradient(#DCE2EA 0 2px,transparent 2px 5px)}
+.cvth-elegant b{left:18px;width:36px;height:5px}.cvth-elegant u{left:24px;right:24px;height:1px}
+.cvth-labels i{left:8px;top:28px;width:14px;height:56px;background:repeating-linear-gradient(var(--c) 0 3px,transparent 3px 14px)}.cvth-labels s{left:26px}
+.swatches{display:flex;gap:8px;flex-wrap:wrap;margin-top:4px}
+.sw{width:30px;height:30px;border-radius:50%;border:3px solid var(--surface);box-shadow:0 0 0 1.5px var(--line);cursor:pointer;transition:transform .15s}
+.sw:hover{transform:scale(1.1)}.sw.on{box-shadow:0 0 0 2.5px var(--teal)}
+.fonts{display:flex;gap:8px;flex-wrap:wrap}
+.fonts label{position:relative}
+.fonts input{position:absolute;opacity:0;width:1px;height:1px}
+.fonts span{display:inline-block;border:1.5px solid var(--line);background:var(--surface);border-radius:10px;padding:8px 12px;font-size:14px;cursor:pointer}
+.fonts input:checked+span{border-color:var(--teal);background:color-mix(in srgb,var(--teal) 12%,var(--surface))}
+.fonts .fs-modern{font:800 14px 'Montserrat',sans-serif}.fonts .fs-elegant{font:700 15px 'Playfair Display',Georgia,serif}.fonts .fs-clean{font:700 14px 'DM Sans',sans-serif}
+/* CV photo + fonts */
+.cvp .cvh.hasph{display:flex;gap:20px;align-items:center}
+.cvp .cvph{width:92px;height:92px;border-radius:50%;object-fit:cover;flex:none;border:3px solid #fff;box-shadow:0 0 0 2px var(--pc)}
+.cvp.cvf-elegant{font-family:'Lora',Georgia,serif}
+.cvp.cvf-elegant .cvh h1,.cvp.cvf-elegant .cvs h3,.cvp.cvf-elegant .cvt b{font-family:'Playfair Display',Georgia,serif}
+.cvp.cvf-clean .cvh h1,.cvp.cvf-clean .cvs h3,.cvp.cvf-clean .cvt b,.cvp.cvf-clean .cvtitle{font-family:'DM Sans',Arial,sans-serif}
+/* new CV designs */
+.cv-classic .cvh.hasph,.cv-elegant .cvh.hasph{flex-direction:column}
+.cv-executive .cvh{border-top:6px solid var(--pc);padding-top:40px;display:flex;justify-content:space-between;align-items:flex-end;gap:20px}
+.cv-executive .cvh h1{font-family:Georgia,'Times New Roman',serif;letter-spacing:.06em;text-transform:uppercase;font-size:27px}
+.cv-executive .cvs h3{border-bottom:3px double var(--pc)}
+.cv-right .cv-grid.r{display:grid;grid-template-columns:1fr 230px;flex:1}
+.cv-right .cv-main{padding:0 30px 20px 56px}
+.cv-right aside{background:#F4F6F9;padding:0 26px 20px;border-left:3px solid var(--pc)}
+.cv-right .cvh{border-bottom:4px solid var(--pc);margin-bottom:6px}
+.cv-timeline .cvs .cvi{position:relative;padding-left:20px;border-left:2px solid var(--pc);margin-left:4px;padding-bottom:4px}
+.cv-timeline .cvs .cvi:before{content:"";position:absolute;left:-7px;top:3px;width:12px;height:12px;border-radius:50%;background:#fff;border:3px solid var(--pc)}
+.cv-timeline .cvh{border-bottom:2px solid #E5E7EB}
+.cv-minimal{color:#222}
+.cv-minimal .cvh h1{color:#111;font-weight:800}
+.cv-minimal .cvs h3{color:#111;border-bottom:1px solid #DDD;letter-spacing:.2em;font-weight:700}
+.cv-minimal .cvph{box-shadow:none;border:0;border-radius:8px}
+.cv-creative .cvh{position:relative;padding-left:120px;min-height:150px}
+.cv-creative .cvh:before{content:"";position:absolute;left:-70px;top:-70px;width:200px;height:200px;border-radius:50%;background:var(--pc)}
+.cv-creative .cvh.hasph{padding-left:56px}.cv-creative .cvh.hasph:before{left:-110px}
+.cv-creative .cvh h1{color:var(--pc);font-size:34px}
+.cv-creative .cvs h3{border:0;background:var(--pc);color:#fff;display:inline-block;padding:4px 10px;border-radius:4px}
+.cv-compact{font-size:11.5px;line-height:1.45}
+.cv-compact .cvh{padding:34px 48px 10px;border-bottom:2px solid var(--pc)}
+.cv-compact .cvh h1{font-size:25px}
+.cv-compact .cv-body{padding:0 48px 14px;columns:1}
+.cv-compact .cvs{margin-top:10px}.cv-compact .cvi{margin-bottom:6px}
+.cv-elegant .cvh{text-align:center;padding-top:54px}
+.cv-elegant .cvh h1{font-family:'Playfair Display',Georgia,serif;font-weight:700;font-size:34px;letter-spacing:.02em}
+.cv-elegant .cvtitle{font-style:italic;font-weight:400;font-family:'Lora',Georgia,serif}
+.cv-elegant .cvs h3{text-align:center;border:0;position:relative;letter-spacing:.28em}
+.cv-elegant .cvs h3:after{content:"";display:block;width:40px;height:2px;background:var(--pc);margin:6px auto 0}
+.cv-labels .cvs{margin-top:16px}
+.cv-labels .cv-body .cvs{display:grid;grid-template-columns:130px 1fr;gap:16px;border-top:1px solid #E5E7EB;padding-top:12px}
+.cv-labels .cv-body .cvs h3{border:0;padding:0;margin:0}
+.cv-labels .cvh{border-left:6px solid var(--pc);margin-left:56px;padding-left:20px}
+
 </style>
 </head>
 <body>
@@ -477,12 +555,18 @@ button.li.idea:hover{border-color:var(--teal);transform:translateX(3px)}
 <!-- ===================== CV ===================== -->
 <section class="view" id="v-cv" hidden>
   <div class="wrap">
-    <div class="head"><p class="eyebrow">CV and Cover Letter Maker</p><h1>A CV that gets you called for interview</h1><p>Clean, one or two pages, easy for recruiters and hiring software to read. Choose from 4 designs, then send it on WhatsApp or save it as a PDF. Write a matching cover letter in a minute.</p></div>
-    <details class="how"><summary>How to use this tool</summary><ol><li>Fill your details. Start with your contacts and a short profile. Use the profile starters if you are stuck.</li><li>Add education, experience (SIWES, NYSC, jobs, volunteering) and skills. Start each line with an action word: Led, Built, Grew, Managed.</li><li>Add numbers wherever you can: "Served 40 customers a day", "Raised ₦120,000".</li><li>Pick a design, then tap <b>Save PDF</b> or <b>Share on WhatsApp</b>. Name the file with your name.</li></ol></details>
+    <div class="head"><p class="eyebrow">CV and Cover Letter Maker</p><h1>A CV that gets you called for interview</h1><p>Clean, one or two pages, easy for recruiters and hiring software to read. Choose from 12 designs, 3 font styles and any colour, add a photo if you like, then send it on WhatsApp or save it as a PDF. Write a matching cover letter in a minute.</p></div>
+    <details class="how"><summary>How to use this tool</summary><ol><li>Fill your details. Start with your contacts and a short profile. Use the profile starters if you are stuck.</li><li>Add education, experience (SIWES, NYSC, jobs, volunteering) and skills. Start each line with an action word: Led, Built, Grew, Managed.</li><li>Add numbers wherever you can: "Served 40 customers a day", "Raised ₦120,000".</li><li>Pick one of the 12 designs, a font style and a colour. Add a photo only if the employer expects one.</li><li>Tap <b>Save PDF</b> or <b>Share on WhatsApp</b>. For online applications, the Clean, Classic and Minimal designs read best in hiring software.</li></ol></details>
     <div class="split">
       <div class="card">
         <form id="cvForm" class="stack" novalidate>
-          <fieldset class="stack"><legend>Design</legend><div class="chips" id="cvDesign"><label><input type="radio" name="design" value="clean" checked><span>Clean</span></label><label><input type="radio" name="design" value="side"><span>Sidebar</span></label><label><input type="radio" name="design" value="classic"><span>Classic</span></label><label><input type="radio" name="design" value="bold"><span>Bold header</span></label></div><label class="f">Accent colour<input name="color" type="color" value="#0E1F3A"></label></fieldset>
+          <fieldset class="stack"><legend>Design and style</legend>
+            <div class="cvg" id="cvDesign" role="radiogroup" aria-label="CV design"></div>
+            <div class="fonts" id="cvFonts" role="radiogroup" aria-label="Font style"><label><input type="radio" name="font" value="modern" checked><span class="fs-modern">Modern</span></label><label><input type="radio" name="font" value="elegant"><span class="fs-elegant">Elegant</span></label><label><input type="radio" name="font" value="clean"><span class="fs-clean">Clean</span></label></div>
+            <div class="swatches" id="cvSw" aria-label="Colour"></div>
+            <div class="grid2"><label class="f">Custom colour<input name="color" type="color" value="#0E1F3A"></label><label class="f">Photo<i>Optional. Many employers abroad prefer no photo</i><input type="file" accept="image/*" id="cvPhoto"></label></div>
+            <button class="btn btn-ghost btn-sm" type="button" id="cvPhotoClear" style="justify-self:start" hidden>Remove photo</button>
+          </fieldset>
           <fieldset class="stack sec"><legend>You</legend>
             <div class="grid2"><label class="f">Full name<input name="name" placeholder="Chiamaka Obi"></label><label class="f">Headline<input name="title" placeholder="Accounting graduate · ICAN student"></label></div>
             <div class="grid2"><label class="f">Phone<input name="phone" type="tel" inputmode="tel"></label><label class="f">Email<input name="email" type="email" inputmode="email"></label></div>
@@ -1164,7 +1248,15 @@ $('#swCopy').addEventListener('click', () => { const t = swText(); copyText([...
 /* ===================== CV ===================== */
 const cvF = $('#cvForm');
 let cvEdu = store.get('cvEdu', [{s: '', q: '', y: '', c: ''}]), cvExp = store.get('cvExp', [{r: '', o: '', y: '', b: ''}]);
-Object.entries(store.get('cv', {})).forEach(([k, v]) => { if (k === 'design') { $$('input[name="design"]', cvF).forEach(r => r.checked = r.value === v); return; } if (cvF.elements[k] && cvF.elements[k].type !== 'radio') cvF.elements[k].value = v; });
+const CV_DESIGNS = [['clean', 'Clean'], ['side', 'Sidebar'], ['classic', 'Classic'], ['bold', 'Bold header'], ['executive', 'Executive'], ['right', 'Right panel'], ['timeline', 'Timeline'], ['minimal', 'Minimal'], ['creative', 'Creative'], ['compact', 'Compact'], ['elegant', 'Elegant'], ['labels', 'Grid']];
+const CV_SW = ['#0E1F3A', '#0F7F77', '#5B3FD6', '#7E1A2A', '#1B5E20', '#1F2937', '#1D4ED8', '#9A3412'];
+let cvPhoto = store.get('cvPhoto', '');
+$('#cvDesign').innerHTML = CV_DESIGNS.map(([k, n], i) => `<label class="cvo-t"><input type="radio" name="design" value="${k}" ${i === 0 ? 'checked' : ''}><span class="cvth cvth-${k}"><i></i><b></b><u></u><s></s></span><em>${n}</em></label>`).join('');
+$('#cvSw').innerHTML = CV_SW.map(c => `<button type="button" class="sw" data-sw="${c}" style="background:${c}" aria-label="Colour ${c}"></button>`).join('');
+Object.entries(store.get('cv', {})).forEach(([k, v]) => { if (k === 'design' || k === 'font') { $$(`input[name="${k}"]`, cvF).forEach(r => r.checked = r.value === v); return; } if (cvF.elements[k] && cvF.elements[k].type !== 'radio') cvF.elements[k].value = v; });
+$('#cvSw').addEventListener('click', e => { const b = e.target.closest('[data-sw]'); if (!b) return; cvF.elements.color.value = b.dataset.sw; renderCv(); });
+$('#cvPhoto').addEventListener('change', e => { const f = e.target.files[0]; if (!f) return; const rd = new FileReader(); rd.onload = () => { const img = new Image(); img.onload = () => { const s = Math.min(1, 360 / Math.min(img.width, img.height)); const c = document.createElement('canvas'); const side = Math.min(img.width, img.height); c.width = c.height = Math.round(side * s); c.getContext('2d').drawImage(img, (img.width - side) / 2, (img.height - side) / 2, side, side, 0, 0, c.width, c.height); cvPhoto = c.toDataURL('image/jpeg', 0.86); if (!store.set('cvPhoto', cvPhoto)) toast('Photo is too large to save, but it will show until you leave.'); renderCv(); }; img.src = rd.result; }; rd.readAsDataURL(f); });
+$('#cvPhotoClear').addEventListener('click', () => { cvPhoto = ''; store.set('cvPhoto', ''); $('#cvPhoto').value = ''; renderCv(); });
 const STARTERS = {'Fresh graduate': 'Hardworking [course] graduate with [class of degree] from [school]. Trained at [SIWES place], where I [one result]. Skilled in [2 to 3 skills], and eager to grow in [field].', 'NYSC member': 'Serving corps member and [course] graduate, currently at [PPA], where I [one achievement]. Strong in [2 to 3 skills]. Seeking a graduate role in [field] from [month].', 'Career changer': 'Professional with [number] years in [old field], moving into [new field]. I bring [transferable skill] and have completed [course or certification]. Ready to add value in [role].', 'Master\u2019s applicant': '[Course] graduate with [class] and research interest in [area]. My project on [topic] found [finding]. I seek a master\u2019s in [course] to [goal].'};
 $('#cvStarters').innerHTML = '<span class="small muted" style="font:700 12px var(--display)">Profile starters:</span>' + Object.keys(STARTERS).map(k => `<button class="chip-btn" type="button" data-starter="${esc(k)}">${esc(k)}</button>`).join('');
 $('#cvStarters').addEventListener('click', e => { const b = e.target.closest('[data-starter]'); if (!b) return; cvF.elements.profile.value = STARTERS[b.dataset.starter]; renderCv(); toast('Starter added. Replace the words in [brackets].'); });
@@ -1179,8 +1271,9 @@ bindRows($('#cvEdu'), () => cvEdu, 'cvEdu'); bindRows($('#cvExp'), () => cvExp, 
 $('#cvAddEdu').addEventListener('click', () => { cvEdu.push({s: '', q: '', y: '', c: ''}); drawCvRows(); });
 $('#cvAddExp').addEventListener('click', () => { cvExp.push({r: '', o: '', y: '', b: ''}); drawCvRows(); });
 function renderCv() {
-  const f = cvF.elements, g = k => (f[k].value || '').trim(), d = $('input[name="design"]:checked', cvF).value;
-  const p = $('#cvPaper'); p.className = 'paper cvp cv-' + d; p.style.setProperty('--pc', g('color') || '#0E1F3A');
+  const f = cvF.elements, g = k => (f[k].value || '').trim(), d = $('input[name="design"]:checked', cvF).value, fo = $('input[name="font"]:checked', cvF).value;
+  const p = $('#cvPaper'); p.className = 'paper cvp cv-' + d + ' cvf-' + fo; p.style.setProperty('--pc', g('color') || '#0E1F3A');
+  $$('#cvSw .sw').forEach(s => s.classList.toggle('on', s.dataset.sw.toLowerCase() === (g('color') || '').toLowerCase())); $('#cvPhotoClear').hidden = !cvPhoto;
   const sec = (h, inner) => inner ? `<section class="cvs"><h3>${h}</h3>${inner}</section>` : '';
   const lines = t => t.split('\n').map(x => x.trim()).filter(Boolean);
   const contact = [g('phone'), g('email'), g('loc'), g('link')].filter(Boolean).map(esc);
@@ -1189,9 +1282,11 @@ function renderCv() {
   const skills = g('skills').split(',').map(s => s.trim()).filter(Boolean);
   const side = sec('Skills', skills.length ? `<div class="sk">${skills.map(s => `<span>${esc(s)}</span>`).join('')}</div>` : '') + sec('Certifications', lines(g('certs')).map(l => `<p>${esc(l)}</p>`).join('')) + sec('Languages', g('lang') ? `<p>${esc(g('lang'))}</p>` : '') + (g('nysc') ? sec('NYSC', `<p>${esc(g('nysc'))}</p>`) : '');
   const main = sec('Profile', g('profile') ? `<p>${esc(g('profile'))}</p>` : '') + sec('Experience', exp) + sec('Education', edu) + sec('Leadership and awards', lines(g('lead')).length ? `<ul>${lines(g('lead')).map(l => `<li>${esc(l)}</li>`).join('')}</ul>` : '') + sec('Referees', g('refs') ? `<p>${esc(g('refs'))}</p>` : '');
-  const head = `<header class="cvh"><h1>${esc(g('name') || 'Your Name')}</h1>${g('title') ? `<p class="cvtitle">${esc(g('title'))}</p>` : ''}<p class="cvc">${contact.join(' &nbsp;·&nbsp; ') || 'Phone · Email · City · LinkedIn'}</p></header>`;
-  p.innerHTML = d === 'side' ? `<div class="cv-grid"><aside>${head}${side}</aside><div class="cv-main">${main}</div></div><div class="sp-wm">Made with SIP Student Desk</div>` : `${head}<div class="cv-body">${main}${side}</div><div class="sp-wm">Made with SIP Student Desk</div>`;
-  const save = {design: d}; [...cvF.elements].forEach(el => { if (el.name && el.type !== 'radio') save[el.name] = el.value; }); store.set('cv', save);
+  const ph = cvPhoto ? `<img class="cvph" src="${cvPhoto}" alt="">` : '';
+  const head = `<header class="cvh${cvPhoto ? ' hasph' : ''}">${ph}<div class="cvhx"><h1>${esc(g('name') || 'Your Name')}</h1>${g('title') ? `<p class="cvtitle">${esc(g('title'))}</p>` : ''}<p class="cvc">${contact.join(' &nbsp;·&nbsp; ') || 'Phone · Email · City · LinkedIn'}</p></div></header>`;
+  const wm = '<div class="sp-wm">Made with SIP Student Desk</div>';
+  p.innerHTML = d === 'side' ? `<div class="cv-grid"><aside>${head}${side}</aside><div class="cv-main">${main}</div></div>${wm}` : d === 'right' ? `${head}<div class="cv-grid r"><div class="cv-main">${main}</div><aside>${side}</aside></div>${wm}` : `${head}<div class="cv-body">${main}${side}</div>${wm}`;
+  const save = {design: d, font: fo}; [...cvF.elements].forEach(el => { if (el.name && el.type !== 'radio') save[el.name] = el.value; }); store.set('cv', save);
   renderCl();
 }
 cvF.addEventListener('input', e => { if (!e.target.closest('.rowcard')) renderCv(); }); cvF.addEventListener('change', e => { if (!e.target.closest('.rowcard')) renderCv(); });

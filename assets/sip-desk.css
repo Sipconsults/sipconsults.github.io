@@ -543,3 +543,9 @@ body.ready-open nav.tabs,body.ready-open .mobile-actions{display:none}
 .paper .einv-box .k{font:800 10px 'Montserrat',Arial,sans-serif;letter-spacing:.12em;color:#666}
 .paper .einv-box .v{font:700 13px 'Montserrat',Arial,sans-serif;word-break:break-all;color:#1A1A1A}
 .paper .einv-pend{margin-top:14px;font-size:10.5px;color:#888;border-top:1px dashed #CCC;padding-top:8px}
+
+.rt3{display:grid;gap:12px;margin-top:12px}
+@media (min-width:900px){.rt3{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.rt{border:1px solid var(--line);border-radius:14px;padding:16px;background:var(--bg);display:flex;flex-direction:column;gap:8px;align-items:flex-start}
+.rt h4{font:900 16px var(--display)}
+.rt p{margin:0;font-size:14px;color:var(--ink-2);flex:1}

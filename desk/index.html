@@ -293,8 +293,8 @@
             <div class="stack" data-einv hidden>
               <div class="grid2"><label class="f">Invoice category<select name="ecat"><option value="B2B">B2B: to a business</option><option value="B2C">B2C: to a consumer</option><option value="B2G">B2G: to government</option></select></label><label class="f">Buyer TIN<i>Required for B2B and B2G</i><input name="btin" inputmode="numeric" placeholder="Buyer's TIN"></label></div>
               <div class="einv-meter" id="einvMeter"></div>
-              <div class="toolbar" style="margin-top:0"><button class="btn btn-ghost btn-sm" type="button" id="einvJson">Download data (JSON)</button><button class="btn btn-ghost btn-sm" type="button" id="einvCsv">All invoices (CSV)</button></div>
-              <p class="note-s" style="margin:0">Send this data through your NRS-accredited Access Point Provider or System Integrator, or the NRS e-invoice portal. They return your IRN and QR code.</p>
+              <div class="toolbar" style="margin-top:0"><a class="btn btn-dark btn-sm" href="https://einvoice.nrs.gov.ng/" target="_blank" rel="noopener">Open NRS e-invoice portal</a><button class="btn btn-ghost btn-sm" type="button" id="einvCopy">Copy details for the portal</button><button class="btn btn-ghost btn-sm" type="button" id="einvJson">Download data (JSON)</button><button class="btn btn-ghost btn-sm" type="button" id="einvCsv">All invoices (CSV)</button></div>
+              <p class="note-s" style="margin:0">Free route: log in to the NRS e-invoice portal, enter the invoice using the copied details, and the NRS returns your IRN and QR code. Or send the data through your accredited provider.</p>
               <div class="grid2"><label class="f">NRS IRN<i>Paste after validation</i><input name="irn" placeholder="Invoice Reference Number"></label><label class="f">NRS QR code<i>Image from your provider</i><input type="file" accept="image/*" id="einvQr"></label></div>
               <button class="btn btn-ghost btn-sm" type="button" id="einvQrClear" style="justify-self:start" hidden>Remove QR image</button>
               <a class="go-s" href="#einvoice">What is NRS e-invoicing? Open the E-Invoicing Centre →</a>
@@ -732,6 +732,14 @@
       </div>
       <div class="pv">
         <div class="card"><div class="listhead"><h3>Readiness checklist</h3><span class="badge info" id="eiPct"></span></div><div class="ei-checks" id="eiChecks"></div></div>
+      </div>
+    </div>
+    <div class="card routes" style="margin-top:18px">
+      <h3 class="h3e">Three ways to get your invoices validated</h3>
+      <div class="rt3">
+        <div class="rt"><span class="badge good">Free · start today</span><h4>1. NRS self-service portal</h4><p>For businesses with few invoices. Register at the NRS portal, choose <b>For Taxpayers</b>, then <b>Get Enabled for E-invoicing</b>, and find your business by RC number or name. Then enter each invoice. The Desk copies every detail for you and puts the IRN and QR on your invoice.</p><a class="btn btn-dark btn-sm" href="https://einvoice.nrs.gov.ng/" target="_blank" rel="noopener">Open einvoice.nrs.gov.ng</a></div>
+        <div class="rt"><span class="badge info">Many invoices</span><h4>2. Accredited provider</h4><p>An NRS-accredited Access Point Provider or System Integrator connects your accounting software and validates invoices automatically. Check the approved service providers directory on the NRS portal before you sign.</p></div>
+        <div class="rt"><span class="badge warn">Done for you</span><h4>3. SIP handles it</h4><p>SIP registers you on the portal, sets up your data, trains your staff and can process invoices on the portal for you every month.</p><a class="btn btn-wa btn-sm" href="https://wa.me/2348103059416?text=Hello%20SIP%2C%20please%20set%20up%20NRS%20e-invoicing%20for%20my%20business." target="_blank" rel="noopener">Ask SIP</a></div>
       </div>
     </div>
     <div class="guide" style="margin-top:18px">
@@ -1919,6 +1927,12 @@ function renderEinv() {
   $('#einvQrClear').hidden = !einvQr;
 }
 invF.addEventListener('input', renderEinv); invF.addEventListener('change', renderEinv);
+$('#einvCopy').addEventListener('click', () => {
+  const d = einvData(), m = einvMissing();
+  const t = [`INVOICE FOR NRS E-INVOICE PORTAL`, `Invoice number: ${d.invoice_number}`, `Type: ${d.invoice_type} (${d.category})`, `Issue date: ${d.issue_date}`, d.due_date ? `Due date: ${d.due_date}` : '', `Currency: ${d.currency}`, ``, `SUPPLIER`, `Name: ${d.supplier.name}`, `TIN: ${d.supplier.tin}`, `RC: ${d.supplier.registration_number}`, `Address: ${d.supplier.address}`, ``, `BUYER`, `Name: ${d.customer.name}`, `TIN: ${d.customer.tin}`, `Address: ${d.customer.address}`, `Phone: ${d.customer.phone}`, ``, `ITEMS`, ...d.lines.map(l => `${l.line}. ${l.description} | Qty ${l.quantity} | Unit ${l.unit_price.toFixed(2)} | Total ${l.line_total.toFixed(2)}`), ``, `Subtotal: ${d.totals.subtotal.toFixed(2)}`, `Discount: ${d.totals.discount.toFixed(2)}`, `VAT ${d.totals.vat_rate_percent}%: ${d.totals.vat_amount.toFixed(2)}`, `Total payable: ${d.totals.payable.toFixed(2)}`].filter(x => x !== '').join('\n').replace(/\n(SUPPLIER|BUYER|ITEMS)/g, '\n\n$1').replace(/\n(Subtotal)/, '\n\n$1');
+  (navigator.clipboard ? navigator.clipboard.writeText(t) : Promise.reject()).then(() => toast(m.length ? 'Copied. Still missing: ' + m[0] : 'Copied. Paste each detail into the NRS portal.'), () => toast('Could not copy here. Use Download data instead.'));
+  logInvoice();
+});
 $('#einvJson').addEventListener('click', () => {
   const m = einvMissing(); if (m.length) toast('Some data is missing: ' + m[0]);
   const d = einvData(); download(`einvoice-data-${(d.invoice_number || 'invoice').replace(/[^\w-]+/g, '')}.json`, JSON.stringify(d, null, 2), 'application/json');
