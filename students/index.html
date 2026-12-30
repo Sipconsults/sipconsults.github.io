@@ -319,10 +319,11 @@ button.li.idea:hover{border-color:var(--teal);transform:translateX(3px)}
     <nav class="topnav" aria-label="Tools">
       <a href="#cgpa" data-v="cgpa">CGPA</a>
       <a href="#project" data-v="project">Projects</a>
-      <a href="#jobs" data-v="jobs">NYSC and Jobs</a>
-      <a href="#abroad" data-v="abroad">Study Abroad</a>
+      <a href="#jobs" data-v="jobs">NYSC &amp; Jobs</a>
+      <a href="#abroad" data-v="abroad">Abroad</a>
+      <a href="#statement" data-v="statement">Personal Statement</a>
       <div class="ddw" id="ddw"><button class="ddb" type="button" aria-expanded="false" aria-controls="dd">All tools<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button><div class="dd" id="dd"></div></div>
-      <a href="#guide" data-v="guide">How to use</a>
+      <a href="#guide" data-v="guide">Help</a>
     </nav>
     <button class="theme" id="themeBtn" type="button" aria-label="Switch light or dark mode"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></button>
     <a class="back" href="../">SIPCONSULTS</a>
@@ -346,6 +347,7 @@ button.li.idea:hover{border-color:var(--teal);transform:translateX(3px)}
         <a class="btn btn-primary" href="#cgpa">Calculate my CGPA</a>
         <a class="btn btn-ghost" style="color:#fff;border-color:rgba(255,255,255,.35)" href="#project">Plan my project</a>
         <a class="btn btn-ghost" style="color:#fff;border-color:rgba(255,255,255,.35)" href="#abroad">Study abroad</a>
+        <a class="btn btn-ghost" style="color:#fff;border-color:rgba(255,255,255,.35)" href="#statement">Personal statement</a>
       </div>
       </div>
       <figure class="ph"><img src="../img/students.jpg" alt="Ukanwa James with student leaders at a leadership event" loading="eager"><figcaption>Ukanwa James with student leaders. Built from years of mentoring students.</figcaption></figure>
@@ -1086,7 +1088,7 @@ const checkRow = (id, txt, on, extra = '') => `<label class="ck ${on ? 'done' : 
 const VIEWS = ['home', 'roadmap', 'cgpa', 'planner', 'project', 'defence', 'siwes', 'cv', 'jobs', 'abroad', 'statement', 'scholar', 'budget', 'guide'];
 const toolLink = k => `<a href="#${k}" data-v="${k}"><span class="ic">${svgI(k)}</span><div><b>${TOOLS[k][0]}</b><span>${TOOLS[k][1]}</span></div></a>`;
 $('#dd').innerHTML = GROUPS.map(([g, , ks]) => `<div class="ddcol"><p class="gh">${g}</p>${ks.map(toolLink).join('')}</div>`).join('');
-$('#sheetIn').innerHTML = '<div class="grab"></div>' + GROUPS.map(([g, , ks]) => `<p class="gh">${g}</p>${ks.map(toolLink).join('')}`).join('');
+$('#sheetIn').innerHTML = '<div class="grab"></div>' + GROUPS.map(([g, , ks]) => `<p class="gh">${g}</p>${ks.map(toolLink).join('')}`).join('') + `<p class="gh">Help</p>${toolLink('guide')}`;
 const ddw = $('#ddw'), ddb = $('.ddb', ddw); let ddT;
 ddb.addEventListener('click', e => { e.stopPropagation(); const o = ddw.classList.toggle('open'); ddb.setAttribute('aria-expanded', String(o)); });
 ddw.addEventListener('mouseenter', () => { if (!matchMedia('(hover:hover)').matches) return; clearTimeout(ddT); ddw.classList.add('open'); ddb.setAttribute('aria-expanded', 'true'); });
