@@ -494,6 +494,15 @@ body.ready-open nav.tabs,body.ready-open .mobile-actions{display:none}
 @media (min-width:1080px) and (max-width:1299px){.topnav a,.ddb{padding:9px 8px!important;font-size:14px!important}.brand b{font-size:18px!important}}
 @media (min-width:1080px){.tools.four{grid-template-columns:repeat(4,minmax(0,1fr))}}
 
+.quick{margin-top:22px}
+.qsr{display:flex;gap:10px;overflow-x:auto;padding:10px 2px 6px;scroll-snap-type:x mandatory;scrollbar-width:none}
+.qsr::-webkit-scrollbar{display:none}
+@media (min-width:900px){.qsr{flex-wrap:wrap;overflow:visible}}
+.qs{scroll-snap-align:start;flex:none;display:flex;align-items:center;gap:10px;padding:10px 16px 10px 10px;border-radius:999px;background:var(--surface);border:1.5px solid var(--line);color:var(--ink);text-decoration:none;font:800 14.5px var(--display);white-space:nowrap;transition:transform .18s,border-color .18s,box-shadow .18s}
+.qs span{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:color-mix(in srgb,var(--teal) 16%,transparent);color:var(--teal-ink);transition:background .18s,color .18s}
+.qs svg{width:18px;height:18px}
+.qs:hover{transform:translateY(-2px);border-color:var(--teal);box-shadow:0 10px 24px -14px rgba(14,31,58,.45)}
+.qs:hover span{background:var(--teal);color:var(--navy)}
 /* ===================== Print ===================== */
 #printRoot{display:none}
 @page{size:A4;margin:0}
@@ -535,7 +544,7 @@ body.ready-open nav.tabs,body.ready-open .mobile-actions{display:none}
 <section class="view" id="v-home">
   <div class="wrap">
     <div class="hero">
-      <span class="pill">FREE FOR NIGERIAN BUSINESSES</span>
+      <span class="pill">FREE FOR EVERY BUSINESS, REGISTERED OR NOT</span>
       <h1>Run your business <em>properly</em>, from your phone.</h1>
       <p>Record sales, chase debts, count stock and send receipts to clients on WhatsApp. Make letterheads, payslips and resolutions in 11 beautiful designs. Free, private, and no sign-up needed.</p>
       <div class="row">
@@ -544,6 +553,8 @@ body.ready-open nav.tabs,body.ready-open .mobile-actions{display:none}
         <a class="btn btn-ghost" style="color:#fff;border-color:rgba(255,255,255,.35)" href="#check">Compliance check</a>
       </div>
     </div>
+
+    <div class="quick"><p class="eyebrow">What do you want to do today?</p><div class="qsr"><a class="qs" href="#invoice"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 2h14v20l-3-2-2 2-2-2-2 2-2-2-3 2z"/><path d="M9 7h6M9 11h6M9 15h4"/></svg></span>Send a receipt</a><a class="qs" href="#book"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v18h18"/><path d="M7 15l4-4 3 3 5-6"/></svg></span>Record a sale</a><a class="qs" href="#debtors"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg></span>Chase a debt</a><a class="qs" href="#stock"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 8l-9-5-9 5v8l9 5 9-5z"/><path d="M3 8l9 5 9-5M12 13v8"/></svg></span>Count my stock</a><a class="qs" href="#payslip"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="6" width="20" height="14" rx="2"/><path d="M2 10h20M16 15h2"/></svg></span>Pay my staff</a><a class="qs" href="#customers"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="4"/><path d="M2 21a7 7 0 0 1 14 0"/><path d="M16 3.5a4 4 0 0 1 0 9M22 21a7 7 0 0 0-4-6.3"/></svg></span>Message customers</a><a class="qs" href="#letterhead"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 2h9l5 5v15H6z"/><path d="M15 2v5h5M9 13h7M9 17h7"/></svg></span>Write a letter</a><a class="qs" href="#check"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg></span>Check compliance</a></div></div>
 
     <div class="grouph"><h2>Daily money</h2><span>Use these every day</span></div>
     <div class="tools four">
@@ -574,6 +585,18 @@ body.ready-open nav.tabs,body.ready-open .mobile-actions{display:none}
       <div class="card"><b>1</b><h3 style="font-size:17px;font-weight:800">Fill it once</h3><p class="muted small" style="margin:6px 0 0">Save your business details one time. Every tool reuses them. They stay on your own phone, never on our server.</p></div>
       <div class="card"><b>2</b><h3 style="font-size:17px;font-weight:800">See it live</h3><p class="muted small" style="margin:6px 0 0">Your document builds itself as you type, on a real A4 page.</p></div>
       <div class="card"><b>3</b><h3 style="font-size:17px;font-weight:800">Send it on WhatsApp</h3><p class="muted small" style="margin:6px 0 0">Tap Share on WhatsApp to send the document straight to your client, or Save PDF to print it.</p></div>
+    </div>
+
+    <div class="card remind" style="margin-top:22px">
+      <div>
+        <p class="eyebrow">For every business</p>
+        <h2 style="font-size:clamp(22px,4vw,30px);font-weight:900;margin-top:8px">Not registered yet? Outside Nigeria? You can use every tool.</h2>
+        <p class="muted">Choose <b>Not registered yet</b> in your business details and your documents simply show your business name, logo and contacts, without an RC number. Pick your country and currency, and amounts, VAT and phone numbers follow your country.</p>
+      </div>
+      <div class="stack">
+        <a class="btn btn-primary" href="#invoice">Make my first receipt</a>
+        <a class="btn btn-ghost" href="../#register">Ready to register? From ₦40,000</a>
+      </div>
     </div>
 
     <div class="card remind">
@@ -615,6 +638,7 @@ body.ready-open nav.tabs,body.ready-open .mobile-actions{display:none}
       <h1>Is your business safe from penalties?</h1>
       <p>Answer honestly. Your answers stay on your phone. You'll get a score and a clear list of what to fix first.</p>
     </div>
+    <p class="notice" data-intl hidden style="margin-bottom:16px">This check follows Nigerian CAC and tax rules. Outside Nigeria, use it only as a general guide.</p>
     <details class="how"><summary>How to use this tool</summary><ol><li>Tap the answer that fits for each question. Some questions appear only when they apply to you.</li><li>Tap <b>See my result</b>. You get a score out of 100 and a list sorted from most urgent.</li><li>Red means fix now, amber means attention, green means you are fine.</li><li>Tap any button under a result to fix it, or <b>Send my result to SIP</b> to get help on WhatsApp.</li></ol></details>
     <div class="split">
       <form class="card" id="checkForm">
@@ -680,8 +704,8 @@ body.ready-open nav.tabs,body.ready-open .mobile-actions{display:none}
   <div class="wrap">
     <div class="head">
       <p class="eyebrow">Letterhead Maker</p>
-      <h1>A letterhead the CAC won't query</h1>
-      <p>Your company name, RC number, address and every director's name, on a clean A4 page. Write your letter on it, or save it blank.</p>
+      <h1>A letterhead that makes you look established</h1>
+      <p>Your business name, logo and contacts on a clean A4 page, in 11 designs. Registered with the CAC? Your RC number and every director are added, so your letters are never queried.</p>
     </div>
     <details class="how"><summary>How to use this tool</summary><ol><li>Tap <b>Add details</b> and enter your business name, RC number, address and every director exactly as on your CAC record. Add your logo and colour if you like.</li><li>Pick a design, then choose a letter template or write your own letter.</li><li>Watch the A4 page build itself as you type.</li><li>Tap <b>Save PDF / Print</b>, then choose <b>Save as PDF</b>. Share the PDF on WhatsApp or print it.</li></ol></details>
     <div class="split">
@@ -750,14 +774,16 @@ body.ready-open nav.tabs,body.ready-open .mobile-actions{display:none}
             <label class="f">Client WhatsApp number<i>So you can send it straight to their chat</i><input name="cphone" type="tel" inputmode="tel" placeholder="0803 000 0000"></label>
           </fieldset>
           <fieldset class="stack sec"><legend>Items</legend>
-            <div class="item muted small" aria-hidden="true" style="font:700 12px var(--display)"><span>Description</span><span>Qty</span><span>Price (₦)</span><span></span></div>
+            <div class="item muted small" aria-hidden="true" style="font:700 12px var(--display)"><span>Description</span><span>Qty</span><span>Price (<span data-cur>₦</span>)</span><span></span></div>
             <div class="items" id="items"></div>
             <button class="btn btn-ghost btn-sm" type="button" id="addItem" style="justify-self:start">+ Add item</button>
             <div class="grid2">
-              <label class="f">Discount (₦)<input name="disc" type="number" min="0" inputmode="decimal" value="0"></label>
-              <label class="check" style="align-self:end;min-height:48px"><input type="checkbox" name="vat"> Add VAT at 7.5%</label>
+              <label class="f">Discount (<span data-cur>₦</span>)<input name="disc" type="number" min="0" inputmode="decimal" value="0"></label>
+              <label class="check" style="align-self:end;min-height:48px"><input type="checkbox" name="vat"> Add <span data-taxname>VAT</span></label>
             </div>
-            <p class="small muted" style="margin:0">Only charge VAT if your business is registered to charge it.</p>
+            <div class="grid2"><label class="f"><span data-taxname>VAT</span> rate (%)<input name="vrate" type="number" min="0" step="any" inputmode="decimal" data-ratedefault></label><span></span>
+            </div>
+            <p class="small muted" style="margin:0">Only charge <span data-taxname>VAT</span> if your business is registered to charge it.</p>
           </fieldset>
           <fieldset class="stack sec"><legend>Payment details</legend>
             <div class="grid2">
@@ -787,6 +813,7 @@ body.ready-open nav.tabs,body.ready-open .mobile-actions{display:none}
       <h1>The resolution the CAC asks for, drafted in seconds</h1>
       <p>Choose what the board decided, fill in the details, and get a clean extract of the resolution on your letterhead, ready for the directors to sign.</p>
     </div>
+    <p class="notice" id="resUnreg" hidden style="margin-bottom:16px">Board resolutions are for registered companies and NGOs. <a href="../#register" style="color:var(--teal-ink);font-weight:800">Register with SIP from ₦40,000</a> and this tool is ready for you.</p>
     <details class="how"><summary>How to use this tool</summary><ol><li>Add your company details and every director in your business details.</li><li>Choose what the board decided and fill the details.</li><li>Check the draft carefully. Each director signs on their own line after printing.</li><li>For a CAC filing, send it to SIP to check before you upload.</li></ol></details>
     <div class="split">
       <div class="card">
@@ -885,8 +912,8 @@ body.ready-open nav.tabs,body.ready-open .mobile-actions{display:none}
           <label class="f">How you will get customers<input name="marketing" placeholder="WhatsApp status, Facebook, office partnerships"></label>
           <label class="f">Your team<input name="team" placeholder="Founder (10 years cooking), 2 cooks, 1 rider"></label>
           <div class="grid2">
-            <label class="f">Monthly sales goal (₦)<input name="goal" type="number" min="0" inputmode="numeric" placeholder="1500000"></label>
-            <label class="f">Funding needed (₦)<input name="ask" type="number" min="0" inputmode="numeric" placeholder="2000000"></label>
+            <label class="f">Monthly sales goal (<span data-cur>₦</span>)<input name="goal" type="number" min="0" inputmode="numeric" placeholder="1500000"></label>
+            <label class="f">Funding needed (<span data-cur>₦</span>)<input name="ask" type="number" min="0" inputmode="numeric" placeholder="2000000"></label>
           </div>
           <fieldset class="stack sec"><legend>Start-up costs</legend>
             <div class="items" id="costs"></div>
@@ -914,18 +941,19 @@ body.ready-open nav.tabs,body.ready-open .mobile-actions{display:none}
     </div>
     <div class="calcs">
       <form class="card calc" id="cPrice"><h3>Pricing and profit</h3><p class="muted small" style="margin:0 0 14px">Set a selling price that actually makes profit.</p>
-        <div class="grid2"><label class="f">Cost per item (₦)<input name="cost" type="number" min="0" inputmode="decimal" value="4000"></label><label class="f">Profit margin you want (%)<input name="m" type="number" min="0" max="95" inputmode="decimal" value="35"></label></div>
+        <div class="grid2"><label class="f">Cost per item (<span data-cur>₦</span>)<input name="cost" type="number" min="0" inputmode="decimal" value="4000"></label><label class="f">Profit margin you want (%)<input name="m" type="number" min="0" max="95" inputmode="decimal" value="35"></label></div>
         <div class="ans" data-out></div></form>
-      <form class="card calc" id="cVat"><h3>VAT at 7.5%</h3><p class="muted small" style="margin:0 0 14px">Add VAT to a price, or find the VAT inside a total.</p>
-        <div class="grid2"><label class="f">Amount (₦)<input name="amt" type="number" min="0" inputmode="decimal" value="100000"></label><label class="f">The amount is<select name="mode"><option value="add">Before VAT</option><option value="inc">Including VAT</option></select></label></div>
+      <form class="card calc" id="cVat"><h3><span data-taxname>VAT</span> calculator</h3><p class="muted small" style="margin:0 0 14px">Add VAT to a price, or find the VAT inside a total.</p>
+        <div class="grid2"><label class="f">Amount (<span data-cur>₦</span>)<input name="amt" type="number" min="0" inputmode="decimal" value="100000"></label><label class="f">The amount is<select name="mode"><option value="add">Before VAT</option><option value="inc">Including VAT</option></select></label></div>
+        <label class="f" style="margin-top:14px">Rate (%)<input name="rate" type="number" min="0" step="any" inputmode="decimal" value="7.5" data-ratedefault></label>
         <div class="ans" data-out></div></form>
       <form class="card calc" id="cLoan"><h3>Loan repayment</h3><p class="muted small" style="margin:0 0 14px">See the real cost of a loan before you sign.</p>
-        <div class="grid2"><label class="f">Loan amount (₦)<input name="p" type="number" min="0" inputmode="decimal" value="1000000"></label><label class="f">Interest rate per year (%)<input name="r" type="number" min="0" inputmode="decimal" value="30"></label></div>
+        <div class="grid2"><label class="f">Loan amount (<span data-cur>₦</span>)<input name="p" type="number" min="0" inputmode="decimal" value="1000000"></label><label class="f">Interest rate per year (%)<input name="r" type="number" min="0" inputmode="decimal" value="30"></label></div>
         <label class="f" style="margin-top:14px">Months to repay<input name="n" type="number" min="1" inputmode="numeric" value="12"></label>
         <div class="ans" data-out></div></form>
       <form class="card calc" id="cBe"><h3>Break-even point</h3><p class="muted small" style="margin:0 0 14px">How many sales you need each month before you make profit.</p>
-        <div class="grid2"><label class="f">Monthly fixed costs (₦)<i>Rent, salaries, data, fuel</i><input name="fixed" type="number" min="0" inputmode="decimal" value="350000"></label><label class="f">Selling price per item (₦)<input name="price" type="number" min="0" inputmode="decimal" value="6500"></label></div>
-        <label class="f" style="margin-top:14px">Cost per item (₦)<input name="var" type="number" min="0" inputmode="decimal" value="4000"></label>
+        <div class="grid2"><label class="f">Monthly fixed costs (<span data-cur>₦</span>)<i>Rent, salaries, data, fuel</i><input name="fixed" type="number" min="0" inputmode="decimal" value="350000"></label><label class="f">Selling price per item (<span data-cur>₦</span>)<input name="price" type="number" min="0" inputmode="decimal" value="6500"></label></div>
+        <label class="f" style="margin-top:14px">Cost per item (<span data-cur>₦</span>)<input name="var" type="number" min="0" inputmode="decimal" value="4000"></label>
         <div class="ans" data-out></div></form>
     </div>
     <p class="small muted" style="margin-top:16px">Results are estimates for planning. Loan figures assume equal monthly payments; your lender's terms may differ.</p>
@@ -947,7 +975,7 @@ body.ready-open nav.tabs,body.ready-open .mobile-actions{display:none}
       <div class="card">
         <form id="bookForm" class="stack" novalidate>
           <div class="chips seg2"><label><input type="radio" name="t" value="in" checked><span>Money in</span></label><label><input type="radio" name="t" value="out"><span>Money out</span></label></div>
-          <label class="f">Amount (₦)<input name="amt" type="number" min="0" step="any" inputmode="decimal" placeholder="0"></label>
+          <label class="f">Amount (<span data-cur>₦</span>)<input name="amt" type="number" min="0" step="any" inputmode="decimal" placeholder="0"></label>
           <label class="f">What was it for?<input name="desc" placeholder="Sold 3 bags of rice"></label>
           <div class="grid2"><label class="f">Category<select name="cat"></select></label><label class="f">Paid by<select name="method"><option>Cash</option><option>Transfer</option><option>POS</option><option>Other</option></select></label></div>
           <label class="f">Date<input name="date" type="date"></label>
@@ -989,7 +1017,7 @@ body.ready-open nav.tabs,body.ready-open .mobile-actions{display:none}
         <form id="debtForm" class="stack" novalidate>
           <label class="f">Customer name<input name="name" placeholder="Mrs Chioma Eze"></label>
           <label class="f">Customer WhatsApp number<input name="phone" type="tel" inputmode="tel" placeholder="0803 000 0000"></label>
-          <div class="grid2"><label class="f">Amount owed (₦)<input name="amt" type="number" min="0" step="any" inputmode="decimal" placeholder="0"></label><label class="f">For what?<input name="for" placeholder="2 cartons of Indomie"></label></div>
+          <div class="grid2"><label class="f">Amount owed (<span data-cur>₦</span>)<input name="amt" type="number" min="0" step="any" inputmode="decimal" placeholder="0"></label><label class="f">For what?<input name="for" placeholder="2 cartons of Indomie"></label></div>
           <div class="grid2"><label class="f">Date given<input name="date" type="date"></label><label class="f">Due date<i>Optional</i><input name="due" type="date"></label></div>
           <button class="btn btn-primary" type="submit">Add debt</button>
         </form>
@@ -1022,7 +1050,7 @@ body.ready-open nav.tabs,body.ready-open .mobile-actions{display:none}
           <input type="hidden" name="id">
           <label class="f">Item name<input name="name" placeholder="Golden Penny Semovita 1kg"></label>
           <div class="grid2"><label class="f">Quantity in stock<input name="qty" type="number" min="0" step="any" inputmode="decimal" placeholder="0"></label><label class="f">Unit<select name="unit"><option>pcs</option><option>cartons</option><option>bags</option><option>packs</option><option>kg</option><option>litres</option><option>yards</option><option>sets</option></select></label></div>
-          <div class="grid2"><label class="f">Cost price (₦)<input name="cost" type="number" min="0" step="any" inputmode="decimal" placeholder="0"></label><label class="f">Selling price (₦)<input name="sell" type="number" min="0" step="any" inputmode="decimal" placeholder="0"></label></div>
+          <div class="grid2"><label class="f">Cost price (<span data-cur>₦</span>)<input name="cost" type="number" min="0" step="any" inputmode="decimal" placeholder="0"></label><label class="f">Selling price (<span data-cur>₦</span>)<input name="sell" type="number" min="0" step="any" inputmode="decimal" placeholder="0"></label></div>
           <label class="f">Warn me when it gets to<input name="low" type="number" min="0" step="any" inputmode="decimal" value="5"></label>
           <div class="row"><button class="btn btn-primary" type="submit" id="stockSave" style="flex:1">Add item</button><button class="btn btn-ghost" type="button" id="stockCancel" hidden>Cancel</button></div>
         </form>
@@ -1099,16 +1127,18 @@ body.ready-open nav.tabs,body.ready-open .mobile-actions{display:none}
           <label class="f">Full name<input name="name" placeholder="Adaeze Nwosu"></label>
           <div class="grid2"><label class="f">Staff ID<i>Optional</i><input name="sid" placeholder="SIP-004"></label><label class="f">Position<input name="role" placeholder="Sales Executive"></label></div>
           <div class="grid2"><label class="f">Pay month<input name="month" type="month"></label><label class="f">Staff WhatsApp<i>Optional</i><input name="phone" type="tel" inputmode="tel"></label></div>
-          <fieldset class="stack sec"><legend>Monthly earnings (₦)</legend>
+          <fieldset class="stack sec"><legend>Monthly earnings (<span data-cur>₦</span>)</legend>
             <div class="grid2"><label class="f">Basic salary<input name="basic" type="number" min="0" step="any" inputmode="decimal" placeholder="0"></label><label class="f">Housing allowance<input name="housing" type="number" min="0" step="any" inputmode="decimal" placeholder="0"></label></div>
             <div class="grid2"><label class="f">Transport allowance<input name="transport" type="number" min="0" step="any" inputmode="decimal" placeholder="0"></label><label class="f">Other allowances<input name="other" type="number" min="0" step="any" inputmode="decimal" placeholder="0"></label></div>
             <label class="f">Bonus or overtime this month<i>Optional, this month only</i><input name="bonus" type="number" min="0" step="any" inputmode="decimal" placeholder="0"></label>
           </fieldset>
           <fieldset class="stack sec"><legend>Deductions</legend>
-            <label class="check"><input type="checkbox" name="pension" checked> Pension, 8% of basic, housing and transport</label>
-            <label class="check"><input type="checkbox" name="nhf"> National Housing Fund, 2.5% of basic</label>
-            <label class="f">Yearly rent paid by the staff (₦)<i>Optional. Gives rent relief of 20%, up to ₦500,000 a year</i><input name="rent" type="number" min="0" step="any" inputmode="decimal" placeholder="0"></label>
-            <label class="f">Loan or salary advance repaid this month (₦)<input name="loan" type="number" min="0" step="any" inputmode="decimal" placeholder="0"></label>
+            <label class="check" data-ng><input type="checkbox" name="pension" checked> Pension, 8% of basic, housing and transport</label>
+            <label class="check" data-ng><input type="checkbox" name="nhf"> National Housing Fund, 2.5% of basic</label>
+            <label class="f" data-intl hidden>Income tax deducted this month<i>Use your country's tax table or your accountant's figure</i><input name="taxm" type="number" min="0" step="any" inputmode="decimal" placeholder="0"></label>
+            <label class="f" data-intl hidden>Pension or social security deducted<i>Optional</i><input name="pens2" type="number" min="0" step="any" inputmode="decimal" placeholder="0"></label>
+            <label class="f" data-ng>Yearly rent paid by the staff (<span data-cur>₦</span>)<i>Optional. Gives rent relief of 20%, up to ₦500,000 a year</i><input name="rent" type="number" min="0" step="any" inputmode="decimal" placeholder="0"></label>
+            <label class="f">Loan or salary advance repaid this month (<span data-cur>₦</span>)<input name="loan" type="number" min="0" step="any" inputmode="decimal" placeholder="0"></label>
             <p class="notice" id="psTax" style="margin:0"></p>
           </fieldset>
           <fieldset class="stack sec"><legend>Payment</legend>
@@ -1177,7 +1207,7 @@ body.ready-open nav.tabs,body.ready-open .mobile-actions{display:none}
       <p>The Desk works in your phone's browser. Nothing to install, no account. Start here.</p>
     </div>
     <div class="guide">
-      <div class="card"><h3><span class="ic" style="width:36px;height:36px;border-radius:10px;display:grid;place-items:center;background:color-mix(in srgb,var(--teal) 15%,transparent);color:var(--teal-ink)">1</span>Add your business details once</h3><ol><li>Open Letterhead, Invoice, Resolution or Business Plan.</li><li>Tap <b>Add details</b> at the top.</li><li>Enter your registered name, RC or BN number, address, phone and email.</li><li>Add every director (or proprietor, or trustee) exactly as on your CAC record. Add a foreign director's nationality.</li><li>Tap <b>Save details</b>. Every tool now uses them.</li></ol></div>
+      <div class="card"><h3><span class="ic" style="width:36px;height:36px;border-radius:10px;display:grid;place-items:center;background:color-mix(in srgb,var(--teal) 15%,transparent);color:var(--teal-ink)">1</span>Add your business details once</h3><ol><li>Open any document tool and tap <b>Add details</b> at the top.</li><li>Choose your type of business. <b>Not registered yet?</b> Choose that, and no RC number is needed.</li><li>Pick your country and currency, then enter your business name, address, phone and email. Registered? Add your RC or BN number.</li><li>Registered companies: add every director exactly as on your CAC record. Add your logo and two brand colours.</li><li>Tap <b>Save details</b>. Every tool now uses them.</li></ol></div>
       <div class="card"><h3><span class="ic" style="width:36px;height:36px;border-radius:10px;display:grid;place-items:center;background:color-mix(in srgb,var(--teal) 15%,transparent);color:var(--teal-ink)">2</span>Save a PDF on your phone</h3><ol><li>Tap <b>Save PDF / Print</b>.</li><li>On Android: choose <b>Save as PDF</b> as the printer, then tap the PDF button.</li><li>On iPhone: tap the share icon, then <b>Save to Files</b> or send it on WhatsApp.</li><li>On a laptop: choose <b>Save as PDF</b> and set paper to A4.</li></ol></div>
       <div class="card"><h3><span class="ic" style="width:36px;height:36px;border-radius:10px;display:grid;place-items:center;background:color-mix(in srgb,var(--teal) 15%,transparent);color:var(--teal-ink)">3</span>Send a receipt on WhatsApp</h3><ol><li>Open <b>Invoice, Quote and Receipt</b> and choose <b>Receipt</b>.</li><li>Add the client, their WhatsApp number and the items.</li><li>Tap <b>Send on WhatsApp</b>. On a phone, choose WhatsApp, then the client’s chat. The receipt goes as a clear image.</li><li>The receipt is saved under <b>Sent and saved</b> and the money is added to your Sales Book.</li></ol></div>
       <div class="card"><h3><span class="ic" style="width:36px;height:36px;border-radius:10px;display:grid;place-items:center;background:color-mix(in srgb,var(--teal) 15%,transparent);color:var(--teal-ink)">4</span>Run your day</h3><ol><li><b>Sales Book:</b> record every sale and expense. Check today’s profit before you close.</li><li><b>Who Owes Me:</b> add credit sales and send reminders on WhatsApp.</li><li><b>Stock Counter:</b> tap Sold as you sell. Red items need restocking.</li><li><b>Customers:</b> send birthday wishes and new-stock messages.</li><li>Tap <b>Back up my records</b> every week and keep the file safe.</li></ol></div>
@@ -1190,6 +1220,8 @@ body.ready-open nav.tabs,body.ready-open .mobile-actions{display:none}
       <details><summary>How do I send a receipt on WhatsApp?</summary><p>Make the receipt, add the client's WhatsApp number and tap <b>Send on WhatsApp</b>. On a phone, choose WhatsApp from the list and pick the chat; the receipt goes as a clear image. On a laptop, the image downloads and WhatsApp opens so you can attach it. You can also send the details as a text message.</p></details>
       <details><summary>What happens to my records if I change phones?</summary><p>Your records live only on this phone. Tap <b>Back up my records</b> (on the home page or under any record tool) and keep the file in Google Drive or WhatsApp "Message yourself". On the new phone, open the Desk and tap <b>Restore from a backup</b>.</p></details>
       <details><summary>How is PAYE worked out on the payslip?</summary><p>We use the Nigeria Tax Act 2025 bands that started in January 2026: 0% on the first ₦800,000 a year, then 15%, 18%, 21%, 23% and 25%. Pension (8%), NHF (2.5%) and rent relief (20% of rent, up to ₦500,000) are removed first, and staff on the ₦70,000 minimum wage pay no PAYE. Confirm with your tax adviser before you remit.</p></details>
+      <details><summary>My business is not registered. Can I use the Desk?</summary><p>Yes. In your business details, choose <b>Not registered yet</b>. Every tool works, and your documents show your business name, logo and contacts without an RC number. Registering gives you a business bank account, bigger contracts and protection for your name. When you are ready, SIP registers business names from ₦40,000.</p></details>
+      <details><summary>I am not in Nigeria. Does it work for me?</summary><p>Yes. Choose your country and currency in your business details. Amounts, amount in words, VAT rate and WhatsApp numbers follow your country. The Compliance Check and automatic PAYE follow Nigerian law; elsewhere, type your own tax figure on the payslip.</p></details>
       <details><summary>Is it really free?</summary><p>Yes. Every tool on the Business Desk is free. If you want a person to do the work for you, SIP Business Services offers paid packages.</p></details>
       <details><summary>Where are my details saved?</summary><p>Only in this browser on your own device. We do not store your business details on any server. If you clear your browser or change phones, you will need to enter them again.</p></details>
       <details><summary>Can I use these documents for CAC filings?</summary><p>They are professional drafts based on common practice. For anything you will file with the CAC or the tax authority, ask SIP to check it first so it is not queried.</p></details>
@@ -1215,8 +1247,13 @@ body.ready-open nav.tabs,body.ready-open .mobile-actions{display:none}
     <div class="ph"><h2 id="drawerTitle">Your business details</h2><button class="btn btn-ghost btn-sm" type="button" id="drawerClose">Done</button></div>
     <p class="muted small" style="margin-top:0">Fill this once. Every document tool uses it: letterhead, invoice, payslip, delivery note, resolution and plan. It's saved only on this device.</p>
     <form id="pfForm" class="stack">
-      <label class="f">Type of business<select name="type"><option value="ltd">Limited company</option><option value="bn">Business name</option><option value="ngo">NGO, church or association</option></select></label>
-      <label class="f">Registered name<input name="name" placeholder="As on your CAC certificate"></label>
+      <label class="f">Type of business<i>Not registered? Choose "Not registered yet". Every tool still works.</i><select name="type"><option value="none">Not registered yet (shop, trader, freelancer)</option><option value="bn">Registered business name</option><option value="ltd">Limited company</option><option value="ngo">NGO, church or association</option></select></label>
+      <p class="notice" data-unregnote hidden style="margin:0">No problem. Your documents will show your business name, logo and contacts without an RC number. When you are ready, <a href="../#register" style="color:var(--teal-ink);font-weight:800">SIP can register your business from ₦40,000</a>.</p>
+      <div class="grid2">
+        <label class="f">Country<select name="country"><option value="NG">Nigeria</option><option value="GH">Ghana</option><option value="KE">Kenya</option><option value="ZA">South Africa</option><option value="CM">Cameroon</option><option value="GB">United Kingdom</option><option value="IE">Ireland</option><option value="US">United States</option><option value="CA">Canada</option><option value="AE">United Arab Emirates</option><option value="IN">India</option><option value="XX">Another country</option></select></label>
+        <label class="f">Currency<select name="cur"><option value="NGN">₦ Naira</option><option value="GHS">GH₵ Cedi</option><option value="KES">KSh Shilling</option><option value="ZAR">R Rand</option><option value="XAF">FCFA Franc (Central)</option><option value="XOF">CFA Franc (West)</option><option value="GBP">£ Pound</option><option value="EUR">€ Euro</option><option value="USD">$ US Dollar</option><option value="CAD">CA$ Canadian Dollar</option><option value="AED">AED Dirham</option><option value="INR">₹ Rupee</option></select></label>
+      </div>
+      <label class="f">Business name<input name="name" placeholder="As registered, or the name you trade with"></label>
       <div class="grid2">
         <label class="f"><span data-rclabel>RC number</span><input name="rc" placeholder="1234567"></label>
         <label class="f">Tagline<i>Optional</i><input name="tag" placeholder="Building quality since 2019"></label>
@@ -1228,7 +1265,7 @@ body.ready-open nav.tabs,body.ready-open .mobile-actions{display:none}
       </div>
       <label class="f">Website<i>Optional</i><input name="web" placeholder="www.yourbusiness.com"></label>
       <fieldset class="stack sec"><legend data-peoplelabel>Directors</legend>
-        <p class="small muted" style="margin:0">Exact names as on the CAC record. For a foreign director, type the nationality, for example "British". Nigerians can leave it blank.</p>
+        <p class="small muted" style="margin:0" data-peoplehelp>Exact names as on the CAC record.</p>
         <div class="stack" id="people"></div>
         <button class="btn btn-ghost btn-sm" type="button" id="addPerson" style="justify-self:start">+ Add person</button>
         <label class="f" data-secretary>Company secretary<i>Optional</i><input name="sec"></label>
@@ -1277,7 +1314,28 @@ const store = {
 const today = () => { const d = new Date(); return new Date(d.getTime() - d.getTimezoneOffset() * 6e4).toISOString().slice(0, 10); };
 const MONTHS = ['January','February','March','April','May','June','July','August','September','October','November','December'];
 const longDate = iso => { if (!iso) return ''; const [y, m, d] = iso.split('-').map(Number); const sfx = (d % 10 === 1 && d !== 11) ? 'st' : (d % 10 === 2 && d !== 12) ? 'nd' : (d % 10 === 3 && d !== 13) ? 'rd' : 'th'; return `${d}${sfx} ${MONTHS[m - 1]}, ${y}`; };
-const naira = n => '₦' + (Math.round(n * 100) / 100).toLocaleString('en-NG', {minimumFractionDigits: 2, maximumFractionDigits: 2});
+const COUNTRIES = {
+  NG: {n: 'Nigeria', dial: '234', cur: 'NGN', vat: 7.5, tax: 'VAT'},
+  GH: {n: 'Ghana', dial: '233', cur: 'GHS', vat: 0, tax: 'VAT'},
+  KE: {n: 'Kenya', dial: '254', cur: 'KES', vat: 16, tax: 'VAT'},
+  ZA: {n: 'South Africa', dial: '27', cur: 'ZAR', vat: 15, tax: 'VAT'},
+  CM: {n: 'Cameroon', dial: '237', cur: 'XAF', vat: 0, tax: 'VAT'},
+  GB: {n: 'United Kingdom', dial: '44', cur: 'GBP', vat: 20, tax: 'VAT'},
+  IE: {n: 'Ireland', dial: '353', cur: 'EUR', vat: 0, tax: 'VAT'},
+  US: {n: 'United States', dial: '1', cur: 'USD', vat: 0, tax: 'Sales tax'},
+  CA: {n: 'Canada', dial: '1', cur: 'CAD', vat: 0, tax: 'Sales tax'},
+  AE: {n: 'United Arab Emirates', dial: '971', cur: 'AED', vat: 5, tax: 'VAT'},
+  IN: {n: 'India', dial: '91', cur: 'INR', vat: 0, tax: 'GST'},
+  XX: {n: 'Another country', dial: '', cur: 'USD', vat: 0, tax: 'Tax'}
+};
+const CURRENCIES = {NGN: ['₦', 'Naira', 'Kobo'], GHS: ['GH₵', 'Cedis', 'Pesewas'], KES: ['KSh ', 'Shillings', 'Cents'], ZAR: ['R', 'Rand', 'Cents'], XAF: ['FCFA ', 'Francs', ''], XOF: ['CFA ', 'Francs', ''], GBP: ['£', 'Pounds', 'Pence'], EUR: ['€', 'Euros', 'Cents'], USD: ['$', 'Dollars', 'Cents'], CAD: ['CA$', 'Dollars', 'Cents'], AED: ['AED ', 'Dirhams', 'Fils'], INR: ['₹', 'Rupees', 'Paise']};
+function prof() { try { return profile; } catch (_) { return {}; } }
+const cty = () => COUNTRIES[prof().country] || COUNTRIES.NG;
+const isNG = () => (prof().country || 'NG') === 'NG';
+const curInfo = () => CURRENCIES[prof().cur] || CURRENCIES[cty().cur] || CURRENCIES.NGN;
+const curSym = () => curInfo()[0];
+const taxName = () => cty().tax || 'VAT';
+const naira = n => (n < 0 ? '−' : '') + curSym() + (Math.round(Math.abs(n) * 100) / 100).toLocaleString('en-NG', {minimumFractionDigits: 2, maximumFractionDigits: 2});
 const fmtInt = n => Number(n || 0).toLocaleString('en-NG');
 let toastT;
 function toast(msg) { const t = $('#toast'); t.textContent = msg; t.hidden = false; clearTimeout(toastT); toastT = setTimeout(() => t.hidden = true, 2600); }
@@ -1303,8 +1361,9 @@ function numWords(n) {
 }
 function nairaWords(amt) {
   const k = Math.round((Number(amt) || 0) * 100);
-  const nai = Math.floor(k / 100), kob = k % 100;
-  return `${numWords(nai)} Naira${kob ? ', ' + numWords(kob) + ' Kobo' : ''} Only`;
+  const nai = Math.floor(k / 100), kob = k % 100, [, M, m] = curInfo();
+  const maj = nai === 1 && M !== 'Naira' && M !== 'Rand' ? M.replace(/s$/, '') : M;
+  return `${numWords(nai)} ${maj}${kob && m ? ', ' + numWords(kob) + ' ' + m : ''} Only`;
 }
 const sharesText = n => `${fmtInt(n)} (${numWords(n)})`;
 
@@ -1335,39 +1394,44 @@ function route() {
 window.addEventListener('hashchange', route);
 
 /* ===================== Business profile ===================== */
-let profile = Object.assign({type: 'ltd', name: '', rc: '', tag: '', addr: '', phone: '', email: '', web: '', people: [{name: '', nat: ''}], sec: '', color: '#0E1F3A', ac: '#33BFB4', logo: ''}, store.get('profile', {}));
+let profile = Object.assign({type: 'none', name: '', rc: '', tag: '', addr: '', phone: '', email: '', web: '', people: [{name: '', nat: ''}], sec: '', color: '#0E1F3A', ac: '#33BFB4', logo: '', country: 'NG', cur: 'NGN'}, store.get('profile', {}));
 const pf = $('#pfForm');
 const LABELS = {
   ltd: {rc: 'RC number', rcp: 'RC', people: 'Directors', one: 'Director', board: 'Board of Directors', sec: true},
   bn:  {rc: 'BN number', rcp: 'BN', people: 'Proprietors', one: 'Proprietor', board: 'Proprietors', sec: false},
-  ngo: {rc: 'IT number', rcp: 'IT', people: 'Trustees', one: 'Trustee', board: 'Board of Trustees', sec: true}
+  ngo: {rc: 'IT number', rcp: 'IT', people: 'Trustees', one: 'Trustee', board: 'Board of Trustees', sec: true},
+  none: {rc: '', rcp: '', people: 'Owner', one: 'Owner', board: 'Owner', sec: false, unreg: true}
 };
-const L = () => LABELS[profile.type] || LABELS.ltd;
+function labelsFor(type, country) { const l = Object.assign({}, LABELS[type] || LABELS.ltd); if ((country || 'NG') !== 'NG' && !l.unreg) { l.rc = type === 'ltd' ? 'Company registration number' : 'Registration number'; l.rcp = 'Reg. No.'; } return l; }
+const L = () => labelsFor(profile.type, profile.country);
 function personRow(p) {
   const d = document.createElement('div'); d.className = 'person';
   d.innerHTML = `<input data-pn placeholder="Full name" aria-label="Full name" value="${esc(p.name)}"><input data-pt placeholder="Nationality" aria-label="Nationality if not Nigerian" value="${esc(p.nat)}"><button class="x" type="button" aria-label="Remove">×</button>`;
   return d;
 }
 function fillProfileForm() {
-  ['type', 'name', 'rc', 'tag', 'addr', 'phone', 'email', 'web', 'sec', 'color', 'ac'].forEach(k => { if (pf.elements[k]) pf.elements[k].value = profile[k] || (k === 'color' ? '#0E1F3A' : k === 'ac' ? '#33BFB4' : ''); });
+  ['type', 'country', 'cur', 'name', 'rc', 'tag', 'addr', 'phone', 'email', 'web', 'sec', 'color', 'ac'].forEach(k => { if (pf.elements[k]) pf.elements[k].value = profile[k] || ({color: '#0E1F3A', ac: '#33BFB4', country: 'NG', cur: 'NGN'}[k] || ''); });
   $('#people').innerHTML = '';
   (profile.people.length ? profile.people : [{name: '', nat: ''}]).forEach(p => $('#people').appendChild(personRow(p)));
   syncProfileLabels();
   $('#clearLogo').hidden = !profile.logo;
 }
 function syncProfileLabels() {
-  const t = pf.elements.type.value, l = LABELS[t];
-  $('[data-rclabel]').textContent = l.rc;
-  $('[data-peoplelabel]').textContent = l.people;
+  const t = pf.elements.type.value, c = pf.elements.country.value, l = labelsFor(t, c);
+  $('[data-rclabel]').textContent = l.rc || 'Registration number';
+  $('[data-rclabel]').closest('label').hidden = !!l.unreg;
+  $('[data-peoplelabel]').textContent = l.unreg ? 'Owner (optional)' : l.people;
+  $('[data-peoplehelp]').textContent = l.unreg ? 'Add your name if you want it on your documents. You can leave it empty.' : c === 'NG' ? 'Exact names as on the CAC record. For a foreign director, type the nationality, for example "British". Nigerians can leave it blank.' : 'Names as registered. Add a nationality only if you want it shown.';
   $('[data-secretary]').hidden = !l.sec;
+  $('[data-unregnote]').hidden = !(l.unreg && c === 'NG');
 }
 function readProfileForm() {
-  ['type', 'name', 'rc', 'tag', 'addr', 'phone', 'email', 'web', 'sec', 'color', 'ac'].forEach(k => profile[k] = (pf.elements[k].value || '').trim());
+  ['type', 'country', 'cur', 'name', 'rc', 'tag', 'addr', 'phone', 'email', 'web', 'sec', 'color', 'ac'].forEach(k => profile[k] = (pf.elements[k].value || '').trim());
   profile.people = $$('#people .person').map(r => ({name: $('[data-pn]', r).value.trim(), nat: $('[data-pt]', r).value.trim()}));
   store.set('profile', profile);
 }
-pf.addEventListener('input', e => { if (e.target.name === 'logo') return; if (e.target.name === 'type') syncProfileLabels(); readProfileForm(); renderAll(); });
-pf.addEventListener('change', e => { if (e.target.name === 'type') { syncProfileLabels(); readProfileForm(); renderAll(); } });
+pf.addEventListener('input', e => { if (e.target.name === 'logo' || e.target.tagName === 'SELECT') return; readProfileForm(); renderAll(); });
+pf.addEventListener('change', e => { if (e.target.name === 'country') { pf.elements.cur.value = (COUNTRIES[e.target.value] || COUNTRIES.NG).cur; } if (['type', 'country', 'cur'].includes(e.target.name)) { syncProfileLabels(); readProfileForm(); syncCountryUI(); renderAll(); } });
 $('#people').addEventListener('click', e => { if (e.target.classList.contains('x')) { if ($$('#people .person').length > 1) e.target.closest('.person').remove(); else $$('input', e.target.closest('.person')).forEach(i => i.value = ''); readProfileForm(); renderAll(); } });
 $('#addPerson').addEventListener('click', () => { const r = personRow({name: '', nat: ''}); $('#people').appendChild(r); $('input', r).focus(); });
 pf.elements.logo.addEventListener('change', e => {
@@ -1385,7 +1449,10 @@ $('#drawer').addEventListener('click', e => { if (e.target.id === 'drawer') clos
 document.addEventListener('keydown', e => { if (e.key === 'Escape' && !$('#drawer').hidden) closeDrawer(); });
 function renderProfileBars() {
   $$('[data-profilebar]').forEach(b => {
-    b.innerHTML = `<div><b>${esc(profile.name || 'Add your business details')}</b><span>${profile.name ? esc(`${L().rcp} ${profile.rc || '(add number)'} · ${profile.people.filter(p => p.name).length} ${L().people.toLowerCase()}`) : 'Your name, RC number and directors go on every document'}</span></div><button class="btn btn-dark btn-sm" type="button">${profile.name ? 'Edit' : 'Add details'}</button>`;
+    const l = L();
+    const sub = !profile.name ? 'Your name, logo and contacts go on every document. Registered or not.'
+      : l.unreg ? 'Not registered yet' : `${l.rcp} ${profile.rc || '(add number)'} · ${profile.people.filter(p => p.name).length} ${l.people.toLowerCase()}`;
+    b.innerHTML = `<div><b>${esc(profile.name || 'Add your business details')}</b><span>${esc(sub)}${profile.name && l.unreg && isNG() ? ' · <a href="../#register" style="color:var(--teal-ink);font-weight:800;text-decoration:none">Register from ₦40,000 →</a>' : ''}</span></div><button class="btn btn-dark btn-sm" type="button">${profile.name ? 'Edit' : 'Add details'}</button>`;
     $('button', b).onclick = openDrawer;
   });
 }
@@ -1393,17 +1460,19 @@ function renderProfileBars() {
 /* ===================== Letterhead shared parts ===================== */
 function peopleLine() {
   const ps = profile.people.filter(p => p.name).map(p => esc(p.name) + (p.nat && !/^nigeri/i.test(p.nat) ? ` (${esc(p.nat)})` : ''));
-  let s = ps.length ? `<b>${L().people}:</b> ${ps.join(', ')}` : `<b>${L().people}:</b> <span style="color:#B42318">add names in your business details</span>`;
+  let s = ps.length ? `<b>${L().people}:</b> ${ps.join(', ')}` : (L().unreg || !isNG()) ? '' : `<b>${L().people}:</b> <span style="color:#B42318">add names in your business details</span>`;
   if (L().sec && profile.sec) s += ` &nbsp;·&nbsp; <b>Secretary:</b> ${esc(profile.sec)}`;
   return s;
 }
+const showRc = () => !L().unreg && (isNG() || !!profile.rc);
 function lhHead(design) {
-  const nm = esc(profile.name || 'YOUR COMPANY NAME');
+  const nm = esc(profile.name || 'YOUR BUSINESS NAME');
   const ct = [profile.addr, profile.phone, profile.email, profile.web].filter(Boolean).map(esc).join('<br>');
-  return `<div class="lh"><div class="id">${profile.logo ? `<img src="${profile.logo}" alt="">` : ''}<div><div class="nm">${nm}</div>${profile.tag ? `<div class="tg">${esc(profile.tag)}</div>` : ''}<div class="rc">${L().rcp}: ${esc(profile.rc || '_______')}</div></div></div><div class="ct">${ct || 'Address · Phone · Email'}</div></div>`;
+  return `<div class="lh"><div class="id">${profile.logo ? `<img src="${profile.logo}" alt="">` : ''}<div><div class="nm">${nm}</div>${profile.tag ? `<div class="tg">${esc(profile.tag)}</div>` : ''}${showRc() ? `<div class="rc">${L().rcp}: ${esc(profile.rc || '_______')}</div>` : ''}</div></div><div class="ct">${ct || 'Address · Phone · Email'}</div></div>`;
 }
 function lhFoot() {
-  return `<div class="foot">${peopleLine()}<br>${esc(profile.name || 'Company name')} &nbsp;·&nbsp; ${L().rcp} ${esc(profile.rc || '_______')}${profile.addr ? ' &nbsp;·&nbsp; ' + esc(profile.addr) : ''}</div>`;
+  const pl = peopleLine();
+  return `<div class="foot">${pl ? pl + '<br>' : ''}${esc(profile.name || 'Business name')}${showRc() ? ` &nbsp;·&nbsp; ${L().rcp} ${esc(profile.rc || '_______')}` : ''}${profile.addr ? ' &nbsp;·&nbsp; ' + esc(profile.addr) : ''}${!showRc() && profile.phone ? ' &nbsp;·&nbsp; ' + esc(profile.phone) : ''}</div>`;
 }
 function setPaper(el, design, inner) {
   const st = (design && typeof design === 'object') ? design : {d: design || 'classic', f: 'modern'};
@@ -1459,14 +1528,14 @@ function renderInvoice() {
   const rows = invItems.filter(it => it.d || +it.p);
   const sub = rows.reduce((s, it) => s + (+it.q || 0) * (+it.p || 0), 0);
   const disc = Math.min(+f.disc.value || 0, sub);
-  const vat = f.vat.checked ? (sub - disc) * 0.075 : 0;
+  const vr = invRate(), vat = f.vat.checked ? (sub - disc) * vr / 100 : 0;
   const total = sub - disc + vat;
   const dueLbl = kind === 'QUOTATION' ? 'Valid until' : kind === 'RECEIPT' ? 'Paid on' : 'Due date';
   let inner = `<div style="display:flex;justify-content:space-between;align-items:flex-end;gap:20px"><div class="doctype">${kind}</div><div style="text-align:right;font-size:12.5px"><b>No:</b> ${esc(f.no.value)}<br><b>Date:</b> ${esc(longDate(f.date.value))}${f.due.value ? `<br><b>${dueLbl}:</b> ${esc(longDate(f.due.value))}` : ''}</div></div>`
     + `<div class="two"><div><h5>${kind === 'RECEIPT' ? 'RECEIVED FROM' : 'BILL TO'}</h5><b>${esc(f.client.value || 'Client name')}</b><br>${esc(f.caddr.value).replace(/\n/g, '<br>')}</div></div>`
     + `<table class="inv"><thead><tr><th style="width:44px">#</th><th>Description</th><th class="num" style="width:70px">Qty</th><th class="num" style="width:130px">Unit price</th><th class="num" style="width:140px">Amount</th></tr></thead><tbody>`
     + (rows.length ? rows.map((it, i) => `<tr><td>${i + 1}</td><td>${esc(it.d)}</td><td class="num">${esc(it.q)}</td><td class="num">${naira(+it.p || 0)}</td><td class="num">${naira((+it.q || 0) * (+it.p || 0))}</td></tr>`).join('') : '<tr><td colspan="5" style="color:#999">Add your items</td></tr>')
-    + `</tbody></table><div class="tot"><div><span>Subtotal</span><span>${naira(sub)}</span></div>${disc ? `<div><span>Discount</span><span>−${naira(disc)}</span></div>` : ''}${f.vat.checked ? `<div><span>VAT (7.5%)</span><span>${naira(vat)}</span></div>` : ''}<div class="grand"><span>${kind === 'RECEIPT' ? 'AMOUNT PAID' : 'TOTAL'}</span><span>${naira(total)}</span></div></div>`
+    + `</tbody></table><div class="tot"><div><span>Subtotal</span><span>${naira(sub)}</span></div>${disc ? `<div><span>Discount</span><span>−${naira(disc)}</span></div>` : ''}${f.vat.checked ? `<div><span>${taxName()} (${vr}%)</span><span>${naira(vat)}</span></div>` : ''}<div class="grand"><span>${kind === 'RECEIPT' ? 'AMOUNT PAID' : 'TOTAL'}</span><span>${naira(total)}</span></div></div>`
     + `<div class="words"><b>Amount in words:</b> ${nairaWords(total)}</div>`
     + (kind === 'RECEIPT' ? '<div class="stamp">PAID</div>' : '')
     + ((f.bank.value || f.acct.value) && kind !== 'RECEIPT' ? `<div class="two" style="margin-top:22px"><div><h5>PAYMENT DETAILS</h5>${esc(f.bank.value)}<br>Account number: <b>${esc(f.acct.value)}</b><br>Account name: ${esc(f.acctName.value || profile.name)}</div></div>` : '')
@@ -1522,7 +1591,7 @@ function renderRes() {
   const signers = profile.people.filter(p => p.name);
   const sigBlocks = (signers.length ? signers : [{name: ''}, {name: ''}]).map((p, i) => `<div><div class="ln"></div><b>${esc(p.name || '')}</b><br>${i === 0 && f.chair.value && p.name === f.chair.value ? 'Chairman / ' : ''}${L().one}</div>`).join('') + (L().sec && profile.sec ? `<div><div class="ln"></div><b>${esc(profile.sec)}</b><br>Company Secretary</div>` : '');
   const inner = `<div class="meta"><span></span><span>${esc(longDate(f.date.value))}</span></div>`
-    + `<div class="rtitle">Extract of the resolution of the ${L().board} of ${co}<br>${L().rcp}: ${esc(profile.rc || '_______')}</div>`
+    + `<div class="rtitle">Extract of the resolution of the ${L().board} of ${co}${showRc() ? `<br>${L().rcp}: ${esc(profile.rc || '_______')}` : ''}</div>`
     + `<p>At a duly convened meeting of the ${L().board} of ${co} held at ${blank(f.venue.value || 'the registered office of the Company')} on ${esc(longDate(f.date.value))}${f.chair.value ? `, with ${esc(f.chair.value)} presiding,` : ''} the following resolution${resolved.length > 1 ? 's were' : ' was'} duly passed:</p>`
     + `<p style="font:800 12.5px Montserrat,Arial;margin-top:14px">${esc(t.title.toUpperCase())}</p>`
     + (whereas.length ? `<p><b>WHEREAS:</b></p><ol class="res">${whereas.map(x => `<li>${x}</li>`).join('')}</ol>` : '')
@@ -1552,7 +1621,7 @@ if ('ResizeObserver' in window) new ResizeObserver(fitAll).observe(document.body
 $$('[data-print]').forEach(b => b.addEventListener('click', () => printPaper(b.dataset.print)));
 window.addEventListener('afterprint', () => { $('#printRoot').innerHTML = ''; });
 
-function renderAll() { renderProfileBars(); renderLetter(); renderInvoice(); renderRes(); renderPlan(); renderPayslip(); renderDelivery(); tintThumbs(); requestAnimationFrame(fitAll); }
+function renderAll() { syncCountryUI(); renderProfileBars(); renderLetter(); renderInvoice(); renderRes(); renderPlan(); renderPayslip(); renderDelivery(); tintThumbs(); requestAnimationFrame(fitAll); }
 
 /* ===================== Compliance checker ===================== */
 const ck = $('#checkForm');
@@ -1766,8 +1835,8 @@ function calcAll() {
   let f = $('#cPrice'), c = num(f, 'cost'), m = Math.min(num(f, 'm'), 95), price = c / (1 - m / 100);
   $('[data-out]', f).innerHTML = line('Sell at', naira(price), 'big') + line('Profit per item', naira(price - c)) + line('Markup on cost', (c ? ((price - c) / c * 100) : 0).toFixed(1) + '%');
   f = $('#cVat'); const a = num(f, 'amt'), inc = f.elements.mode.value === 'inc';
-  const net = inc ? a / 1.075 : a, vat = net * 0.075;
-  $('[data-out]', f).innerHTML = line('Amount before VAT', naira(net)) + line('VAT (7.5%)', naira(vat)) + line('Total with VAT', naira(net + vat), 'big');
+  const rr = num(f, 'rate'), net = inc ? a / (1 + rr / 100) : a, vat = net * rr / 100;
+  $('[data-out]', f).innerHTML = line(`Amount before ${taxName()}`, naira(net)) + line(`${taxName()} (${rr}%)`, naira(vat)) + line(`Total with ${taxName()}`, naira(net + vat), 'big');
   f = $('#cLoan'); const P = num(f, 'p'), r = num(f, 'r') / 1200, n = Math.max(1, Math.round(num(f, 'n')));
   const pay = r ? P * r / (1 - Math.pow(1 + r, -n)) : P / n;
   $('[data-out]', f).innerHTML = line('Monthly payment', naira(pay), 'big') + line('Total you repay', naira(pay * n)) + line('Total interest', naira(pay * n - P));
@@ -1779,7 +1848,7 @@ $$('.calc').forEach(f => { f.addEventListener('input', calcAll); f.addEventListe
 
 /* ===================== v2: shared helpers ===================== */
 const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
-const normPhone = p => { let d = String(p || '').replace(/\D/g, ''); if (!d) return ''; if (d.startsWith('234')) return d; if (d.startsWith('0') && d.length === 11) return '234' + d.slice(1); if (d.length === 10) return '234' + d; return d; };
+const normPhone = p => { let d = String(p || '').trim(); const intl = d.startsWith('+') || d.startsWith('00'); d = d.replace(/\D/g, ''); if (!d) return ''; if (intl) return d.replace(/^00/, ''); const dial = cty().dial; if (!dial) return d; if (d.startsWith(dial) && d.length > dial.length + 7) return d; if (d.startsWith('0')) return dial + d.slice(1); return dial + d; };
 const waTo = (phone, text) => `https://wa.me/${phone || ''}?text=${encodeURIComponent(text)}`;
 const openWa = (phone, text) => { window.open(waTo(phone, text), '_blank', 'noopener'); };
 const biz = () => profile.name || 'our business';
@@ -1911,7 +1980,7 @@ function invData() {
   const f = invF.elements, kind = $('input[name="kind"]:checked', invF).value;
   const rows = invItems.filter(it => it.d || +it.p);
   const sub = rows.reduce((s, it) => s + (+it.q || 0) * (+it.p || 0), 0);
-  const disc = Math.min(+f.disc.value || 0, sub), vat = f.vat.checked ? (sub - disc) * 0.075 : 0;
+  const disc = Math.min(+f.disc.value || 0, sub), vat = f.vat.checked ? (sub - disc) * invRate() / 100 : 0;
   return {kind, no: f.no.value.trim(), client: f.client.value.trim(), date: f.date.value || today(), rows, total: sub - disc + vat};
 }
 function logInvoice() {
@@ -1996,7 +2065,7 @@ $('#bookShare').addEventListener('click', () => {
 });
 $('#bookCsv').addEventListener('click', () => {
   if (!book.length) { toast('No records to download yet'); return; }
-  download(`sales-book-${today()}.csv`, csv([['Date', 'Type', 'Category', 'Details', 'Paid by', 'Amount (NGN)']].concat(book.slice().sort((a, b) => (a.date || '').localeCompare(b.date || '')).map(e => [e.date, e.t === 'in' ? 'Money in' : 'Money out', e.cat, e.desc, e.method, (+e.amt).toFixed(2)]))), 'text/csv');
+  download(`sales-book-${today()}.csv`, csv([['Date', 'Type', 'Category', 'Details', 'Paid by', `Amount (${profile.cur || 'NGN'})`]].concat(book.slice().sort((a, b) => (a.date || '').localeCompare(b.date || '')).map(e => [e.date, e.t === 'in' ? 'Money in' : 'Money out', e.cat, e.desc, e.method, (+e.amt).toFixed(2)]))), 'text/csv');
 });
 
 /* ===================== v2: Who Owes Me ===================== */
@@ -2168,30 +2237,30 @@ const psF = $('#psForm');
 let staff = store.get('staff', []);
 Object.entries(store.get('payslip', {})).forEach(([k, v]) => { const el = psF.elements[k]; if (!el || el.type === 'radio') return; if (el.type === 'checkbox') el.checked = v; else el.value = v; });
 if (!psF.elements.month.value) psF.elements.month.value = today().slice(0, 7);
-const PSKEYS = ['name', 'sid', 'role', 'phone', 'basic', 'housing', 'transport', 'other', 'rent', 'bank', 'acct', 'pension', 'nhf'];
+const PSKEYS = ['name', 'sid', 'role', 'phone', 'basic', 'housing', 'transport', 'other', 'rent', 'bank', 'acct', 'pension', 'nhf', 'taxm', 'pens2'];
 function psData() {
   const f = psF.elements, g = k => amt(f[k].value);
   const basic = g('basic'), housing = g('housing'), transport = g('transport'), other = g('other'), bonus = g('bonus');
   const gross0 = basic + housing + transport + other, gross = gross0 + bonus;
-  const pension = f.pension.checked ? 0.08 * (basic + housing + transport) : 0, nhf = f.nhf.checked ? 0.025 * basic : 0;
-  const relief = Math.min(0.2 * g('rent'), 500000);
+  const ng = isNG(), pension = ng ? (f.pension.checked ? 0.08 * (basic + housing + transport) : 0) : g('pens2'), nhf = ng && f.nhf.checked ? 0.025 * basic : 0;
+  const relief = ng ? Math.min(0.2 * g('rent'), 500000) : 0;
   const chargeable = Math.max(0, 12 * (gross0 - pension - nhf) - relief);
-  const minWage = gross <= 70000;
-  const paye = minWage ? 0 : annualTax(chargeable) / 12 + (annualTax(chargeable + bonus) - annualTax(chargeable));
+  const minWage = ng && gross <= 70000;
+  const paye = !ng ? g('taxm') : minWage ? 0 : annualTax(chargeable) / 12 + (annualTax(chargeable + bonus) - annualTax(chargeable));
   const loan = g('loan'), ded = pension + nhf + paye + loan;
-  return {name: f.name.value.trim(), month: f.month.value, basic, housing, transport, other, bonus, gross, pension, nhf, paye, loan, ded, net: gross - ded, chargeable, minWage, relief, employer: 0.1 * (basic + housing + transport)};
+  return {ng, name: f.name.value.trim(), month: f.month.value, basic, housing, transport, other, bonus, gross, pension, nhf, paye, loan, ded, net: gross - ded, chargeable, minWage, relief, employer: 0.1 * (basic + housing + transport)};
 }
 function drawStaff() { $('#psStaff').innerHTML = `<option value="">${staff.length ? 'Saved staff' : 'No saved staff'}</option>` + staff.map(s => `<option value="${s.id}">${esc(s.name)}</option>`).join(''); }
 function renderPayslip() {
   const p = psData(), f = psF.elements;
-  $('#psTax').innerHTML = p.minWage ? `Monthly pay is at or below the ₦70,000 national minimum wage, so <b>no PAYE</b> is deducted.` : `PAYE this month: <b>${naira(p.paye)}</b>. Taxable income for the year is about ${naira(p.chargeable)}${[p.pension ? 'pension' : '', p.nhf ? 'NHF' : '', p.relief ? 'rent relief of ' + naira(p.relief) : ''].filter(Boolean).length ? ' after ' + [p.pension ? 'pension' : '', p.nhf ? 'NHF' : '', p.relief ? 'rent relief of ' + naira(p.relief) : ''].filter(Boolean).join(', ').replace(/, ([^,]*)$/, ' and $1') : ''}. 2026 bands: 0% on the first ₦800,000, then 15% to 25%.`;
+  $('#psTax').innerHTML = !p.ng ? `Automatic PAYE is for Nigeria. For ${esc(cty().n)}, type the income tax for this month above.` : p.minWage ? `Monthly pay is at or below the ₦70,000 national minimum wage, so <b>no PAYE</b> is deducted.` : `PAYE this month: <b>${naira(p.paye)}</b>. Taxable income for the year is about ${naira(p.chargeable)}${[p.pension ? 'pension' : '', p.nhf ? 'NHF' : '', p.relief ? 'rent relief of ' + naira(p.relief) : ''].filter(Boolean).length ? ' after ' + [p.pension ? 'pension' : '', p.nhf ? 'NHF' : '', p.relief ? 'rent relief of ' + naira(p.relief) : ''].filter(Boolean).join(', ').replace(/, ([^,]*)$/, ' and $1') : ''}. 2026 bands: 0% on the first ₦800,000, then 15% to 25%.`;
   const tr = (a, b) => `<tr><td>${a}</td><td class="num">${naira(b)}</td></tr>`;
   const inner = `<div style="display:flex;justify-content:space-between;align-items:flex-end;gap:20px"><div class="doctype">PAYSLIP</div><div style="text-align:right;font-size:12.5px"><b>Pay period:</b> ${esc(monthLabel(p.month))}<br><b>Date issued:</b> ${esc(longDate(today()))}</div></div>`
     + `<div class="kv" style="margin-top:18px"><span>Employee</span><b>${esc(p.name || 'Staff name')}</b>${f.sid.value ? `<span>Staff ID</span><b>${esc(f.sid.value)}</b>` : ''}<span>Position</span><b>${esc(f.role.value || '')}</b>${f.acct.value ? `<span>Paid to</span><b>${esc(f.bank.value)} · ${esc(f.acct.value)}</b>` : ''}</div>`
     + `<div class="grid-2"><table class="inv" style="margin:6px 0 0"><thead><tr><th>Earnings</th><th class="num">Amount</th></tr></thead><tbody>${tr('Basic salary', p.basic)}${p.housing ? tr('Housing allowance', p.housing) : ''}${p.transport ? tr('Transport allowance', p.transport) : ''}${p.other ? tr('Other allowances', p.other) : ''}${p.bonus ? tr('Bonus or overtime', p.bonus) : ''}<tr><td><b>Gross pay</b></td><td class="num"><b>${naira(p.gross)}</b></td></tr></tbody></table>`
-    + `<table class="inv" style="margin:6px 0 0"><thead><tr><th>Deductions</th><th class="num">Amount</th></tr></thead><tbody>${p.pension ? tr('Pension (8%)', p.pension) : ''}${p.nhf ? tr('NHF (2.5%)', p.nhf) : ''}${tr('PAYE tax', p.paye)}${p.loan ? tr('Loan or advance', p.loan) : ''}<tr><td><b>Total deductions</b></td><td class="num"><b>${naira(p.ded)}</b></td></tr></tbody></table></div>`
+    + `<table class="inv" style="margin:6px 0 0"><thead><tr><th>Deductions</th><th class="num">Amount</th></tr></thead><tbody>${p.pension ? tr(p.ng ? 'Pension (8%)' : 'Pension or social security', p.pension) : ''}${p.nhf ? tr('NHF (2.5%)', p.nhf) : ''}${tr(p.ng ? 'PAYE tax' : 'Income tax', p.paye)}${p.loan ? tr('Loan or advance', p.loan) : ''}<tr><td><b>Total deductions</b></td><td class="num"><b>${naira(p.ded)}</b></td></tr></tbody></table></div>`
     + `<div class="net"><span>NET PAY</span><span>${naira(p.net)}</span></div><div class="words"><b>Amount in words:</b> ${nairaWords(p.net)}</div>`
-    + `<p style="font-size:11px;color:#666;margin-top:16px">${p.pension ? `Employer pension contribution (10%): ${naira(p.employer)}, paid into the employee's retirement savings account. ` : ''}PAYE is worked out under the Nigeria Tax Act 2025 bands${p.relief ? ', with rent relief' : ''}. Confirm with your tax adviser before you remit.</p>`
+    + (!p.ng ? '' : `<p style="font-size:11px;color:#666;margin-top:16px">${p.pension ? `Employer pension contribution (10%): ${naira(p.employer)}, paid into the employee's retirement savings account. ` : ''}PAYE is worked out under the Nigeria Tax Act 2025 bands${p.relief ? ', with rent relief' : ''}. Confirm with your tax adviser before you remit.</p>`)
     + `<div class="sigs" style="margin-top:30px"><div><div class="ln"></div>For ${esc(profile.name || 'the employer')}</div><div><div class="ln"></div>Received by employee</div></div>`;
   setPaper($('#psPaper'), styleOf('ps'), inner);
   const save = {}; [...psF.elements].forEach(el => { if (!el.name || el.type === 'radio') return; save[el.name] = el.type === 'checkbox' ? el.checked : el.value; }); store.set('payslip', save);
@@ -2236,6 +2305,21 @@ function renderDelivery() {
 }
 dlF.addEventListener('input', e => { if (!e.target.closest('#dlItems')) renderDelivery(); });
 dlF.addEventListener('change', e => { if (!e.target.closest('#dlItems')) renderDelivery(); });
+
+/* ===================== v3: country and registration ===================== */
+function invRate() { const v = invF.elements.vrate.value; return v === '' ? (cty().vat || 0) : amt(v); }
+function syncCountryUI() {
+  const ng = isNG(), sym = curSym().trim();
+  $$('[data-cur]').forEach(e => e.textContent = sym);
+  $$('[data-taxname]').forEach(e => e.textContent = taxName());
+  $$('[data-ng]').forEach(e => e.hidden = !ng);
+  $$('[data-intl]').forEach(e => e.hidden = ng);
+  if (invF.elements.vrate) invF.elements.vrate.placeholder = String(cty().vat || 0);
+  const cr = $('#cVat').elements.rate; if (cr && !cr.dataset.touched) cr.value = cty().vat || 0;
+  const ru = $('#resUnreg'); if (ru) ru.hidden = !L().unreg;
+  calcAll();
+}
+$('#cVat').elements.rate.addEventListener('input', e => { e.target.dataset.touched = '1'; });
 
 /* ===================== v2: backup ===================== */
 function exportBackup() {
