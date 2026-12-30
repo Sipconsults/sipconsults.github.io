@@ -791,20 +791,13 @@
     </div>
   </div>
 </section>
-</main>
-
-<footer class="site">
+<!-- ===================== BUSINESS DETAILS PAGE ===================== -->
+<section class="view" id="v-details" hidden>
   <div class="wrap">
-    <p style="margin:0 0 6px"><b>SIP Business Desk</b> by SIP Business Services, a subsidiary of SIPCONSULTS Company Limited · RC 3250262</p>
-    <p style="margin:0 0 6px">No. 7 MCC Road, Owerri, Imo State · <a href="https://wa.me/2348103059416" target="_blank" rel="noopener">0810 305 9416</a> · sipconsultsgroup@gmail.com</p>
-    <p style="margin:0;font-size:13px;opacity:.8">These free tools give general guidance and drafts, not legal or tax advice. Your business details are saved only in this browser on your device.</p>
-  </div>
-</footer>
-
-<!-- ===================== Business profile drawer ===================== -->
-<div class="drawer" id="drawer" hidden role="dialog" aria-modal="true" aria-labelledby="drawerTitle">
-  <div class="panel">
-    <div class="ph"><h2 id="drawerTitle">Your business details</h2><button class="btn btn-ghost btn-sm" type="button" id="drawerClose">Done</button></div>
+    <div class="head"><p class="eyebrow">My business</p><h1>Your business details, in one place</h1><p>Fill this page once. Your name, logo, colours, RC number, TIN, directors and contacts then appear on every document you make: letterheads, receipts, invoices, payslips, delivery notes, resolutions and plans.</p></div>
+    <div class="details-wrap">
+      <div class="card details-card" id="drawer">
+    <div class="ph"><h2 id="drawerTitle">Your business details</h2><button class="btn btn-ghost btn-sm" type="button" id="drawerClose">Back to my document</button></div>
     <p class="muted small" style="margin-top:0">Fill this once. Every document tool uses it: letterhead, invoice, payslip, delivery note, resolution and plan. It's saved only on this device.</p>
     <form id="pfForm" class="stack">
       <label class="f">Type of business<i>Not registered? Choose "Not registered yet". Every tool still works.</i><select name="type"><option value="none">Not registered yet (shop, trader, freelancer)</option><option value="bn">Registered business name</option><option value="ltd">Limited company</option><option value="ngo">NGO, church or association</option></select></label>
@@ -841,8 +834,28 @@
       </fieldset>
       <div class="save-bar"><button class="btn btn-primary" type="button" id="drawerSave">Save details</button></div>
     </form>
+      </div>
+      <aside class="card details-side">
+        <h3 style="font-size:17px;font-weight:900">Where your details appear</h3>
+        <ul class="ei-ol" style="list-style:disc"><li>The top of every letterhead and document</li><li>Footers with your directors and RC number, for CAC compliance</li><li>Receipts and invoices you send on WhatsApp</li><li>Your TIN on e-invoice ready invoices</li></ul>
+        <p class="note-s">Saved only on this device. Nobody else can see it.</p>
+        <p class="note-s"><b>Not registered yet?</b> Choose that at the top. No RC number is needed.</p>
+      </aside>
+    </div>
   </div>
-</div>
+</section>
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    <p style="margin:0 0 6px"><b>SIP Business Desk</b> by SIP Business Services, a subsidiary of SIPCONSULTS Company Limited · RC 3250262</p>
+    <p style="margin:0 0 6px">No. 7 MCC Road, Owerri, Imo State · <a href="https://wa.me/2348103059416" target="_blank" rel="noopener">0810 305 9416</a> · sipconsultsgroup@gmail.com</p>
+    <p style="margin:0;font-size:13px;opacity:.8">These free tools give general guidance and drafts, not legal or tax advice. Your business details are saved only in this browser on your device.</p>
+  </div>
+</footer>
+
+<!-- ===================== Business profile drawer ===================== -->
+
 
 <div class="ready" id="ready" hidden role="dialog" aria-modal="true" aria-labelledby="readyTitle"><div class="in">
   <h3 id="readyTitle">Your document is ready</h3>
@@ -940,14 +953,14 @@ const sharesText = n => `${fmtInt(n)} (${numWords(n)})`;
 })();
 
 /* ===================== Router ===================== */
-const VIEWS = ['home', 'book', 'debtors', 'stock', 'customers', 'check', 'letterhead', 'invoice', 'einvoice', 'payslip', 'delivery', 'resolution', 'plan', 'calc', 'marketing', 'guide'];
+const VIEWS = ['details', 'home', 'book', 'debtors', 'stock', 'customers', 'check', 'letterhead', 'invoice', 'einvoice', 'payslip', 'delivery', 'resolution', 'plan', 'calc', 'marketing', 'guide'];
 function route() {
   const v = VIEWS.includes(location.hash.slice(1)) ? location.hash.slice(1) : 'home';
   VIEWS.forEach(x => { $('#v-' + x).hidden = x !== v; });
   $$('[data-v]').forEach(a => { if (a.dataset.v === v) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
   window.scrollTo(0, 0);
   renderData(v);
-  if (['letterhead', 'invoice', 'payslip', 'delivery', 'resolution', 'plan'].includes(v)) { renderAll(); if (!profile.name && !window.__askedDetails) { window.__askedDetails = true; openDrawer(); } }
+  if (['letterhead', 'invoice', 'payslip', 'delivery', 'resolution', 'plan'].includes(v)) { renderAll(); }
   closeSheet(); $('#ddw').classList.remove('open'); $('.ddb').setAttribute('aria-expanded','false');
   const inMore = !['home', 'book', 'invoice', 'debtors'].includes(v); $('#moreBtn').toggleAttribute('data-on', inMore); $('#moreBtn').style.color = inMore ? 'var(--teal-ink)' : '';
   requestAnimationFrame(fitAll);
@@ -1002,14 +1015,15 @@ pf.elements.logo.addEventListener('change', e => {
   rd.readAsDataURL(f);
 });
 $('#clearLogo').addEventListener('click', () => { profile.logo = ''; pf.elements.logo.value = ''; store.set('profile', profile); $('#clearLogo').hidden = true; renderAll(); });
-function openDrawer() { fillProfileForm(); $('#drawer').hidden = false; document.body.style.overflow = 'hidden'; document.body.classList.add('drawer-open'); setTimeout(() => pf.elements.name.focus(), 50); }
-function closeDrawer() { readProfileForm(); $('#drawer').hidden = true; document.body.style.overflow = ''; document.body.classList.remove('drawer-open'); renderAll(); }
+let detailsReturn = 'home';
+function openDrawer() { const cur = location.hash.slice(1); if (cur && cur !== 'details') detailsReturn = cur; fillProfileForm(); location.hash = 'details'; setTimeout(() => pf.elements.name.focus(), 120); }
+function closeDrawer() { readProfileForm(); renderAll(); location.hash = detailsReturn || 'home'; }
 $('#drawerClose').addEventListener('click', closeDrawer);
 $('#drawerSave').addEventListener('click', () => { closeDrawer(); toast('Business details saved on this device'); });
-$('#drawer').addEventListener('click', e => { if (e.target.id === 'drawer') closeDrawer(); });
-document.addEventListener('keydown', e => { if (e.key === 'Escape' && !$('#drawer').hidden) closeDrawer(); });
 function renderProfileBars() {
+  document.body.classList.toggle('no-profile', !profile.name);
   $$('[data-profilebar]').forEach(b => {
+    b.classList.toggle('empty', !profile.name);
     const l = L();
     const sub = !profile.name ? 'Your name, logo and contacts go on every document. Registered or not.'
       : l.unreg ? 'Not registered yet' : `${l.rcp} ${profile.rc || '(add number)'} · ${profile.people.filter(p => p.name).length} ${l.people.toLowerCase()}`;

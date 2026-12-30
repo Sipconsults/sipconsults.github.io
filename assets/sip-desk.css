@@ -549,3 +549,17 @@ body.ready-open nav.tabs,body.ready-open .mobile-actions{display:none}
 .rt{border:1px solid var(--line);border-radius:14px;padding:16px;background:var(--bg);display:flex;flex-direction:column;gap:8px;align-items:flex-start}
 .rt h4{font:900 16px var(--display)}
 .rt p{margin:0;font-size:14px;color:var(--ink-2);flex:1}
+
+/* Business details page (was an overlay) */
+.details-wrap{display:grid;gap:18px}
+@media (min-width:1080px){.details-wrap{grid-template-columns:minmax(0,1fr) 320px;align-items:start}.details-side{position:sticky;top:96px}}
+.details-card .ph{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:6px}
+.details-card .ph h2{font-size:20px;font-weight:900}
+.details-card .save-bar{position:sticky;bottom:calc(72px + env(safe-area-inset-bottom,0px));background:var(--surface);padding:12px 0;margin-top:16px;border-top:1px solid var(--line);z-index:2}
+@media (min-width:1080px){.details-card .save-bar{bottom:0}}
+.details-card .save-bar .btn{width:100%}
+
+body.no-profile .mobile-actions{display:none}
+.profilebar.empty{border:2px solid var(--teal);background:color-mix(in srgb,var(--teal) 9%,var(--surface))}
+.profilebar.empty b,.profilebar.empty span{white-space:normal;overflow:visible;text-overflow:clip}
+@media (max-width:600px){.profilebar.empty{flex-direction:column;align-items:stretch;gap:12px}.profilebar.empty .btn{width:100%}}
