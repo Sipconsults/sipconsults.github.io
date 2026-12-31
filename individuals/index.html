@@ -1245,8 +1245,8 @@ function renderNw() {
   const c = nwCalc();
   $('#nwTotal').textContent = money(c.net); $('#nwTotal').className = 'nwbig ' + (c.net < 0 ? 'neg' : '');
   $('#nwA').textContent = money(c.A); $('#nwL').textContent = money(c.L);
-  $('#nwRate').textContent = c.rate === null ? '—' : `${Math.round(c.rate)}%`;
-  $('#nwCover').textContent = c.cover === null ? '—' : `${c.cover.toFixed(1)} months`;
+  $('#nwRate').textContent = c.rate === null ? 'Add income' : `${Math.round(c.rate)}%`;
+  $('#nwCover').textContent = c.cover === null ? 'Add expenses' : `${c.cover.toFixed(1)} months`;
   const st = stageOf(c);
   $('#nwLadder').innerHTML = LADDER.map(([n, d, a], i) => `<div class="rung ${i === st ? 'on' : i < st ? 'past' : ''}"><span>${i + 1}</span><div><b>${n}</b><p>${d}</p>${i === st ? `<p class="next"><b>Your next move:</b> ${a}</p>` : ''}</div></div>`).join('');
   const hist = store.get('nwHist', []);
