@@ -1802,7 +1802,7 @@ function worth(sc, v) {
 /* ---------- HOME HERO ---------- */
 window.sgHero = function () {
   const box = G$('#sgHero'); if (!box) return; const H = gs.get('hero', {sc: 'ng5', v: ''});
-  box.innerHTML = `<div class="gh-in"><div class="gh-copy"><span class="pill">SIP STUDENT DESK · BUILT IN NIGERIA, FOR STUDENTS EVERYWHERE</span><h1>What is your grade <em>worth around the world?</em></h1><p class="gh-sub">Type your CGPA and see your class of degree in the UK, your US GPA and your German grade, instantly. Then use 20 free tools to study smarter, finish your project, get hired and go global.</p>
+  box.innerHTML = `<div class="gh-in"><div class="gh-copy"><span class="pill">SIP STUDENT DESK · FOR STUDENTS EVERYWHERE</span><h1>What is your grade <em>worth around the world?</em></h1><p class="gh-sub">Type your CGPA and see your class of degree in the UK, your US GPA and your German grade, instantly. Then use 20 free tools to study smarter, finish your project, get hired and go global.</p>
   <div class="gh-form sg-form"><label>My grading scale<select id="shS">${Object.entries(SC).map(([k, s]) => `<option value="${k}"${H.sc === k ? ' selected' : ''}>${s.n}</option>`).join('')}</select></label><label>My grade<input id="shV" inputmode="decimal" placeholder="e.g. ${SC[H.sc].def}" value="${e(H.v)}"></label></div></div>
   <div class="sg-card" id="shOut"></div></div>`;
   const draw = () => { const sc = G$('#shS').value, raw = G$('#shV').value; H.sc = sc; H.v = raw; gs.set('hero', H); G$('#shV').placeholder = 'e.g. ' + SC[sc].def;
