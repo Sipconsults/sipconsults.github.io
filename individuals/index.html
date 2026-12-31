@@ -343,6 +343,14 @@ button.li.idea:hover{border-color:var(--teal);transform:translateX(3px)}
 .ls-note{background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:14px;display:flex;flex-direction:column;gap:2px;font-size:14px}
 .ls-note b{font-family:var(--display)}.ls-note span{color:var(--ink-2)}.ls-note a{color:var(--teal-ink);font:800 13.5px var(--display);text-decoration:none;margin-top:4px}
 .lsn h3{line-height:1.25}
+.tread{background:color-mix(in srgb,var(--teal) 6%,var(--surface));border:1px solid color-mix(in srgb,var(--teal) 30%,var(--line));border-radius:16px;padding:20px;margin:10px 0 16px}
+.tread h3{font:900 clamp(20px,2.6vw,26px)/1.2 var(--display);margin:6px 0 10px}
+.tread h4{font:800 15.5px var(--display);margin:14px 0 4px}
+.tread p{color:var(--ink-2);line-height:1.7;margin:0}
+.tread .ls-lead{color:var(--ink);font-size:17.5px;font-weight:500}
+.tr-dims{margin-top:14px!important;font-size:14px;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:10px 12px}
+.tr-dims b{color:var(--ink)}
+.testc .tread-tag{font:800 11px var(--display);letter-spacing:.12em;text-transform:uppercase;color:var(--teal-ink)}
 .st-hero .ph img{object-position:center 18%}
 .homescore{display:grid;gap:16px;align-items:center;margin-top:18px;border:2px solid var(--teal)}
 @media (min-width:760px){.homescore{grid-template-columns:minmax(0,1fr) minmax(0,1.2fr)}}
@@ -587,9 +595,12 @@ textarea.sealed{filter:blur(5px);user-select:none}
       <div class="card">
         <div class="listhead"><div><p class="eyebrow" id="tEyebrow"></p><h2 id="tTitle" style="font-size:clamp(22px,3.4vw,30px);font-weight:900;margin:4px 0 0"></h2></div><button class="btn btn-ghost btn-sm" type="button" id="tBack">All tests</button></div>
         <p class="muted" id="tDesc"></p>
+        <div id="tRead"></div>
+        <div id="tQuiz">
         <div class="progress-s"><i id="tBar"></i></div><p class="note-s" id="tCount"></p>
         <div id="tItems" class="titems"></div>
         <div class="row" style="margin-top:16px"><button class="btn btn-primary" type="button" id="tSubmit">See my result</button></div>
+        </div>
       </div>
       <div id="tResult"></div>
     </div>
@@ -1123,6 +1134,40 @@ const LESSONS = {
     ['What mentorship with Peejay looks like', 'Over six or twelve months, we work together on your vision, your personal brand, your income, your money habits and your relationships. You get a written plan, regular one on one sessions, support between sessions and honest feedback. We do not promise riches or give investment advice. We help you become the kind of person who builds lasting value.']]}
 };
 
+/* ===================== Read before each self test ===================== */
+const TEST_READ = {
+  brand: {t: 'Before you test your personal brand', lead: 'Talent is common. Being known for your talent is rare. The people who get the opportunities are not always the best. They are the ones people remember, trust and can find.', body: [
+    ['Your brand is already working, for you or against you', 'Every day, people decide whether to call you, hire you, buy from you or introduce you. They decide based on what they see and hear: your profile, your posts, your punctuality, your words and what others say about you. If that picture is clear and strong, doors open quietly. If it is vague or inconsistent, opportunities pass you by and you never even know.'],
+    ['The six signs of a strong personal brand', 'A strong brand has clarity, so people know what you do. It has presence, so they can find you. It has visibility, so they see you often. It has proof, so they believe you. It has consistency, so they trust you. And it has a network, so your name travels without you.'],
+    ['Why most people never build one', 'Many people feel that talking about their work is pride. Others wait until they feel ready. But a personal brand is not bragging. It is service. When you share what you know, people who need it can find you. Silence helps nobody.'],
+    ['What this test will show you', 'Twelve honest statements measure the six signs. You will see which ones are strong and which ones are holding you back, with clear steps to fix them. Answer for how things are now, not how you hope they will be.']]},
+  discipline: {t: 'Before you test your discipline and efficiency', lead: 'Two people can have the same talent, the same opportunities and the same 24 hours, and end up in completely different places. The difference is usually not luck. It is what they do with their time, every single day.', body: [
+    ['Busy is not the same as productive', 'You can work from morning till night and still not move forward. Busyness feels like progress, but progress only happens when your time goes to the few things that truly matter. Efficient people do less, but they do the right things, in the right order, consistently.'],
+    ['Discipline is a skill, not a personality', 'People often say, “I am just not disciplined.” That is not true. Discipline is learned, like driving. It grows through small systems: planning your day, protecting your focus, keeping simple habits and finishing what you start. Anyone can build it, at any age.'],
+    ['The hidden thieves of your time', 'The phone that steals ten minutes at a time. The yes you should have said no to. The task you keep starting and never finish. The late nights that ruin your mornings. None of them look dangerous alone. Together, they can cost you years.'],
+    ['What this test will show you', 'This test measures direction, planning, focus, follow through, habits, learning, resilience and boundaries. Your result shows exactly where your time and energy leak, and the simple fixes that will make you far more effective.']]},
+  skills: {t: 'Before you test your skills', lead: 'In a fast changing world, your skills are your real security. Jobs change, businesses rise and fall, but a person with valuable skills can always find a way to earn.', body: [
+    ['Certificates open doors. Skills keep you in the room.', 'A degree may get you an interview, but what you can actually do decides how far you go. Employers and clients pay for results: clear communication, problems solved, people led, money managed well.'],
+    ['The skills that matter in every field', 'Whatever your profession, a few skills multiply everything else: communicating clearly in writing and speech, using digital tools and AI well, understanding money, leading people, solving problems, managing emotions, and influencing others. Get these right and your main skill becomes far more valuable.'],
+    ['Honest self rating is a skill too', 'Most people overrate themselves in some areas and underrate themselves in others. Rating yourself honestly is the first step to growing. If you are unsure, rate yourself lower, then prove yourself wrong.'],
+    ['What this test will show you', 'Your result shows your strongest skills, the ones to develop next, and one practical action for each. Use it to plan your learning for the next 90 days.']]},
+  money: {t: 'Before you test your financial health', lead: 'Money problems are rarely about how much you earn. They are usually about habits. That is good news, because habits can be changed, starting this month.', body: [
+    ['Why good earners still struggle', 'Many people earn more today than they did five years ago, yet feel just as broke. When income rises, spending quietly rises with it. Without a plan, there is always a new need, a new request, a new emergency. Financial health is not about a big salary. It is about what you do with what comes in.'],
+    ['The signs of healthy finances', 'Financially healthy people spend less than they earn, know where their money goes, save before they spend, keep an emergency fund, avoid debt for everyday living, grow their income, own assets that grow, give in a planned way and protect themselves against shocks.'],
+    ['Fear and shame keep people stuck', 'Many people avoid looking at their finances because it makes them anxious. But ignoring the numbers does not make them better. Facing them honestly, even when they are bad, is the moment things start to change.'],
+    ['What this test will show you', 'Twelve statements check your cash flow, saving, safety net, debt, income, wealth building, generosity and protection. You will see what is strong, what is weak and what to fix first. This is education only, not financial advice.']]},
+  marriage: {t: 'Before you test your readiness for marriage', lead: 'Many people prepare for a wedding for months and prepare for a marriage for days. A wedding is one day. A marriage is meant to last a lifetime.', body: [
+    ['Love is not enough on its own', 'Strong feelings bring two people together. But what keeps a marriage strong is character, communication, shared values, financial honesty and the ability to resolve conflict. Many marriages struggle not because the love was fake, but because nobody prepared for real life together.'],
+    ['Readiness starts with you', 'You cannot control another person, but you can become a healthy partner. That means knowing who you are, healing from past hurts, managing your emotions and money, being able to apologise and forgive, and keeping your commitments when it is hard.'],
+    ['The conversations most couples avoid', 'Money and debt. Children and how to raise them. Roles at home. How involved your families will be. Where you will live. How you handle anger. Health and medical tests, including genotype. These are not romantic topics, but avoiding them now often leads to painful surprises later.'],
+    ['What this test will show you', 'This is a conversation starter, not a pass or fail exam. Your result shows your strengths and the areas to work on before you commit. If you are in a relationship, ask your partner to take it too, then talk about your answers.']]},
+  family: {t: 'Before you test your family’s health', lead: 'Your home is the most important organisation you will ever lead. Its health affects your peace, your work, your children’s future and generations after you.', body: [
+    ['Families drift when they are not built', 'No family plans to grow apart. It happens slowly: busy schedules, little conversation, unspoken frustrations, money stress, phones at the table. One day you realise you live in the same house but not the same life. Strong families stay close on purpose.'],
+    ['What healthy families share', 'Healthy families spend real time together, speak openly and kindly, make plans and money decisions together, know their values, resolve conflict without insults, raise children with love and responsibility, rest and have fun, and protect their home from outside pressure.'],
+    ['It is never too late to rebuild', 'Whatever your family looks like today, small changes repeated consistently can transform it. A weekly meal together, a monthly money meeting, one kind word a day. Children and spouses notice effort, and effort builds trust.'],
+    ['What this test will show you', 'Your result shows the strengths of your home and the areas that need attention, with simple steps you can start this week. Consider taking it with your spouse and comparing your answers.']]}
+};
+
 /* ===================== Helpers ===================== */
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
@@ -1250,7 +1295,7 @@ function bandOf(p) { return BANDS.find(b => p >= b[0]); }
 function showTestList() {
   const tr = store.get('testResults', {});
   $('#testList').hidden = false; $('#testRun').hidden = true;
-  $('#testList').innerHTML = TEST_ORDER.map(k => { const t = TESTS[k], r = tr[k]; const b = r ? bandOf(r.pct) : null; return `<button type="button" class="testc" data-open="${k}"><span class="ic">${svgI(t.tool, 24)}</span><h3>${esc(t.n)}</h3><p>${esc(t.d)}</p><span class="tmeta">${t.items.length} questions · 3 minutes</span>${r ? `<span class="badge ${b[2]}">${r.pct}% · ${b[1]} · ${shortDate(r.d)}</span>` : '<span class="go">Start the test →</span>'}</button>`; }).join('');
+  $('#testList').innerHTML = TEST_ORDER.map(k => { const t = TESTS[k], r = tr[k]; const b = r ? bandOf(r.pct) : null; return `<button type="button" class="testc" data-open="${k}"><span class="ic">${svgI(t.tool, 24)}</span><h3>${esc(t.n)}</h3><p>${esc(t.d)}</p><span class="tread-tag">Read first · then test</span><span class="tmeta">2 minute read · ${t.items.length} questions</span>${r ? `<span class="badge ${b[2]}">${r.pct}% · ${b[1]} · ${shortDate(r.d)}</span>` : '<span class="go">Start the test →</span>'}</button>`; }).join('');
 }
 $('#testList').addEventListener('click', e => { const b = e.target.closest('[data-open]'); if (b) openTest(b.dataset.open); });
 function openTest(k) {
@@ -1258,6 +1303,10 @@ function openTest(k) {
   const t = TESTS[k];
   $('#testList').hidden = true; $('#testRun').hidden = false; $('#tResult').innerHTML = '';
   $('#tEyebrow').textContent = 'Self test'; $('#tTitle').textContent = t.n; $('#tDesc').textContent = t.d;
+  const R = TEST_READ[k], dimsList = [...new Set(t.items.map(x => x[1]))];
+  const fresh = !store.get('readDone', {})[k] && Object.keys(answers).length === 0;
+  $('#tRead').innerHTML = R ? `<div class="tread"><p class="eyebrow">Read first · 2 minutes</p><h3>${esc(R.t)}</h3><p class="ls-lead">${esc(R.lead)}</p>${R.body.slice(0, 2).map(([h, p]) => `<h4>${esc(h)}</h4><p>${esc(p)}</p>`).join('')}<div class="tr-rest" hidden>${R.body.slice(2).map(([h, p]) => `<h4>${esc(h)}</h4><p>${esc(p)}</p>`).join('')}</div><p class="tr-dims"><b>This test measures:</b> ${dimsList.map(esc).join(' · ')}</p><div class="row" style="gap:10px;margin-top:12px"><button type="button" class="btn btn-ghost btn-sm" id="trMore">Read more</button><button type="button" class="btn btn-primary" id="trStart">${fresh ? 'I am ready. Start the test' : 'Continue the test'}</button></div></div>` : '';
+  $('#tQuiz').hidden = !!R && fresh;
   $('#tItems').innerHTML = t.items.map(([q], i) => `<fieldset class="tq" data-q="${i}"><legend><span>${i + 1}</span>${esc(q)}</legend><div class="scale">${SCALE.map((s, v) => `<label><input type="radio" name="q${i}" value="${v}" ${answers[i] === v ? 'checked' : ''}><span>${s}</span></label>`).join('')}</div></fieldset>`).join('');
   tProgress(); window.scrollTo(0, 0);
   if (store.get('testResults', {})[k] && Object.keys(answers).length === t.items.length) showResult();
@@ -1265,6 +1314,10 @@ function openTest(k) {
 $('#tItems').addEventListener('change', e => { if (e.target.type !== 'radio') return; const i = +e.target.name.slice(1); answers[i] = +e.target.value; store.set('ans_' + curTest, answers); e.target.closest('.tq').classList.add('answered'); tProgress(); const nx = e.target.closest('.tq').nextElementSibling; if (nx && matchMedia('(max-width:700px)').matches) setTimeout(() => nx.scrollIntoView({behavior: 'smooth', block: 'center'}), 150); });
 function tProgress() { const n = TESTS[curTest].items.length, a = Object.keys(answers).length; $('#tBar').style.width = Math.round(a / n * 100) + '%'; $('#tCount').textContent = `${a} of ${n} answered`; $$('.tq').forEach(f => f.classList.toggle('answered', answers[f.dataset.q] !== undefined)); }
 $('#tBack').addEventListener('click', showTestList);
+document.addEventListener('click', e => {
+  if (e.target.id === 'trMore') { const r = $('#tRead .tr-rest'); r.hidden = !r.hidden; e.target.textContent = r.hidden ? 'Read more' : 'Show less'; }
+  if (e.target.id === 'trStart') { const rd = store.get('readDone', {}); rd[curTest] = true; store.set('readDone', rd); $('#tQuiz').hidden = false; $('#tQuiz').scrollIntoView({behavior: 'smooth', block: 'start'}); }
+});
 $('#tSubmit').addEventListener('click', () => { const t = TESTS[curTest]; const miss = t.items.findIndex((_, i) => answers[i] === undefined); if (miss >= 0) { toast(`Please answer question ${miss + 1}`); $(`.tq[data-q="${miss}"]`).scrollIntoView({behavior: 'smooth', block: 'center'}); return; } showResult(true); });
 function showResult(save) {
   const t = TESTS[curTest]; const total = t.items.reduce((s, _, i) => s + answers[i], 0); const pct = Math.round(total / (t.items.length * 3) * 100); const b = bandOf(pct);
