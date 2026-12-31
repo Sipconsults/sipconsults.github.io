@@ -323,6 +323,26 @@ button.li.idea:hover{border-color:var(--teal);transform:translateX(3px)}
 
 
 /* ===================== Individual Desk ===================== */
+.lesson{display:grid;gap:18px;background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:22px;margin:4px 0 18px}
+@media (min-width:960px){.lesson{grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);padding:28px;gap:28px}}
+.ls-main h2{font-size:clamp(22px,3vw,30px);font-weight:900;margin:6px 0 10px;line-height:1.15}
+.ls-lead{font-size:18px;line-height:1.55;color:var(--ink);font-weight:500;margin:0 0 6px}
+.ls-main h3{font:800 16.5px var(--display);margin:16px 0 4px}
+.ls-main p{color:var(--ink-2);line-height:1.7;margin:0}
+.ls-act{margin-top:16px;gap:10px}
+.ls-side{display:flex;flex-direction:column;gap:12px}
+.yt{position:relative;display:block;width:100%;aspect-ratio:16/9;border-radius:16px;overflow:hidden;border:0;padding:0;cursor:pointer;background:#000}
+.yt img{width:100%;height:100%;object-fit:cover;display:block;opacity:.9}
+.yt iframe{width:100%;height:100%;border:0;display:block}
+.play{position:absolute;left:50%;top:50%;width:64px;height:64px;margin:-32px 0 0 -32px;border-radius:50%;background:var(--teal);box-shadow:0 10px 30px rgba(0,0,0,.3)}
+.play:after{content:"";position:absolute;left:26px;top:20px;border-left:18px solid #fff;border-top:12px solid transparent;border-bottom:12px solid transparent}
+.yt-soon{position:relative;aspect-ratio:16/9;border-radius:16px;background:linear-gradient(150deg,#13284A,#0A1830);color:#fff;display:flex;flex-direction:column;justify-content:flex-end;padding:16px;overflow:hidden}
+.yt-soon .play{top:42%;opacity:.9}
+.yt-soon b{font:800 15px var(--display)}.yt-soon span:not(.play){font-size:13px;color:#AFC0D4}
+.ls-yt{justify-content:center}
+.ls-note{background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:14px;display:flex;flex-direction:column;gap:2px;font-size:14px}
+.ls-note b{font-family:var(--display)}.ls-note span{color:var(--ink-2)}.ls-note a{color:var(--teal-ink);font:800 13.5px var(--display);text-decoration:none;margin-top:4px}
+.lsn h3{line-height:1.25}
 .st-hero .ph img{object-position:center 18%}
 .homescore{display:grid;gap:16px;align-items:center;margin-top:18px;border:2px solid var(--teal)}
 @media (min-width:760px){.homescore{grid-template-columns:minmax(0,1fr) minmax(0,1.2fr)}}
@@ -476,17 +496,18 @@ textarea.sealed{filter:blur(5px);user-select:none}
     <a class="brand" href="#home" aria-label="SIP Individual Desk home"><span class="cap"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></svg></span><span><b>SIP Individual Desk</b><small>BY SIPCONSULTS</small></span></a>
     <nav class="topnav" aria-label="Tools">
       <a href="#score" data-v="score">Scorecard</a>
-      <a href="#tests" data-v="tests">Self Tests</a>
-      <a href="#brand" data-v="brand">Personal Brand</a>
+      <a href="#tests" data-v="tests">Tests</a>
+      <a href="#brand" data-v="brand">Brand</a>
       <a href="#networth" data-v="networth">Net Worth</a>
       <div class="ddw" id="ddw"><button class="ddb" type="button" aria-expanded="false" aria-controls="dd">All tools<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button><div class="dd" id="dd"></div></div>
+      <a href="#learn" data-v="learn">Learn</a>
       <a href="#mentor" data-v="mentor">Mentorship</a>
     </nav>
     <button class="theme" id="themeBtn" type="button" aria-label="Switch light or dark mode"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></button>
     <a class="back" href="../">SIPCONSULTS</a>
   </div>
 </header>
-<nav class="segbar" aria-label="SIP Desk sections"><div class="wrap"><span class="lab">SIP Desk</span><a href="../individuals/" class="on" aria-current="page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></svg>Individuals</a><a href="../desk/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg>Business</a><a href="../students/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 10L12 5 2 10l10 5 10-5z"/><path d="M6 12v5c3 2 9 2 12 0v-5"/></svg>Students</a><a href="../leaders/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2l3 6 6 .9-4.5 4.3 1 6.3L12 16.5 6.5 19.5l1-6.3L3 8.9 9 8z"/></svg>Leaders</a><a href="../nation/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 21V4"/><path d="M4 4h13l-2 4 2 4H4"/></svg>Nation</a></div></nav>
+<nav class="segbar" aria-label="SIP Desk sections"><div class="wrap"><span class="lab">SIP Desk</span><a href="../individuals/" class="on" aria-current="page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></svg>Individuals</a><a href="../students/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 10L12 5 2 10l10 5 10-5z"/><path d="M6 12v5c3 2 9 2 12 0v-5"/></svg>Students</a><a href="../desk/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg>Business</a><a href="../leaders/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2l3 6 6 .9-4.5 4.3 1 6.3L12 16.5 6.5 19.5l1-6.3L3 8.9 9 8z"/></svg>Leaders</a><a href="../nation/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 21V4"/><path d="M4 4h13l-2 4 2 4H4"/></svg>Nation</a></div></nav>
 <nav class="tabs" aria-label="Tools">
   <a href="#home" data-v="home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>Home</a><a href="#score" data-v="score"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 3v9l6 4"/></svg>Score</a><a href="#tests" data-v="tests"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 11l3 3 8-8"/><path d="M20 12v7a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h9"/></svg>Tests</a><a href="#brand" data-v="brand"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2l3 6 6 .9-4.5 4.3 1 6.3L12 16.6 6.5 19.5l1-6.3L3 8.9 9 8z"/></svg>Brand</a><button type="button" id="moreBtn" aria-expanded="false" aria-controls="sheet"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>More</button>
 </nav>
@@ -533,6 +554,14 @@ textarea.sealed{filter:blur(5px);user-select:none}
     </div>
 
     <div class="card" style="margin-top:22px"><div class="listhead"><h3>Your records</h3><span class="note-s" style="margin:0">Saved only on this device</span></div><p class="muted" style="margin:6px 0 12px">Back up your scores, plans and vision so you never lose them.</p><div class="row"><button class="btn btn-ghost" type="button" id="backupBtn">Back up my records</button><label class="btn btn-ghost" style="cursor:pointer">Restore from a backup<input type="file" id="restoreIn" accept="application/json" hidden></label></div></div>
+  </div>
+</section>
+
+<!-- ===================== LEARN ===================== -->
+<section class="view" id="v-learn" hidden>
+  <div class="wrap">
+    <div class="head"><p class="eyebrow">Learn first</p><h1>Read, understand, then decide</h1><p>Short, practical lessons on every part of the Desk. Read one in a few minutes, watch the video when it is available, then try the tool when you are ready.</p></div>
+    <div class="tools" id="learnList"></div>
   </div>
 </section>
 
@@ -786,6 +815,7 @@ const ICONS = {
   love: '<path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8L12 21l8.8-8.6a5.5 5.5 0 0 0 0-7.8z"/>',
   family: '<circle cx="9" cy="7" r="3"/><circle cx="17" cy="8" r="2.5"/><path d="M3 20c0-3 3-5 6-5s6 2 6 5M14 20c0-2 1.5-3.5 4-3.5s3 1.5 3 3.5"/>',
   mentor: '<path d="M12 2l2.4 5 5.6.8-4 3.9.9 5.5L12 14.6 7.1 17.2l.9-5.5-4-3.9 5.6-.8z"/><path d="M8 21h8"/>',
+  learn: '<path d="M2 4h7a3 3 0 0 1 3 3v13a2 2 0 0 0-2-2H2z"/><path d="M22 4h-7a3 3 0 0 0-3 3v13a2 2 0 0 1 2-2h8z"/>',
   guide: '<circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.7M12 17h.01"/>'
 };
 const svgI = (k, s = 20) => `<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICONS[k] || ICONS.guide}</svg>`;
@@ -801,15 +831,16 @@ const TOOLS = {
   love: ['Finding a Spouse', 'Readiness, values, questions', 'Know what you truly need in a partner, the questions to ask before marriage and the signs to watch for.', 'Prepare well'],
   family: ['Building Your Family', 'Family vision, rhythms, money', 'Write a family vision, set healthy family rhythms, run a family money meeting and grow with your children.', 'Build my family'],
   mentor: ['Peejay Mentorship', '6 month and 12 month programmes', 'One on one mentoring to build your brand, grow your income and net worth and live with purpose.', 'See programmes'],
+  learn: ['Learn first', '10 short lessons with video', 'Read about personal branding, clarity, net worth, vision, marriage and family before you try the tools.', 'Start reading'],
   guide: ['How to use the Desk', 'Steps and answers', 'How each tool works, saving PDFs, backing up and common questions.', 'Read the guide']
 };
 const GROUPS = [
-  ['Know yourself', 'Start here', ['score', 'tests', 'vision']],
+  ['Know yourself', 'Start here', ['learn', 'score', 'tests', 'vision']],
   ['Build your brand and growth', 'Be known for something', ['brand', 'growth', 'future']],
   ['Build your wealth', 'Education, not investment advice', ['networth', 'mentor']],
   ['Love and family', 'The relationships that matter most', ['love', 'family']]
 ];
-const QUICK = [['score', 'Check my life score'], ['tests', 'Take a self test'], ['brand', 'Build my personal brand'], ['networth', 'Know my net worth'], ['vision', 'Write my vision'], ['love', 'Prepare for marriage'], ['mentor', 'Get mentored']];
+const QUICK = [['learn', 'Read before I start'], ['score', 'Get clarity on my life'], ['tests', 'Take a self test'], ['brand', 'Build my personal brand'], ['networth', 'Know my net worth'], ['vision', 'Write my vision'], ['love', 'Prepare for marriage'], ['mentor', 'Get mentored']];
 
 /* ---------- Life Scorecard ---------- */
 const AREAS = [
@@ -1028,6 +1059,70 @@ const FAQ = [
   ['How do I keep my records if I change phones?', 'Use Back up my records on the home page. It downloads a small file. On your new phone, use Restore and choose that file.']
 ];
 
+/* ===================== Lessons: read first, then try ===================== */
+/* video: put a YouTube video ID here (the part after v= in the link) to show Peejay's own lesson. */
+const LESSONS = {
+  score: {t: 'Clarity: why you must know where you stand', mins: 4, video: '', q: 'wheel of life exercise explained', lead: 'You cannot fix what you cannot see. Clarity is the first step to every change, and it starts with an honest look at your whole life.', body: [
+    ['The problem with “I am fine”', 'Most people move through life on autopilot. Work is busy, bills are due, family needs attention, and the years slip by. Ask them how life is going and they say “fine”. But fine often hides a career that stopped growing, a body that is tired, money that never stays, or a marriage that has gone quiet. Nothing is on fire, so nothing changes.'],
+    ['Life has more than one area', 'A good life is not one thing. It is purpose, health, learning, work, money, love, family and the mark you leave on others. When one area is very low, it pulls the others down. A man can earn well and still be miserable because his home has no peace. A woman can be loved by everyone and still feel stuck because she stopped growing.'],
+    ['What the Life Scorecard does', 'The scorecard asks you to rate eight areas from 1 to 10. It takes three minutes. The chart it draws is called a life wheel. If your wheel is round, life rolls smoothly. If it is lopsided, every week feels bumpy, even when you are working hard. Seeing it drawn is often the moment people say, “Now I understand why I feel this way.”'],
+    ['Start with one area, not all eight', 'Do not try to fix everything at once. Choose your lowest area, or the one that will lift the others. Often it is money, health or purpose. Give it 90 days of focus. Small, steady progress in one area creates energy for the next.'],
+    ['Come back every month', 'Clarity is not a one time event. Score yourself on the same day each month. Watching your average move from 5 to 6 to 7 is one of the most encouraging things you will ever see. It proves you are not stuck. You are building.']]},
+  tests: {t: 'Self knowledge: the most profitable thing you will ever learn', mins: 4, video: '', q: 'self awareness how to know yourself', lead: 'People who know their strengths and gaps grow faster, choose better partners and waste less money. Testing yourself honestly is how that knowledge starts.', body: [
+    ['We judge ourselves by intentions', 'We judge other people by what they do, but we judge ourselves by what we meant to do. That is why many people believe they are disciplined, good with money or ready for marriage, while their results say otherwise. A good self test closes that gap. It asks about what you actually do, not what you hope to do.'],
+    ['What these tests measure', 'Each test on this Desk has twelve honest statements. You answer from “Not true” to “Very true”. Your score shows your level, from Beginning to Excellent, and breaks it down by area. A financial health score of 60 percent means little on its own. Seeing that your saving is strong but your safety net is weak tells you exactly what to do next.'],
+    ['How to answer', 'Answer for the last three months, not your best week. If you are not sure, choose the lower option. Nobody sees your answers. The only person you can fool is yourself, and that is the most expensive person to fool.'],
+    ['Use the result, then retake', 'Every result gives you up to three next steps and the tool that helps. Work on them for 90 days, then retake the test. Your score should rise. If it does not, that is useful too. It tells you to change your approach or get a mentor to walk with you.']]},
+  brand: {t: 'Personal branding: live your life like a brand', mins: 5, video: '', q: 'how to build a personal brand', lead: 'You already have a personal brand. People are already forming an opinion of you. The only question is whether you are building that opinion on purpose, or leaving it to chance.', body: [
+    ['A brand is a promise', 'Think of the brands you trust. You know what you will get before you pay. That is all a brand is: a promise kept again and again until people stop doubting it. Your personal brand works the same way. When people know what you stand for and see you deliver it, they recommend you, hire you, invest in you and open doors you did not knock on.'],
+    ['Why it matters more now', 'Today the first meeting often happens before you meet. Employers, clients, partners and even future in laws look you up. Your WhatsApp status, your profile photo, the way you write and what you post all speak for you. A clear brand turns strangers into opportunities. A confusing one makes people scroll past.'],
+    ['Find your sweet spot', 'A strong brand sits where three things meet: what you are good at, what you love doing, and what people actually need. Ask yourself what people already come to you for. That is usually your starting point. Then say it in one sentence: “I help these people do this, so that they get this result.” That sentence becomes your filter for everything you post and accept.'],
+    ['Living like a brand', 'Great brands are consistent. Living like a brand means your dress, your words, your punctuality and your online life all tell the same story. It means you keep promises, reply on time and deliver more than you said. It means you avoid arguments and posts that weaken the image you are building. Consistency, not perfection, is what people remember.'],
+    ['Be known for three things', 'Choose three topics, called content pillars, and talk about them again and again. Share tips, stories, lessons and results. It will feel repetitive to you long before it feels familiar to others. That is the point. Over time, your name and those topics become linked in people’s minds.'],
+    ['Proof beats talk', 'Collect results, testimonials and examples of your work. A short story of someone you helped is worth more than any claim about yourself. Build your brand on proof and it will carry you even into rooms you have never entered.']]},
+  growth: {t: 'Personal development: becoming a better version of you', mins: 4, video: '', q: 'how to build good habits that stick', lead: 'Your results in life are a reflection of your habits. Change the habits and, slowly but surely, the results follow.', body: [
+    ['Growth is not motivation', 'Motivation is a feeling, and feelings come and go. People who grow do not wait to feel like it. They build systems: a plan, a time, a place and a habit that runs even on bad days. That is why the Growth Plan focuses on weekly actions and daily habits, not on big promises.'],
+    ['Why 90 days works', 'A year is too long to feel urgent. A week is too short to change much. Ninety days is long enough to see real progress and short enough to stay focused. Choose three goals for the next 90 days. Make each one specific: not “save money” but “save 500,000 naira by March”.'],
+    ['Make habits tiny', 'Big habits break. Tiny habits stick. Read two pages, not two chapters. Walk for ten minutes, not an hour. Attach each new habit to something you already do: after I pray in the morning, I will read two pages. Once it is automatic, make it bigger.'],
+    ['Never miss twice', 'Everyone misses a day. The danger is missing two, because two becomes a pattern. If you break the chain, start again the very next day. Progress is not a straight line. It is showing up more often than you quit.'],
+    ['Review every Sunday', 'Spend fifteen minutes each week asking: what worked, what did not, and what will I change? This one habit separates people who drift from people who grow.']]},
+  networth: {t: 'Net worth: how wealth is really built', mins: 5, video: '', q: 'how to calculate and grow your net worth', lead: 'Income is what you earn. Net worth is what you keep and grow. Many people with big salaries have small net worth, and many quiet people with modest incomes are building real wealth.', body: [
+    ['What net worth means', 'Your net worth is everything you own minus everything you owe. Add up your cash, savings, pension, investments, land, property, vehicles and the value of any business. Then subtract every loan, overdraft and debt, including what you owe friends and family. The number left is your net worth. It may be small or even negative today. That is fine. What matters is the direction it moves.'],
+    ['Why high earners stay broke', 'When income rises, spending often rises faster. A new phone, a bigger apartment, more family requests, more outings. Nothing is left to grow. Wealth is not built by what you earn. It is built by the gap between what you earn and what you spend, used wisely, for many years.'],
+    ['The five stages', 'Most people move through five stages. Survival, where expenses swallow income. Stability, where you live within your means and have some savings. Security, with six months of savings and no bad debt. Independence, where your assets pay a large part of your living costs. And Legacy, where your wealth serves your family and causes beyond your lifetime. The Net Worth Builder shows your stage and your next move.'],
+    ['The habits that build it', 'Pay yourself first by saving the day you are paid. Build an emergency fund before taking risks. Avoid borrowing for things that lose value. Grow your income with skills, promotions and side work. Own assets you understand. Protect what you build with health cover, safe documents and a will. And give in a planned way, so money serves you instead of ruling you.'],
+    ['Beware of quick riches', 'Every year, people lose their savings to schemes that promise high, fast or guaranteed returns. Real wealth is slow and boring. If an opportunity pressures you to decide quickly, hides how it makes money or pays you to bring others, walk away. This Desk teaches principles. It never recommends a scheme, coin or share.'],
+    ['Track it monthly', 'Calculate your net worth on the same day every month. Watching it grow, even slowly, keeps you disciplined. What gets measured gets managed.']]},
+  vision: {t: 'Personal vision: write it down and make it plain', mins: 4, video: '', q: 'how to write a personal vision statement', lead: 'People without a vision are pushed by circumstances. People with a vision pull their life toward a picture they can see.', body: [
+    ['Vision is a picture, not a wish', 'A wish says “I want to be rich someday”. A vision says “In ten years I own my home, run a training firm that employs twenty people and pay my children’s school fees without stress”. A vision is specific enough to guide your choices today.'],
+    ['Start with your values', 'Values are the things you will not trade, even for money or approval. Faith, family, integrity, freedom, excellence. When you know your top five, decisions become simpler. You stop agreeing to things that look good but cost you what matters most.'],
+    ['Picture every area', 'Your vision should cover your whole life: faith and purpose, who you are becoming, work, money, family, health and impact. Write each one as if it has already happened, in the present tense. “I wake up healthy and strong” works better on the mind than “I hope to be healthy”.'],
+    ['Your mission', 'Your mission is the reason you exist, in one sentence. “I exist to help families escape poverty through skills and faith.” It is bigger than a job and it outlasts one. Your vision is where you are going. Your mission is why you are going.'],
+    ['Keep it in front of you', 'A vision you never read is a vision you forget. Print it. Put it where you see it every morning. Read it before big decisions. Review it every year. Over time, you will be surprised how much of it becomes your real life.']]},
+  future: {t: 'You and your future: plan the life you want to live', mins: 3, video: '', q: 'how to plan your life 5 year plan', lead: 'The future is not something that happens to you. It is something you build, one year and one choice at a time.', body: [
+    ['From vision to timeline', 'A vision shows the destination. A timeline shows the road. Break your vision into what must be true in one, three, five and ten years. Suddenly the big dream becomes a set of steps you can start this month.'],
+    ['Describe your ideal day', 'Imagine one ordinary day five years from now. Where you wake up, who is beside you, what work you do, how you feel at night. Writing it in detail makes the future feel real, and people who can picture their future clearly tend to make better choices today.'],
+    ['Write to your future self', 'A letter to yourself, sealed until a date one or more years away, is a powerful exercise. Tell your future self what you are struggling with, what you hope for and what you promise to do. When you open it, you will see how far you have come.'],
+    ['Think about legacy', 'Ask what you want your family, friends, work and conscience to say about you at the end of your life. Then live today in a way that makes those words true. Legacy is not only for the rich. It is for everyone who decides their life should mean something.']]},
+  love: {t: 'Finding a spouse: become the right person, then choose well', mins: 5, video: '', q: 'questions to ask before marriage', lead: 'The person you marry will shape your peace, your finances, your health and your children’s future. It is one of the most important decisions of your life. Treat it that way.', body: [
+    ['Become before you choose', 'Many people spend years searching for the right person and very little time becoming the right person. Know your vision and values. Heal from past hurts so you do not carry them into a new home. Put your money in order. Build friendships with people of good character. The healthier you are, the healthier the person you will attract and recognise.'],
+    ['Know what you truly need', 'Separate non negotiables from preferences. Shared faith, honesty, kindness and agreement on children are usually non negotiable. Height, complexion and hobbies are preferences. Keep your must haves to five or fewer. Too many and nobody fits. Too few and you settle for what will hurt you later.'],
+    ['Ask the hard questions early', 'Love does not remove differences. It only makes you willing to ignore them for a while. Before marriage, talk honestly about money, debts, children, roles at home, in laws, where you will live, how you handle anger and your health, including medical tests such as genotype. Couples who talk through these things are far better prepared for real life together.'],
+    ['Watch for flags', 'Green flags include someone who keeps their word, respects your boundaries and your faith, is open about money and treats everyone well. Red flags include control, hidden debts or relationships, insults disguised as jokes, explosive anger, dishonesty and pressure to compromise your values. Red flags rarely disappear after the wedding. They usually grow.'],
+    ['Do not rush because of pressure', 'Age, parents, friends and church can all add pressure. But a wrong marriage costs far more than waiting. Take your time, involve wise mentors and pray. The right person is worth the wait, and becoming whole while you wait is never wasted.']]},
+  family: {t: 'Building your family: strong homes are built on purpose', mins: 4, video: '', q: 'how to build a strong family', lead: 'Strong families do not happen by accident. They are built with a shared vision, simple routines and honest conversations, repeated over many years.', body: [
+    ['Start with a family vision', 'Businesses have vision statements. Families need them even more. Sit together and agree on why your family exists, what you value, what you always do and what you never do. Write it down and read it together. Children who grow up knowing what their family stands for carry it for life.'],
+    ['Rhythms keep you close', 'Life is busy, so closeness must be planned. Eat at least one meal together daily. Hold a short couple check in every week. Have a family money meeting every month. Set goals together every year. These small rhythms protect your home from drifting apart.'],
+    ['Talk about money together', 'Money is one of the most common causes of conflict at home. A thirty minute monthly money meeting changes that. Review last month, check your goals, plan next month and agree on one change. When both partners see the numbers, trust grows and fights shrink.'],
+    ['Grow with your children', 'Children need different things at different ages. Young children need safety, love and routine. Older children need responsibility and good habits. Teenagers need someone who listens more than they lecture. Adult children need respect and friendship. Spend one to one time with each child and tell them often that you are proud of them.'],
+    ['Protect your marriage', 'The best gift you can give your children is a strong marriage. Keep dating your spouse. Resolve conflict without insults or long silence. Support your extended family without letting anyone break your home. A family built on purpose becomes a blessing to everyone around it.']]},
+  mentor: {t: 'Why the most successful people have mentors', mins: 3, video: '', q: 'benefits of having a mentor', lead: 'A mentor helps you see what you cannot see, avoid mistakes others have already made and move faster than you would alone.', body: [
+    ['You cannot see your own blind spots', 'Everyone has habits, beliefs and patterns they cannot see in themselves. A good mentor notices them, names them kindly and helps you change them. That alone can save you years.'],
+    ['Accountability changes everything', 'Plans are easy to make and easy to abandon. When someone you respect will ask about your progress every two weeks, you show up differently. Most growth comes not from new information but from doing what you already know, consistently.'],
+    ['Shortcuts through experience', 'A mentor has walked parts of the road before you. They can tell you which doors are worth knocking on, which opportunities are traps and which battles are not worth fighting. Learning from their experience costs far less than learning from your own mistakes.'],
+    ['What mentorship with Peejay looks like', 'Over six or twelve months, we work together on your vision, your personal brand, your income, your money habits and your relationships. You get a written plan, regular one on one sessions, support between sessions and honest feedback. We do not promise riches or give investment advice. We help you become the kind of person who builds lasting value.']]}
+};
+
 /* ===================== Helpers ===================== */
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
@@ -1074,7 +1169,7 @@ document.addEventListener('click', e => { const b = e.target.closest('[data-copy
 })();
 
 /* ===================== Menus and routing ===================== */
-const VIEWS = ['home', 'score', 'tests', 'brand', 'growth', 'networth', 'vision', 'future', 'love', 'family', 'mentor', 'guide'];
+const VIEWS = ['home', 'learn', 'score', 'tests', 'brand', 'growth', 'networth', 'vision', 'future', 'love', 'family', 'mentor', 'guide'];
 const toolLink = k => `<a href="#${k}" data-v="${k}"><span class="ic">${svgI(k)}</span><div><b>${TOOLS[k][0]}</b><span>${TOOLS[k][1]}</span></div></a>`;
 $('#dd').innerHTML = GROUPS.map(([g, , ks]) => `<div class="ddcol"><p class="gh">${g}</p>${ks.map(toolLink).join('')}</div>`).join('');
 $('#sheetIn').innerHTML = '<div class="grab"></div>' + GROUPS.map(([g, , ks]) => `<p class="gh">${g}</p>${ks.map(toolLink).join('')}`).join('') + `<p class="gh">Help</p>${toolLink('guide')}`;
@@ -1101,6 +1196,7 @@ function route() {
   if (v === 'home') renderHome();
   if (v === 'tests') { if (pendingTest) { openTest(pendingTest); pendingTest = null; } else showTestList(); }
   if (v === 'score') renderScore();
+  if (openLesson && openLesson === v) { const r = $('#lesson-' + v + ' .ls-rest'), b = $(`[data-ls-more="${v}"]`); if (r) { r.hidden = false; if (b) b.textContent = 'Show less'; } openLesson = null; }
   requestAnimationFrame(fitAll);
 }
 window.addEventListener('hashchange', route);
@@ -1320,6 +1416,28 @@ $('.cur-tog').addEventListener('click', e => { const b = e.target.closest('[data
 $('#progs').addEventListener('click', e => { const b = e.target.closest('[data-pick]'); if (!b) return; $('#mForm').elements.prog.value = b.dataset.pick; $('#mApply').scrollIntoView({behavior: 'smooth', block: 'start'}); setTimeout(() => $('#mForm').elements.name.focus(), 500); });
 bindForm('#mForm', 'mform');
 $('#mSend').addEventListener('click', () => { const f = $('#mForm').elements; const g = k => (f[k].value || '').trim(); if (!g('name') || !g('phone')) { $('#mMsg').textContent = 'Please add your name and phone number.'; return; } if (!f.commit.checked) { $('#mMsg').textContent = 'Please tick the commitment box to continue.'; return; } const p = PROGRAMMES.find(x => x.k === g('prog')); const tr = store.get('testResults', {}); const hist = store.get('scoreHist', []); const last = hist[hist.length - 1]; const extra = [last ? `Life Scorecard: ${last.avg.toFixed(1)}/10` : '', ...TEST_ORDER.filter(k => tr[k]).map(k => `${TESTS[k].n}: ${tr[k].pct}%`)].filter(Boolean).join('; '); const msg = `MENTORSHIP APPLICATION\n\nName: ${g('name')}\nLocation: ${g('loc')}\nPhone: ${g('phone')}\nProgramme: ${p.n} (${mcur === 'ng' ? '₦' + p.ng.toLocaleString('en-NG') : 'US$' + p.us})\nPayment: ${g('pay')}\nWhat I do now: ${g('now')}\nMy 12 month goal: ${g('goal')}${extra ? `\nMy results: ${extra}` : ''}\n\nI am ready to do the work.`; window.open(waLink(msg), '_blank', 'noopener'); $('#mMsg').textContent = 'WhatsApp is opening with your application. Tap send.'; });
+
+
+/* ===================== Lessons ===================== */
+const YT_CHANNEL = ''; /* Peejay's YouTube channel link goes here */
+function lessonHtml(k, full) {
+  const L = LESSONS[k]; if (!L) return '';
+  const first = L.body.slice(0, 1), rest = L.body.slice(1);
+  const sec = ([h, p]) => `<h3>${esc(h)}</h3><p>${esc(p)}</p>`;
+  const vid = L.video ? `<button type="button" class="yt" data-yt="${esc(L.video)}" aria-label="Play video: ${esc(L.t)}"><img src="https://i.ytimg.com/vi/${esc(L.video)}/hqdefault.jpg" alt="" loading="lazy"><span class="play"></span></button>`
+    : `<div class="yt-soon"><span class="play"></span><b>Video lesson with Peejay</b><span>Coming soon on our YouTube channel.</span></div>`;
+  return `<article class="lesson" id="lesson-${k}"><div class="ls-main"><p class="eyebrow">Read first · ${L.mins} minute read</p><h2>${esc(L.t)}</h2><p class="ls-lead">${esc(L.lead)}</p>${first.map(sec).join('')}<div class="ls-rest" ${full ? '' : 'hidden'}>${rest.map(sec).join('')}</div><div class="row ls-act">${rest.length ? `<button type="button" class="btn btn-ghost btn-sm" data-ls-more="${k}">${full ? 'Show less' : 'Continue reading'}</button>` : ''}<button type="button" class="btn btn-primary btn-sm" data-ls-try="${k}">${k === 'mentor' ? 'See the programmes' : 'Try it now'} ↓</button></div></div>
+  <aside class="ls-side">${vid}<a class="btn btn-ghost btn-sm ls-yt" href="${YT_CHANNEL || 'https://www.youtube.com/results?search_query=' + encodeURIComponent(L.q)}" target="_blank" rel="noopener">${YT_CHANNEL ? 'Watch more on our YouTube' : 'Watch related lessons on YouTube'}</a><div class="ls-note"><b>Prefer to talk it through?</b><span>Book a Clarity Session with Peejay.</span><a href="#mentor">See mentorship →</a></div></aside></article>`;
+}
+Object.keys(LESSONS).forEach(k => { const v = $('#v-' + k); if (!v) return; const anchor = k === 'mentor' ? $('.mentor-hero', v) : $('.head', v); if (anchor) anchor.insertAdjacentHTML('afterend', lessonHtml(k, false)); });
+document.addEventListener('click', e => {
+  const m = e.target.closest('[data-ls-more]'); if (m) { const r = $('#lesson-' + m.dataset.lsMore + ' .ls-rest'); r.hidden = !r.hidden; m.textContent = r.hidden ? 'Continue reading' : 'Show less'; if (r.hidden) $('#lesson-' + m.dataset.lsMore).scrollIntoView({behavior: 'smooth', block: 'start'}); return; }
+  const t = e.target.closest('[data-ls-try]'); if (t) { const art = $('#lesson-' + t.dataset.lsTry); let nx = art.nextElementSibling; while (nx && (nx.tagName === 'DETAILS' || nx.classList.contains('notice'))) nx = nx.nextElementSibling; (nx || art).scrollIntoView({behavior: 'smooth', block: 'start'}); return; }
+  const y = e.target.closest('[data-yt]'); if (y) { y.outerHTML = `<div class="yt on"><iframe src="https://www.youtube-nocookie.com/embed/${y.dataset.yt}?autoplay=1&rel=0" title="Video lesson" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe></div>`; }
+});
+$('#learnList').innerHTML = Object.entries(LESSONS).map(([k, L]) => `<a class="tool lsn" href="#${k}" data-open-lesson="${k}"><span class="ic">${svgI(k, 24)}</span><p class="eyebrow" style="margin:0">${L.mins} minute read${L.video ? ' · video' : ''}</p><h3>${esc(L.t)}</h3><p>${esc(L.lead)}</p><span class="go">Read, then try ${esc(TOOLS[k][0])} →</span></a>`).join('');
+let openLesson = null;
+document.addEventListener('click', e => { const a = e.target.closest('[data-open-lesson]'); if (a) openLesson = a.dataset.openLesson; });
 
 /* ===================== Guide ===================== */
 $('#faqList').innerHTML = FAQ.map(([q, a]) => `<details><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join('');
