@@ -486,6 +486,82 @@ footer{background:#081426;color:var(--on-dark-2);padding-block:56px 40px;font-si
 
 .view{display:block}
 @media (prefers-reduced-motion:no-preference){.view{animation:fade .35s ease}@keyframes fade{from{opacity:.4;transform:translateY(6px)}to{opacity:1;transform:none}}}
+
+/* ===== Global opening (gx) ===== */
+
+.gx-hero{padding-block:56px 40px}
+.gx-grid{display:grid;gap:36px;align-items:center;position:relative;z-index:1}
+@media (min-width:1000px){.gx-grid{grid-template-columns:minmax(0,1.08fr) minmax(0,.92fr);gap:48px}}
+.gx-pill{display:inline-block;font:700 12px var(--display);letter-spacing:.14em;text-transform:uppercase;color:#BFEFEA;background:rgba(51,191,180,.14);border:1px solid rgba(51,191,180,.35);padding:8px 14px;border-radius:999px}
+.gx-hero h1{font-size:clamp(36px,5.6vw,66px);font-weight:900;line-height:1.04;margin-top:18px;max-width:16ch;color:#fff}
+.gx-hero h1 em{font-style:normal;color:var(--teal)}
+.gx-hero .lead{color:#C9D6E6;margin-top:18px;max-width:54ch;font-size:19px}
+.gx-audrow{position:relative;z-index:2;margin-top:34px}
+.gx-ask{font:800 13px var(--display);letter-spacing:.18em;text-transform:uppercase;color:#fff;margin:0}
+.gx-aud{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:12px}
+@media (min-width:600px){.gx-aud{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (min-width:1000px){.gx-aud{grid-template-columns:repeat(5,minmax(0,1fr))}}
+.gx-b{position:relative;display:flex;flex-direction:column;gap:4px;padding:14px;border-radius:16px;background:#152A4C;border:1px solid rgba(255,255,255,.16);color:#fff;text-decoration:none;min-width:0;transition:background .15s,border-color .15s,transform .15s}
+.gx-b:hover,.gx-dd.open{background:#17405A;border-color:var(--teal);transform:translateY(-2px)}
+.gx-b b{font:800 16px var(--display);display:flex;align-items:center;gap:4px}
+.gx-b small{font-size:12.5px;color:#AFC0D4;line-height:1.35}
+.gx-i{width:36px;height:36px;border-radius:11px;display:grid;place-items:center;background:rgba(51,191,180,.18);color:var(--teal);margin-bottom:6px}
+.gx-i svg{width:20px;height:20px}
+.gx-ddb{all:unset;cursor:pointer;display:flex;flex-direction:column;gap:4px}
+.gx-ddb:focus-visible{outline:2px solid var(--teal);outline-offset:6px;border-radius:8px}
+.gx-ddb .chev{width:14px;height:14px;transition:transform .2s}
+.gx-dd.open .chev{transform:rotate(180deg)}
+.gx-menu{position:absolute;left:0;top:calc(100% + 8px);z-index:30;min-width:240px;background:#fff;color:var(--navy);border-radius:16px;padding:8px;box-shadow:0 24px 60px rgba(6,15,30,.35)}
+.gx-menu a{display:block;padding:12px 14px;border-radius:12px;text-decoration:none;color:var(--navy)}
+.gx-menu a:hover{background:#EAF7F6}
+.gx-menu b{font:800 15px var(--display);display:block}
+.gx-menu span{font-size:13px;color:#4A5568}
+@media (max-width:599px){.gx-dd .gx-menu{left:auto;right:0}}
+.gx-photo{position:relative;margin:0}
+.gx-photo img{width:100%;height:auto;aspect-ratio:4/3.2;object-fit:cover;object-position:center 30%;border-radius:24px;display:block;box-shadow:0 30px 80px rgba(0,0,0,.35)}
+.gx-photo figcaption{position:absolute;left:16px;bottom:16px;background:rgba(14,31,58,.78);color:#fff;font:600 13px var(--body);padding:8px 12px;border-radius:10px;backdrop-filter:blur(6px)}
+.gx-float{position:absolute;right:-6px;top:22px;display:flex;flex-direction:column;background:#fff;color:var(--navy);text-decoration:none;padding:14px 18px 14px 34px;border-radius:16px;box-shadow:0 18px 40px rgba(0,0,0,.3)}
+.gx-float b{font:900 18px var(--display)}
+.gx-float small{font-size:12.5px;color:#4A5568}
+.gx-dot{position:absolute;left:14px;top:22px;width:10px;height:10px;border-radius:50%;background:#22C55E;box-shadow:0 0 0 4px rgba(34,197,94,.2)}
+@media (max-width:640px){.gx-float{right:10px;top:10px;padding:10px 14px 10px 28px}.gx-float b{font-size:15px}.gx-dot{left:11px;top:17px}}
+.gx-trust{display:flex;flex-wrap:wrap;gap:10px 26px;margin-top:40px;padding-top:22px;border-top:1px solid rgba(255,255,255,.14);color:#AFC0D4;font:600 14px var(--body);position:relative;z-index:1}
+.gx-trust span::before{content:"";display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--teal);margin-right:8px;vertical-align:middle}
+.gx-tools{background:linear-gradient(180deg,#E9F8F6, var(--bg) 70%);padding-block:64px}
+:root[data-theme="dark"] .gx-tools{background:linear-gradient(180deg,#0F2B33,var(--bg) 70%)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .gx-tools{background:linear-gradient(180deg,#0F2B33,var(--bg) 70%)}}
+.gx-th{display:grid;gap:22px;align-items:end}
+@media (min-width:1000px){.gx-th{grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr)}}
+.gx-th h2{font-size:clamp(34px,5vw,56px);font-weight:900;line-height:1.05;margin-top:8px}
+.gx-promo{background:var(--navy);color:#fff;border-radius:20px;padding:22px;display:flex;flex-direction:column;gap:8px;box-shadow:0 18px 40px rgba(14,31,58,.25)}
+.gx-promo b{font:900 22px var(--display)}
+.gx-promo span{color:#C9D6E6}
+.gx-promo .btn{align-self:flex-start;margin-top:8px}
+.gx-gl{font:800 13px var(--display);letter-spacing:.16em;text-transform:uppercase;color:var(--teal-ink);margin:34px 0 12px}
+.gx-tg{display:grid;gap:12px;grid-template-columns:repeat(2,minmax(0,1fr))}
+@media (min-width:760px){.gx-tg{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (min-width:1100px){.gx-tg{grid-template-columns:repeat(6,minmax(0,1fr))}}
+.gx-tg a{display:flex;flex-direction:column;gap:6px;background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:16px;text-decoration:none;color:var(--ink);min-width:0;transition:border-color .15s,transform .15s,box-shadow .15s}
+.gx-tg a:hover{border-color:var(--teal);transform:translateY(-2px);box-shadow:0 12px 28px rgba(14,31,58,.1)}
+.gx-tg b{font:800 15px var(--display)}
+.gx-tg span{font-size:13.5px;color:var(--ink-2);line-height:1.4}
+.gx-tg a::after{content:"Free · Open →";font:700 12px var(--display);color:var(--teal-ink);margin-top:auto;padding-top:6px}
+.gx-ctas{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+.gx-tools .btn-line{color:var(--ink)}
+.gx-impact{padding-block:72px}
+.gx-ig{display:grid;gap:32px;align-items:center}
+@media (min-width:1000px){.gx-ig{grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:48px}}
+.gx-it h2{font-size:clamp(30px,4.2vw,46px);font-weight:900;line-height:1.08;margin-top:8px}
+.gx-mosaic{display:grid;gap:12px;grid-template-columns:1fr 1fr}
+.gx-mosaic figure{margin:0;position:relative;border-radius:18px;overflow:hidden}
+.gx-mosaic img{width:100%;height:100%;object-fit:cover;display:block}
+.gx-mosaic .m1{grid-column:1/-1;aspect-ratio:16/7.4}
+.gx-mosaic .m2,.gx-mosaic .m3{aspect-ratio:4/3}
+.gx-mosaic .m2 img{object-position:center 25%}
+.gx-mosaic figcaption{position:absolute;left:10px;bottom:10px;background:rgba(14,31,58,.78);color:#fff;font:600 12.5px var(--body);padding:6px 10px;border-radius:8px}
+
+@media (max-width:999px){.gx-hero{display:flex;flex-direction:column}.gx-grid{display:contents}.gx-copy,.gx-photo{width:100%;max-width:var(--max);margin-inline:auto;padding-inline:max(20px,env(safe-area-inset-left,0px));position:relative;z-index:1}.gx-copy{order:1}.gx-audrow{order:2;margin-top:28px;width:100%}.gx-photo{order:3;margin-top:28px}.gx-hero>.wrap:has(.gx-trust){order:4;width:100%}.gx-photo img{aspect-ratio:16/11}.gx-photo figcaption{left:calc(max(20px,env(safe-area-inset-left,0px)) + 12px)}.gx-float{right:calc(max(20px,env(safe-area-inset-left,0px)) + 10px)}}
+@media (max-width:599px){.gx-aud>:last-child{grid-column:1/-1}}
 </style>
 </head>
 <body>
@@ -520,23 +596,77 @@ footer{background:#081426;color:var(--on-dark-2);padding-block:56px 40px;font-si
 <main>
 <!-- ===================== HOME ===================== -->
 <div class="view" id="v-home">
-  <section class="dark hero">
-    <div class="wrap" style="position:relative">
-      <p class="tagline">Business. Capital. Brands.</p>
-      <h1>We build the structures that let <em>businesses</em> and people grow.</h1>
-      <p class="lead">SIPCONSULTS Company Limited is an Owerri-based group that registers and protects businesses, trains and structures organisations, and publishes and prints the brands that carry them.</p>
-      <div class="actions">
-        <a class="btn btn-teal" href="#companies">Explore our companies</a>
-        <a class="btn btn-line" href="#contact" style="color:#fff">Talk to us</a>
+  <section class="dark hero gx-hero">
+    <div class="wrap gx-grid">
+      <div class="gx-copy">
+        <p class="gx-pill">One group · Every stage of life · Nigeria and the world</p>
+        <h1>Building people, businesses and nations that <em>last</em>.</h1>
+        <p class="lead">SIPCONSULTS equips individuals, students, businesses and leaders with the tools, training and structure to grow, from a first receipt to a whole community.</p>
       </div>
-      <div class="facts">
-        <div><b>2020</b><span>Serving businesses since</span></div>
-        <div><b>3</b><span>Operating companies</span></div>
-        <div><b>3</b><span>Published books</span></div>
-        <div><b>Owerri</b><span>Serving clients across Nigeria</span></div>
+      <figure class="gx-photo">
+        <img src="img/pj-stage.jpg" alt="Ukanwa James speaking on stage" width="1600" height="1068" fetchpriority="high">
+        <a class="gx-float" href="#home" data-scrollto="free-tools"><span class="gx-dot"></span><b>20+ free tools</b><small>No sign-up. Use them now.</small></a>
+        <figcaption>Ukanwa James, CEO, SIPCONSULTS</figcaption>
+      </figure>
+    </div>
+    <div class="wrap gx-audrow">
+        <p class="gx-ask">Who are you here as?</p>
+        <div class="gx-aud" role="list">
+          <a class="gx-b" role="listitem" href="individuals/"><span class="gx-i"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></svg></span><b>Individuals</b><small>Money, growth, purpose</small></a>
+          <a class="gx-b" role="listitem" href="students/"><span class="gx-i"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 10L12 5 2 10l10 5 10-5z"/><path d="M6 12v5c3 2 9 2 12 0v-5"/></svg></span><b>Students</b><small>JAMB to PhD, free tools</small></a>
+          <a class="gx-b" role="listitem" href="desk/"><span class="gx-i"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M3 13h18"/></svg></span><b>Business</b><small>Register, run, grow</small></a>
+          <div class="gx-b gx-dd" role="listitem">
+            <button type="button" class="gx-ddb" aria-expanded="false" aria-controls="gxLeaders"><span class="gx-i"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2l3 6 6 .9-4.5 4.3 1 6.3L12 16.6 6.5 19.5l1-6.3L3 8.9 9 8z"/></svg></span><b>Leaders <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></b><small>Community, state, region</small></button>
+            <div class="gx-menu" id="gxLeaders" hidden>
+              <a href="leaders/#community"><b>Community</b><span>Associations, churches, towns</span></a>
+              <a href="leaders/#state"><b>State</b><span>Agencies, LGAs, programmes</span></a>
+              <a href="leaders/#region"><b>Region</b><span>Zones, coalitions, networks</span></a>
+            </div>
+          </div>
+          <a class="gx-b" role="listitem" href="nation/"><span class="gx-i"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 21V4"/><path d="M4 4h13l-2 4 2 4H4"/></svg></span><b>Nation</b><small>Nation building and impact</small></a>
+        </div>
+    </div>
+    <div class="wrap"><div class="gx-trust"><span>RC 3250262</span><span>Headquartered in Owerri, Nigeria</span><span>Serving clients at home and abroad</span><span>Since 2020</span></div></div>
+    <div class="bars" aria-hidden="true"><i></i><i></i><i></i></div>
+  </section>
+
+  <section class="gx-tools" id="free-tools">
+    <div class="wrap">
+      <div class="gx-th"><div><p class="eyebrow">Free tools · no sign-up · works on any phone</p><h2>Use it now. It is free.</h2><p class="lead">Receipts, CVs, letterheads, CGPA and more, made in minutes on your phone and sent straight to WhatsApp.</p></div>
+        <div class="gx-promo"><b>No receipt? Don’t worry.</b><span>Use our free receipt builder for any service and send it to your client on WhatsApp.</span><a class="btn btn-teal" href="desk/#invoice">Make a receipt now</a></div>
+      </div>
+      <p class="gx-gl">For business</p>
+      <div class="gx-tg">
+        <a href="desk/#invoice"><b>Receipt and Invoice</b><span>Send on WhatsApp. No printing.</span></a>
+        <a href="desk/#book"><b>Sales and Expense Book</b><span>Today’s profit at a glance.</span></a>
+        <a href="desk/#letterhead"><b>Letterhead Maker</b><span>11 designs. Logo optional.</span></a>
+        <a href="desk/#debtors"><b>Who Owes Me</b><span>Polite reminders in one tap.</span></a>
+        <a href="desk/#payslip"><b>Payslip Maker</b><span>2026 PAYE, pension and NHF.</span></a>
+        <a href="desk/#check"><b>Compliance Check</b><span>Your CAC and tax score.</span></a>
+      </div>
+      <p class="gx-gl">For students and job seekers</p>
+      <div class="gx-tg">
+        <a href="students/#cgpa"><b>CGPA Calculator</b><span>Your class and the GPA you need.</span></a>
+        <a href="students/#cv"><b>CV Maker</b><span>12 designs. PDF or WhatsApp.</span></a>
+        <a href="students/#statement"><b>Personal Statement</b><span>UCAS, master’s and scholarships.</span></a>
+        <a href="students/#project"><b>Project Lab</b><span>Topics and chapter plans.</span></a>
+        <a href="students/#siwes"><b>SIWES Letter</b><span>Placement request in a minute.</span></a>
+        <a href="students/#abroad"><b>Study Abroad</b><span>2026 rules and a clear plan.</span></a>
+      </div>
+      <div class="gx-ctas"><a class="btn btn-teal" href="desk/">Open the Business Desk</a><a class="btn btn-line" href="students/">Open the Student Desk</a></div>
+    </div>
+  </section>
+
+  <section class="gx-impact">
+    <div class="wrap gx-ig">
+      <div class="gx-it"><p class="eyebrow">Social impact</p><h2>Beyond business: in schools, churches and communities.</h2><p class="lead">For years we have taken mentoring, leadership and life skills into secondary schools, youth conferences and outreaches. The tools on this site carry that same mission to every phone.</p>
+        <div class="gx-ctas" style="justify-content:flex-start"><a class="btn btn-teal" href="https://wa.me/2348103059416?text=Hello%20SIPCONSULTS%2C%20we%20would%20like%20to%20invite%20you%20to%20speak%20at%20our%20school%20or%20event." target="_blank" rel="noopener">Invite us to your school or event</a></div></div>
+      <div class="gx-mosaic">
+        <figure class="m1"><img src="img/impact-crowd.jpg" alt="Ukanwa James addressing a large gathering of secondary school students" loading="lazy" width="1600" height="720"><figcaption>School outreach</figcaption></figure>
+        <figure class="m2"><img src="img/training.jpg" alt="Ukanwa James speaking at a youth leadership session" loading="lazy" width="1600" height="1060"><figcaption>Leadership training</figcaption></figure>
+        <figure class="m3"><img src="img/classroom.jpg" alt="Ukanwa James mentoring students in a hall" loading="lazy" width="1600" height="1060"><figcaption>Mentoring students</figcaption></figure>
       </div>
     </div>
-    <div class="bars" aria-hidden="true"><i></i><i></i><i></i></div>
   </section>
 
   <section>
@@ -560,35 +690,6 @@ footer{background:#081426;color:var(--on-dark-2);padding-block:56px 40px;font-si
       </div>
       <div class="pks" data-px-cards></div>
       <div class="pxbar" data-px-bar></div>
-    </div>
-  </section>
-
-  <section class="dark">
-    <div class="wrap">
-      <div class="sec-head"><p class="eyebrow">Free tools</p><h2 style="color:#fff">Do it yourself, free, in minutes.</h2><p class="lead">Thirteen free tools to run your business from your phone: record sales, chase debts, count stock, send receipts on WhatsApp and make payslips and letterheads in beautiful designs. No sign-up, and your records stay on your phone.</p></div>
-      <div class="toolstrip">
-        <a class="ts" href="desk/#book"><b>Sales and Expense Book</b><span>Today’s profit and this month’s, at a glance.</span><em>Open my book →</em></a>
-        <a class="ts" href="desk/#invoice"><b>Receipts on WhatsApp</b><span>Stop printing. Send receipts and invoices to clients on WhatsApp.</span><em>Send one →</em></a>
-        <a class="ts" href="desk/#debtors"><b>Who Owes Me</b><span>Track credit sales and send polite reminders in one tap.</span><em>Collect →</em></a>
-        <a class="ts" href="desk/#stock"><b>Stock Counter</b><span>Stock levels, stock value and low-stock alerts.</span><em>Count →</em></a>
-        <a class="ts" href="desk/#customers"><b>Customers and Broadcast</b><span>Birthdays, promos and new-stock messages.</span><em>Grow →</em></a>
-        <a class="ts" href="desk/#payslip"><b>Payslip Maker</b><span>Salary slips with 2026 PAYE, pension and NHF.</span><em>Make one →</em></a>
-        <a class="ts" href="desk/#letterhead"><b>Letterhead Maker</b><span>CAC-ready, in 11 designs and 4 font styles.</span><em>Design one →</em></a>
-        <a class="ts" href="desk/#check"><b>Compliance Check</b><span>Your CAC and tax score in 2 minutes.</span><em>Check now →</em></a>
-      </div>
-    </div>
-  </section>
-
-  <section>
-    <div class="wrap">
-      <div class="sec-head"><p class="eyebrow">For students</p><h2>The SIP Student Desk</h2><p class="lead">Free tools for every stage, from JAMB and JUPEB to NYSC, your master's and PhD: CGPA calculator, project topics and chapter plans, defence practice, SIWES letters, CV maker, job search, scholarships and study abroad guides for 2026.</p></div>
-      <div class="toolstrip st-strip">
-        <a class="ts" href="students/#cgpa"><b>CGPA Calculator</b><span>Your class of degree and the GPA you need next.</span><em>Calculate →</em></a>
-        <a class="ts" href="students/#project"><b>Project and Thesis Lab</b><span>Topic ideas, topic test and chapter plan.</span><em>Plan →</em></a>
-        <a class="ts" href="students/#defence"><b>Defence Prep</b><span>Real questions against the clock.</span><em>Practise →</em></a>
-        <a class="ts" href="students/#abroad"><b>Study Abroad</b><span>UK, Canada, Germany and more, with 2026 rules.</span><em>Explore →</em></a>
-      </div>
-      <p style="margin-top:18px"><a class="btn btn-teal" href="students/">Open the Student Desk</a></p>
     </div>
   </section>
 
@@ -1391,6 +1492,14 @@ document.querySelectorAll('.px').forEach(root => {
   figs.forEach((f, n) => { f.tabIndex = 0; f.setAttribute('role','button'); f.addEventListener('click', () => open(n)); f.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); open(n); } }); });
   document.addEventListener('keydown', e => { if (!lb) return; if (e.key === 'Escape') close(); if (e.key === 'ArrowRight') step(1); if (e.key === 'ArrowLeft') step(-1); });
 })();
+</script>
+<script>
+(function(){var dd=document.querySelector('.gx-dd');if(!dd)return;var b=dd.querySelector('.gx-ddb'),m=dd.querySelector('.gx-menu');
+function set(o){dd.classList.toggle('open',o);b.setAttribute('aria-expanded',o);m.hidden=!o;}
+b.addEventListener('click',function(e){e.stopPropagation();set(m.hidden);});
+document.addEventListener('click',function(e){if(!dd.contains(e.target))set(false);});
+document.addEventListener('keydown',function(e){if(e.key==='Escape')set(false);});})();
+document.addEventListener('click',function(e){var a=e.target.closest('[data-scrollto]');if(!a)return;e.preventDefault();var t=document.getElementById(a.dataset.scrollto);if(t)t.scrollIntoView({behavior:'smooth',block:'start'});});
 </script>
 </body>
 </html>
