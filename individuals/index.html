@@ -1,109 +1,1337 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Individuals · SIPCONSULTS</title>
-<meta name="description" content="Free tools and teaching for individuals: money lessons, CV maker, personal statement, receipts for side hustles, books and coaching with Peejay.">
+<title>SIP Individual Desk: know yourself, build your brand, grow your worth</title>
+<meta name="description" content="Free tools and self tests for individuals: life scorecard, personal brand builder, growth plan, net worth builder, personal vision, finding a spouse, building your family and one on one mentorship with Peejay. By SIPCONSULTS.">
 <meta name="theme-color" content="#0E1F3A">
-<meta property="og:title" content="Individuals · SIPCONSULTS">
-<meta property="og:description" content="Free tools and teaching for individuals: money lessons, CV maker, personal statement, receipts for side hustles, books and coaching with Peejay.">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Montserrat:wght@700;800;900&display=swap" rel="stylesheet">
-<script>try{var t=localStorage.getItem('sipdesk.theme');if(t)document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+<meta property="og:title" content="SIP Individual Desk: know yourself, build your brand, grow your worth">
+<meta property="og:description" content="Life scorecard, 6 self tests, personal brand, net worth, vision, marriage and family tools. Free. Plus mentorship with Peejay.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='11' fill='%230E1F3A'/%3E%3Ccircle cx='20' cy='15' r='6' fill='%23EE6352'/%3E%3Cpath d='M9 32c0-6 5-9 11-9s11 3 11 9' stroke='white' stroke-width='2.6' fill='none'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&family=Montserrat:wght@600;700;800;900&family=Lora:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/sip-desk.css">
 <style>
-:root{--navy:#0E1F3A;--teal:#33BFB4;--teal-ink:#0F7F77;--bg:#F6F7F8;--surface:#fff;--ink:#0E1F3A;--ink-2:#4A5568;--line:#DDE2E8;--display:"Montserrat",system-ui,sans-serif;--body:"DM Sans",system-ui,sans-serif;color-scheme:light}
-:root[data-theme="dark"]{--bg:#0B1628;--surface:#12213A;--ink:#EEF2F7;--ink-2:#A9B6C8;--line:#24375A;--teal-ink:#4FD3C8;color-scheme:dark}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0B1628;--surface:#12213A;--ink:#EEF2F7;--ink-2:#A9B6C8;--line:#24375A;--teal-ink:#4FD3C8;color-scheme:dark}}
-*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
-body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.6 var(--body)}
-h1,h2,h3{font-family:var(--display);margin:0;line-height:1.1}
-a{color:inherit}
-.wrap{max-width:1180px;margin:0 auto;padding-inline:max(20px,env(safe-area-inset-left,0px))}
-header.top{background:var(--navy);color:#fff;position:sticky;top:0;z-index:50}
-.bar{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:66px}
-.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:#fff;min-width:0}
-.brand svg{width:36px;height:36px;flex:none}
-.brand b{font:900 17px var(--display);display:block;letter-spacing:.02em}
-.brand small{display:block;font:700 10px var(--display);letter-spacing:.18em;color:var(--teal)}
-.hdr-r{display:flex;gap:8px;align-items:center;flex:none}
-.theme{background:none;border:0;color:#fff;width:40px;height:40px;border-radius:10px;cursor:pointer;display:grid;place-items:center}
-.theme:hover{background:rgba(255,255,255,.1)}
-.back{color:#fff;text-decoration:none;font:800 13px var(--display);border:1.5px solid rgba(255,255,255,.4);padding:8px 14px;border-radius:999px;white-space:nowrap}
-.aud{background:#0A1830;border-top:1px solid rgba(255,255,255,.08)}
-.aud .wrap{display:flex;gap:8px;overflow-x:auto;padding-block:10px;scrollbar-width:none}
-.aud .wrap::-webkit-scrollbar{display:none}
-.aud a{flex:none;display:flex;align-items:center;gap:7px;color:#C9D6E6;text-decoration:none;font:700 13.5px var(--display);padding:8px 14px;border-radius:999px;border:1px solid rgba(255,255,255,.14)}
-.aud a svg{width:16px;height:16px}
-.aud a.on{background:var(--teal);color:var(--navy);border-color:var(--teal)}
-.aud a:not(.on):hover{border-color:var(--teal);color:#fff}
-.hero{background:var(--navy);color:#fff;padding-block:48px 56px;overflow:hidden}
-.hg{display:grid;gap:32px;align-items:center}
-@media (min-width:960px){.hg{grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:48px}}
-.eyebrow{font:800 12.5px var(--display);letter-spacing:.2em;text-transform:uppercase;color:var(--teal-ink)}
-.hero .eyebrow{color:var(--teal)}
-.hero h1{font-size:clamp(34px,5.4vw,60px);font-weight:900;margin-top:14px;max-width:17ch}
-.hero h1 em{font-style:normal;color:var(--teal)}
-.hero p.lead{color:#C9D6E6;font-size:19px;max-width:56ch;margin:16px 0 0}
-.ph{margin:0;position:relative}
-.ph img{width:100%;height:auto;aspect-ratio:4/3.3;object-fit:cover;border-radius:24px;display:block;box-shadow:0 30px 70px rgba(0,0,0,.35)}
-.ph figcaption{position:absolute;left:14px;bottom:14px;background:rgba(14,31,58,.8);color:#fff;font:600 13px var(--body);padding:7px 12px;border-radius:10px}
-.btns{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
-.btn{display:inline-flex;align-items:center;gap:8px;font:800 15px var(--display);padding:13px 22px;border-radius:999px;text-decoration:none;border:2px solid transparent;cursor:pointer}
-.btn-teal{background:var(--teal);color:var(--navy)}
-.btn-line{border-color:currentColor;color:inherit;background:transparent}
-.btn-wa{background:#1FA855;color:#fff}
-.status{display:inline-flex;gap:8px;align-items:center;margin-top:18px;font:700 13px var(--display);color:#BFEFEA;background:rgba(51,191,180,.14);border:1px solid rgba(51,191,180,.35);padding:7px 12px;border-radius:999px}
-.status i{width:8px;height:8px;border-radius:50%;background:#22C55E}
-section.s{padding-block:56px}
-.sh{max-width:64ch;margin-bottom:24px}
-.sh h2{font-size:clamp(28px,3.8vw,42px);font-weight:900;margin-top:8px}
-.sh p{color:var(--ink-2);font-size:18px;margin:12px 0 0}
-.cards{display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(250px,1fr))}
-.card{display:flex;flex-direction:column;gap:8px;background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:20px;text-decoration:none;color:var(--ink);min-width:0;transition:border-color .15s,transform .15s,box-shadow .15s}
-a.card:hover{border-color:var(--teal);transform:translateY(-2px);box-shadow:0 14px 30px rgba(14,31,58,.1)}
-.card b{font:800 17px var(--display)}
-.card span{color:var(--ink-2);font-size:14.5px}
-.card em{font-style:normal;font:800 13px var(--display);color:var(--teal-ink);margin-top:auto;padding-top:6px}
-.tag{align-self:flex-start;font:800 11px var(--display);letter-spacing:.12em;text-transform:uppercase;padding:4px 9px;border-radius:999px;background:rgba(34,197,94,.14);color:#178A5B}
-.tag.soon{background:rgba(124,92,255,.14);color:#5B3FD6}
-:root[data-theme="dark"] .tag.soon{color:#B9A8FF}
-.soonc{border-style:dashed}
-.alt{background:var(--surface);border-block:1px solid var(--line)}
-.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:22px}
-.tabs a{text-decoration:none;font:800 15px var(--display);padding:11px 18px;border-radius:999px;border:1.5px solid var(--line);color:var(--ink);background:var(--surface)}
-.tabs a.on{background:var(--navy);color:#fff;border-color:var(--navy)}
-:root[data-theme="dark"] .tabs a.on{background:var(--teal);color:var(--navy);border-color:var(--teal)}
-.panel[hidden]{display:none}
-.cta{background:linear-gradient(135deg,var(--navy),#163056);color:#fff;border-radius:24px;padding:32px;display:grid;gap:18px;align-items:center}
-@media (min-width:860px){.cta{grid-template-columns:1fr auto}}
-.cta h2{font-size:clamp(24px,3vw,34px);font-weight:900}
-.cta p{color:#C9D6E6;margin:8px 0 0}
-.gallery{display:grid;gap:12px;grid-template-columns:repeat(2,minmax(0,1fr))}
-.gallery figure{margin:0;border-radius:16px;overflow:hidden;aspect-ratio:4/3}
-.gallery img{width:100%;height:100%;object-fit:cover;display:block}
-footer{background:var(--navy);color:#AFC0D4;padding-block:28px;font-size:14px;margin-top:40px}
-footer .wrap{display:flex;flex-wrap:wrap;gap:10px 24px;justify-content:space-between}
-footer a{color:#fff}
-@media (max-width:430px){.brand small{display:none}.brand b{font-size:15px}.back{padding:7px 11px;font-size:12px}}
+/* Study abroad clarity */
+.ab-how{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;background:color-mix(in srgb,var(--teal) 8%,var(--surface));border:1px solid color-mix(in srgb,var(--teal) 30%,transparent);border-radius:14px;padding:12px 16px;margin-bottom:14px;font-size:14.5px}
+.ab-how b{font-family:var(--display)}
+.ab-next{border:2px solid var(--teal)}
+.ab-next h3{font-size:20px;margin:4px 0 6px}
+.ab-next .row{flex-wrap:wrap;gap:10px;margin-top:12px}
+.ab-row{display:flex;flex-direction:column;gap:0}
+.ab-row .ck{margin:0}
+.ab-help{display:block;margin:-4px 0 6px;padding:10px 16px 12px 52px;border:1px solid var(--line);border-top:0;border-radius:0 0 14px 14px;background:var(--surface);font-size:13.5px;color:var(--ink-2);line-height:1.5}
+.ab-help .go-s{white-space:normal;display:inline-block;margin-top:4px}
+.ab-nextbtn{display:flex;justify-content:flex-end;margin-top:14px}
+/* Personal statement */
+@media (min-width:1000px){#v-statement .split{grid-template-columns:minmax(0,1.35fr) minmax(0,1fr)}}
+.ps-sec{border:1px solid var(--line);border-radius:16px;padding:16px;background:var(--surface)}
+.ps-q{display:flex;gap:10px;align-items:flex-start;font-family:var(--display);font-size:15.5px;line-height:1.35}
+.ps-n{flex:none;width:28px;height:28px;border-radius:9px;display:grid;place-items:center;background:var(--teal);color:#fff;font-weight:800;font-size:14px}
+.ps-tips{margin:10px 0 10px 4px;padding-left:20px;color:var(--ink-2);font-size:14px;line-height:1.5}
+.ps-tips li{margin:3px 0}
+.ps-meta{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:8px;font-size:13px;color:var(--ink-2)}
+.ps-meta b.ok{color:#178A5B}.ps-meta b.warn{color:#C0392B}
+.ps-total .row{flex-wrap:wrap;gap:8px}
+.ps-paper{padding:64px 72px;box-sizing:border-box;font-family:'Lora',Georgia,serif;color:#1d2433;font-size:14.5px;line-height:1.65}
+.ps-paper .ps-h{border-bottom:2px solid #C2412F;padding-bottom:12px;margin-bottom:18px}
+.ps-paper .ps-t{font:800 24px Montserrat,'DM Sans',sans-serif;color:#0E1F3A}
+.ps-paper .ps-sub{font:600 13px 'DM Sans',sans-serif;color:#5b6474;margin-top:4px}
+.ps-paper h4{font:700 13.5px 'DM Sans',sans-serif;color:#C2412F;margin:16px 0 6px}
+.ps-paper p{margin:0 0 10px;text-align:justify}
+.ps-paper .ps-empty{color:#98a0ad;font-style:italic}
+
+/* ===================== Student Desk ===================== */
+/* ===================== Student Desk accent: violet ===================== */
+:root{--teal:#EE6352;--teal-ink:#C2412F;--vio-lt:#FFB4A8}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--teal-ink:#FF9C8F}}
+:root[data-theme="dark"]{--teal-ink:#FF9C8F}
+.btn-primary,.segbar a.on,.stg.on .si,.h3s .num,.qs:hover span,.fyt .ic{color:#fff}
+.fyt .ic{background:rgba(255,255,255,.18)}
+:root[data-theme="dark"] .steps-nav button.on,:root[data-theme="dark"] .chips input:checked+span{color:#fff}
+.ck.done .box:after{border-color:#fff}
+.hero h1 em,.brand .cap,.brand small,.tool.feature .go,.tool.feature .ic,.kpi.dark b,.ans-s .big,footer.site a{color:var(--vio-lt)}
+.pill{color:#FFD3CC}
+.ans-s .big.pos{color:#7FE0B5}.ans-s .big.neg{color:#F59A92}
+.foryou{background:linear-gradient(150deg,#E35644,#9E2E22)}
+.foryou .eyebrow{color:#DCD3FF}.fyt span{color:#E6DFFF}
+.segbar a.on{background:#EE6352;border-color:#EE6352}
+
+.brand .cap{width:36px;height:36px;border-radius:11px;background:rgba(255,255,255,.1);display:grid;place-items:center;color:var(--teal);flex:none}
+.brand .cap svg{width:22px;height:22px}
+.st-hero{display:grid;gap:22px;align-items:center;padding-bottom:0}
+.st-hero .ph{position:relative;margin:0 -22px;height:220px;overflow:hidden;border-radius:0 0 22px 22px}
+.st-hero .ph img{width:100%;height:100%;object-fit:cover;object-position:center 30%;display:block}
+.st-hero .ph:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(14,31,58,.9) 0%,rgba(14,31,58,0) 45%)}
+.st-hero .ph figcaption{position:absolute;left:16px;bottom:12px;right:16px;color:#fff;font:700 12.5px var(--display);text-shadow:0 1px 6px rgba(0,0,0,.6);z-index:1}
+@media (min-width:1080px){.st-hero{grid-template-columns:1.25fr 1fr;padding-bottom:56px}.st-hero .ph{margin:0;height:400px;border-radius:18px;transform:rotate(1.5deg);box-shadow:0 30px 60px -30px rgba(0,0,0,.6)}.st-hero .ph:after{background:linear-gradient(0deg,rgba(14,31,58,.75) 0%,rgba(14,31,58,0) 50%)}}
+.stagebox{margin-top:22px;border-width:2px;border-color:color-mix(in srgb,var(--teal) 45%,var(--line))}
+.sbh{display:flex;justify-content:space-between;gap:12px;align-items:flex-start}
+.sbh h2{font-size:clamp(21px,4vw,28px);font-weight:900;margin-top:6px}
+.stages{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:16px}
+@media (min-width:720px){.stages{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (min-width:1080px){.stages{grid-template-columns:repeat(5,minmax(0,1fr))}}
+.stg{display:grid;gap:4px;justify-items:start;text-align:left;padding:14px;border-radius:14px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer;transition:transform .18s,border-color .18s,box-shadow .18s,background .18s;min-width:0}
+.stg:hover{transform:translateY(-2px);border-color:var(--teal)}
+.stg .si{width:38px;height:38px;border-radius:11px;display:grid;place-items:center;background:color-mix(in srgb,var(--teal) 16%,transparent);color:var(--teal-ink);margin-bottom:4px}
+.stg .si svg{width:20px;height:20px}
+.stg b{font:800 14.5px/1.25 var(--display)}
+.stg small{font-size:12.5px;color:var(--ink-2);line-height:1.35}
+.stg.on{background:var(--navy);border-color:var(--navy);color:#fff;box-shadow:0 14px 30px -16px rgba(14,31,58,.6)}
+.stg.on small{color:#AFC0D6}.stg.on .si{background:var(--teal);color:var(--navy)}
+:root[data-theme="dark"] .stg.on{background:#24365A}
+.foryou{display:grid;gap:16px;margin-top:18px;background:linear-gradient(150deg,var(--teal-ink),#0B5E58);color:#fff;border-radius:20px;padding:22px;animation:rise .45s ease both}
+.foryou h2{font-size:clamp(18px,3.4vw,23px);font-weight:800;line-height:1.35;margin-top:8px}
+.foryou .eyebrow{color:#B5F0EA}
+.foryou .btn-ghost{color:#fff;border-color:rgba(255,255,255,.4)}
+.fy-tools{display:grid;gap:10px}
+.fyt{display:flex;align-items:center;gap:12px;padding:12px 14px;border-radius:14px;background:rgba(255,255,255,.12);color:#fff;text-decoration:none;transition:background .18s,transform .18s}
+.fyt:hover{background:rgba(255,255,255,.2);transform:translateX(3px)}
+.fyt .ic{width:38px;height:38px;border-radius:11px;background:#fff;color:var(--teal-ink);display:grid;place-items:center;flex:none}
+.fyt .ic svg{width:20px;height:20px}
+.fyt b{display:block;font:800 15px var(--display)}.fyt span{font-size:13px;color:#D6F5F1}
+.fyt em{margin-left:auto;font-style:normal;font-weight:900}
+@media (min-width:900px){.foryou{grid-template-columns:1.2fr 1fr;align-items:center;padding:30px}}
+.book-feature{display:grid;gap:20px;align-items:center;margin-top:28px}
+.bf-cover{display:block;width:150px;justify-self:center;perspective:900px}
+.bf-cover img{width:100%;height:auto;border-radius:6px;box-shadow:0 20px 40px -18px rgba(0,0,0,.55);transition:transform .45s cubic-bezier(.2,.8,.2,1)}
+.bf-cover:hover img{transform:rotateY(-14deg) translateY(-6px)}
+.book-feature h2{font-size:clamp(22px,4vw,30px);font-weight:900;margin-top:6px}
+@media (min-width:720px){.book-feature{grid-template-columns:170px 1fr}.bf-cover{width:170px}}
+.headimg{position:relative;border-radius:18px;overflow:hidden;height:160px;margin:-4px 0 20px}
+.headimg img{width:100%;height:100%;object-fit:cover;display:block}
+.headimg:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(14,31,58,.85),rgba(14,31,58,.1))}
+.headimg p{position:absolute;left:20px;bottom:16px;right:20px;margin:0;color:#fff;font:800 clamp(15px,3vw,19px)/1.35 var(--display);z-index:1;max-width:520px}
+@media (min-width:900px){.headimg{height:200px}}
+.checks{display:grid;gap:8px}
+.ck{display:grid;grid-template-columns:24px minmax(0,1fr) auto;gap:12px;align-items:center;padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:var(--bg);cursor:pointer;transition:border-color .18s,background .18s}
+.ck input{position:absolute;opacity:0;width:1px;height:1px}
+.ck .box{width:24px;height:24px;border-radius:7px;border:2px solid var(--line);display:grid;place-items:center;transition:background .18s,border-color .18s}
+.ck.done .box{background:var(--teal);border-color:var(--teal)}
+.ck.done .box:after{content:"";width:6px;height:11px;border:solid var(--navy);border-width:0 2.5px 2.5px 0;transform:rotate(45deg) translate(-1px,-1px)}
+.ck .tx{font-size:14.5px;line-height:1.45}
+.ck.done .tx{color:var(--ink-2)}
+.ck input:focus-visible+.box{outline:3px solid var(--teal);outline-offset:2px}
+.ck:hover{border-color:var(--teal)}
+.go-s{font:800 13px var(--display);color:var(--teal-ink);text-decoration:none;white-space:nowrap}
+.progress-s{height:8px;border-radius:8px;background:var(--line);overflow:hidden}
+.progress-s i{display:block;height:100%;background:linear-gradient(90deg,var(--teal),var(--teal-ink));border-radius:8px;transition:width .5s cubic-bezier(.2,.8,.2,1)}
+.rm-stages{gap:8px}
+.ans-s{margin-top:14px;border-radius:14px;background:var(--navy);color:#C9D4E5;padding:18px}
+:root[data-theme="dark"] .ans-s{background:#0A1220}
+.ans-s p{margin:6px 0 0;font-size:14.5px}
+.ans-s .big{font:900 clamp(28px,6vw,40px) var(--display);color:var(--teal)}
+.ans-s .big.neg{color:#F59A92}.ans-s .big.pos{color:#7FE0B5}
+.kv-s{display:grid;grid-template-columns:1fr auto;gap:6px 14px;font-size:14.5px;margin-bottom:12px}
+.kv-s b{color:#fff;font:800 15px var(--display);text-align:right}
+.sem{border:1px solid var(--line);border-radius:14px;padding:12px;background:var(--bg)}
+.semname{font:800 15px var(--display);border:0;background:transparent;padding:4px 0;width:auto;flex:1;min-width:0}
+.cgrow{display:grid;grid-template-columns:minmax(0,1fr) 64px 104px 32px;gap:6px;align-items:center;margin-bottom:6px}
+.cgrow input,.cgrow select{padding:9px 8px;font-size:15px}
+.cgrow.head{font:700 11.5px var(--display);color:var(--ink-2);margin-bottom:4px}
+.cgrow .x{background:none;border:0;color:var(--bad);font-size:22px;line-height:1;padding:4px}
+table.gt{width:100%;border-collapse:collapse;font-size:13.5px;margin-top:8px}
+table.gt th{text-align:left;font:800 11px var(--display);letter-spacing:.08em;text-transform:uppercase;color:var(--ink-2);padding:6px 8px;border-bottom:2px solid var(--line)}
+table.gt td{padding:7px 8px;border-bottom:1px solid var(--line)}
+.timer{font:900 clamp(44px,12vw,64px)/1 var(--display);text-align:center;margin:14px 0;letter-spacing:.02em;font-variant-numeric:tabular-nums;color:var(--ink)}
+.timer.small{font-size:40px}
+.timer.rest{color:var(--teal-ink)}.timer.late{color:var(--bad)}
+.plan{display:grid;gap:8px;max-height:560px;overflow:auto;padding-right:4px}
+.pd{display:grid;grid-template-columns:64px minmax(0,1fr);gap:10px;align-items:start;padding:10px;border-radius:12px;border:1px solid var(--line);background:var(--bg)}
+.pd.today{border-color:var(--teal);box-shadow:0 0 0 3px color-mix(in srgb,var(--teal) 25%,transparent)}
+.pdh b{display:block;font:800 13.5px var(--display)}.pdh small{font-size:12px;color:var(--ink-2)}
+.pds{display:flex;flex-wrap:wrap;gap:6px}
+.sess{font:700 12.5px var(--display);padding:6px 10px;border-radius:999px;background:color-mix(in srgb,var(--teal) 15%,transparent);color:var(--teal-ink)}
+.sess.exam{background:var(--bad-bg);color:var(--bad)}.sess.rest{background:var(--line);color:var(--ink-2)}
+ol.tips{margin:10px 0 0;padding-left:20px;display:grid;gap:8px;font-size:14.5px;color:var(--ink-2)}
+ol.tips b{color:var(--ink)}
+.h3s{font-size:17px;font-weight:900;display:flex;align-items:center;gap:10px}
+.h3s .num{width:30px;height:30px;border-radius:9px;display:grid;place-items:center;background:var(--teal);color:var(--navy);font-size:15px}
+.grid3{display:grid;gap:14px}
+@media (min-width:900px){.grid3{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.steps-nav{display:flex;gap:8px;overflow-x:auto;padding:2px 2px 12px;scrollbar-width:none;margin-bottom:4px}
+.steps-nav::-webkit-scrollbar{display:none}
+.steps-nav button{flex:none;border:1.5px solid var(--line);background:var(--surface);color:var(--ink);border-radius:999px;padding:10px 16px;font:800 14px var(--display);cursor:pointer;transition:background .18s,border-color .18s}
+.steps-nav button.on{background:var(--navy);border-color:var(--navy);color:#fff}
+:root[data-theme="dark"] .steps-nav button.on{background:var(--teal);color:var(--navy)}
+.chap{border-left:4px solid var(--teal);padding:4px 0 4px 14px;margin:14px 0}
+.chap h4{font:900 15.5px var(--display)}
+.chap ul{margin:6px 0 0;padding-left:18px;color:var(--ink-2);font-size:14.5px;display:grid;gap:3px}
+button.li.idea{width:100%;text-align:left;cursor:pointer;font:inherit;color:inherit;transition:border-color .18s,transform .18s}
+button.li.idea:hover{border-color:var(--teal);transform:translateX(3px)}
+.mock{border-radius:16px;background:linear-gradient(160deg,var(--navy),var(--navy-2));color:#fff;padding:22px 18px}
+.mq{font:800 clamp(17px,3.4vw,21px)/1.4 var(--display);text-align:center;min-height:60px;margin:0}
+.mq.pop{animation:rise .35s ease both}
+.mock .timer{color:#fff}.mock .timer.late{color:#F59A92}
+.mock .btn-ghost{color:#fff;border-color:rgba(255,255,255,.35)}
+.mock .note-s{color:#AFC0D6}
+.formula{margin-top:16px;border:1.5px dashed color-mix(in srgb,var(--teal) 55%,var(--line));border-radius:14px;padding:14px 16px}
+.formula b{font-family:var(--display)}
+.formula ol{margin:8px 0 0;padding-left:20px;display:grid;gap:6px;font-size:14.5px;color:var(--ink-2)}
+.ctys{display:grid;gap:14px}
+@media (min-width:720px){.ctys{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (min-width:1180px){.ctys{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.cty{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:18px;display:flex;flex-direction:column;gap:10px;transition:transform .18s,border-color .18s,box-shadow .18s}
+.cty:hover{transform:translateY(-3px);border-color:var(--teal);box-shadow:0 18px 34px -22px rgba(14,31,58,.5)}
+.cty.warn-c{border-color:color-mix(in srgb,var(--warn) 55%,var(--line))}
+.cth{display:flex;gap:12px;align-items:center}
+.cth h3{font-size:17px;font-weight:900}.cth small{color:var(--ink-2);font-size:13px}
+.flag-s{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;background:var(--navy);color:var(--teal);font:900 13px var(--display);flex:none;letter-spacing:.04em}
+.flag-s svg{width:22px;height:22px}
+.cty ul{margin:0;padding-left:18px;font-size:14px;color:var(--ink-2);display:grid;gap:6px}
+.cty .go-s{margin-top:auto}
+.tl{position:relative;display:grid;gap:4px;margin-top:8px;padding-left:22px}
+.tl:before{content:"";position:absolute;left:7px;top:6px;bottom:6px;width:2px;background:var(--line)}
+.tli{position:relative;padding:8px 0}
+.tli:before{content:"";position:absolute;left:-21px;top:13px;width:14px;height:14px;border-radius:50%;background:var(--surface);border:3px solid var(--teal)}
+.tli.past:before{background:var(--teal)}
+.tli b{font:800 14px var(--display);color:var(--teal-ink)}
+.tli p{margin:2px 0 0;font-size:14.5px}
+.tli.past p{color:var(--ink-2)}
+.docs{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.dchip{position:relative;font:700 12px var(--display);padding:6px 10px;border-radius:999px;border:1.5px solid var(--line);cursor:pointer;color:var(--ink-2)}
+.dchip input{position:absolute;opacity:0;width:1px;height:1px}
+.dchip.on{background:var(--good-bg);border-color:var(--good);color:var(--good)}
+.rowcard{display:grid;gap:8px;border:1px solid var(--line);border-radius:12px;padding:12px;background:var(--bg)}
+.rowcard input,.rowcard textarea{padding:10px}
+.rowcard .del{justify-self:end;margin:0}
+.chip-btn{border:1.5px solid var(--line);background:var(--surface);color:var(--ink);border-radius:999px;padding:7px 12px;font:700 12.5px var(--display);cursor:pointer}
+.chip-btn:hover{border-color:var(--teal);color:var(--teal-ink)}
+.sip-card{display:grid;gap:14px;align-items:center;border-color:color-mix(in srgb,var(--teal) 45%,var(--line));background:color-mix(in srgb,var(--teal) 7%,var(--surface))}
+@media (min-width:720px){.sip-card{grid-template-columns:1fr auto}}
+.h3s+.muted{margin-top:6px}
+
+/* letter paper */
+.paper.sp{font:400 13.5px/1.7 'DM Sans',Arial,sans-serif}
+.sp-pad{padding:64px 72px 30px;flex:1}
+.sp-from{text-align:right;margin-bottom:18px;font-size:13px}
+.sp-subj{font:800 13.5px 'Montserrat',Arial,sans-serif;text-decoration:underline;text-transform:uppercase}
+.sp-ln{width:200px;height:34px;border-bottom:1px solid #333}
+.sp-wm{font-size:9.5px;color:#999;text-align:center;padding:0 0 12px}
+/* CV paper */
+.paper.cvp{--pc:#0E1F3A;font:400 12.5px/1.55 'DM Sans',Arial,sans-serif;color:#1d2433}
+.cvp .cvh{padding:46px 56px 18px}
+.cvp .cvh h1{font:900 30px/1.1 'Montserrat',Arial,sans-serif;color:var(--pc);margin:0;letter-spacing:-.01em}
+.cvp .cvtitle{margin:6px 0 0;font:700 14px 'Montserrat',Arial,sans-serif;color:#444}
+.cvp .cvc{margin:8px 0 0;font-size:12px;color:#555}
+.cvp .cv-body{padding:0 56px 20px;flex:1}
+.cvp .cvs{margin-top:16px;break-inside:avoid}
+.cvp .cvs h3{font:800 11px 'Montserrat',Arial,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:var(--pc);border-bottom:1.5px solid var(--pc);padding-bottom:4px;margin:0 0 8px}
+.cvp .cvs p{margin:0 0 4px}
+.cvp .cvi{margin-bottom:10px}
+.cvp .cvt{display:flex;justify-content:space-between;gap:12px}
+.cvp .cvt b{font:800 13px 'Montserrat',Arial,sans-serif}.cvp .cvt span{color:#666;font-size:11.5px;white-space:nowrap}
+.cvp .cvo{color:#555;font-size:12px}
+.cvp ul{margin:4px 0 0;padding-left:16px}
+.cvp li{margin-bottom:2px}
+.cvp .sk{display:flex;flex-wrap:wrap;gap:6px}
+.cvp .sk span{border:1px solid #ccd;border-radius:999px;padding:3px 9px;font-size:11.5px}
+.cv-classic .cvh{text-align:center;border-bottom:3px double var(--pc);margin:0 56px;padding:46px 0 14px}
+.cv-classic .cvh h1{font-family:Georgia,'Times New Roman',serif;font-weight:700;letter-spacing:.04em}
+.cv-classic .cv-body{padding-top:4px}
+.cv-classic .cvs h3{text-align:center;border:0;letter-spacing:.24em}
+.cv-bold .cvh{background:var(--pc);color:#fff;padding:40px 56px 24px}
+.cv-bold .cvh h1{color:#fff}.cv-bold .cvtitle{color:rgba(255,255,255,.85)}.cv-bold .cvc{color:rgba(255,255,255,.8)}
+.cv-bold .cv-body{padding-top:6px}
+.cv-side .cv-grid{display:grid;grid-template-columns:250px 1fr;flex:1}
+.cv-side aside{background:var(--pc);color:#E8EDF5;padding:0 24px 24px}
+.cv-side aside .cvh{padding:46px 0 10px}
+.cv-side aside .cvh h1{color:#fff;font-size:25px}
+.cv-side aside .cvtitle{color:rgba(255,255,255,.85)}
+.cv-side aside .cvc{color:rgba(255,255,255,.75);line-height:1.8}
+.cv-side aside .cvs h3{color:#fff;border-color:rgba(255,255,255,.4)}
+.cv-side aside .sk span{border-color:rgba(255,255,255,.35);color:#fff}
+.cv-side .cv-main{padding:30px 34px 20px}
+
+/* CV gallery */
+.cvg{display:grid;grid-auto-flow:column;grid-auto-columns:78px;gap:10px;overflow-x:auto;padding:2px 2px 8px;scroll-snap-type:x mandatory;scrollbar-width:thin}
+@media (min-width:1080px){.cvg{grid-auto-flow:row;grid-template-columns:repeat(4,minmax(0,1fr));overflow:visible}}
+.cvo-t{position:relative;display:grid;gap:6px;justify-items:center;cursor:pointer;scroll-snap-align:start}
+.cvo-t input{position:absolute;opacity:0;width:1px;height:1px}
+.cvo-t em{font:700 11.5px var(--display);font-style:normal;color:var(--ink-2);text-align:center}
+.cvo-t input:checked~em{color:var(--teal-ink)}
+.cvth{--c:#0E1F3A;width:72px;height:96px;background:#fff;border:2px solid var(--line);border-radius:6px;position:relative;overflow:hidden;display:block;box-shadow:0 4px 12px -6px rgba(14,31,58,.35);transition:transform .2s,border-color .2s}
+.cvo-t:hover .cvth{transform:translateY(-3px)}
+.cvo-t input:checked+.cvth{border-color:var(--teal);box-shadow:0 0 0 3px color-mix(in srgb,var(--teal) 35%,transparent)}
+.cvth i,.cvth b,.cvth u,.cvth s{position:absolute;display:block;text-decoration:none}
+.cvth b{left:8px;top:9px;width:34px;height:6px;border-radius:3px;background:var(--c)}
+.cvth u{left:8px;right:8px;top:21px;height:2px;background:var(--c);opacity:.7}
+.cvth s{left:8px;right:12px;top:30px;height:52px;background:repeating-linear-gradient(#DCE2EA 0 3px,transparent 3px 8px)}
+.cvth-side i{left:0;top:0;bottom:0;width:22px;background:var(--c)}.cvth-side b{left:28px;width:30px}.cvth-side u,.cvth-side s{left:28px}
+.cvth-right i{right:0;top:0;bottom:0;width:20px;background:color-mix(in srgb,var(--c) 18%,#fff)}.cvth-right s{right:26px}
+.cvth-classic b{left:19px}.cvth-classic u{height:3px;border-top:1px solid var(--c);border-bottom:1px solid var(--c);background:none}
+.cvth-bold i{left:0;right:0;top:0;height:24px;background:var(--c)}.cvth-bold b{background:#fff;top:8px}.cvth-bold u{display:none}
+.cvth-executive u{height:4px;border-top:1px solid var(--c);border-bottom:1px solid var(--c);background:none}.cvth-executive b{height:5px;width:40px}
+.cvth-timeline i{left:10px;top:28px;bottom:10px;width:2px;background:var(--c)}.cvth-timeline s{left:16px}
+.cvth-minimal b{background:#333;height:5px}.cvth-minimal u{background:#ccc;height:1px}
+.cvth-creative i{left:-14px;top:-14px;width:40px;height:40px;border-radius:50%;background:var(--c)}.cvth-creative b{left:30px;width:30px}.cvth-creative u{left:30px}
+.cvth-compact s{top:26px;height:62px;background:repeating-linear-gradient(#DCE2EA 0 2px,transparent 2px 5px)}
+.cvth-elegant b{left:18px;width:36px;height:5px}.cvth-elegant u{left:24px;right:24px;height:1px}
+.cvth-labels i{left:8px;top:28px;width:14px;height:56px;background:repeating-linear-gradient(var(--c) 0 3px,transparent 3px 14px)}.cvth-labels s{left:26px}
+.swatches{display:flex;gap:8px;flex-wrap:wrap;margin-top:4px}
+.sw{width:30px;height:30px;border-radius:50%;border:3px solid var(--surface);box-shadow:0 0 0 1.5px var(--line);cursor:pointer;transition:transform .15s}
+.sw:hover{transform:scale(1.1)}.sw.on{box-shadow:0 0 0 2.5px var(--teal)}
+.fonts{display:flex;gap:8px;flex-wrap:wrap}
+.fonts label{position:relative}
+.fonts input{position:absolute;opacity:0;width:1px;height:1px}
+.fonts span{display:inline-block;border:1.5px solid var(--line);background:var(--surface);border-radius:10px;padding:8px 12px;font-size:14px;cursor:pointer}
+.fonts input:checked+span{border-color:var(--teal);background:color-mix(in srgb,var(--teal) 12%,var(--surface))}
+.fonts .fs-modern{font:800 14px 'Montserrat',sans-serif}.fonts .fs-elegant{font:700 15px 'Playfair Display',Georgia,serif}.fonts .fs-clean{font:700 14px 'DM Sans',sans-serif}
+/* CV photo + fonts */
+.cvp .cvh.hasph{display:flex;gap:20px;align-items:center}
+.cvp .cvph{width:92px;height:92px;border-radius:50%;object-fit:cover;flex:none;border:3px solid #fff;box-shadow:0 0 0 2px var(--pc)}
+.cvp.cvf-elegant{font-family:'Lora',Georgia,serif}
+.cvp.cvf-elegant .cvh h1,.cvp.cvf-elegant .cvs h3,.cvp.cvf-elegant .cvt b{font-family:'Playfair Display',Georgia,serif}
+.cvp.cvf-clean .cvh h1,.cvp.cvf-clean .cvs h3,.cvp.cvf-clean .cvt b,.cvp.cvf-clean .cvtitle{font-family:'DM Sans',Arial,sans-serif}
+/* new CV designs */
+.cv-classic .cvh.hasph,.cv-elegant .cvh.hasph{flex-direction:column}
+.cv-executive .cvh{border-top:6px solid var(--pc);padding-top:40px;display:flex;justify-content:space-between;align-items:flex-end;gap:20px}
+.cv-executive .cvh h1{font-family:Georgia,'Times New Roman',serif;letter-spacing:.06em;text-transform:uppercase;font-size:27px}
+.cv-executive .cvs h3{border-bottom:3px double var(--pc)}
+.cv-right .cv-grid.r{display:grid;grid-template-columns:1fr 230px;flex:1}
+.cv-right .cv-main{padding:0 30px 20px 56px}
+.cv-right aside{background:#F4F6F9;padding:0 26px 20px;border-left:3px solid var(--pc)}
+.cv-right .cvh{border-bottom:4px solid var(--pc);margin-bottom:6px}
+.cv-timeline .cvs .cvi{position:relative;padding-left:20px;border-left:2px solid var(--pc);margin-left:4px;padding-bottom:4px}
+.cv-timeline .cvs .cvi:before{content:"";position:absolute;left:-7px;top:3px;width:12px;height:12px;border-radius:50%;background:#fff;border:3px solid var(--pc)}
+.cv-timeline .cvh{border-bottom:2px solid #E5E7EB}
+.cv-minimal{color:#222}
+.cv-minimal .cvh h1{color:#111;font-weight:800}
+.cv-minimal .cvs h3{color:#111;border-bottom:1px solid #DDD;letter-spacing:.2em;font-weight:700}
+.cv-minimal .cvph{box-shadow:none;border:0;border-radius:8px}
+.cv-creative .cvh{position:relative;padding-left:120px;min-height:150px}
+.cv-creative .cvh:before{content:"";position:absolute;left:-70px;top:-70px;width:200px;height:200px;border-radius:50%;background:var(--pc)}
+.cv-creative .cvh.hasph{padding-left:56px}.cv-creative .cvh.hasph:before{left:-110px}
+.cv-creative .cvh h1{color:var(--pc);font-size:34px}
+.cv-creative .cvs h3{border:0;background:var(--pc);color:#fff;display:inline-block;padding:4px 10px;border-radius:4px}
+.cv-compact{font-size:11.5px;line-height:1.45}
+.cv-compact .cvh{padding:34px 48px 10px;border-bottom:2px solid var(--pc)}
+.cv-compact .cvh h1{font-size:25px}
+.cv-compact .cv-body{padding:0 48px 14px;columns:1}
+.cv-compact .cvs{margin-top:10px}.cv-compact .cvi{margin-bottom:6px}
+.cv-elegant .cvh{text-align:center;padding-top:54px}
+.cv-elegant .cvh h1{font-family:'Playfair Display',Georgia,serif;font-weight:700;font-size:34px;letter-spacing:.02em}
+.cv-elegant .cvtitle{font-style:italic;font-weight:400;font-family:'Lora',Georgia,serif}
+.cv-elegant .cvs h3{text-align:center;border:0;position:relative;letter-spacing:.28em}
+.cv-elegant .cvs h3:after{content:"";display:block;width:40px;height:2px;background:var(--pc);margin:6px auto 0}
+.cv-labels .cvs{margin-top:16px}
+.cv-labels .cv-body .cvs{display:grid;grid-template-columns:130px 1fr;gap:16px;border-top:1px solid #E5E7EB;padding-top:12px}
+.cv-labels .cv-body .cvs h3{border:0;padding:0;margin:0}
+.cv-labels .cvh{border-left:6px solid var(--pc);margin-left:56px;padding-left:20px}
+
+
+/* ===================== Individual Desk ===================== */
+.st-hero .ph img{object-position:center 18%}
+.homescore{display:grid;gap:16px;align-items:center;margin-top:18px;border:2px solid var(--teal)}
+@media (min-width:760px){.homescore{grid-template-columns:minmax(0,1fr) minmax(0,1.2fr)}}
+.homescore h2{font-size:clamp(22px,3vw,28px);font-weight:900;margin:4px 0 6px}
+.hs-big{font:900 54px/1 var(--display);color:var(--teal-ink);margin:6px 0}
+.hs-big small{font-size:20px;color:var(--ink-2)}
+.hs-r{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.hs-t{display:flex;flex-direction:column;gap:2px;text-decoration:none;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:10px 12px;min-width:140px;flex:1}
+.hs-t span{font-size:12.5px;color:var(--ink-2)}.hs-t b{font:900 20px var(--display)}
+.mentor-band{display:grid;gap:20px;align-items:center;margin-top:26px;overflow:hidden}
+@media (min-width:860px){.mentor-band{grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr)}}
+.mentor-band figure{margin:-22px -22px 0;aspect-ratio:16/10;overflow:hidden}
+@media (min-width:860px){.mentor-band figure{margin:-22px 0 -22px -22px;height:calc(100% + 44px);aspect-ratio:auto}}
+.mentor-band img{width:100%;height:100%;object-fit:cover;display:block}
+.mentor-band h2{font-size:clamp(24px,3.4vw,32px);font-weight:900;margin:6px 0 8px}
+.sl{border-bottom:1px solid var(--line);padding-bottom:12px}
+.sl-h{display:flex;justify-content:space-between;align-items:center;font-family:var(--display)}
+.sl-h output{font:900 20px var(--display);color:var(--teal-ink);min-width:32px;text-align:right}
+input[type=range]{width:100%;accent-color:var(--teal);height:28px;padding:0;border:0;background:none}
+.wheel svg{width:100%;max-width:360px;display:block;margin:0 auto}
+.ins{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}
+.ins-c{display:flex;flex-direction:column;gap:2px;border-radius:14px;padding:12px;text-decoration:none;color:var(--ink);border:1px solid var(--line)}
+.ins-c span{font:800 11px var(--display);letter-spacing:.14em;text-transform:uppercase}
+.ins-c.good{background:color-mix(in srgb,#22A06B 10%,var(--surface))}.ins-c.good span{color:#178A5B}
+.ins-c.bad{background:color-mix(in srgb,var(--teal) 10%,var(--surface))}.ins-c.bad span{color:var(--teal-ink)}
+.ins-c b{font:800 15px var(--display)}.ins-c em{font-style:normal;font-size:12.5px;color:var(--ink-2)}
+.hbars{display:flex;gap:8px;align-items:flex-end;height:140px;padding-top:18px}
+.hb{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;gap:4px;min-width:0}
+.hb i{display:block;width:100%;max-width:38px;background:var(--teal);border-radius:8px 8px 3px 3px}
+.hb i.neg{background:#D64545}
+.hb b{font:800 11.5px var(--display)}.hb span{font-size:11px;color:var(--ink-2)}
+.testgrid{display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(270px,1fr))}
+.testc{all:unset;box-sizing:border-box;cursor:pointer;display:flex;flex-direction:column;gap:8px;background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:20px;transition:border-color .15s,transform .15s}
+.testc:hover,.testc:focus-visible{border-color:var(--teal);transform:translateY(-2px)}
+.testc .ic{width:44px;height:44px;border-radius:13px;display:grid;place-items:center;background:color-mix(in srgb,var(--teal) 14%,transparent);color:var(--teal-ink)}
+.testc h3{font:800 18px var(--display);margin:0}.testc p{margin:0;color:var(--ink-2);font-size:14.5px}
+.tmeta{font-size:12.5px;color:var(--ink-2)}
+.testc .go{font:800 13px var(--display);color:var(--teal-ink);margin-top:auto}
+.testc .badge{align-self:flex-start;margin-top:auto}
+.titems{display:grid;gap:12px;margin-top:14px}
+.tq{border:1px solid var(--line);border-radius:14px;padding:14px;margin:0;background:var(--surface);transition:border-color .15s}
+.tq.answered{border-color:color-mix(in srgb,var(--teal) 55%,var(--line))}
+.tq legend{display:flex;gap:10px;align-items:flex-start;font:700 15px/1.4 var(--display);padding:0;float:left;width:100%;margin-bottom:10px}
+.tq legend span{flex:none;width:26px;height:26px;border-radius:8px;display:grid;place-items:center;background:var(--bg);font-size:13px}
+.tq.answered legend span{background:var(--teal);color:#fff}
+.scale{clear:both;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+.scale label{position:relative}
+.scale input{position:absolute;opacity:0;width:1px;height:1px}
+.scale span{display:block;text-align:center;border:1.5px solid var(--line);border-radius:10px;padding:10px 4px;font:700 12.5px var(--display);cursor:pointer;line-height:1.2}
+.scale input:checked+span{background:var(--teal);border-color:var(--teal);color:#fff}
+.scale input:focus-visible+span{outline:3px solid var(--teal);outline-offset:2px}
+.tres{margin-top:16px;border:2px solid var(--teal)}
+.tres-top{display:flex;gap:18px;align-items:center}
+.tres h2{font-size:clamp(26px,4vw,34px);font-weight:900;margin:2px 0 0}
+.ring-r{--p:0;flex:none;width:104px;height:104px;border-radius:50%;display:grid;place-items:center;background:conic-gradient(var(--teal) calc(var(--p)*1%),var(--line) 0)}
+.ring-r b{width:80px;height:80px;border-radius:50%;background:var(--surface);display:grid;place-items:center;font:900 24px var(--display)}
+.dims{display:grid;gap:8px}
+.dim{display:grid;grid-template-columns:minmax(110px,170px) 1fr 44px;gap:10px;align-items:center;font-size:14px}
+.dim b{font-family:var(--display);text-align:right}
+.dbar2{height:10px;background:var(--bg);border-radius:999px;overflow:hidden;border:1px solid var(--line)}
+.dbar2 i{display:block;height:100%;border-radius:999px}
+.bigq{font:800 clamp(19px,2.4vw,24px)/1.35 var(--display);color:var(--ink);background:color-mix(in srgb,var(--teal) 8%,var(--surface));border-left:4px solid var(--teal);border-radius:0 14px 14px 0;padding:16px 18px;margin:8px 0}
+.bigq:empty{display:none}
+.bigq .eyebrow{display:block;margin-bottom:6px}.bigq p{margin:0;font-size:17px;font-weight:700}
+.venn{display:grid;gap:8px}
+.venn div{border-radius:12px;padding:10px 12px;font-size:14px;background:var(--bg);border:1px solid var(--line)}
+.venn span{display:block;font:800 11px var(--display);letter-spacing:.14em;text-transform:uppercase;color:var(--teal-ink);margin-bottom:2px}
+.plan30{display:grid;gap:12px;max-height:560px;overflow:auto;padding-right:4px}
+.wk .eyebrow{margin:0 0 6px}
+.day{display:grid;grid-template-columns:58px 1fr;gap:8px;padding:8px 0;border-bottom:1px dashed var(--line);font-size:14px}
+.day span{font:800 12.5px var(--display);color:var(--teal-ink)}.day p{margin:0}
+.biogrid{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(300px,1fr))}
+.bio{white-space:pre-line;margin:8px 0;font-size:15px;line-height:1.6}
+.goals{display:grid;gap:14px;margin-top:8px}
+.goal{display:grid;grid-template-columns:40px 1fr;gap:12px;border:1px solid var(--line);border-radius:16px;padding:14px;background:var(--surface)}
+.gn{width:36px;height:36px;border-radius:11px;background:var(--teal);color:#fff;display:grid;place-items:center;font:900 16px var(--display)}
+.goal output{font:900 14px var(--display);color:var(--teal-ink);margin-left:6px}
+.habits{overflow-x:auto}
+.hrow{display:grid;grid-template-columns:minmax(120px,1fr) repeat(7,36px) 30px;gap:6px;align-items:center;padding:6px 0;min-width:430px}
+.hrow.hh b{text-align:center;font:800 12px var(--display);color:var(--ink-2)}
+.hrow.hh b.tdy{color:var(--teal-ink)}
+.hn{font-size:14px;font-weight:600}
+.hc{width:34px;height:34px;border-radius:10px;border:1.5px solid var(--line);background:var(--surface);cursor:pointer}
+.hc.on{background:var(--teal);border-color:var(--teal);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12l5 5L20 7'/%3E%3C/svg%3E");background-size:20px;background-repeat:no-repeat;background-position:center}
+.hx{width:28px;height:28px;border-radius:8px;border:0;background:none;color:var(--ink-2);font-size:20px;cursor:pointer}
+.nwbox{border:2px solid var(--teal)}
+.nwbig{font:900 clamp(32px,5vw,46px)/1.05 var(--display);color:var(--ink);margin:4px 0 10px;word-break:break-word}
+.nwbig.neg{color:#D64545}
+.nwsplit{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.nwsplit div{background:var(--bg);border-radius:12px;padding:10px 12px;display:flex;flex-direction:column}
+.nwsplit span{font-size:12.5px;color:var(--ink-2)}.nwsplit b{font:800 16px var(--display);word-break:break-word}
+.ladder{display:grid;gap:8px}
+.rung{display:grid;grid-template-columns:34px 1fr;gap:10px;padding:10px;border-radius:12px;border:1px solid var(--line);opacity:.6}
+.rung span{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:var(--bg);font:900 14px var(--display)}
+.rung b{font:800 15px var(--display)}.rung p{margin:2px 0 0;font-size:13.5px;color:var(--ink-2)}
+.rung.past{opacity:.85}.rung.past span{background:#22A06B;color:#fff}
+.rung.on{opacity:1;border:2px solid var(--teal);background:color-mix(in srgb,var(--teal) 7%,var(--surface))}.rung.on span{background:var(--teal);color:#fff}
+.rung .next{color:var(--ink);margin-top:6px}
+.grid3w{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}
+.ans-s .big small{font-size:15px;color:var(--ink-2);font-weight:700}
+.lab-s{font:800 12px var(--display);letter-spacing:.14em;text-transform:uppercase;color:var(--ink-2);margin:0 0 8px}
+.timeline{display:grid;gap:14px}
+.tl-i{display:grid;grid-template-columns:76px 1fr;gap:12px;align-items:start}
+.tl-d{position:sticky;top:90px;background:var(--navy);color:#fff;border-radius:14px;padding:12px 8px;text-align:center}
+.tl-d b{display:block;font:900 15px var(--display)}.tl-d span{font-size:12.5px;color:var(--vio-lt)}
+textarea.sealed{filter:blur(5px);user-select:none}
+.pl{margin:0 0 12px;padding-left:20px}.pl li{margin:3px 0}
+.pl.must li::marker{color:var(--teal-ink)}.pl.bring li::marker{color:#22A06B}
+.flagc.good{border-top:4px solid #22A06B}.flagc.bad{border-top:4px solid #D64545}
+.vpaper{padding:0}
+.vp{padding:70px 76px 56px;display:flex;flex-direction:column;gap:22px;flex:1;font-family:'Lora',Georgia,serif;color:#1C2433}
+.vp-h{border-bottom:3px solid #EE6352;padding-bottom:16px}
+.vp-k{font:800 12px Montserrat,sans-serif;letter-spacing:.24em;color:#C2412F;margin:0}
+.vp h1{font:900 40px/1.1 Montserrat,sans-serif;color:#0E1F3A;margin:8px 0 0}
+.vp-w{margin:8px 0 0;font:600 15px 'DM Sans',sans-serif;color:#4A5568}
+.vp-m span,.vp-g span{display:block;font:800 11.5px Montserrat,sans-serif;letter-spacing:.18em;text-transform:uppercase;color:#C2412F;margin-bottom:4px}
+.vp-m p{font:700 21px/1.4 'Lora',Georgia,serif;margin:0;color:#0E1F3A}
+.vp-v{display:flex;flex-wrap:wrap;gap:8px}
+.vp-v b{font:800 13px Montserrat,sans-serif;padding:7px 14px;border-radius:999px;background:#FDECEA;color:#9E2E22}
+.vp-g{display:grid;grid-template-columns:1fr 1fr;gap:18px 26px}
+.vp-g p{margin:0;font-size:15px;line-height:1.6}
+.vp-empty{color:#98A0AD;font-style:italic}
+.vp-f{margin-top:auto;font:italic 14px 'Lora',Georgia,serif;color:#6B7280;text-align:center;border-top:1px solid #E5E7EB;padding-top:14px}
+.mentor-hero{display:grid;gap:22px;align-items:center;background:var(--navy);color:#fff;border-radius:24px;padding:28px;margin-top:22px;overflow:hidden}
+@media (min-width:900px){.mentor-hero{grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);padding:40px}}
+.mentor-hero h1{font-size:clamp(30px,4.6vw,48px);font-weight:900;color:#fff;margin:8px 0 10px}
+.mentor-hero p{color:#C9D6E6;font-size:17px}
+.mentor-hero .eyebrow{color:var(--vio-lt)}
+.mentor-hero .btn-ghost{color:#fff;border-color:rgba(255,255,255,.35)}
+.mentor-hero figure{margin:0}.mentor-hero img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:18px;display:block}
+.cur-tog{display:inline-flex;gap:4px;background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:4px;margin:22px 0 14px}
+.cur-tog button{border:0;background:none;font:800 14px var(--display);padding:9px 16px;border-radius:999px;cursor:pointer;color:var(--ink)}
+.cur-tog button.on{background:var(--navy);color:#fff}
+.progs{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));align-items:stretch}
+.prog{position:relative;display:flex;flex-direction:column;gap:6px;background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:22px}
+.prog.feat{border:2px solid var(--teal);box-shadow:0 18px 40px rgba(238,99,82,.18)}
+.pbadge{position:absolute;top:-12px;left:22px;background:var(--teal);color:#fff;font:800 11px var(--display);letter-spacing:.12em;text-transform:uppercase;padding:5px 10px;border-radius:999px}
+.prog h3{font:900 19px var(--display);margin:4px 0 0}
+.plen{margin:0;color:var(--ink-2);font-size:14px}
+.pprice{font:900 34px var(--display);color:var(--ink);margin-top:8px}
+.pinst{margin:0;font-size:13px;color:var(--ink-2)}
+.prog ul{margin:10px 0;padding-left:20px;font-size:14.5px}.prog li{margin:5px 0}
+.pfit{font-size:13.5px;color:var(--ink-2);margin:0 0 12px}
+.prog .btn{margin-top:auto;justify-content:center}
+.mentor-band .btn-ghost{color:var(--ink)}
 </style>
 </head>
 <body>
 <header class="top">
   <div class="wrap bar">
-    <a class="brand" href="../" aria-label="SIPCONSULTS home"><svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="11" fill="#fff" fill-opacity=".1"/><rect x="9" y="21" width="5.5" height="10" rx="2.75" fill="#fff"/><rect x="17.25" y="15" width="5.5" height="16" rx="2.75" fill="#fff"/><rect x="25.5" y="9" width="5.5" height="22" rx="2.75" fill="#33BFB4"/></svg><span><b>SIPCONSULTS</b><small>FOR INDIVIDUALS</small></span></a>
-    <div class="hdr-r"><button class="theme" id="themeBtn" type="button" aria-label="Switch light or dark mode"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></button><a class="back" href="../">SIPCONSULTS</a></div>
+    <a class="brand" href="#home" aria-label="SIP Individual Desk home"><span class="cap"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></svg></span><span><b>SIP Individual Desk</b><small>BY SIPCONSULTS</small></span></a>
+    <nav class="topnav" aria-label="Tools">
+      <a href="#score" data-v="score">Scorecard</a>
+      <a href="#tests" data-v="tests">Self Tests</a>
+      <a href="#brand" data-v="brand">Personal Brand</a>
+      <a href="#networth" data-v="networth">Net Worth</a>
+      <div class="ddw" id="ddw"><button class="ddb" type="button" aria-expanded="false" aria-controls="dd">All tools<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button><div class="dd" id="dd"></div></div>
+      <a href="#mentor" data-v="mentor">Mentorship</a>
+    </nav>
+    <button class="theme" id="themeBtn" type="button" aria-label="Switch light or dark mode"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></button>
+    <a class="back" href="../">SIPCONSULTS</a>
   </div>
-  <nav class="aud" aria-label="Who we serve"><div class="wrap"><a href="../individuals/" class=on aria-current=page><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></svg>Individuals</a><a href="../students/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 10L12 5 2 10l10 5 10-5z"/><path d="M6 12v5c3 2 9 2 12 0v-5"/></svg>Students</a><a href="../desk/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M3 13h18"/></svg>Business</a><a href="../leaders/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2l3 6 6 .9-4.5 4.3 1 6.3L12 16.6 6.5 19.5l1-6.3L3 8.9 9 8z"/></svg>Leaders</a><a href="../nation/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 21V4"/><path d="M4 4h13l-2 4 2 4H4"/></svg>Nation</a></div></nav>
 </header>
+<nav class="segbar" aria-label="SIP Desk sections"><div class="wrap"><span class="lab">SIP Desk</span><a href="../individuals/" class="on" aria-current="page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></svg>Individuals</a><a href="../desk/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg>Business</a><a href="../students/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 10L12 5 2 10l10 5 10-5z"/><path d="M6 12v5c3 2 9 2 12 0v-5"/></svg>Students</a><a href="../leaders/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2l3 6 6 .9-4.5 4.3 1 6.3L12 16.5 6.5 19.5l1-6.3L3 8.9 9 8z"/></svg>Leaders</a><a href="../nation/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 21V4"/><path d="M4 4h13l-2 4 2 4H4"/></svg>Nation</a></div></nav>
+<nav class="tabs" aria-label="Tools">
+  <a href="#home" data-v="home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>Home</a><a href="#score" data-v="score"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 3v9l6 4"/></svg>Score</a><a href="#tests" data-v="tests"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 11l3 3 8-8"/><path d="M20 12v7a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h9"/></svg>Tests</a><a href="#brand" data-v="brand"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2l3 6 6 .9-4.5 4.3 1 6.3L12 16.6 6.5 19.5l1-6.3L3 8.9 9 8z"/></svg>Brand</a><button type="button" id="moreBtn" aria-expanded="false" aria-controls="sheet"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>More</button>
+</nav>
+<div class="sheet" id="sheet" hidden><div class="in" role="dialog" aria-label="All tools" id="sheetIn"></div></div>
 <main>
-<section class="hero"><div class="wrap hg"><div><p class="eyebrow">For individuals</p><h1>Grow your money, your skills and your <em>future</em>.</h1><p class="lead">Practical tools and teaching for everyday people: manage your money, build a CV, plan your next move and grow with mentoring from Peejay. Free to start.</p><div class="btns"><a class="btn btn-teal" href="#live">See what you can use today</a><a class="btn btn-wa" href="https://wa.me/2348103059416?text=Hello%20Peejay%2C%20I%20would%20like%20to%20book%20a%20one-on-one%20coaching%20session." target="_blank" rel="noopener">Book coaching on WhatsApp</a></div><p class="status"><i></i>Growing: new tools added as we build</p></div><figure class="ph"><img src="../img/pj-casual.jpg" alt="Ukanwa James smiling" width="1600" height="1060"><figcaption>Ukanwa James, coach and author</figcaption></figure></div></section>
-<section class="s"><div class="wrap"><div class="sh"><p class="eyebrow">Use it today</p><h2>Free tools and teaching, ready now</h2><p>Tap any card. Everything here works on your phone, with no sign-up.</p></div><div class="cards"><a class="card" href="../#faith-and-finance"><span class="tag">Live now</span><b>Faith and Finance with Peejay</b><span>Daily, practical money lessons rooted in stewardship. Education only, no investment advice.</span><em>Start learning →</em></a><a class="card" href="../files/The_Monthly_Money_Map.pdf" target="_blank" rel="noopener"><span class="tag">Live now</span><b>The Monthly Money Map</b><span>A free printable guide to plan every naira, every month.</span><em>Download free →</em></a><a class="card" href="../students/#cv"><span class="tag">Live now</span><b>CV Maker</b><span>12 professional designs. Save as PDF or send on WhatsApp. For anyone, not just students.</span><em>Build my CV →</em></a><a class="card" href="../students/#statement"><span class="tag">Live now</span><b>Personal Statement Writer</b><span>For admissions, scholarships and jobs abroad. Write in your own words, step by step.</span><em>Write mine →</em></a><a class="card" href="../desk/#invoice"><span class="tag">Live now</span><b>Receipts for your side hustle</b><span>No receipt? Make one free for any service and send it on WhatsApp.</span><em>Make a receipt →</em></a><a class="card" href="../students/#abroad"><span class="tag">Live now</span><b>Study and work abroad guide</b><span>2026 rules for the UK, Canada, Germany and more, with a readiness checklist.</span><em>Plan my move →</em></a></div></div></section><section class="s alt"><div class="wrap"><div class="sh"><p class="eyebrow">Books by Ukanwa James</p><h2>Read, then act</h2><p>Short, practical books written from years of mentoring.</p></div><div class="cards"><a class="card" href="https://selar.com/78988vj7r9" target="_blank" rel="noopener"><span class="tag">Live now</span><b>Why Relationships Fail and How to Fix It</b><span>Honest, practical help for dating, marriage and family.</span><em>Get the book →</em></a><a class="card" href="https://selar.com/ln402473k4" target="_blank" rel="noopener"><span class="tag">Live now</span><b>Porn Is Fake</b><span>Break free and build real intimacy and self control.</span><em>Get the book →</em></a><a class="card" href="https://selar.com/13vlkd870f" target="_blank" rel="noopener"><span class="tag">Live now</span><b>Why Students Fail</b><span>The habits that hold good people back, and how to change them.</span><em>Get the book →</em></a></div></div></section><section class="s"><div class="wrap"><div class="sh"><p class="eyebrow">Coming next</p><h2>We are building more for you</h2><p>These tools are in development. They will appear here as each one is ready.</p></div><div class="cards"><div class="card soonc"><span class="tag soon">Coming next</span><b>Personal Budget Planner</b><span>See where your money goes and set a safe daily spend.</span><em>In development</em></div><div class="card soonc"><span class="tag soon">Coming next</span><b>Savings Goal Tracker</b><span>Save for rent, school fees or a business, step by step.</span><em>In development</em></div><div class="card soonc"><span class="tag soon">Coming next</span><b>Life Goals and Habits Planner</b><span>Set yearly goals, break them into weekly habits and track progress.</span><em>In development</em></div><div class="card soonc"><span class="tag soon">Coming next</span><b>Career Switch Roadmap</b><span>Move into a new field with a clear 90 day plan.</span><em>In development</em></div></div></div></section><section class="s"><div class="wrap"><div class="cta"><div><h2>Want personal guidance?</h2><p>Book a one-on-one coaching session with Peejay for money, career, purpose or relationships.</p></div><div class="btns" style="margin:0"><a class="btn btn-wa" href="https://wa.me/2348103059416?text=Hello%20Peejay%2C%20I%20would%20like%20to%20book%20a%20one-on-one%20coaching%20session." target="_blank" rel="noopener">Chat on WhatsApp</a></div></div></div></section>
+<!-- ===================== HOME ===================== -->
+<section class="view" id="v-home">
+  <div class="wrap">
+    <div class="hero st-hero">
+      <div>
+      <span class="pill">FOR INDIVIDUALS · FREE · NIGERIA AND THE WORLD</span>
+      <h1>Know yourself. Build your brand. <em>Grow your worth.</em></h1>
+      <p>Tools, self tests and mentoring for people who want more from life: a clear vision, a personal brand people trust, growing net worth, a strong marriage and a family that thrives.</p>
+      <div class="row">
+        <a class="btn btn-primary" href="#score">Take my Life Scorecard</a>
+        <a class="btn btn-ghost" style="color:#fff;border-color:rgba(255,255,255,.35)" href="#tests">Self tests</a>
+        <a class="btn btn-ghost" style="color:#fff;border-color:rgba(255,255,255,.35)" href="#mentor">Get mentored</a>
+      </div>
+      </div>
+      <figure class="ph"><img src="../img/pj-native.jpg" alt="Ukanwa James, mentor and author" loading="eager" style="object-position:center 18%"><figcaption>Ukanwa James · economist, mentor and author</figcaption></figure>
+    </div>
+
+    <div id="homeScore"></div>
+
+    <div class="quick"><p class="eyebrow">What do you want today?</p><div class="qsr" id="quickRow"></div></div>
+
+    <div id="toolGroups"></div>
+
+    <div class="card mentor-band">
+      <figure><img src="../img/trainer-adults.jpg" alt="Ukanwa James training professionals" loading="lazy"></figure>
+      <div>
+        <p class="eyebrow">Peejay Mentorship</p>
+        <h2>Want someone to walk with you?</h2>
+        <p class="muted">Six or twelve months of one on one mentoring to build your vision, your personal brand, your income and your net worth, with real accountability. Places are limited each quarter.</p>
+        <div class="row" style="margin-top:14px"><a class="btn btn-primary" href="#mentor">See programmes and fees</a><a class="btn btn-ghost" href="#mentor-apply">Apply now</a></div>
+      </div>
+    </div>
+
+    <div class="grouph"><h2>Read with Peejay</h2><span>Books that go deeper</span></div>
+    <div class="tools">
+      <a class="tool" href="https://selar.com/78988vj7r9" target="_blank" rel="noopener"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8L12 21l8.8-8.6a5.5 5.5 0 0 0 0-7.8z"/></svg></span><h3>Why Relationships Fail and How to Fix It</h3><p>Honest help for dating, marriage and family life.</p><span class="go">Get the book →</span></a>
+      <a class="tool" href="https://selar.com/ln402473k4" target="_blank" rel="noopener"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2l3 6 6 .9-4.5 4.3 1 6.3L12 16.6 6.5 19.5l1-6.3L3 8.9 9 8z"/></svg></span><h3>Porn Is Fake</h3><p>Break free, build self control and real intimacy.</p><span class="go">Get the book →</span></a>
+      <a class="tool" href="../#faith-and-finance"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="6" width="20" height="13" rx="2"/><path d="M2 10h20M6 15h4"/></svg></span><h3>Faith and Finance with Peejay</h3><p>Daily money lessons rooted in stewardship.</p><span class="go">Start learning →</span></a>
+    </div>
+
+    <div class="card" style="margin-top:22px"><div class="listhead"><h3>Your records</h3><span class="note-s" style="margin:0">Saved only on this device</span></div><p class="muted" style="margin:6px 0 12px">Back up your scores, plans and vision so you never lose them.</p><div class="row"><button class="btn btn-ghost" type="button" id="backupBtn">Back up my records</button><label class="btn btn-ghost" style="cursor:pointer">Restore from a backup<input type="file" id="restoreIn" accept="application/json" hidden></label></div></div>
+  </div>
+</section>
+
+<!-- ===================== LIFE SCORECARD ===================== -->
+<section class="view" id="v-score" hidden>
+  <div class="wrap">
+    <div class="head"><p class="eyebrow">Life Scorecard</p><h1>How is your life, really?</h1><p>Rate eight areas of your life from 1 to 10. Be honest: nobody sees this but you. You will get a chart of your life, your strongest and weakest areas, and exactly where to start.</p></div>
+    <details class="how"><summary>How to use this tool</summary><ol><li>Read each statement and move the slider. 10 means the statement is completely true for you today.</li><li>Watch your life wheel change as you go. A balanced wheel rolls smoothly. A lopsided one makes life bumpy.</li><li>Tap <b>Save today’s score</b>. Come back every month to see your progress.</li><li>Start with your lowest area. The button under it opens the tool that helps most.</li></ol></details>
+    <div class="split">
+      <div class="card"><div class="stack" id="scoreSliders"></div><div class="row" style="margin-top:16px"><button class="btn btn-primary" type="button" id="scoreSave">Save today’s score</button><button class="btn btn-ghost" type="button" id="scoreShare">Share my result</button></div></div>
+      <div class="pv"><div class="card"><div class="listhead"><h3>Your life wheel</h3><span class="badge info" id="scoreAvg"></span></div><div id="wheel" class="wheel"></div><div id="scoreInsight"></div><div id="scoreHist"></div></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== SELF TESTS ===================== -->
+<section class="view" id="v-tests" hidden>
+  <div class="wrap">
+    <div class="head"><p class="eyebrow">Self Tests</p><h1>Test yourself. Then grow.</h1><p>Six honest tests that measure where you are: your personal brand, your discipline and efficiency, your skills, your financial health, your readiness for marriage and the health of your family. Each takes about 3 minutes.</p></div>
+    <div class="notice" style="margin-bottom:16px">These are self assessments for reflection and growth, built from common coaching and premarital frameworks. They are not medical, psychological or financial diagnoses.</div>
+    <div class="testgrid" id="testList"></div>
+    <div id="testRun" hidden>
+      <div class="card">
+        <div class="listhead"><div><p class="eyebrow" id="tEyebrow"></p><h2 id="tTitle" style="font-size:clamp(22px,3.4vw,30px);font-weight:900;margin:4px 0 0"></h2></div><button class="btn btn-ghost btn-sm" type="button" id="tBack">All tests</button></div>
+        <p class="muted" id="tDesc"></p>
+        <div class="progress-s"><i id="tBar"></i></div><p class="note-s" id="tCount"></p>
+        <div id="tItems" class="titems"></div>
+        <div class="row" style="margin-top:16px"><button class="btn btn-primary" type="button" id="tSubmit">See my result</button></div>
+      </div>
+      <div id="tResult"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== BRAND ===================== -->
+<section class="view" id="v-brand" hidden>
+  <div class="wrap">
+    <div class="head"><p class="eyebrow">Personal Brand Builder</p><h1>Live your life like a brand</h1><p>Your personal brand is what people say about you when you leave the room. Build it on purpose: know what you stand for, say it clearly, show proof and stay consistent in how you look, speak and deliver.</p></div>
+    <details class="how"><summary>How to use this tool</summary><ol><li>Work through the five steps in order. Your answers save as you type.</li><li><b>Discover</b> finds the overlap of your strengths, your passion and what people need. It writes your brand statement.</li><li><b>Brand words</b> sets the three words you want people to feel, and the standards you will live by.</li><li><b>Pillars</b> gives you three topics to be known for and a 30 day visibility plan.</li><li><b>Bios</b> writes your short, LinkedIn and WhatsApp bios. Copy and paste them.</li><li><b>Presence</b> checks you are easy to find and trust online. Then take the Personal Brand Strength test.</li></ol></details>
+    <div class="steps-nav" id="brNav"><button class="on" type="button" data-br="discover">1. Discover</button><button type="button" data-br="words">2. Brand words</button><button type="button" data-br="pillars">3. Pillars and plan</button><button type="button" data-br="bios">4. Bios</button><button type="button" data-br="presence">5. Presence</button></div>
+    <form id="brForm" novalidate onsubmit="return false">
+    <div data-brstep="discover">
+      <div class="split">
+        <div class="card stack">
+          <label class="f">Your name<input name="name" placeholder="Ada Okeke"></label>
+          <label class="f">What are you good at?<i>Skills people praise you for</i><input name="good" placeholder="Explaining money, organising events, writing"></label>
+          <label class="f">What do you love doing, even unpaid?<input name="love" placeholder="Teaching young people, solving problems"></label>
+          <label class="f">What do people often ask you for help with?<input name="ask" placeholder="Budgets, CVs, advice on business ideas"></label>
+          <label class="f">Who do you want to serve?<i>Be specific</i><input name="aud" placeholder="young professionals in Nigeria"></label>
+          <label class="f">What do you help them do?<input name="what" placeholder="manage their money and build wealth"></label>
+          <label class="f">What result do they get?<input name="result" placeholder="they stop living from salary to salary"></label>
+          <label class="f">Your title or role<input name="title" placeholder="Financial educator and coach"></label>
+          <label class="f">One proof or achievement<input name="proof" placeholder="trained 300 people in budgeting"></label>
+        </div>
+        <div class="pv"><div class="card"><div class="listhead"><h3>Your brand statement</h3><button class="btn btn-ghost btn-sm" type="button" data-copy="bStatement">Copy</button></div><div class="bigq" id="bStatement"></div><p class="note-s">Use this as your filter. If a post, project or partnership does not support it, skip it.</p><h3 class="h3s" style="margin-top:16px">Your sweet spot</h3><div class="venn" id="bVenn"></div></div></div>
+      </div>
+    </div>
+    <div data-brstep="words" hidden>
+      <div class="card"><h3 class="h3s">Choose three brand words</h3><p class="muted">How do you want people to feel about you? Pick exactly three.</p><div class="chips" id="bWords"></div></div>
+      <div class="card" style="margin-top:14px"><div class="listhead"><h3>Live like a brand: my standards</h3><span class="badge info" id="bLivePct"></span></div><p class="muted">Great brands are consistent. Tick each standard you already keep. Work on the rest.</p><div class="checks" id="bLive"></div></div>
+    </div>
+    <div data-brstep="pillars" hidden>
+      <div class="split">
+        <div class="card stack">
+          <p class="muted" style="margin:0">Content pillars are the three topics you will talk about again and again until people link them to you.</p>
+          <label class="f">Pillar 1<input name="p1" placeholder="Budgeting and saving"></label>
+          <label class="f">Pillar 2<input name="p2" placeholder="Side income ideas"></label>
+          <label class="f">Pillar 3<input name="p3" placeholder="My journey and lessons"></label>
+          <label class="f">Main platform<select name="plat"><option>LinkedIn</option><option>WhatsApp Status</option><option>Facebook</option><option>Instagram</option><option>TikTok</option><option>YouTube</option><option>X (Twitter)</option></select></label>
+        </div>
+        <div class="pv"><div class="card"><div class="listhead"><h3>Your 30 day visibility plan</h3><button class="btn btn-ghost btn-sm" type="button" data-copy="bPlanTxt">Copy</button></div><div id="bPlan" class="plan30"></div><div id="bPlanTxt" hidden></div></div></div>
+      </div>
+    </div>
+    <div data-brstep="bios" hidden>
+      <div class="biogrid">
+        <div class="card"><div class="listhead"><h3>Short bio</h3><button class="btn btn-ghost btn-sm" type="button" data-copy="bioShort">Copy</button></div><p class="bio" id="bioShort"></p><p class="note-s">For Instagram, X and event programmes.</p></div>
+        <div class="card"><div class="listhead"><h3>LinkedIn headline and About</h3><button class="btn btn-ghost btn-sm" type="button" data-copy="bioLi">Copy</button></div><p class="bio" id="bioLi"></p></div>
+        <div class="card"><div class="listhead"><h3>WhatsApp About</h3><button class="btn btn-ghost btn-sm" type="button" data-copy="bioWa">Copy</button></div><p class="bio" id="bioWa"></p><p class="note-s">WhatsApp allows about 139 characters.</p></div>
+        <div class="card"><div class="listhead"><h3>Introduce yourself in 30 seconds</h3><button class="btn btn-ghost btn-sm" type="button" data-copy="bioPitch">Copy</button></div><p class="bio" id="bioPitch"></p><p class="note-s">Practise it out loud until it sounds natural.</p></div>
+      </div>
+    </div>
+    <div data-brstep="presence" hidden>
+      <div class="card"><div class="listhead"><h3>Online presence check</h3><span class="badge info" id="bPresPct"></span></div><p class="muted">Can people find you, understand you and trust you in one minute?</p><div class="checks" id="bPres"></div><div class="row" style="margin-top:14px"><a class="btn btn-primary" href="#tests" data-test="brand">Take the Personal Brand Strength test</a></div></div>
+    </div>
+    </form>
+  </div>
+</section>
+
+<!-- ===================== GROWTH ===================== -->
+<section class="view" id="v-growth" hidden>
+  <div class="wrap">
+    <div class="head"><p class="eyebrow">Personal Growth Plan</p><h1>Ninety days can change your life</h1><p>Most people overestimate what they can do in a week and underestimate what they can do in 90 days. Set three goals, give each a weekly action, and build the daily habits that carry you there.</p></div>
+    <details class="how"><summary>How to use this tool</summary><ol><li>Write up to three goals for the next 90 days. Make each one specific and measurable.</li><li>For each goal, write why it matters and the one action you will take every week.</li><li>Add up to six daily habits and tick them each day this week.</li><li>Review every Sunday. Update your progress bar for each goal.</li></ol></details>
+    <div class="card"><div class="listhead"><h3>My 90 day goals</h3><label class="minirow" style="font:700 13px var(--display)">Start date <input type="date" id="gStart" style="width:auto;padding:8px 10px"></label></div><p class="note-s" id="gDays"></p><div id="gGoals" class="goals"></div></div>
+    <div class="card" style="margin-top:14px"><div class="listhead"><h3>Daily habits this week</h3><span class="badge info" id="hPct"></span></div><div id="habitGrid" class="habits"></div><div class="row" style="margin-top:10px"><input id="habitNew" placeholder="Add a habit, for example Read 10 pages" style="flex:1;min-width:0"><button class="btn btn-primary btn-sm" type="button" id="habitAdd">Add</button></div></div>
+    <div class="card" style="margin-top:14px"><h3 class="h3s">Habits of people who grow</h3><ol class="tips" id="gTips"></ol><div class="row" style="margin-top:10px"><a class="btn btn-ghost" href="#tests" data-test="discipline">Test my discipline</a><a class="btn btn-ghost" href="#tests" data-test="skills">Test my skills</a></div></div>
+  </div>
+</section>
+
+<!-- ===================== NET WORTH ===================== -->
+<section class="view" id="v-networth" hidden>
+  <div class="wrap">
+    <div class="head"><p class="eyebrow">Net Worth Builder</p><h1>What you own minus what you owe</h1><p>Income is what you earn. Net worth is what you keep and grow. Calculate yours today, see your wealth stage, and track it every month. Wealth is built slowly, on purpose.</p></div>
+    <div class="notice" style="margin-bottom:16px">Education only. We do not recommend any investment, coin or scheme. Be very careful of anything that promises quick or guaranteed returns.</div>
+    <div class="split">
+      <div class="card stack">
+        <label class="f" style="max-width:220px">Currency<select id="nwCur"></select></label>
+        <h3 class="h3s">What you own</h3><div class="grid2" id="nwAssets"></div>
+        <h3 class="h3s">What you owe</h3><div class="grid2" id="nwLiabs"></div>
+        <h3 class="h3s">Your monthly picture</h3>
+        <div class="grid2"><label class="f">Monthly income (after tax)<input type="number" inputmode="decimal" min="0" id="nwInc"></label><label class="f">Monthly expenses<input type="number" inputmode="decimal" min="0" id="nwExp"></label></div>
+      </div>
+      <div class="pv">
+        <div class="card nwbox"><p class="eyebrow">Your net worth</p><div class="nwbig" id="nwTotal"></div><div class="nwsplit"><div><span>Assets</span><b id="nwA"></b></div><div><span>Debts</span><b id="nwL"></b></div></div><div class="kpis" style="margin:14px 0 0"><div class="kpi"><span>Savings rate</span><b id="nwRate"></b></div><div class="kpi"><span>Emergency cover</span><b id="nwCover"></b></div></div><div class="row" style="margin-top:14px"><button class="btn btn-primary" type="button" id="nwSave">Save this month</button></div></div>
+        <div class="card" style="margin-top:14px"><h3 class="h3s">Your wealth stage</h3><div id="nwLadder" class="ladder"></div></div>
+        <div class="card" style="margin-top:14px"><h3 class="h3s">Net worth over time</h3><div id="nwHist"></div></div>
+      </div>
+    </div>
+    <div class="card" style="margin-top:14px">
+      <h3 class="h3s">Goal planner: how much must I set aside?</h3>
+      <div class="grid3w"><label class="f">Net worth goal<input type="number" inputmode="decimal" min="0" id="gpGoal" placeholder="50000000"></label><label class="f">In how many years?<input type="number" inputmode="numeric" min="1" max="50" id="gpYears" value="10"></label><label class="f">Growth per year you assume (%)<input type="number" inputmode="decimal" min="0" max="50" id="gpRate" value="0"><i>Leave 0 to plan with savings only</i></label></div>
+      <div class="ans-s" id="gpOut"></div>
+    </div>
+    <div class="card" style="margin-top:14px"><h3 class="h3s">Ten rules for building net worth</h3><ol class="tips" id="nwRules"></ol></div>
+  </div>
+</section>
+
+<!-- ===================== VISION ===================== -->
+<section class="view" id="v-vision" hidden>
+  <div class="wrap">
+    <div class="head"><p class="eyebrow">Personal Vision Crafter</p><h1>Write the vision. Make it plain.</h1><p>A personal vision is a clear picture of who you are becoming and the life you are building. It guides your choices when life gets busy. Craft yours, print it and read it often.</p></div>
+    <details class="how"><summary>How to use this tool</summary><ol><li>Pick up to five core values. These are the things you will not trade.</li><li>Describe your life ten years from now in each area. Write as if it has already happened.</li><li>Complete your mission sentence.</li><li>Your vision builds on an A4 page. Save it as PDF and put it where you see it every day.</li></ol></details>
+    <div class="split">
+      <div class="card stack">
+        <label class="f">Your name<input id="vName" placeholder="Ada Okeke"></label>
+        <div><p class="lab-s">Core values (up to 5)</p><div class="chips" id="vValues"></div></div>
+        <div id="vAreas" class="stack"></div>
+        <label class="f">My mission: I exist to<input id="vMission" placeholder="help families escape poverty through skills and faith"></label>
+        <label class="f">The one word for this season<input id="vWord" placeholder="Build"></label>
+      </div>
+      <div class="pv">
+        <div class="pvbar"><b>Your vision page</b><div class="row"><button class="btn btn-dark btn-sm" type="button" data-print="vPaper">Save PDF</button><button class="btn btn-wa btn-sm" type="button" id="vShare">Share as text</button></div></div>
+        <div class="stage"><div class="scaler"><div class="paper vpaper" id="vPaper"></div></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== FUTURE ===================== -->
+<section class="view" id="v-future" hidden>
+  <div class="wrap">
+    <div class="head"><p class="eyebrow">You and Your Future</p><h1>Your future is built on purpose</h1><p>Turn your vision into a timeline. Describe your ideal day, set goals for 1, 3, 5 and 10 years, and write a letter to the person you are becoming.</p></div>
+    <div class="steps-nav" id="fuNav"><button class="on" type="button" data-fu="time">Life timeline</button><button type="button" data-fu="day">My ideal day</button><button type="button" data-fu="letter">Letter to my future self</button><button type="button" data-fu="legacy">My legacy</button></div>
+    <div data-fustep="time"><div class="timeline" id="fuTime"></div></div>
+    <div data-fustep="day" hidden><div class="card stack"><p class="muted" style="margin:0">Describe one ordinary day in your life five years from now, from morning to night. Where do you wake up? Who is with you? What work do you do? How do you feel?</p><textarea id="fuDay" rows="10" style="min-height:240px" placeholder="I wake up at 5:30 in our home in..."></textarea><p class="note-s">People who can picture their future clearly are more likely to make choices that lead there.</p></div></div>
+    <div data-fustep="letter" hidden><div class="card stack"><label class="f">Open this letter on<input type="date" id="fuOpen"></label><textarea id="fuLetter" rows="12" style="min-height:280px" placeholder="Dear future me,"></textarea><div class="row"><button class="btn btn-ghost" type="button" id="fuSeal">Seal my letter</button><span class="note-s" id="fuSealed" style="margin:0"></span></div></div></div>
+    <div data-fustep="legacy" hidden><div class="card stack"><p class="muted" style="margin:0">At the end of your life, what do you want people to say about you?</p><label class="f">My family will say<input id="lgFamily"></label><label class="f">My friends will say<input id="lgFriends"></label><label class="f">My community and work will say<input id="lgWork"></label><label class="f">God or my conscience will say<input id="lgFaith"></label><div class="bigq" id="lgOut"></div></div></div>
+  </div>
+</section>
+
+<!-- ===================== LOVE ===================== -->
+<section class="view" id="v-love" hidden>
+  <div class="wrap">
+    <div class="head"><p class="eyebrow">Finding a Spouse</p><h1>Choose well. Love well.</h1><p>The person you marry shapes your peace, your wealth and your children’s future. Become the right person, know what you truly need, and ask the hard questions before you say yes.</p></div>
+    <div class="steps-nav" id="loNav"><button class="on" type="button" data-lo="ready">Am I ready?</button><button type="button" data-lo="want">What I need</button><button type="button" data-lo="ask">Questions to ask</button><button type="button" data-lo="flags">Green and red flags</button></div>
+    <div data-lostep="ready"><div class="card"><h3 class="h3s">Become the person you want to marry</h3><ol class="tips"><li>Know your vision and values first. The Personal Vision Crafter helps.</li><li>Heal past hurts. Do not bring old wounds into a new home.</li><li>Get your money in order. Debt and poor habits strain marriages.</li><li>Build friendships with people of good character, and let mentors speak into your choices.</li><li>Pray, wait well and do not rush because of pressure or age.</li></ol><div class="row" style="margin-top:12px"><a class="btn btn-primary" href="#tests" data-test="marriage">Take the Marriage Readiness test</a><a class="btn btn-ghost" href="https://selar.com/78988vj7r9" target="_blank" rel="noopener">Read Why Relationships Fail</a></div></div></div>
+    <div data-lostep="want" hidden><div class="split"><div class="card stack"><p class="muted" style="margin:0">Separate what you cannot compromise on from what would simply be nice.</p><label class="f">Non negotiables<i>One per line. Values, faith, character.</i><textarea id="loMust" rows="6" placeholder="Shares my faith&#10;Honest with money&#10;Wants children"></textarea></label><label class="f">Nice to have<i>One per line</i><textarea id="loNice" rows="5" placeholder="Loves travel&#10;Good cook"></textarea></label><label class="f">What I bring to a marriage<i>One per line</i><textarea id="loBring" rows="5" placeholder="Loyalty&#10;Financial discipline"></textarea></label></div><div class="pv"><div class="card"><h3 class="h3s">My partner profile</h3><div id="loProfile"></div></div></div></div></div>
+    <div data-lostep="ask" hidden><div class="card"><div class="listhead"><h3>Questions to ask before marriage</h3><span class="badge info" id="loAskPct"></span></div><p class="muted">Talk through each one together. Tick it when you have honestly discussed it.</p><div id="loAsk"></div></div></div>
+    <div data-lostep="flags" hidden><div class="grid2"><div class="card flagc good"><h3 class="h3s">Green flags</h3><ul class="tips" id="loGreen"></ul></div><div class="card flagc bad"><h3 class="h3s">Red flags</h3><ul class="tips" id="loRed"></ul></div></div><p class="note-s" style="margin-top:12px">If you feel unsafe or controlled in a relationship, speak to someone you trust or a counsellor today.</p></div>
+  </div>
+</section>
+
+<!-- ===================== FAMILY ===================== -->
+<section class="view" id="v-family" hidden>
+  <div class="wrap">
+    <div class="head"><p class="eyebrow">Building Your Family</p><h1>A strong family is built, not wished for</h1><p>Write a family vision, set the rhythms that keep you close, manage money together and grow with your children at every stage.</p></div>
+    <div class="steps-nav" id="faNav"><button class="on" type="button" data-fa="vision">Family vision</button><button type="button" data-fa="rhythm">Family rhythms</button><button type="button" data-fa="money">Money meeting</button><button type="button" data-fa="parent">Parenting by stage</button><button type="button" data-fa="couple">Couple check in</button></div>
+    <div data-fastep="vision"><div class="split"><div class="card stack"><label class="f">Family name<input id="faName" placeholder="The Okeke Family"></label><div><p class="lab-s">Our family values (up to 5)</p><div class="chips" id="faValues"></div></div><label class="f">Our family exists to<input id="faWhy" placeholder="love God, love each other and serve our community"></label><label class="f">In our home we always<input id="faAlways" placeholder="speak kindly, tell the truth, finish what we start"></label><label class="f">In our home we never<input id="faNever" placeholder="insult each other or go to bed angry"></label><label class="f">Our big dream as a family<input id="faDream" placeholder="own our home, educate every child and support our parents"></label></div><div class="pv"><div class="pvbar"><b>Family vision page</b><div class="row"><button class="btn btn-dark btn-sm" type="button" data-print="faPaper">Save PDF</button></div></div><div class="stage"><div class="scaler"><div class="paper vpaper" id="faPaper"></div></div></div></div></div></div>
+    <div data-fastep="rhythm" hidden><div class="card"><div class="listhead"><h3>Healthy family rhythms</h3><span class="badge info" id="faRPct"></span></div><div id="faRhythm"></div><div class="row" style="margin-top:12px"><a class="btn btn-ghost" href="#tests" data-test="family">Take the Family Health test</a></div></div></div>
+    <div data-fastep="money" hidden><div class="card"><h3 class="h3s">The monthly family money meeting</h3><p class="muted">Thirty minutes, once a month. It prevents most money fights.</p><ol class="tips" id="faMoney"></ol><a class="btn btn-ghost" href="#networth">Calculate our family net worth</a></div></div>
+    <div data-fastep="parent" hidden><div class="tools" id="faParent"></div></div>
+    <div data-fastep="couple" hidden><div class="card"><h3 class="h3s">Twenty minute weekly couple check in</h3><p class="muted">Sit together without phones. Take turns answering.</p><ol class="tips" id="faCouple"></ol></div></div>
+  </div>
+</section>
+
+<!-- ===================== MENTORSHIP ===================== -->
+<section class="view" id="v-mentor" hidden>
+  <div class="wrap">
+    <div class="mentor-hero">
+      <div><p class="eyebrow">Peejay Mentorship</p><h1>Become a high value individual</h1><p>One on one mentoring with Ukanwa James to build your vision, your personal brand, your income and your net worth, and to live a life of purpose and legacy. Real plans, real accountability, real results.</p><div class="row"><a class="btn btn-primary" href="#mentor-apply" data-scroll="mApply">Apply now</a><a class="btn btn-ghost" href="#score">Take the Life Scorecard first</a></div></div>
+      <figure><img src="../img/trainer-class.jpg" alt="Ukanwa James training a group of adults" loading="lazy"></figure>
+    </div>
+    <div class="cur-tog" role="group" aria-label="Show prices in"><button type="button" class="on" data-cur="ng">Nigeria (₦)</button><button type="button" data-cur="us">Outside Nigeria (US$)</button></div>
+    <div class="progs" id="progs"></div>
+    <div class="grid2" style="margin-top:18px">
+      <div class="card"><h3 class="h3s">What we work on together</h3><ol class="tips"><li>Your personal vision, values and 90 day plans</li><li>Your personal brand: statement, presence and visibility</li><li>Income growth: career moves, skills and side income</li><li>Money habits and a net worth roadmap</li><li>Discipline, focus and leadership</li><li>Relationships, marriage and family vision</li></ol></div>
+      <div class="card"><h3 class="h3s">How it works</h3><ol class="tips"><li>Apply below. Your application opens WhatsApp.</li><li>We hold a short call to confirm the programme fits you.</li><li>You pay to SIPCONSULTS Company Limited, in full or in instalments.</li><li>Sessions run online or in person in Owerri, at times that suit you.</li><li>You get a written plan after your first session and a review every quarter.</li></ol><p class="note-s">We do not give investment advice or promise riches. We teach principles, build habits and hold you accountable.</p></div>
+    </div>
+    <div class="card" id="mApply" style="margin-top:18px">
+      <h2 style="font-size:clamp(22px,3.4vw,30px);font-weight:900;margin:0 0 6px">Apply for mentorship</h2><p class="muted">Tell us about yourself. We reply on WhatsApp, usually within a day.</p>
+      <form id="mForm" class="stack" novalidate onsubmit="return false">
+        <div class="grid2"><label class="f">Full name<input name="name" autocomplete="name"></label><label class="f">Country and city<input name="loc" placeholder="Nigeria, Owerri"></label></div>
+        <div class="grid2"><label class="f">Phone or WhatsApp<input name="phone" type="tel" inputmode="tel" autocomplete="tel"></label><label class="f">Programme<select name="prog"><option value="legacy">Legacy · 12 months</option><option value="rise">Rise · 6 months</option><option value="clarity">Clarity Session · one session</option></select></label></div>
+        <label class="f">What do you do now?<input name="now" placeholder="Accountant, two years; small online business"></label>
+        <label class="f">What do you most want to achieve in the next 12 months?<textarea name="goal" rows="3" style="min-height:90px"></textarea></label>
+        <label class="f">Payment preference<select name="pay"><option>Pay in full</option><option>Pay in instalments</option></select></label>
+        <label class="ck" style="margin:0"><input type="checkbox" name="commit"><span class="box"></span><span class="tx">I am ready to do the work, attend sessions and be held accountable.</span></label>
+        <div class="row"><button class="btn btn-wa" type="button" id="mSend">Send my application on WhatsApp</button></div>
+        <p class="note-s" id="mMsg"></p>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== GUIDE ===================== -->
+<section class="view" id="v-guide" hidden>
+  <div class="wrap">
+    <div class="head"><p class="eyebrow">How to use the Individual Desk</p><h1>Start here, grow from here</h1><p>It works in your phone’s browser. Nothing to install, no account, no cost.</p></div>
+    <div class="guide">
+      <div class="card"><h3 class="h3s">1. Know where you are</h3><ol class="tips"><li>Take the <b>Life Scorecard</b>. It takes 3 minutes.</li><li>Take one or two <b>Self Tests</b> in the areas that scored lowest.</li><li>Each result gives you clear next steps and the tool to use.</li></ol></div>
+      <div class="card"><h3 class="h3s">2. Decide where you are going</h3><ol class="tips"><li>Craft your <b>Personal Vision</b> and print it.</li><li>Plan your <b>Future</b>: timeline, ideal day and a letter to yourself.</li><li>Set three goals in the <b>Growth Plan</b>.</li></ol></div>
+      <div class="card"><h3 class="h3s">3. Build every day</h3><ol class="tips"><li>Build your <b>Personal Brand</b> and use your bios.</li><li>Track your <b>Net Worth</b> every month.</li><li>Tick your daily habits and review on Sundays.</li></ol></div>
+      <div class="card"><h3 class="h3s">4. Save and keep</h3><ol class="tips"><li>Everything saves only on your device.</li><li>Use <b>Back up my records</b> on the home page every few weeks.</li><li>To save a vision page as PDF, tap <b>Save PDF</b> and choose <b>Save as PDF</b>.</li></ol></div>
+    </div>
+    <h2 style="font-size:clamp(22px,4vw,28px);font-weight:900;margin-top:36px">Questions</h2>
+    <div class="faqd" id="faqList"></div>
+  </div>
+</section>
 </main>
-<footer><div class="wrap"><span>SIPCONSULTS Company Limited · RC 3250262 · No. 7 MCC Road, Owerri, Imo State, Nigeria</span><span><a href="../desk/">Free business tools</a> · <a href="../students/">Student Desk</a> · <a href="https://wa.me/2348103059416" target="_blank" rel="noopener">WhatsApp</a></span></div></footer>
+
+<footer class="site">
+  <div class="wrap">
+    <p style="margin:0 0 6px"><b>SIP Individual Desk</b> by SIP Data and Research, a subsidiary of SIPCONSULTS Company Limited · RC 3250262</p>
+    <p style="margin:0 0 6px">No. 7 MCC Road, Owerri, Imo State · <a href="https://wa.me/2348103059416" target="_blank" rel="noopener">0810 305 9416</a> · sipconsultsgroup@gmail.com</p>
+    <p style="margin:0;font-size:13px;opacity:.8">Self tests are for reflection, not diagnosis. Money tools are education only, not investment advice. Your records are saved only in this browser.</p>
+  </div>
+</footer>
+<div id="printRoot"></div>
+<div class="toast" id="toast" hidden role="status"></div>
 <script>
-document.getElementById('themeBtn').addEventListener('click',function(){var r=document.documentElement,d=r.getAttribute('data-theme')==='dark'||(!r.getAttribute('data-theme')&&matchMedia('(prefers-color-scheme: dark)').matches);var n=d?'light':'dark';r.setAttribute('data-theme',n);try{localStorage.setItem('sipdesk.theme',n)}catch(e){}});
-(function(){var a=document.querySelector('.aud a.on');if(a){var w=a.parentNode;w.scrollLeft=a.offsetLeft-(w.clientWidth-a.offsetWidth)/2;}})();
+/* ===================== SIP Individual Desk data ===================== */
+const ICONS = {
+  home: '<path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/>',
+  score: '<circle cx="12" cy="12" r="9"/><path d="M12 3v9l6 4"/>',
+  tests: '<path d="M9 11l3 3 8-8"/><path d="M20 12v7a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h9"/>',
+  brand: '<path d="M12 2l3 6 6 .9-4.5 4.3 1 6.3L12 16.6 6.5 19.5l1-6.3L3 8.9 9 8z"/>',
+  growth: '<path d="M3 17l6-6 4 4 8-8"/><path d="M14 7h7v7"/>',
+  networth: '<rect x="2" y="6" width="20" height="13" rx="2"/><path d="M2 10h20M6 15h4"/>',
+  vision: '<path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7S1 12 1 12z"/><circle cx="12" cy="12" r="3"/>',
+  future: '<path d="M12 8v4l3 2"/><circle cx="12" cy="12" r="9"/>',
+  love: '<path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8L12 21l8.8-8.6a5.5 5.5 0 0 0 0-7.8z"/>',
+  family: '<circle cx="9" cy="7" r="3"/><circle cx="17" cy="8" r="2.5"/><path d="M3 20c0-3 3-5 6-5s6 2 6 5M14 20c0-2 1.5-3.5 4-3.5s3 1.5 3 3.5"/>',
+  mentor: '<path d="M12 2l2.4 5 5.6.8-4 3.9.9 5.5L12 14.6 7.1 17.2l.9-5.5-4-3.9 5.6-.8z"/><path d="M8 21h8"/>',
+  guide: '<circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.7M12 17h.01"/>'
+};
+const svgI = (k, s = 20) => `<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICONS[k] || ICONS.guide}</svg>`;
+
+const TOOLS = {
+  score: ['Life Scorecard', 'Rate 8 areas of your life', 'A 3 minute check of your whole life, with a chart, your strongest and weakest areas and where to start.', 'Take the scorecard'],
+  tests: ['Self Tests', '6 tests with scores and next steps', 'Personal brand, discipline, skills, financial health, marriage readiness and family health. Honest scores, clear actions.', 'Test myself'],
+  brand: ['Personal Brand Builder', 'Statement, pillars, bios, plan', 'Find what you stand for, write your brand statement, set your content pillars and get ready made bios and a 30 day plan.', 'Build my brand'],
+  growth: ['Personal Growth Plan', '90 days, 3 goals, daily habits', 'Set three goals that matter, weekly actions for each and a habit tracker you tick every day.', 'Plan my growth'],
+  networth: ['Net Worth Builder', 'Calculate, track and grow', 'Know your real net worth, track it every month, see your wealth stage and the monthly saving your goal needs.', 'Calculate mine'],
+  vision: ['Personal Vision Crafter', 'Values, vision and mission', 'Choose your core values, picture your life in 10 years and write a vision and mission you can print and keep.', 'Craft my vision'],
+  future: ['You and Your Future', 'Timeline, ideal day, letter', 'Plan your 1, 3, 5 and 10 year goals, describe your ideal day and write a letter to your future self.', 'Plan my future'],
+  love: ['Finding a Spouse', 'Readiness, values, questions', 'Know what you truly need in a partner, the questions to ask before marriage and the signs to watch for.', 'Prepare well'],
+  family: ['Building Your Family', 'Family vision, rhythms, money', 'Write a family vision, set healthy family rhythms, run a family money meeting and grow with your children.', 'Build my family'],
+  mentor: ['Peejay Mentorship', '6 month and 12 month programmes', 'One on one mentoring to build your brand, grow your income and net worth and live with purpose.', 'See programmes'],
+  guide: ['How to use the Desk', 'Steps and answers', 'How each tool works, saving PDFs, backing up and common questions.', 'Read the guide']
+};
+const GROUPS = [
+  ['Know yourself', 'Start here', ['score', 'tests', 'vision']],
+  ['Build your brand and growth', 'Be known for something', ['brand', 'growth', 'future']],
+  ['Build your wealth', 'Education, not investment advice', ['networth', 'mentor']],
+  ['Love and family', 'The relationships that matter most', ['love', 'family']]
+];
+const QUICK = [['score', 'Check my life score'], ['tests', 'Take a self test'], ['brand', 'Build my personal brand'], ['networth', 'Know my net worth'], ['vision', 'Write my vision'], ['love', 'Prepare for marriage'], ['mentor', 'Get mentored']];
+
+/* ---------- Life Scorecard ---------- */
+const AREAS = [
+  ['purpose', 'Purpose and faith', 'I know why I am here and I live by it.', 'vision'],
+  ['health', 'Health and energy', 'I sleep, eat and move in a way that gives me energy.', 'growth'],
+  ['mind', 'Mind and learning', 'I am learning and growing every month.', 'growth'],
+  ['career', 'Career and work', 'My work uses my strengths and keeps growing.', 'brand'],
+  ['money', 'Money and wealth', 'I spend less than I earn, save and grow my net worth.', 'networth'],
+  ['love', 'Love and relationships', 'My close relationships are healthy and honest.', 'love'],
+  ['family', 'Family', 'My home is a place of peace, order and support.', 'family'],
+  ['impact', 'Brand and contribution', 'People know what I stand for and I add value to others.', 'brand']
+];
+
+/* ---------- Self tests ----------
+   Each item: [text, dimension]. Scale: 0 Never / Not true, 1 Sometimes, 2 Often, 3 Always / Very true */
+const SCALE = ['Not true', 'Sometimes', 'Mostly', 'Very true'];
+const TESTS = {
+  brand: {n: 'Personal Brand Strength', d: 'How clear, visible and trusted is your personal brand?', tool: 'brand', items: [
+    ['I can say what I do and who I help in one sentence.', 'Clarity'],
+    ['People come to me for one clear thing.', 'Clarity'],
+    ['I know the three topics I want to be known for.', 'Clarity'],
+    ['My profile photo and bio look professional on every platform.', 'Presence'],
+    ['If someone searches my name online, they find good, current things about me.', 'Presence'],
+    ['I share useful content or insights at least once a week.', 'Visibility'],
+    ['I speak, teach or show my work in public at least once a month.', 'Visibility'],
+    ['I have results, testimonials or examples I can show.', 'Proof'],
+    ['I keep my promises and deliver on time.', 'Trust'],
+    ['The way I dress, speak and write matches the brand I want.', 'Consistency'],
+    ['I am building a network of people who can open doors for me.', 'Network'],
+    ['I reach out to new people in my field every month.', 'Network']]},
+  discipline: {n: 'Growth and Discipline', d: 'How well do you turn plans into progress? A test of personal efficiency.', tool: 'growth', items: [
+    ['I write down my goals and review them every week.', 'Direction'],
+    ['I plan my day before it starts.', 'Planning'],
+    ['I do the most important task first.', 'Focus'],
+    ['I can work for 45 minutes without checking my phone.', 'Focus'],
+    ['I finish what I start.', 'Follow through'],
+    ['I keep at least one good daily habit for months.', 'Habits'],
+    ['I wake up and sleep at about the same time each day.', 'Habits'],
+    ['I read or learn something new every week.', 'Learning'],
+    ['I ask for feedback and use it.', 'Learning'],
+    ['I keep going when I do not feel motivated.', 'Resilience'],
+    ['I recover quickly after a failure or setback.', 'Resilience'],
+    ['I protect my time and say no to things that do not fit my goals.', 'Boundaries']]},
+  skills: {n: 'Skills Proficiency', d: 'Rate yourself honestly on the skills that move careers and businesses forward.', tool: 'growth', items: [
+    ['I write clear emails, proposals and messages.', 'Communication'],
+    ['I speak confidently in front of a group.', 'Communication'],
+    ['I use a computer well: documents, spreadsheets, email.', 'Digital'],
+    ['I use AI tools and online platforms to work faster.', 'Digital'],
+    ['I keep a budget and track my money.', 'Financial'],
+    ['I understand profit, cash flow and basic business numbers.', 'Financial'],
+    ['I lead people and get them to work together.', 'Leadership'],
+    ['I solve problems by breaking them into steps.', 'Problem solving'],
+    ['I stay calm and manage my emotions under pressure.', 'Emotional intelligence'],
+    ['I understand how others feel and respond well.', 'Emotional intelligence'],
+    ['I can sell an idea, product or myself without fear.', 'Influence'],
+    ['I negotiate for a fair deal.', 'Influence']]},
+  money: {n: 'Financial Health', d: 'A health check on your money habits. Education only, not financial advice.', tool: 'networth', items: [
+    ['I spend less than I earn every month.', 'Cash flow'],
+    ['I know exactly where my money went last month.', 'Cash flow'],
+    ['I save at least 10 percent of my income first.', 'Saving'],
+    ['I have savings that can cover 3 months of my expenses.', 'Safety'],
+    ['I have no debt I am struggling to repay.', 'Debt'],
+    ['I do not borrow to pay for everyday living.', 'Debt'],
+    ['I have more than one source of income.', 'Income'],
+    ['My income grew in the last 12 months.', 'Income'],
+    ['I know my net worth and track it.', 'Wealth'],
+    ['I own at least one asset that grows or earns money.', 'Wealth'],
+    ['I give or support others in a planned way.', 'Generosity'],
+    ['I have insurance or a plan for emergencies and health.', 'Protection']]},
+  marriage: {n: 'Marriage Readiness', d: 'For singles and engaged couples. A conversation starter, not a pass or fail test.', tool: 'love', items: [
+    ['I know who I am and what I want from life.', 'Self knowledge'],
+    ['I have healed from past relationships and do not carry them into new ones.', 'Emotional health'],
+    ['I can express my feelings calmly and listen without attacking.', 'Communication'],
+    ['When we disagree, I aim to solve the problem, not win.', 'Conflict'],
+    ['I can apologise and forgive.', 'Conflict'],
+    ['I manage my money well and I am ready to be open about it.', 'Finances'],
+    ['We have talked about children, roles and where we will live.', 'Expectations'],
+    ['Our faith and core values agree.', 'Values'],
+    ['I can keep commitments when it is hard.', 'Commitment'],
+    ['I can put another person first without losing myself.', 'Maturity'],
+    ['I relate well with my own family and can set healthy boundaries.', 'Family of origin'],
+    ['I have people I trust who can advise and correct me.', 'Support']]},
+  family: {n: 'Family Health', d: 'For married people and parents. How strong is your home?', tool: 'family', items: [
+    ['We eat or spend quality time together several times a week.', 'Connection'],
+    ['Everyone in our home feels safe to speak.', 'Communication'],
+    ['My spouse and I talk about our plans and money together.', 'Partnership'],
+    ['We have a written family budget.', 'Money'],
+    ['We have family values or rules everyone knows.', 'Values'],
+    ['We pray, reflect or plan as a family regularly.', 'Faith and vision'],
+    ['We resolve conflict without insults or silence.', 'Conflict'],
+    ['Our children know we love them and are proud of them.', 'Parenting'],
+    ['We give our children responsibility that fits their age.', 'Parenting'],
+    ['We make time for rest and fun together.', 'Joy'],
+    ['We support our extended family without letting it break our home.', 'Boundaries'],
+    ['We are saving and planning for our family’s future.', 'Future']]}
+};
+const TEST_ORDER = ['brand', 'discipline', 'skills', 'money', 'marriage', 'family'];
+const BANDS = [[85, 'Excellent', 'good'], [70, 'Strong', 'good'], [50, 'Developing', 'info'], [0, 'Beginning', 'bad']];
+const ACTIONS = {
+  Clarity: 'Write your one sentence brand statement in the Personal Brand Builder and use it everywhere.',
+  Presence: 'Update your photo and bio on WhatsApp, LinkedIn, Facebook and Instagram so they all match.',
+  Visibility: 'Post one useful insight every week for 30 days. Use your three content pillars.',
+  Proof: 'Collect three testimonials and two before and after results this month.',
+  Trust: 'Under promise and over deliver. Keep a list of every promise you make and close it out.',
+  Consistency: 'Pick three brand words and check your dress, words and posts against them.',
+  Network: 'Reach out to two new people in your field every week with something useful.',
+  Direction: 'Write three 90 day goals in the Growth Plan and review them every Sunday.',
+  Planning: 'Spend 10 minutes each night planning tomorrow’s top three tasks.',
+  Focus: 'Work in 45 minute blocks with your phone in another room.',
+  'Follow through': 'Do not start a new project until the current one is finished or dropped on purpose.',
+  Habits: 'Choose one habit, attach it to something you already do, and tick it daily for 30 days.',
+  Learning: 'Read 10 pages a day and ask one person for honest feedback every week.',
+  Resilience: 'After a setback, write what happened, what you learned and your next step, then act within 24 hours.',
+  Boundaries: 'Before you say yes, ask: does this serve my goals? If not, say no kindly.',
+  Communication: 'Practise: write one clear post a week and speak in front of a small group every month.',
+  Digital: 'Learn one tool deeply this month: a spreadsheet, a design app or an AI assistant.',
+  Financial: 'Track every naira for 30 days. Then read one book on personal or business finance.',
+  Leadership: 'Volunteer to lead a small project at work, church or in your community.',
+  'Problem solving': 'Break your biggest problem into five small steps and solve the first one today.',
+  'Emotional intelligence': 'Pause before you respond. Name the feeling, then choose your words.',
+  Influence: 'Practise a 60 second pitch of yourself and use it at your next meeting.',
+  'Cash flow': 'Write a monthly budget and track spending every day for 30 days.',
+  Saving: 'Pay yourself first: move 10 percent of income to savings the day you are paid.',
+  Safety: 'Build an emergency fund of 3 months of expenses in a separate account.',
+  Debt: 'List all debts, stop new borrowing and pay the smallest first.',
+  Income: 'Add one income stream from a skill you already have.',
+  Wealth: 'Calculate your net worth today in the Net Worth Builder and track it monthly.',
+  Generosity: 'Set a planned giving amount each month, however small.',
+  Protection: 'Get basic health cover and keep important documents safe and shared with family.',
+  'Self knowledge': 'Craft your personal vision and values before you choose a partner.',
+  'Emotional health': 'Talk to a counsellor or mentor about past hurts before a new commitment.',
+  Expectations: 'Use the questions in Finding a Spouse to talk about roles, children and location.',
+  Values: 'List your non negotiable values and check them honestly against your partner’s.',
+  Commitment: 'Practise keeping small promises now. Big ones follow.',
+  Maturity: 'Serve someone this week without being asked or thanked.',
+  'Family of origin': 'Talk about how your family handled money, conflict and roles, and what you will keep or change.',
+  Support: 'Find a married couple you respect to mentor you.',
+  Connection: 'Fix one family meal or outing every week and protect it.',
+  Partnership: 'Hold a monthly couple meeting for plans and money.',
+  Money: 'Write a family budget together using the Family Money Meeting guide.',
+  'Faith and vision': 'Write a family vision and read it together once a month.',
+  Conflict: 'Agree on fair fight rules: no insults, no silence for days, solve the problem.',
+  Parenting: 'Spend 15 minutes of one to one time with each child every week.',
+  Joy: 'Plan one fun family activity every month.',
+  Future: 'Open a family savings goal and add to it every month.'
+};
+
+/* ---------- Brand ---------- */
+const BRAND_WORDS = ['Excellence', 'Integrity', 'Faith', 'Creativity', 'Courage', 'Reliability', 'Warmth', 'Wisdom', 'Leadership', 'Innovation', 'Service', 'Discipline', 'Joy', 'Generosity', 'Simplicity', 'Boldness', 'Growth', 'Calm', 'Precision', 'Impact'];
+const BRAND_LIVE = [
+  'I dress for the brand I want, not the one I have.',
+  'My profile photo is clear, recent and professional.',
+  'My bio says what I do and who I help on every platform.',
+  'I reply to messages within 24 hours.',
+  'I arrive early and deliver what I promise.',
+  'My words, online and offline, match my values.',
+  'I share useful content in my three pillars every week.',
+  'I have a portfolio, page or document that shows my results.',
+  'I ask happy clients and colleagues for testimonials.',
+  'I give credit to others and celebrate them in public.',
+  'I avoid posts and arguments that weaken my brand.',
+  'I review my brand every quarter and improve one thing.'
+];
+const PRESENCE = ['WhatsApp profile and business catalogue', 'LinkedIn profile with headline and About section', 'Facebook page or professional profile', 'Instagram or TikTok for content', 'A simple website or link page with your work', 'A Google search of your name shows good results', 'An email signature with your title and links', 'A one page profile or CV ready to send'];
+
+/* ---------- Net worth ---------- */
+const ASSETS = [['cash', 'Cash and bank balances'], ['savings', 'Savings and fixed deposits'], ['invest', 'Investments (shares, bonds, funds)'], ['pension', 'Pension (RSA) balance'], ['property', 'Property and land (today’s value)'], ['business', 'Business you own (fair value)'], ['vehicles', 'Vehicles and equipment'], ['owed', 'Money owed to you'], ['other', 'Other assets']];
+const LIABS = [['loans', 'Bank and personal loans'], ['card', 'Credit cards and overdrafts'], ['mortgage', 'Mortgage or property loan'], ['carloan', 'Car or asset loan'], ['family', 'Money owed to family or friends'], ['otherl', 'Other debts']];
+const LADDER = [
+  ['Survival', 'Expenses are more than income or there is no savings buffer.', 'Track every expense, cut leaks and build a starter emergency fund of one month.'],
+  ['Stability', 'You live within your means and have up to 3 months saved.', 'Grow your emergency fund to 3 to 6 months and clear expensive debt.'],
+  ['Security', 'Six months saved, no bad debt, net worth positive and growing.', 'Add a second income stream and build assets that earn or grow.'],
+  ['Independence', 'Your assets earn a large part of your living costs.', 'Protect what you have, keep learning and grow assets steadily.'],
+  ['Legacy', 'Your wealth supports your family, causes and generations after you.', 'Plan for succession, giving and the people you are raising.']
+];
+const CURRENCIES = {NGN: '₦', USD: '$', GBP: '£', EUR: '€', GHS: 'GH₵', KES: 'KSh', ZAR: 'R', CAD: 'C$'};
+
+/* ---------- Vision ---------- */
+const VALUES = ['Faith', 'Family', 'Integrity', 'Excellence', 'Freedom', 'Service', 'Wealth', 'Health', 'Love', 'Learning', 'Leadership', 'Creativity', 'Justice', 'Peace', 'Adventure', 'Generosity', 'Loyalty', 'Courage', 'Discipline', 'Legacy', 'Joy', 'Humility', 'Influence', 'Security'];
+const VISION_AREAS = [['vfaith', 'Faith and purpose'], ['vself', 'Who I am becoming'], ['vwork', 'Work and career'], ['vmoney', 'Money and wealth'], ['vfamily', 'Family and relationships'], ['vhealth', 'Health'], ['vimpact', 'Impact and legacy']];
+
+/* ---------- Love ---------- */
+const SPOUSE_Q = {
+  'Faith and values': ['What does your faith mean to you day to day?', 'Which values will you never compromise?', 'How should we make big decisions together?'],
+  'Money': ['How did your family handle money when you were growing up?', 'Do you have any debts I should know about?', 'Will we have joint accounts, separate accounts or both?', 'How much should we save and give each month?', 'How will we support our parents and relatives?'],
+  'Children and parenting': ['Do you want children? How many and when?', 'How should children be disciplined?', 'What if we struggle to have children?'],
+  'Roles and work': ['How should we share housework and childcare?', 'Will both of us work? What if one wants to stop?', 'Where do you see your career in five years?'],
+  'Family and in laws': ['How involved should our families be in our marriage?', 'Where will we live, and could that change?', 'How will we handle family pressure or interference?'],
+  'Communication and conflict': ['How do you behave when you are angry?', 'How should we handle disagreements?', 'Would you go for counselling if we needed it?'],
+  'Health and history': ['Is there any health issue I should know about? Have we both done medical tests, including genotype?', 'Is there anything from your past you want me to know before we commit?'],
+  'Future and dreams': ['What does a successful life look like for you?', 'What do you want people to say about our family in 20 years?']
+};
+const GREEN = ['Keeps their word, even in small things', 'Respects your boundaries and your faith', 'Is open about money and plans', 'Treats waiters, workers and their family well', 'Apologises and changes behaviour', 'Supports your growth and dreams', 'Has friends and mentors who are good influences', 'Is the same person in public and in private'];
+const RED = ['Controls who you see, what you wear or your phone', 'Hides money, debts or past relationships', 'Insults you, even as a joke', 'Explodes in anger or uses silence to punish', 'Pushes you to compromise your values', 'Is often dishonest, even about small things', 'Has no plan for work or responsibility', 'Isolates you from family and friends'];
+
+/* ---------- Family ---------- */
+const RHYTHMS = [['Daily', ['Eat at least one meal together', 'Say thank you and I love you', 'Ask each child about their day']], ['Weekly', ['Family time: games, a walk or worship together', 'Couple check in for 20 minutes', 'Plan the week: school, work, chores']], ['Monthly', ['Family money meeting', 'One fun outing or activity', 'One to one time with each child']], ['Yearly', ['Set family goals for the new year', 'Review the family vision together', 'Plan a holiday or a special family day']]];
+const MONEY_MEETING = ['Start with gratitude: one good thing about money this month.', 'Review last month: income, spending and what went over budget.', 'Check goals: emergency fund, school fees, rent, savings goals.', 'Plan next month: fixed bills first, then savings, then everything else.', 'Agree on one change you will both make.', 'End with a prayer, a word of encouragement or a small treat.'];
+const PARENTING = [['Ages 0 to 5', 'Safety, love and routine. Read to them every day, praise effort and keep simple rules.'], ['Ages 6 to 12', 'Responsibility and habits. Give chores, teach saving with a small allowance and talk about values.'], ['Ages 13 to 18', 'Guidance and trust. Listen more than you lecture, talk openly about relationships, money and faith, and help them find their gifts.'], ['Adult children', 'Friendship and support. Respect their choices, give advice when asked and model a strong marriage.']];
+const COUPLE_Q = ['What made you feel loved this week?', 'Is anything bothering you that we have not talked about?', 'How can I support you this week?', 'Are we on track with our money goals?', 'What is one thing we should plan for the family?', 'What are you grateful for about us?'];
+
+/* ---------- Mentorship ---------- */
+const PROGRAMMES = [
+  {k: 'clarity', n: 'Clarity Session', len: 'One session · 60 minutes', ng: 30000, us: 30, inst: '', pts: ['A deep look at where you are and where you want to be', 'Your Life Scorecard and self test results reviewed', 'A written next steps plan within 48 hours'], fit: 'Start here if you want to try mentoring first.'},
+  {k: 'rise', n: 'Rise · 6 Month Mentorship', len: '6 months · 12 one on one sessions', ng: 450000, us: 450, inst: 'or 3 payments of ₦160,000', pts: ['Two 60 minute sessions every month', 'Personal vision, brand statement and 90 day plans', 'Net worth plan and money habits', 'Weekday WhatsApp support for questions', 'Monthly accountability check in'], fit: 'For professionals and business owners ready to grow fast.'},
+  {k: 'legacy', n: 'Legacy · 12 Month High Value Mentorship', len: '12 months · 24 one on one sessions', ng: 850000, us: 800, inst: 'or 4 payments of ₦230,000', feat: true, pts: ['Everything in Rise, for a full year', 'Personal brand launch: profile, content plan and visibility', 'Wealth building roadmap and quarterly net worth reviews', 'One family or couple vision session', 'Priority access and introductions to our network', 'Certificate of completion'], fit: 'For people building lasting wealth, influence and a family legacy.'}
+];
+
+const FAQ = [
+  ['Is the Individual Desk free?', 'Yes. Every tool and test is free. Only one on one mentorship with Peejay is paid.'],
+  ['Are my answers private?', 'Yes. Everything is saved only in this browser on your device. Nobody else can see it, not even us.'],
+  ['Are the tests scientific?', 'They are honest self assessments built from common coaching and premarital frameworks. They help you reflect and find next steps. They are not medical, psychological or financial diagnoses.'],
+  ['Do you give investment advice?', 'No. The Net Worth Builder and mentorship teach money habits and wealth principles. We do not recommend shares, coins or schemes, and we warn against anything that promises quick riches.'],
+  ['How do I pay for mentorship?', 'Apply on the Mentorship page. Your application opens WhatsApp. We confirm your slot and send payment details to SIPCONSULTS Company Limited. You can pay in full or in instalments.'],
+  ['Can I use this outside Nigeria?', 'Yes. Choose your currency in the Net Worth Builder. Mentorship sessions run online, with prices in US dollars outside Nigeria.'],
+  ['How do I keep my records if I change phones?', 'Use Back up my records on the home page. It downloads a small file. On your new phone, use Restore and choose that file.']
+];
+
+/* ===================== Helpers ===================== */
+const $ = (s, r = document) => r.querySelector(s);
+const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[c]));
+const WA = '2348103059416';
+const waLink = t => `https://wa.me/${WA}?text=${encodeURIComponent(t)}`;
+const PFX = 'sipind.';
+const store = {
+  get(k, d) { try { const v = localStorage.getItem(PFX + k); return v ? JSON.parse(v) : d; } catch (_) { return d; } },
+  set(k, v) { try { localStorage.setItem(PFX + k, JSON.stringify(v)); return true; } catch (_) { return false; } }
+};
+const isoDay = d => new Date(d.getTime() - d.getTimezoneOffset() * 6e4).toISOString().slice(0, 10);
+const today = () => isoDay(new Date());
+const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+const shortDate = iso => { if (!iso) return ''; const [y, m, d] = iso.split('-').map(Number); return `${d} ${MONTHS[m - 1]} ${y}`; };
+const num = v => parseFloat(String(v).replace(/,/g, '')) || 0;
+let toastT;
+function toast(msg) { const t = $('#toast'); t.textContent = msg; t.hidden = false; clearTimeout(toastT); toastT = setTimeout(() => t.hidden = true, 2600); }
+function download(name, content, type) { const b = content instanceof Blob ? content : new Blob([content], {type: type || 'text/plain'}); const a = document.createElement('a'); a.href = URL.createObjectURL(b); a.download = name; document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 4000); }
+function copyText(t, ok) { const done = () => toast(ok || 'Copied'); (navigator.clipboard ? navigator.clipboard.writeText(t) : Promise.reject()).then(done, () => { const ta = document.createElement('textarea'); ta.value = t; document.body.appendChild(ta); ta.select(); try { document.execCommand('copy'); done(); } catch (_) { toast('Select the text and copy it'); } ta.remove(); }); }
+const checkRow = (id, txt, on) => `<label class="ck ${on ? 'done' : ''}"><input type="checkbox" data-ck="${id}" ${on ? 'checked' : ''}><span class="box"></span><span class="tx">${txt}</span></label>`;
+let ck = store.get('checks', {});
+function drawChecks(box, items, prefix, badge) { $(box).innerHTML = items.map((t, i) => checkRow(prefix + i, esc(t), ck[prefix + i])).join(''); if (badge) { const n = items.filter((_, i) => ck[prefix + i]).length; $(badge).textContent = `${n} of ${items.length}`; } }
+document.addEventListener('change', e => { const c = e.target.dataset && e.target.dataset.ck; if (!c) return; ck[c] = e.target.checked; store.set('checks', ck); e.target.closest('.ck').classList.toggle('done', e.target.checked); refreshBadges(); });
+function refreshBadges() {
+  [['#bLivePct', BRAND_LIVE, 'bl'], ['#bPresPct', PRESENCE, 'bp']].forEach(([b, items, p]) => { const el = $(b); if (el) el.textContent = `${items.filter((_, i) => ck[p + i]).length} of ${items.length}`; });
+  const rh = RHYTHMS.flatMap(([, xs]) => xs); if ($('#faRPct')) $('#faRPct').textContent = `${rh.filter((_, i) => ck['fr' + i]).length} of ${rh.length}`;
+  const qs = Object.values(SPOUSE_Q).flat(); if ($('#loAskPct')) $('#loAskPct').textContent = `${qs.filter((_, i) => ck['lq' + i]).length} of ${qs.length} discussed`;
+}
+function steps(navSel, attr, stepAttr) { $(navSel).addEventListener('click', e => { const b = e.target.closest(`[${attr}]`); if (!b) return; $$(navSel + ' button').forEach(x => x.classList.toggle('on', x === b)); $$(`[${stepAttr}]`).forEach(c => c.hidden = c.getAttribute(stepAttr) !== b.getAttribute(attr)); requestAnimationFrame(fitAll); }); }
+function bindForm(form, key, after) { const f = typeof form === 'string' ? $(form) : form; const s = store.get(key, {}); Object.entries(s).forEach(([k, v]) => { if (f.elements[k] && f.elements[k].type !== 'checkbox') f.elements[k].value = v; }); f.addEventListener('input', () => { const o = {}; [...f.elements].forEach(el => { if (el.name && el.type !== 'checkbox') o[el.name] = el.value; }); store.set(key, o); after && after(); }); }
+function bindInputs(ids, key, after) { const s = store.get(key, {}); ids.forEach(id => { const el = document.getElementById(id); if (!el) return; if (s[id] !== undefined) el.value = s[id]; el.addEventListener('input', () => { const o = store.get(key, {}); o[id] = el.value; store.set(key, o); after && after(); }); }); }
+document.addEventListener('click', e => { const b = e.target.closest('[data-copy]'); if (!b) return; const el = document.getElementById(b.dataset.copy); const t = el ? (el.innerText || el.textContent).trim() : ''; if (!t) { toast('Fill in your details first'); return; } copyText(t, 'Copied. Paste it where you need it.'); });
+
+/* ===================== Theme ===================== */
+(function () {
+  let t = null; try { t = JSON.parse(localStorage.getItem('sipdesk.theme')); } catch (_) {}
+  if (t) document.documentElement.dataset.theme = t;
+  $('#themeBtn').addEventListener('click', () => {
+    const dark = document.documentElement.dataset.theme ? document.documentElement.dataset.theme === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches;
+    document.documentElement.dataset.theme = dark ? 'light' : 'dark';
+    try { localStorage.setItem('sipdesk.theme', JSON.stringify(document.documentElement.dataset.theme)); } catch (_) {}
+  });
+})();
+
+/* ===================== Menus and routing ===================== */
+const VIEWS = ['home', 'score', 'tests', 'brand', 'growth', 'networth', 'vision', 'future', 'love', 'family', 'mentor', 'guide'];
+const toolLink = k => `<a href="#${k}" data-v="${k}"><span class="ic">${svgI(k)}</span><div><b>${TOOLS[k][0]}</b><span>${TOOLS[k][1]}</span></div></a>`;
+$('#dd').innerHTML = GROUPS.map(([g, , ks]) => `<div class="ddcol"><p class="gh">${g}</p>${ks.map(toolLink).join('')}</div>`).join('');
+$('#sheetIn').innerHTML = '<div class="grab"></div>' + GROUPS.map(([g, , ks]) => `<p class="gh">${g}</p>${ks.map(toolLink).join('')}`).join('') + `<p class="gh">Help</p>${toolLink('guide')}`;
+const ddw = $('#ddw'), ddb = $('.ddb', ddw); let ddT;
+ddb.addEventListener('click', e => { e.stopPropagation(); const o = ddw.classList.toggle('open'); ddb.setAttribute('aria-expanded', String(o)); });
+ddw.addEventListener('mouseenter', () => { if (!matchMedia('(hover:hover)').matches) return; clearTimeout(ddT); ddw.classList.add('open'); ddb.setAttribute('aria-expanded', 'true'); });
+ddw.addEventListener('mouseleave', () => { if (!matchMedia('(hover:hover)').matches) return; ddT = setTimeout(() => { ddw.classList.remove('open'); ddb.setAttribute('aria-expanded', 'false'); }, 180); });
+document.addEventListener('click', e => { if (!ddw.contains(e.target)) { ddw.classList.remove('open'); ddb.setAttribute('aria-expanded', 'false'); } });
+function openSheet() { $('#sheet').hidden = false; $('#moreBtn').setAttribute('aria-expanded', 'true'); }
+function closeSheet() { $('#sheet').hidden = true; $('#moreBtn').setAttribute('aria-expanded', 'false'); }
+$('#moreBtn').addEventListener('click', () => $('#sheet').hidden ? openSheet() : closeSheet());
+$('#sheet').addEventListener('click', e => { if (e.target.id === 'sheet') closeSheet(); });
+document.addEventListener('keydown', e => { if (e.key === 'Escape') { closeSheet(); ddw.classList.remove('open'); } });
+let pendingTest = null;
+document.addEventListener('click', e => { const a = e.target.closest('[data-test]'); if (a) pendingTest = a.dataset.test; const s = e.target.closest('[data-scroll]'); if (s) { e.preventDefault(); document.getElementById(s.dataset.scroll).scrollIntoView({behavior: 'smooth', block: 'start'}); } });
+function route() {
+  let h = location.hash.slice(1); if (h === 'mentor-apply') { h = 'mentor'; setTimeout(() => $('#mApply').scrollIntoView({behavior: 'smooth'}), 80); }
+  const v = VIEWS.includes(h) ? h : 'home';
+  VIEWS.forEach(x => { $('#v-' + x).hidden = x !== v; });
+  $$('[data-v]').forEach(a => { if (a.dataset.v === v) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
+  if (location.hash.slice(1) !== 'mentor-apply') window.scrollTo(0, 0);
+  closeSheet(); ddw.classList.remove('open');
+  $('#moreBtn').style.color = !['home', 'score', 'tests', 'brand'].includes(v) ? 'var(--teal-ink)' : '';
+  if (v === 'home') renderHome();
+  if (v === 'tests') { if (pendingTest) { openTest(pendingTest); pendingTest = null; } else showTestList(); }
+  if (v === 'score') renderScore();
+  requestAnimationFrame(fitAll);
+}
+window.addEventListener('hashchange', route);
+
+/* ===================== Home ===================== */
+function renderHome() {
+  const hist = store.get('scoreHist', []); const last = hist[hist.length - 1];
+  const tr = store.get('testResults', {});
+  const done = TEST_ORDER.filter(k => tr[k]);
+  $('#homeScore').innerHTML = last ? `<div class="card homescore"><div class="hs-l"><p class="eyebrow">Your life score · ${shortDate(last.d)}</p><div class="hs-big">${last.avg.toFixed(1)}<small>/10</small></div><p class="muted" style="margin:0">Start with <b>${esc(areaName(lowest(last.s)))}</b>, your lowest area.</p></div><div class="hs-r">${done.length ? done.map(k => `<a class="hs-t" href="#tests" data-test="${k}"><span>${esc(TESTS[k].n)}</span><b>${tr[k].pct}%</b></a>`).join('') : '<p class="muted" style="margin:0">Next: take a self test to go deeper.</p>'}<div class="row" style="margin-top:10px"><a class="btn btn-primary btn-sm" href="#score">Update my score</a><a class="btn btn-ghost btn-sm" href="#tests">Self tests</a></div></div></div>`
+    : `<div class="card homescore start"><div class="hs-l"><p class="eyebrow">Step 1 · 3 minutes</p><h2>Start with your Life Scorecard</h2><p class="muted" style="margin:0">Rate eight areas of your life and see where to grow first.</p></div><div class="hs-r"><a class="btn btn-primary" href="#score">Take my Life Scorecard</a></div></div>`;
+  $('#quickRow').innerHTML = QUICK.map(([k, t]) => `<a class="qs" href="#${k}"><span>${svgI(k)}</span>${t}</a>`).join('');
+  $('#toolGroups').innerHTML = GROUPS.map(([g, sub, ks], gi) => `<div class="grouph"><h2>${g}</h2><span>${sub}</span></div><div class="tools">${ks.map((k, j) => `<a class="tool${gi === 0 && j === 0 ? ' feature' : ''}" href="#${k}"><span class="ic">${svgI(k, 24)}</span><h3>${TOOLS[k][0]}</h3><p>${TOOLS[k][2]}</p><span class="go">${TOOLS[k][3]} →</span></a>`).join('')}</div>`).join('');
+}
+$('#backupBtn').addEventListener('click', () => { const o = {}; for (let i = 0; i < localStorage.length; i++) { const k = localStorage.key(i); if (k.startsWith(PFX)) o[k] = localStorage.getItem(k); } download(`SIP-Individual-backup-${today()}.json`, JSON.stringify(o), 'application/json'); toast('Backup downloaded. Keep it safe.'); });
+$('#restoreIn').addEventListener('change', e => { const f = e.target.files[0]; if (!f) return; const r = new FileReader(); r.onload = () => { try { const o = JSON.parse(r.result); let n = 0; Object.entries(o).forEach(([k, v]) => { if (k.startsWith(PFX)) { localStorage.setItem(k, v); n++; } }); toast(`Restored ${n} records`); setTimeout(() => location.reload(), 700); } catch (_) { toast('That file is not a valid backup'); } }; r.readAsText(f); });
+
+/* ===================== Life Scorecard ===================== */
+let scores = store.get('scores', Object.fromEntries(AREAS.map(a => [a[0], 5])));
+const areaName = k => (AREAS.find(a => a[0] === k) || [, k])[1];
+const lowest = s => AREAS.map(a => a[0]).sort((a, b) => s[a] - s[b])[0];
+$('#scoreSliders').innerHTML = AREAS.map(([k, n, d]) => `<div class="sl"><div class="sl-h"><b>${n}</b><output id="o-${k}">${scores[k]}</output></div><p class="note-s" style="margin:2px 0 6px">${d}</p><input type="range" min="1" max="10" step="1" value="${scores[k]}" data-area="${k}" aria-label="${n}"></div>`).join('');
+$('#scoreSliders').addEventListener('input', e => { const k = e.target.dataset.area; if (!k) return; scores[k] = +e.target.value; $('#o-' + k).textContent = scores[k]; store.set('scores', scores); renderScore(); });
+function wheelSvg(s, size = 320) {
+  const c = size / 2, R = c - 46, n = AREAS.length; const pt = (i, r) => { const a = -Math.PI / 2 + i * 2 * Math.PI / n; return [c + r * Math.cos(a), c + r * Math.sin(a)]; };
+  let g = '';
+  [2, 4, 6, 8, 10].forEach(v => { g += `<polygon points="${AREAS.map((_, i) => pt(i, R * v / 10).join(',')).join(' ')}" fill="none" stroke="var(--line)" stroke-width="1"/>`; });
+  AREAS.forEach((_, i) => { const [x, y] = pt(i, R); g += `<line x1="${c}" y1="${c}" x2="${x}" y2="${y}" stroke="var(--line)"/>`; });
+  g += `<polygon points="${AREAS.map((a, i) => pt(i, R * s[a[0]] / 10).join(',')).join(' ')}" fill="color-mix(in srgb,var(--teal) 28%,transparent)" stroke="var(--teal)" stroke-width="2.5" stroke-linejoin="round"/>`;
+  AREAS.forEach((a, i) => { const [x, y] = pt(i, R * s[a[0]] / 10); g += `<circle cx="${x}" cy="${y}" r="4" fill="var(--teal)"/>`; const [lx, ly] = pt(i, R + 26); const short = a[1].split(' and ')[0]; g += `<text x="${lx}" y="${ly}" text-anchor="middle" dominant-baseline="middle" font-size="11.5" font-weight="700" fill="var(--ink)" font-family="Montserrat,DM Sans,sans-serif">${esc(short)}</text>`; });
+  return `<svg viewBox="0 0 ${size} ${size}" role="img" aria-label="Life wheel chart">${g}</svg>`;
+}
+function renderScore() {
+  const vals = AREAS.map(a => scores[a[0]]); const avg = vals.reduce((x, y) => x + y, 0) / vals.length;
+  $('#wheel').innerHTML = wheelSvg(scores);
+  $('#scoreAvg').textContent = `Average ${avg.toFixed(1)} / 10`;
+  const sorted = AREAS.slice().sort((a, b) => scores[a[0]] - scores[b[0]]);
+  const lo = sorted.slice(0, 2), hi = sorted[sorted.length - 1];
+  const spread = Math.max(...vals) - Math.min(...vals);
+  const msg = avg >= 8 ? 'Your life is strong across the board. Protect it, and use your strength to lift others.' : avg >= 6 ? 'A good base with clear room to grow. Focus on your two lowest areas for the next 90 days.' : avg >= 4 ? 'Life is pulling you in many directions. Pick one area, fix it first, and the others will follow.' : 'This is a hard season. Start small, ask for help and celebrate every step forward.';
+  $('#scoreInsight').innerHTML = `<p class="muted" style="margin:12px 0 10px">${msg}${spread >= 5 ? ' Your wheel is uneven, so balancing it will make the biggest difference.' : ''}</p><div class="ins"><div class="ins-c good"><span>Strongest</span><b>${esc(hi[1])}</b><em>${scores[hi[0]]}/10</em></div>${lo.map(a => `<a class="ins-c bad" href="#${a[3]}"><span>Grow next</span><b>${esc(a[1])}</b><em>${scores[a[0]]}/10 · Open ${esc(TOOLS[a[3]][0])} →</em></a>`).join('')}</div>`;
+  const hist = store.get('scoreHist', []);
+  $('#scoreHist').innerHTML = hist.length ? `<h3 class="h3s" style="margin-top:16px">Your progress</h3><div class="hbars">${hist.slice(-8).map(h => `<div class="hb"><i style="height:${h.avg * 10}%"></i><b>${h.avg.toFixed(1)}</b><span>${shortDate(h.d).slice(0, 6)}</span></div>`).join('')}</div>` : '';
+}
+$('#scoreSave').addEventListener('click', () => { const hist = store.get('scoreHist', []); const avg = AREAS.reduce((s, a) => s + scores[a[0]], 0) / AREAS.length; const t = today(); const rec = {d: t, avg, s: {...scores}}; if (hist.length && hist[hist.length - 1].d === t) hist[hist.length - 1] = rec; else hist.push(rec); store.set('scoreHist', hist); renderScore(); toast('Saved. Come back next month to track your growth.'); });
+$('#scoreShare').addEventListener('click', () => { const avg = AREAS.reduce((s, a) => s + scores[a[0]], 0) / AREAS.length; const t = `My Life Scorecard: ${avg.toFixed(1)}/10\n` + AREAS.map(a => `${a[1]}: ${scores[a[0]]}`).join('\n') + `\n\nCheck yours free on the SIP Individual Desk: https://sipconsults.github.io/individuals/`; window.open(`https://wa.me/?text=${encodeURIComponent(t)}`, '_blank', 'noopener'); });
+
+/* ===================== Self tests ===================== */
+let curTest = null, answers = {};
+function bandOf(p) { return BANDS.find(b => p >= b[0]); }
+function showTestList() {
+  const tr = store.get('testResults', {});
+  $('#testList').hidden = false; $('#testRun').hidden = true;
+  $('#testList').innerHTML = TEST_ORDER.map(k => { const t = TESTS[k], r = tr[k]; const b = r ? bandOf(r.pct) : null; return `<button type="button" class="testc" data-open="${k}"><span class="ic">${svgI(t.tool, 24)}</span><h3>${esc(t.n)}</h3><p>${esc(t.d)}</p><span class="tmeta">${t.items.length} questions · 3 minutes</span>${r ? `<span class="badge ${b[2]}">${r.pct}% · ${b[1]} · ${shortDate(r.d)}</span>` : '<span class="go">Start the test →</span>'}</button>`; }).join('');
+}
+$('#testList').addEventListener('click', e => { const b = e.target.closest('[data-open]'); if (b) openTest(b.dataset.open); });
+function openTest(k) {
+  curTest = k; answers = store.get('ans_' + k, {});
+  const t = TESTS[k];
+  $('#testList').hidden = true; $('#testRun').hidden = false; $('#tResult').innerHTML = '';
+  $('#tEyebrow').textContent = 'Self test'; $('#tTitle').textContent = t.n; $('#tDesc').textContent = t.d;
+  $('#tItems').innerHTML = t.items.map(([q], i) => `<fieldset class="tq" data-q="${i}"><legend><span>${i + 1}</span>${esc(q)}</legend><div class="scale">${SCALE.map((s, v) => `<label><input type="radio" name="q${i}" value="${v}" ${answers[i] === v ? 'checked' : ''}><span>${s}</span></label>`).join('')}</div></fieldset>`).join('');
+  tProgress(); window.scrollTo(0, 0);
+  if (store.get('testResults', {})[k] && Object.keys(answers).length === t.items.length) showResult();
+}
+$('#tItems').addEventListener('change', e => { if (e.target.type !== 'radio') return; const i = +e.target.name.slice(1); answers[i] = +e.target.value; store.set('ans_' + curTest, answers); e.target.closest('.tq').classList.add('answered'); tProgress(); const nx = e.target.closest('.tq').nextElementSibling; if (nx && matchMedia('(max-width:700px)').matches) setTimeout(() => nx.scrollIntoView({behavior: 'smooth', block: 'center'}), 150); });
+function tProgress() { const n = TESTS[curTest].items.length, a = Object.keys(answers).length; $('#tBar').style.width = Math.round(a / n * 100) + '%'; $('#tCount').textContent = `${a} of ${n} answered`; $$('.tq').forEach(f => f.classList.toggle('answered', answers[f.dataset.q] !== undefined)); }
+$('#tBack').addEventListener('click', showTestList);
+$('#tSubmit').addEventListener('click', () => { const t = TESTS[curTest]; const miss = t.items.findIndex((_, i) => answers[i] === undefined); if (miss >= 0) { toast(`Please answer question ${miss + 1}`); $(`.tq[data-q="${miss}"]`).scrollIntoView({behavior: 'smooth', block: 'center'}); return; } showResult(true); });
+function showResult(save) {
+  const t = TESTS[curTest]; const total = t.items.reduce((s, _, i) => s + answers[i], 0); const pct = Math.round(total / (t.items.length * 3) * 100); const b = bandOf(pct);
+  const dims = {}; t.items.forEach(([, d], i) => { (dims[d] = dims[d] || []).push(answers[i]); });
+  const dl = Object.entries(dims).map(([d, xs]) => [d, Math.round(xs.reduce((a, c) => a + c, 0) / (xs.length * 3) * 100)]).sort((a, b) => a[1] - b[1]);
+  const weak = dl.filter(x => x[1] < 70).slice(0, 3); const strong = dl.slice().reverse().filter(x => x[1] >= 70).slice(0, 2);
+  if (save) { const tr = store.get('testResults', {}); tr[curTest] = {pct, d: today()}; store.set('testResults', tr); }
+  const meaning = pct >= 85 ? 'Excellent. This is a real strength. Keep it sharp and teach it to others.' : pct >= 70 ? 'Strong. You have a solid base. A few focused changes will take you to excellent.' : pct >= 50 ? 'Developing. You have started well, and there are clear gaps to close.' : 'Beginning. This area needs attention now. Small daily steps will change it.';
+  $('#tResult').innerHTML = `<div class="card tres"><div class="tres-top"><div class="ring-r" style="--p:${pct}"><b>${pct}%</b></div><div><p class="eyebrow">Your result</p><h2>${b[1]}</h2><p class="muted" style="margin:6px 0 0">${meaning}</p></div></div>
+  <h3 class="h3s" style="margin-top:18px">By area</h3><div class="dims">${dl.slice().reverse().map(([d, p]) => `<div class="dim"><span>${esc(d)}</span><div class="dbar2"><i style="width:${p}%;background:${p >= 70 ? '#22A06B' : p >= 50 ? 'var(--teal)' : '#D64545'}"></i></div><b>${p}%</b></div>`).join('')}</div>
+  ${strong.length ? `<p class="muted" style="margin-top:14px"><b>Your strengths:</b> ${strong.map(x => esc(x[0])).join(' and ')}.</p>` : ''}
+  ${weak.length ? `<h3 class="h3s" style="margin-top:16px">Your next steps</h3><ol class="tips">${weak.map(([d]) => `<li><b>${esc(d)}.</b> ${esc(ACTIONS[d] || 'Choose one small step and do it this week.')}</li>`).join('')}</ol>` : '<p class="muted">No weak areas. Retake this test in three months to keep yourself honest.</p>'}
+  <div class="row" style="margin-top:16px"><a class="btn btn-primary" href="#${t.tool}">Open ${esc(TOOLS[t.tool][0])}</a><button class="btn btn-wa" type="button" id="tShare">Share my result</button><button class="btn btn-ghost" type="button" id="tRetake">Retake</button><a class="btn btn-ghost" href="#mentor">Work on this with a mentor</a></div></div>`;
+  $('#tShare').onclick = () => window.open(`https://wa.me/?text=${encodeURIComponent(`I scored ${pct}% (${b[1]}) on the ${t.n} test. Take it free: https://sipconsults.github.io/individuals/#tests`)}`, '_blank', 'noopener');
+  $('#tRetake').onclick = () => { answers = {}; store.set('ans_' + curTest, {}); openTest(curTest); };
+  if (save) $('#tResult').scrollIntoView({behavior: 'smooth', block: 'start'});
+}
+
+/* ===================== Brand ===================== */
+steps('#brNav', 'data-br', 'data-brstep');
+const bf = $('#brForm');
+let bWords = store.get('bWords', []);
+$('#bWords').innerHTML = BRAND_WORDS.map(w => `<label><input type="checkbox" value="${w}" ${bWords.includes(w) ? 'checked' : ''}><span>${w}</span></label>`).join('');
+$('#bWords').addEventListener('change', e => { const w = e.target.value; if (e.target.checked) { if (bWords.length >= 3) { e.target.checked = false; toast('Choose only three words'); return; } bWords.push(w); } else bWords = bWords.filter(x => x !== w); store.set('bWords', bWords); renderBrand(); });
+drawChecks('#bLive', BRAND_LIVE, 'bl', '#bLivePct'); drawChecks('#bPres', PRESENCE, 'bp', '#bPresPct');
+function bv(k, ph) { const v = (bf.elements[k].value || '').trim(); return v || ph; }
+function renderBrand() {
+  const name = bv('name', 'I'), aud = bv('aud', '[who you serve]'), what = bv('what', '[what you help them do]'), res = bv('result', '[the result they get]'), title = bv('title', '[your title]'), proof = bv('proof', ''), words = bWords.length ? bWords : ['[word]'];
+  const st = `I help ${aud} ${what}, so that ${res}.`;
+  $('#bStatement').textContent = st;
+  $('#bVenn').innerHTML = `<div class="vc1"><span>Good at</span>${esc(bv('good', '...'))}</div><div class="vc2"><span>Love doing</span>${esc(bv('love', '...'))}</div><div class="vc3"><span>People need</span>${esc(bv('ask', '...'))}</div>`;
+  const p = [bv('p1', 'Pillar 1'), bv('p2', 'Pillar 2'), bv('p3', 'Pillar 3')]; const plat = bf.elements.plat.value;
+  const types = ['Share a tip', 'Tell a short story', 'Answer a common question', 'Share a mistake and the lesson', 'Show a result or before and after', 'Recommend a book or tool', 'Go live or post a short video'];
+  const plan = []; for (let d = 1; d <= 30; d++) { const wk = Math.ceil(d / 7); let act; if (d % 7 === 0) act = 'Review the week: reply to every comment and message, then thank three people publicly.'; else if (d % 7 === 3 || d % 7 === 6) act = `Engage: comment thoughtfully on 5 posts by people in your field, and reach out to 1 new person.`; else { const pi = (d - 1) % 3; act = `${types[(d + wk) % types.length]} about <b>${esc(p[pi])}</b> on ${esc(plat)}.`; } plan.push([d, act]); }
+  $('#bPlan').innerHTML = [1, 2, 3, 4, 5].map(w => { const days = plan.filter(([d]) => Math.ceil(d / 7) === w); return days.length ? `<div class="wk"><p class="eyebrow">Week ${w}</p>${days.map(([d, a]) => `<div class="day"><span>Day ${d}</span><p>${a}</p></div>`).join('')}</div>` : ''; }).join('');
+  $('#bPlanTxt').textContent = plan.map(([d, a]) => `Day ${d}: ${a.replace(/<[^>]+>/g, '')}`).join('\n');
+  const nm = bv('name', 'Your Name'); const firstAud = aud.replace(/^\[|\]$/g, '');
+  $('#bioShort').textContent = `${title} · helping ${firstAud} ${what}. ${words.join(' · ')}.${proof ? ' ' + proof.charAt(0).toUpperCase() + proof.slice(1) + '.' : ''}`;
+  $('#bioLi').innerText = `${title} | I help ${aud} ${what}\n\nI believe ${res}. ${proof ? 'So far I have ' + proof + '. ' : ''}I share practical insights on ${p.join(', ')}.\n\nWhat I stand for: ${words.join(', ')}.\nLet's connect if you want to ${what}.`;
+  $('#bioWa').textContent = `${title}. Helping ${firstAud} ${what}. ${words.slice(0, 2).join(' + ')}.`.slice(0, 139);
+  $('#bioPitch').textContent = `Hello, I am ${nm}. I am a ${title.toLowerCase()}. I help ${aud} ${what}, so that ${res}. ${proof ? 'Recently I ' + proof.replace(/^I /i, '') + '. ' : ''}If you know anyone who needs that, I would love an introduction.`;
+}
+bindForm(bf, 'brand', renderBrand);
+
+/* ===================== Growth ===================== */
+let goals = store.get('goals', [{t: '', why: '', act: '', p: 0}, {t: '', why: '', act: '', p: 0}, {t: '', why: '', act: '', p: 0}]);
+function renderGoals() { $('#gGoals').innerHTML = goals.map((g, i) => `<div class="goal"><div class="gn">${i + 1}</div><div class="stack"><label class="f">Goal<input data-g="${i}" data-k="t" value="${esc(g.t)}" placeholder="${['Save ₦500,000', 'Get a promotion or a better job', 'Lose 6 kg and run 5 km'][i]}"></label><div class="grid2"><label class="f">Why it matters<input data-g="${i}" data-k="why" value="${esc(g.why)}"></label><label class="f">Weekly action<input data-g="${i}" data-k="act" value="${esc(g.act)}" placeholder="Every Monday I will..."></label></div><label class="f">Progress <output>${g.p}%</output><input type="range" min="0" max="100" step="5" data-g="${i}" data-k="p" value="${g.p}"></label></div></div>`).join(''); }
+renderGoals();
+$('#gGoals').addEventListener('input', e => { const i = e.target.dataset.g; if (i === undefined) return; const k = e.target.dataset.k; goals[i][k] = k === 'p' ? +e.target.value : e.target.value; if (k === 'p') e.target.previousElementSibling.textContent = goals[i].p + '%'; store.set('goals', goals); });
+const gStart = $('#gStart'); gStart.value = store.get('gStart', today());
+function gDays() { const s = new Date(gStart.value); const end = new Date(s.getTime() + 90 * 864e5); const left = Math.ceil((end - new Date()) / 864e5); $('#gDays').textContent = gStart.value ? (left > 0 ? `${left} days left in this 90 day sprint. Ends ${shortDate(isoDay(end))}.` : 'This sprint has ended. Review your goals and set a new start date.') : ''; }
+gStart.addEventListener('input', () => { store.set('gStart', gStart.value); gDays(); }); gDays();
+let habits = store.get('habits', ['Pray or reflect for 10 minutes', 'Read 10 pages', 'Exercise for 20 minutes']), hlog = store.get('hlog', {});
+function weekDays() { const d = new Date(); const day = (d.getDay() + 6) % 7; const mon = new Date(d.getTime() - day * 864e5); return Array.from({length: 7}, (_, i) => isoDay(new Date(mon.getTime() + i * 864e5))); }
+function renderHabits() { const wd = weekDays(); const names = ['M', 'T', 'W', 'T', 'F', 'S', 'S']; let tot = 0, on = 0; $('#habitGrid').innerHTML = `<div class="hrow hh"><span></span>${names.map((n, i) => `<b class="${wd[i] === today() ? 'tdy' : ''}">${n}</b>`).join('')}<span></span></div>` + habits.map((h, hi) => `<div class="hrow"><span class="hn">${esc(h)}</span>${wd.map(d => { const k = hi + '|' + d; const v = !!hlog[k]; tot++; if (v) on++; return `<button type="button" class="hc ${v ? 'on' : ''}" data-h="${k}" aria-pressed="${v}" aria-label="${esc(h)} ${d}"></button>`; }).join('')}<button type="button" class="hx" data-hx="${hi}" aria-label="Remove habit">×</button></div>`).join(''); $('#hPct').textContent = habits.length ? `${Math.round(on / tot * 100)}% this week` : ''; }
+renderHabits();
+$('#habitGrid').addEventListener('click', e => { const c = e.target.closest('[data-h]'); if (c) { hlog[c.dataset.h] = !hlog[c.dataset.h]; store.set('hlog', hlog); renderHabits(); return; } const x = e.target.closest('[data-hx]'); if (x) { habits.splice(+x.dataset.hx, 1); store.set('habits', habits); renderHabits(); } });
+$('#habitAdd').addEventListener('click', () => { const v = $('#habitNew').value.trim(); if (!v) return; if (habits.length >= 6) { toast('Keep it to six habits or fewer'); return; } habits.push(v); store.set('habits', habits); $('#habitNew').value = ''; renderHabits(); });
+$('#gTips').innerHTML = ['Start tiny. Two minutes done daily beats an hour done once.', 'Attach a new habit to an old one: after I brush my teeth, I read one page.', 'Plan tomorrow tonight. Write your top three tasks.', 'Guard your mornings. Do your most important work before the noise.', 'Track it. What you measure, you improve.', 'Never miss twice. If you miss a day, start again the next day.', 'Choose friends who grow. You become like the people you spend time with.', 'Review every Sunday: what worked, what did not, what to change.'].map(t => `<li>${t}</li>`).join('');
+
+/* ===================== Net worth ===================== */
+const nw = store.get('nw', {cur: 'NGN'});
+$('#nwCur').innerHTML = Object.entries(CURRENCIES).map(([k, s]) => `<option value="${k}" ${nw.cur === k ? 'selected' : ''}>${s} ${k}</option>`).join('');
+const sym = () => CURRENCIES[nw.cur] || '₦';
+const money = n => (n < 0 ? '−' : '') + sym() + Math.abs(Math.round(n)).toLocaleString('en-NG');
+$('#nwAssets').innerHTML = ASSETS.map(([k, n]) => `<label class="f">${n}<input type="number" inputmode="decimal" min="0" data-nw="${k}" value="${nw[k] || ''}"></label>`).join('');
+$('#nwLiabs').innerHTML = LIABS.map(([k, n]) => `<label class="f">${n}<input type="number" inputmode="decimal" min="0" data-nw="${k}" value="${nw[k] || ''}"></label>`).join('');
+$('#nwInc').value = nw.inc || ''; $('#nwExp').value = nw.exp || '';
+document.addEventListener('input', e => { const t = e.target; if (t.dataset && t.dataset.nw) { nw[t.dataset.nw] = t.value; } else if (t.id === 'nwInc') nw.inc = t.value; else if (t.id === 'nwExp') nw.exp = t.value; else if (t.id === 'nwCur') nw.cur = t.value; else return; store.set('nw', nw); renderNw(); });
+$('#nwCur').addEventListener('change', e => { nw.cur = e.target.value; store.set('nw', nw); renderNw(); });
+function nwCalc() { const A = ASSETS.reduce((s, [k]) => s + num(nw[k]), 0), L = LIABS.reduce((s, [k]) => s + num(nw[k]), 0); const inc = num(nw.inc), exp = num(nw.exp); const liquid = num(nw.cash) + num(nw.savings); return {A, L, net: A - L, inc, exp, rate: inc > 0 ? (inc - exp) / inc * 100 : null, cover: exp > 0 ? liquid / exp : null}; }
+function stageOf(c) { if (c.exp > 0 && c.inc > 0 && c.exp > c.inc) return 0; const cov = c.cover ?? 0; const invest = num(nw.invest) + num(nw.business) + num(nw.property) + num(nw.pension); const passiveShare = c.exp > 0 ? (invest * 0.08 / 12) / c.exp : 0; if (passiveShare >= 1.5 && c.net > 0) return 4; if (passiveShare >= .6 && c.net > 0) return 3; if (cov >= 6 && c.net > 0 && num(nw.card) + num(nw.loans) < c.A * .1) return 2; if (cov >= 1) return 1; return 0; }
+function renderNw() {
+  const c = nwCalc();
+  $('#nwTotal').textContent = money(c.net); $('#nwTotal').className = 'nwbig ' + (c.net < 0 ? 'neg' : '');
+  $('#nwA').textContent = money(c.A); $('#nwL').textContent = money(c.L);
+  $('#nwRate').textContent = c.rate === null ? '—' : `${Math.round(c.rate)}%`;
+  $('#nwCover').textContent = c.cover === null ? '—' : `${c.cover.toFixed(1)} months`;
+  const st = stageOf(c);
+  $('#nwLadder').innerHTML = LADDER.map(([n, d, a], i) => `<div class="rung ${i === st ? 'on' : i < st ? 'past' : ''}"><span>${i + 1}</span><div><b>${n}</b><p>${d}</p>${i === st ? `<p class="next"><b>Your next move:</b> ${a}</p>` : ''}</div></div>`).join('');
+  const hist = store.get('nwHist', []);
+  if (!hist.length) $('#nwHist').innerHTML = '<p class="muted" style="margin:0">Save this month to start your chart. Track on the same day each month.</p>';
+  else { const mx = Math.max(...hist.map(h => Math.abs(h.net)), 1); $('#nwHist').innerHTML = `<div class="hbars nw">${hist.slice(-12).map(h => `<div class="hb"><i class="${h.net < 0 ? 'neg' : ''}" style="height:${Math.max(4, Math.abs(h.net) / mx * 100)}%"></i><b>${compact(h.net)}</b><span>${shortDate(h.d).slice(3, 6)}</span></div>`).join('')}</div>${hist.length > 1 ? `<p class="note-s">Change since first record: <b>${money(hist[hist.length - 1].net - hist[0].net)}</b></p>` : ''}`; }
+  gp();
+}
+const compact = n => { const a = Math.abs(n), s = n < 0 ? '−' : ''; return s + sym() + (a >= 1e9 ? (a / 1e9).toFixed(1) + 'B' : a >= 1e6 ? (a / 1e6).toFixed(1) + 'M' : a >= 1e3 ? (a / 1e3).toFixed(0) + 'k' : Math.round(a)); };
+$('#nwSave').addEventListener('click', () => { const c = nwCalc(); const hist = store.get('nwHist', []); const m = today().slice(0, 7); const rec = {d: today(), net: c.net}; const i = hist.findIndex(h => h.d.slice(0, 7) === m); if (i >= 0) hist[i] = rec; else hist.push(rec); store.set('nwHist', hist); renderNw(); toast('Saved for this month'); });
+function gp() { const goal = num($('#gpGoal').value), yrs = Math.max(1, num($('#gpYears').value) || 1), r = num($('#gpRate').value) / 100; const c = nwCalc(); const n = yrs * 12, mr = r / 12; const fvNow = c.net * Math.pow(1 + mr, n); const need = goal - fvNow; let pm; if (need <= 0) pm = 0; else pm = mr > 0 ? need * mr / (Math.pow(1 + mr, n) - 1) : need / n; const surplus = c.inc - c.exp; $('#gpOut').innerHTML = goal ? `<div class="big">${money(pm)}<small> per month</small></div><p class="muted" style="margin:6px 0 0">${need <= 0 ? 'Your current net worth already reaches this goal at the growth you assumed.' : `To reach ${money(goal)} in ${yrs} years from today’s net worth of ${money(c.net)}${r ? `, assuming ${(r * 100).toFixed(1)}% growth a year` : ' with savings only'}.`}${c.inc ? ` Your current monthly surplus is ${money(surplus)}${surplus >= pm ? ', so this is within reach.' : ', so you need to earn more, spend less or give yourself more time.'}` : ''}</p>` : '<p class="muted" style="margin:0">Enter a goal to see the monthly amount you need.</p>'; }
+['gpGoal', 'gpYears', 'gpRate'].forEach(id => $('#' + id).addEventListener('input', gp));
+bindInputs(['gpGoal', 'gpYears', 'gpRate'], 'gp', gp);
+$('#nwRules').innerHTML = ['Know your number. Calculate your net worth every month.', 'Spend less than you earn, always. The gap is where wealth starts.', 'Pay yourself first: save before you spend.', 'Build an emergency fund of 3 to 6 months before you take risks.', 'Avoid debt for things that lose value. Borrow only for what earns.', 'Grow your income: skills, promotions and a side business.', 'Own assets that earn or grow, and understand every one of them.', 'Protect what you build: health cover, documents and a will.', 'Give in a planned way. Generosity keeps money in its place.', 'Run from anything that promises quick or guaranteed returns.'].map(t => `<li>${t}</li>`).join('');
+
+/* ===================== Vision ===================== */
+let vVals = store.get('vVals', []);
+function valueChips(box, sel, key, max, after) { $(box).innerHTML = VALUES.map(w => `<label><input type="checkbox" value="${w}" ${sel.includes(w) ? 'checked' : ''}><span>${w}</span></label>`).join(''); $(box).addEventListener('change', e => { const w = e.target.value; if (e.target.checked) { if (sel.length >= max) { e.target.checked = false; toast(`Choose up to ${max}`); return; } sel.push(w); } else sel.splice(sel.indexOf(w), 1); store.set(key, sel); after(); }); }
+valueChips('#vValues', vVals, 'vVals', 5, renderVision);
+$('#vAreas').innerHTML = VISION_AREAS.map(([k, n]) => `<label class="f">${n}<i>In 10 years</i><textarea id="${k}" rows="2" style="min-height:64px"></textarea></label>`).join('');
+bindInputs(['vName', 'vMission', 'vWord', ...VISION_AREAS.map(a => a[0])], 'vision', renderVision);
+function renderVision() {
+  const g = id => ($('#' + id).value || '').trim(); const name = g('vName') || 'My';
+  const yr = new Date().getFullYear() + 10;
+  $('#vPaper').innerHTML = `<div class="vp"><div class="vp-h"><p class="vp-k">PERSONAL VISION · ${yr}</p><h1>${esc(name === 'My' ? 'My Vision' : name)}</h1>${g('vWord') ? `<p class="vp-w">My word for this season: <b>${esc(g('vWord'))}</b></p>` : ''}</div>
+  ${g('vMission') ? `<div class="vp-m"><span>My mission</span><p>I exist to ${esc(g('vMission'))}.</p></div>` : ''}
+  ${vVals.length ? `<div class="vp-v">${vVals.map(v => `<b>${esc(v)}</b>`).join('')}</div>` : ''}
+  <div class="vp-g">${VISION_AREAS.map(([k, n]) => g(k) ? `<div><span>${n}</span><p>${esc(g(k))}</p></div>` : '').join('') || '<p class="vp-empty">Your vision will appear here as you write.</p>'}</div>
+  <p class="vp-f">Write the vision and make it plain, so that whoever reads it may run with it.</p></div>`;
+  requestAnimationFrame(fitAll);
+}
+$('#vShare').addEventListener('click', () => { const g = id => ($('#' + id).value || '').trim(); const t = `MY VISION\n${g('vMission') ? 'Mission: I exist to ' + g('vMission') + '.\n' : ''}${vVals.length ? 'Values: ' + vVals.join(', ') + '\n' : ''}` + VISION_AREAS.map(([k, n]) => g(k) ? `\n${n}: ${g(k)}` : '').join(''); window.open(`https://wa.me/?text=${encodeURIComponent(t)}`, '_blank', 'noopener'); });
+
+/* ===================== Future ===================== */
+steps('#fuNav', 'data-fu', 'data-fustep');
+const FT = [['1 year', 'One year from now'], ['3 years', 'Three years from now'], ['5 years', 'Five years from now'], ['10 years', 'Ten years from now']];
+const fut = store.get('future', {});
+$('#fuTime').innerHTML = FT.map(([k, n], i) => `<div class="tl-i"><div class="tl-d"><b>${k}</b><span>${new Date().getFullYear() + [1, 3, 5, 10][i]}</span></div><div class="card stack"><h3 class="h3s">${n}</h3>${['Who I am', 'My work and income', 'My family and relationships', 'My net worth goal'].map((q, j) => `<label class="f">${q}<input data-fu-k="${i}-${j}" value="${esc(fut[i + '-' + j] || '')}"></label>`).join('')}</div></div>`).join('');
+$('#fuTime').addEventListener('input', e => { const k = e.target.dataset.fuK; if (!k) return; fut[k] = e.target.value; store.set('future', fut); });
+bindInputs(['fuDay', 'fuLetter', 'fuOpen', 'lgFamily', 'lgFriends', 'lgWork', 'lgFaith'], 'future2', renderLegacy);
+function sealState() { const s = store.get('future2', {}); const sealed = store.get('sealed', false); const open = s.fuOpen; const locked = sealed && open && open > today(); $('#fuLetter').readOnly = !!locked; if (locked) { $('#fuLetter').classList.add('sealed'); $('#fuSealed').textContent = `Sealed until ${shortDate(open)}. Come back then.`; $('#fuSeal').hidden = true; } else { $('#fuLetter').classList.remove('sealed'); $('#fuSeal').hidden = false; $('#fuSealed').textContent = sealed && open ? 'Your letter is open. Read it, then write a new one.' : ''; } }
+$('#fuSeal').addEventListener('click', () => { const s = store.get('future2', {}); if (!(s.fuLetter || '').trim()) { toast('Write your letter first'); return; } if (!s.fuOpen || s.fuOpen <= today()) { toast('Choose a future date to open it'); return; } store.set('sealed', true); sealState(); toast('Sealed. It stays private on this device.'); });
+sealState();
+function renderLegacy() { const g = id => ($('#' + id).value || '').trim(); const parts = [['My family will say', 'lgFamily'], ['My friends will say', 'lgFriends'], ['My work will say', 'lgWork'], ['My conscience will say', 'lgFaith']].filter(([, k]) => g(k)); $('#lgOut').innerHTML = parts.length ? `<span class="eyebrow">My legacy statement</span><p>${parts.map(([l, k]) => `${l} that ${esc(g(k))}.`).join(' ')}</p>` : ''; }
+renderLegacy();
+
+/* ===================== Love ===================== */
+steps('#loNav', 'data-lo', 'data-lostep');
+bindInputs(['loMust', 'loNice', 'loBring'], 'love', renderLove);
+function lines(id) { return ($('#' + id).value || '').split('\n').map(s => s.trim()).filter(Boolean); }
+function renderLove() { const m = lines('loMust'), n = lines('loNice'), b = lines('loBring'); $('#loProfile').innerHTML = (m.length || n.length || b.length) ? `${m.length ? `<p class="lab-s">Must have</p><ul class="pl must">${m.map(x => `<li>${esc(x)}</li>`).join('')}</ul>` : ''}${n.length ? `<p class="lab-s">Nice to have</p><ul class="pl">${n.map(x => `<li>${esc(x)}</li>`).join('')}</ul>` : ''}${b.length ? `<p class="lab-s">What I bring</p><ul class="pl bring">${b.map(x => `<li>${esc(x)}</li>`).join('')}</ul>` : ''}<p class="note-s">Keep your must haves to five or fewer. Too many, and nobody fits. Too few, and you settle.</p>` : '<p class="muted" style="margin:0">Your profile builds here as you type.</p>'; }
+renderLove();
+(function () { let i = 0; $('#loAsk').innerHTML = Object.entries(SPOUSE_Q).map(([cat, qs]) => `<p class="lab-s" style="margin-top:14px">${esc(cat)}</p><div class="checks">${qs.map(q => checkRow('lq' + (i++), esc(q), ck['lq' + (i - 1)])).join('')}</div>`).join(''); })();
+$('#loGreen').innerHTML = GREEN.map(t => `<li>${esc(t)}</li>`).join(''); $('#loRed').innerHTML = RED.map(t => `<li>${esc(t)}</li>`).join('');
+
+/* ===================== Family ===================== */
+steps('#faNav', 'data-fa', 'data-fastep');
+let faVals = store.get('faVals', []);
+valueChips('#faValues', faVals, 'faVals', 5, renderFamily);
+bindInputs(['faName', 'faWhy', 'faAlways', 'faNever', 'faDream'], 'family', renderFamily);
+function renderFamily() { const g = id => ($('#' + id).value || '').trim(); $('#faPaper').innerHTML = `<div class="vp"><div class="vp-h"><p class="vp-k">OUR FAMILY VISION</p><h1>${esc(g('faName') || 'Our Family')}</h1></div>${g('faWhy') ? `<div class="vp-m"><span>Why we exist</span><p>Our family exists to ${esc(g('faWhy'))}.</p></div>` : ''}${faVals.length ? `<div class="vp-v">${faVals.map(v => `<b>${esc(v)}</b>`).join('')}</div>` : ''}<div class="vp-g">${g('faAlways') ? `<div><span>In our home we always</span><p>${esc(g('faAlways'))}</p></div>` : ''}${g('faNever') ? `<div><span>In our home we never</span><p>${esc(g('faNever'))}</p></div>` : ''}${g('faDream') ? `<div><span>Our big dream</span><p>${esc(g('faDream'))}</p></div>` : ''}</div><p class="vp-f">As for me and my house, we will build together.</p></div>`; requestAnimationFrame(fitAll); }
+(function () { let i = 0; $('#faRhythm').innerHTML = RHYTHMS.map(([p, xs]) => `<p class="lab-s" style="margin-top:12px">${p}</p><div class="checks">${xs.map(x => checkRow('fr' + (i++), esc(x), ck['fr' + (i - 1)])).join('')}</div>`).join(''); })();
+$('#faMoney').innerHTML = MONEY_MEETING.map(t => `<li>${esc(t)}</li>`).join('');
+$('#faParent').innerHTML = PARENTING.map(([a, t]) => `<div class="tool"><span class="ic">${svgI('family', 24)}</span><h3>${a}</h3><p>${t}</p></div>`).join('');
+$('#faCouple').innerHTML = COUPLE_Q.map(t => `<li>${esc(t)}</li>`).join('');
+
+/* ===================== Mentorship ===================== */
+let mcur = 'ng';
+function renderProgs() { $('#progs').innerHTML = PROGRAMMES.map(p => `<div class="prog ${p.feat ? 'feat' : ''}">${p.feat ? '<span class="pbadge">Most complete</span>' : ''}<h3>${esc(p.n)}</h3><p class="plen">${esc(p.len)}</p><div class="pprice">${mcur === 'ng' ? '₦' + p.ng.toLocaleString('en-NG') : 'US$' + p.us.toLocaleString('en-US')}</div>${mcur === 'ng' && p.inst ? `<p class="pinst">${esc(p.inst)}</p>` : '<p class="pinst">&nbsp;</p>'}<ul>${p.pts.map(x => `<li>${esc(x)}</li>`).join('')}</ul><p class="pfit">${esc(p.fit)}</p><button type="button" class="btn ${p.feat ? 'btn-primary' : 'btn-ghost'}" data-pick="${p.k}">Choose ${esc(p.n.split(' · ')[0])}</button></div>`).join(''); }
+renderProgs();
+$('.cur-tog').addEventListener('click', e => { const b = e.target.closest('[data-cur]'); if (!b) return; mcur = b.dataset.cur; $$('.cur-tog button').forEach(x => x.classList.toggle('on', x === b)); renderProgs(); });
+$('#progs').addEventListener('click', e => { const b = e.target.closest('[data-pick]'); if (!b) return; $('#mForm').elements.prog.value = b.dataset.pick; $('#mApply').scrollIntoView({behavior: 'smooth', block: 'start'}); setTimeout(() => $('#mForm').elements.name.focus(), 500); });
+bindForm('#mForm', 'mform');
+$('#mSend').addEventListener('click', () => { const f = $('#mForm').elements; const g = k => (f[k].value || '').trim(); if (!g('name') || !g('phone')) { $('#mMsg').textContent = 'Please add your name and phone number.'; return; } if (!f.commit.checked) { $('#mMsg').textContent = 'Please tick the commitment box to continue.'; return; } const p = PROGRAMMES.find(x => x.k === g('prog')); const tr = store.get('testResults', {}); const hist = store.get('scoreHist', []); const last = hist[hist.length - 1]; const extra = [last ? `Life Scorecard: ${last.avg.toFixed(1)}/10` : '', ...TEST_ORDER.filter(k => tr[k]).map(k => `${TESTS[k].n}: ${tr[k].pct}%`)].filter(Boolean).join('; '); const msg = `MENTORSHIP APPLICATION\n\nName: ${g('name')}\nLocation: ${g('loc')}\nPhone: ${g('phone')}\nProgramme: ${p.n} (${mcur === 'ng' ? '₦' + p.ng.toLocaleString('en-NG') : 'US$' + p.us})\nPayment: ${g('pay')}\nWhat I do now: ${g('now')}\nMy 12 month goal: ${g('goal')}${extra ? `\nMy results: ${extra}` : ''}\n\nI am ready to do the work.`; window.open(waLink(msg), '_blank', 'noopener'); $('#mMsg').textContent = 'WhatsApp is opening with your application. Tap send.'; });
+
+/* ===================== Guide ===================== */
+$('#faqList').innerHTML = FAQ.map(([q, a]) => `<details><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join('');
+
+/* ===================== Paper fit and print ===================== */
+function fitAll() { $$('.stage').forEach(st => { if (!st.offsetParent) return; const sc = $('.scaler', st), paper = $('.paper', st); const s = Math.min(1, (st.clientWidth - 24) / 794); sc.style.transform = `scale(${s})`; st.style.height = (paper.offsetHeight * s + 24) + 'px'; }); }
+window.addEventListener('resize', fitAll);
+if ('ResizeObserver' in window) new ResizeObserver(fitAll).observe(document.body);
+document.addEventListener('click', e => { const b = e.target.closest('[data-print]'); if (!b) return; $('#printRoot').innerHTML = document.getElementById(b.dataset.print).outerHTML; $('#printRoot .paper').removeAttribute('id'); setTimeout(() => window.print(), 60); });
+
+/* ===================== Start ===================== */
+renderBrand(); renderNw(); renderVision(); renderFamily(); refreshBadges(); route();
 
 </script>
 </body>
