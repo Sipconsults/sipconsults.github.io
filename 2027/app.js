@@ -18,7 +18,7 @@ const TOTALW=weekNo(new Date(Y,11,31));
 
 /* =================== CLOCK =================== */
 function clock(){const d=now();let left,used,pre=d<start;
- if(pre){$('#ckK').textContent='2027 begins in';const ms=start-d;const D=Math.floor(ms/864e5);$('#ckBig').innerHTML=D<1?fmt(Math.ceil(ms/36e5))+'<small>'+(Math.ceil(ms/36e5)===1?'hour to go':'hours to go')+'</small>':fmt(Math.ceil(ms/864e5))+'<small>days to go</small>';$('#ckBar').style.width='0%';$('#ckLine').textContent='Get your plan ready before the first sunrise of 2027.';left=ms}
+ if(pre){$('#ckK').textContent='2027 begins in';const ms=start-d;const D=Math.floor(ms/864e5);const hh=Math.floor(ms/36e5),mm=Math.floor(ms/6e4)%60;$('#ckBig').innerHTML=D<1?(hh?hh+'h ':'')+mm+'m<small>to 2027</small>':fmt(Math.ceil(ms/864e5))+'<small>days to go</small>';$('#ckBar').style.width='0%';$('#ckLine').textContent='Get your plan ready before the first sunrise of 2027.';left=ms}
  else if(d>=end){$('#ckK').textContent='2027 is complete';$('#ckBig').innerHTML='365<small>days lived</small>';$('#ckBar').style.width='100%';$('#ckLine').textContent='Open your sealed letter below.';left=0}
  else{left=end-d;used=(d-start)/(end-start);const dl=Math.ceil(left/864e5);$('#ckK').textContent='2027 · live';$('#ckBig').innerHTML=fmt(dl)+'<small>'+(dl===1?'day left':'days left')+'</small>';$('#ckBar').style.width=(used*100).toFixed(2)+'%';$('#ckLine').textContent=(used*100).toFixed(1)+'% of 2027 is gone. Week '+curWeek()+' of '+TOTALW+'.'}
  const t=Math.max(0,left);$('#tD').textContent=Math.floor(t/864e5);$('#tH').textContent=Math.floor(t/36e5)%24;$('#tM').textContent=Math.floor(t/6e4)%60;$('#tS').textContent=Math.floor(t/1e3)%60}
