@@ -1,4 +1,4 @@
-/* ===================== SIP Nation Desk: curated content ===================== */
+/* ===================== SIP Nations Desk: curated content ===================== */
 const WA_NUM = '2348103059416';
 const EMAIL = 'sipconsultsgroup@gmail.com';
 
@@ -126,7 +126,7 @@ const GREAT = [
  ['Leadership that plans for 2050','Leaders who think in decades, not election cycles, and train the next generation.']
 ];
 
-/* ---------- Advisory programmes (SIP Nation Advisory) ---------- */
+/* ---------- Advisory programmes (SIP Nations Advisory) ---------- */
 const ADVISORY = [
  ['Parliamentary and Legislative Leadership','For senators, members of national assemblies and State Houses of Assembly: the role of a legislator, oversight and budget scrutiny, motions and bills, committee work, constituency engagement, ethics, and speaking with power.','For legislators'],
  ['Clerks and Legislative Staff','Research, briefing notes, minutes, Hansard-style reporting, committee support and the digital tools that make a legislature run.','For staff'],
