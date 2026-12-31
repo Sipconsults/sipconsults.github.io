@@ -1,0 +1,18 @@
+# SIPCONSULTS
+
+> Free, research-built tools for individuals, students, businesses, organisations, leaders and nations, by SIPCONSULTS Company Limited (RC 3250262), Owerri, Nigeria. No sign-up.
+
+## Desks
+- [SIP Individual Desk](https://sipconsults.github.io/individuals/): Life in weeks, global readiness, skills for 2030, earning in dollars, vision and wealth tools
+- [SIP Student Desk](https://sipconsults.github.io/students/): Grade converter, CGPA calculator, study abroad guide, CV maker, project and defence tools
+- [SIP Business Desk](https://sipconsults.github.io/desk/): Receipts, sales book, pricing lab, cash flow forecast, 2026 Nigerian tax centre, loan calculator and agreements
+- [SIP Organization Desk](https://sipconsults.github.io/organizations/): Company profile builder, org chart, hiring, HR letters, payroll and staff training
+- [SIP Leaders Desk](https://sipconsults.github.io/leaders/): Absence Test, Leadership Index with 360 feedback, Hall of Leaders, succession and delegation tools
+- [SIP Nations Desk](https://sipconsults.github.io/nation/): History, economy, leaders, passports, migration and the future of every nation on earth
+- [Make 2027 Count](https://sipconsults.github.io/2027/): Free 2027 goal setting and weekly tracking tool built on goal research
+
+## Daily
+- [SIP Daily](https://sipconsults.github.io/daily/): a short daily column on money, finance, business and entrepreneurship, plus an opportunities board.
+
+## Services
+- CAC business and NGO registration, research and data, branding and printing, leadership and staff training. WhatsApp +2348103059416, sipconsultsgroup@gmail.com
