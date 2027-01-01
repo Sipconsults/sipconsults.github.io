@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""SIP Daily cover designer. Makes two images per post with Pillow:
+"""DailySip cover designer. Makes two images per post with Pillow:
   daily/img/<slug>.jpg        1200x630  link preview (WhatsApp, Facebook, X, LinkedIn, Google)
   daily/img/<slug>-post.jpg   1080x1350 ready-to-post image for Status, Instagram and Facebook
 Safe to run many times: existing images are kept unless the title or category changed.
@@ -79,10 +79,10 @@ def draw_card(p, color, W, H, social):
     img = background(W, H, c); d = ImageDraw.Draw(img)
     M = 72 if not social else 84
     small = font('DMSans', 24 if not social else 30, 800)
-    # top row: SIP Daily mark + category
+    # top row: DailySip mark + category
     d.rounded_rectangle([M, M - 6, M + 58, M + 52], radius=16, fill=(255, 255, 255))
-    d.text((M + 29, M + 23), 'SIP', font=font('Fraunces', 24, 800), fill=MID, anchor='mm')
-    d.text((M + 76, M - 2), 'SIP Daily', font=font('Fraunces', 30 if not social else 36, 640), fill=(255, 255, 255))
+    d.text((M + 29, M + 23), 'DS', font=font('Fraunces', 24, 800), fill=MID, anchor='mm')
+    d.text((M + 76, M - 2), 'DailySip', font=font('Fraunces', 30 if not social else 36, 640), fill=(255, 255, 255))
     d.text((M + 78, M + 34), 'BY SIPCONSULTS', font=font('DMSans', 15 if not social else 18, 800), fill=(159, 176, 200))
     cat = p['category'].upper()
     cw = d.textlength(cat, font=small) + 36
@@ -113,7 +113,7 @@ def draw_card(p, color, W, H, social):
 
 def make(p, color, outdir):
     os.makedirs(outdir, exist_ok=True)
-    key = hashlib.md5(json.dumps([p['title'], p['category'], p['date'], p.get('summary', ''), color, 3]).encode()).hexdigest()[:10]
+    key = hashlib.md5(json.dumps([p['title'], p['category'], p['date'], p.get('summary', ''), color, 4]).encode()).hexdigest()[:10]
     stamp = os.path.join(outdir, '.' + p['slug'] + '.key')
     a, b = os.path.join(outdir, p['slug'] + '.jpg'), os.path.join(outdir, p['slug'] + '-post.jpg')
     if os.path.exists(a) and os.path.exists(b) and os.path.exists(stamp) and open(stamp).read() == key:

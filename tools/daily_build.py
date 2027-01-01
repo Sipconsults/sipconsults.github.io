@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""SIP Daily builder. Reads daily/posts.json and daily/opps.json, writes:
+"""DailySip builder. Reads daily/posts.json and daily/opps.json, writes:
 daily/index.html, daily/<slug>/index.html, daily/feed.xml, and refreshes sitemap.xml.
 Run from the repository root:  python3 tools/daily_build.py
 Post format (newest last or any order):
@@ -72,7 +72,7 @@ footer{background:var(--mid);color:#9FB0C8;padding:34px 0;font-size:14px;margin-
 .dlimg{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:8px 0 6px}.dlimg a{font:700 13.5px var(--sans)}
 '''
 IDXJS = "<script>(function(){var b=document.querySelectorAll('.tabs button'),l=document.querySelectorAll('#plist .pc');b.forEach(function(x){x.onclick=function(){b.forEach(function(y){y.classList.remove('on')});x.classList.add('on');var c=x.dataset.c;l.forEach(function(p){p.style.display=(c==='All'||p.dataset.cat===c)?'':'none'})}});\ntry{var s=JSON.parse(localStorage.getItem('sipdaily.q')||'{}');if(s.streak){document.getElementById('stk').textContent='You are on a '+s.streak+'-day streak. Best: '+(s.best||s.streak)+' days. Do not break it today.'}}catch(e){}})();</script>"
-def head(title, desc, url, ld, ogtype='website', img=None, alt='SIP Daily by SIPCONSULTS'):
+def head(title, desc, url, ld, ogtype='website', img=None, alt='DailySip by SIPCONSULTS'):
     img = img or BASE + 'img/og-2027.jpg'
     return f'''<!DOCTYPE html>
 <html lang="en"><head>
@@ -85,14 +85,14 @@ def head(title, desc, url, ld, ogtype='website', img=None, alt='SIP Daily by SIP
 <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
 <meta name="theme-color" content="#070B14">
 <meta property="og:type" content="{ogtype}"><meta property="og:site_name" content="SIPCONSULTS"><meta property="og:title" content="{E(title)}"><meta property="og:description" content="{E(desc)}"><meta property="og:url" content="{url}"><meta property="og:image" content="{img}"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="{E(alt)}"><meta name="twitter:image" content="{img}"><meta name="twitter:card" content="summary_large_image">
-<link rel="alternate" type="application/rss+xml" title="SIP Daily" href="{BASE}daily/feed.xml">
+<link rel="alternate" type="application/rss+xml" title="DailySip" href="{BASE}daily/feed.xml">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='11' fill='%23070B14'/%3E%3Ctext x='20' y='27' font-size='17' text-anchor='middle' font-family='Georgia' font-weight='700' fill='%2333BFB4'%3ED%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,600;1,9..144,600&family=DM+Sans:wght@400;500;700;800&display=swap" rel="stylesheet">
 <script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>
 <style>{CSS}</style></head><body>
-<header class="t"><div class="wrap"><a class="brand" href="{BASE}daily/"><b>SIP Daily</b><span><small>BY SIPCONSULTS</small></span></a><nav><a href="{BASE}">SIPCONSULTS</a><a href="{BASE}daily/quiz/">Daily Quiz</a><a href="{BASE}2027/">Make 2027 Count</a><a class="c" href="https://wa.me/2348103059416?text=Please%20add%20me%20to%20SIP%20Daily%20updates">Get it on WhatsApp</a></nav></div></header>'''
-FOOT = f'''<footer><div class="wrap"><p><b style="color:#fff;font:600 22px var(--fr)">SIP Daily</b><br>A short daily column on money, finance, business and entrepreneurship, plus a board of open opportunities. By <a href="{BASE}">SIPCONSULTS Company Limited</a>, RC 3250262, Owerri, Nigeria.</p>
+<header class="t"><div class="wrap"><a class="brand" href="{BASE}daily/"><b>DailySip</b><span><small>BY SIPCONSULTS</small></span></a><nav><a href="{BASE}">SIPCONSULTS</a><a href="{BASE}daily/quiz/">Daily Quiz</a><a href="{BASE}2027/">Make 2027 Count</a><a class="c" href="https://wa.me/2348103059416?text=Please%20add%20me%20to%20DailySip%20updates">Get it on WhatsApp</a></nav></div></header>'''
+FOOT = f'''<footer><div class="wrap"><p><b style="color:#fff;font:600 22px var(--fr)">DailySip</b><br>A short daily column on money, finance, business and entrepreneurship, plus a board of open opportunities. By <a href="{BASE}">SIPCONSULTS Company Limited</a>, RC 3250262, Owerri, Nigeria.</p>
 <p>Educational content only, not financial, tax or legal advice. Always confirm opportunities on the official website, and never pay anyone to apply for a grant.</p>
 <div class="desks"><a href="{BASE}individuals/">Individuals</a><a href="{BASE}students/">Students</a><a href="{BASE}desk/">Business</a><a href="{BASE}organizations/">Organizations</a><a href="{BASE}leaders/">Leaders</a><a href="{BASE}nation/">Nations</a></div>
 <p><a href="{BASE}daily/feed.xml">RSS feed</a></p></div></footer></body></html>'''
@@ -134,8 +134,8 @@ def build():
         url = f'{BASE}daily/{p["slug"]}/'
         ld = {"@context": "https://schema.org", "@graph": [
             {"@type": "Article", "headline": p['title'][:110], "description": p['summary'], "datePublished": p['date'], "dateModified": p['date'], "articleSection": p['category'],
-             "author": {"@type": "Organization", "name": "SIP Daily", "url": BASE + 'daily/'}, "publisher": org, "mainEntityOfPage": url, "image": ([imgurl(p), imgurl(p, True)] if p['_img'] else BASE + 'img/og-2027.jpg'), "inLanguage": "en"},
-            {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "SIPCONSULTS", "item": BASE}, {"@type": "ListItem", "position": 2, "name": "SIP Daily", "item": BASE + 'daily/'}, {"@type": "ListItem", "position": 3, "name": p['title'], "item": url}]}]}
+             "author": {"@type": "Organization", "name": "DailySip", "url": BASE + 'daily/'}, "publisher": org, "mainEntityOfPage": url, "image": ([imgurl(p), imgurl(p, True)] if p['_img'] else BASE + 'img/og-2027.jpg'), "inLanguage": "en"},
+            {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "SIPCONSULTS", "item": BASE}, {"@type": "ListItem", "position": 2, "name": "DailySip", "item": BASE + 'daily/'}, {"@type": "ListItem", "position": 3, "name": p['title'], "item": url}]}]}
         t = p.get('tool')
         tool = f'<div class="tool"><b>{E(t["label"])}</b><p>{E(t["text"])}</p><a class="btn" href="{E(t["href"] if t["href"].startswith("http") else BASE + t["href"].lstrip("/"))}">Open it free →</a></div>' if t else ''
         lis = ''.join('<li><a href="%s" target="_blank" rel="noopener">%s</a></li>' % (E(u), E(n)) for n, u in p.get('sources', []))
@@ -146,27 +146,27 @@ def build():
         body = '\n'.join(p['body'])
         cov = (f'<img class="cover" src="{imgurl(p)}" alt="{E(p["title"])}" width="1200" height="630" decoding="async">'
                f'<div class="dlimg"><span class="meta">Share this on your Status:</span><a href="{imgurl(p, True)}" download="{p["slug"]}-sip-daily.jpg">Download the image</a></div>') if p['_img'] else ''
-        quizbox = f'<a class="qz" href="{BASE}daily/quiz/"><div><b>Think you read it well?</b><span>Take today\'s 5-question SIP Daily Quiz and keep your streak alive.</span></div><i>Play the quiz →</i></a>'
-        page = head(p['title'] + ' · SIP Daily', p['summary'], url, ld, 'article', imgurl(p), p['title']) + f'''
-<main class="wrap narrow"><article><span class="tag" style="--c:{CAT.get(p["category"],"#0B8C80")}">{E(p["category"])}</span> <span class="meta">SIP Daily · {nice(p["date"])} · {mins(p)} min read</span>
+        quizbox = f'<a class="qz" href="{BASE}daily/quiz/"><div><b>Think you read it well?</b><span>Take today\'s 5-question DailySip Quiz and keep your streak alive.</span></div><i>Play the quiz →</i></a>'
+        page = head(p['title'] + ' · DailySip', p['summary'], url, ld, 'article', imgurl(p), p['title']) + f'''
+<main class="wrap narrow"><article><span class="tag" style="--c:{CAT.get(p["category"],"#0B8C80")}">{E(p["category"])}</span> <span class="meta">DailySip · {nice(p["date"])} · {mins(p)} min read</span>
 <h1>{E(p["title"])}</h1><p class="lede">{E(p["summary"])}</p>{cov}{body}{tool}{share}{quizbox}{src}</article>
 <h2 style="font:600 26px var(--fr)">Open opportunities</h2><div class="box" style="background:#fff;border:1px solid var(--line);border-radius:20px;padding:6px 20px">{opps_html(opps, today, 4)}</div>
-<h2 style="font:600 26px var(--fr);margin-top:30px">More from SIP Daily</h2><div class="more">{more}</div></main>''' + FOOT
+<h2 style="font:600 26px var(--fr);margin-top:30px">More from DailySip</h2><div class="more">{more}</div></main>''' + FOOT
         os.makedirs(os.path.join(D, p['slug']), exist_ok=True)
         open(os.path.join(D, p['slug'], 'index.html'), 'w').write(page)
     f = posts[0]
-    ld = {"@context": "https://schema.org", "@graph": [{"@type": "Blog", "name": "SIP Daily", "url": BASE + 'daily/', "publisher": org, "inLanguage": "en", "blogPost": [{"@type": "BlogPosting", "headline": p['title'][:110], "datePublished": p['date'], "url": f'{BASE}daily/{p["slug"]}/'} for p in posts[:20]]}]}
+    ld = {"@context": "https://schema.org", "@graph": [{"@type": "Blog", "name": "DailySip", "alternateName": ["Daily Sip", "SIP Daily"], "description": "What Nigeria and the world are talking about, explained every morning: trending news, money, business, sports and opportunities, plus a daily quiz.", "url": BASE + 'daily/', "publisher": org, "inLanguage": "en", "blogPost": [{"@type": "BlogPosting", "headline": p['title'][:110], "datePublished": p['date'], "url": f'{BASE}daily/{p["slug"]}/'} for p in posts[:20]]}]}
     cats = ['All'] + [c for c in ['Trending', 'Sports', 'Money', 'Business', 'Opportunity', 'Growth', 'Finance', 'Entrepreneurship'] if any(p['category'] == c for p in posts)]
     tabs = ''.join(f'<button class="{"on" if c == "All" else ""}" data-c="{c}">{c}</button>' for c in cats)
-    idx = head('SIP Daily: news, money, sports and opportunity, every morning', 'What Nigeria and the world are talking about, explained in minutes: trending news, money, business, sports and open grants, plus a daily quiz. Free from SIPCONSULTS.', BASE + 'daily/', ld, 'website', imgurl(f), f['title']) + f'''
-<section class="hero"><div class="wrap"><p class="eb">New every morning</p><h1>SIP Daily: <em>know it first</em></h1><p class="sub">What everyone is talking about, explained in minutes. Trending news, money, business, sports and open opportunities, every morning. Then test yourself in the daily quiz and keep your streak.</p></div></section>
+    idx = head('DailySip: news, money, sports and opportunity, every morning', 'What Nigeria and the world are talking about, explained in minutes: trending news, money, business, sports and open grants, plus a daily quiz. Free from SIPCONSULTS.', BASE + 'daily/', ld, 'website', imgurl(f), f['title']) + f'''
+<section class="hero"><div class="wrap"><p class="eb">New every morning</p><h1>DailySip: <em>know it first</em></h1><p class="sub">What everyone is talking about, explained in minutes. Trending news, money, business, sports and open opportunities, every morning. Then test yourself in the daily quiz and keep your streak.</p></div></section>
 <main class="wrap"><div class="grid"><div>
 <a class="feat" href="{BASE}daily/{f["slug"]}/" style="--c:{CAT.get(f["category"],"#33BFB4")}">{thumb(f)}<span class="tag" style="--c:{CAT.get(f["category"],"#33BFB4")}">Today · {E(f["category"])}</span><h2>{E(f["title"])}</h2><p>{E(f["summary"])}</p><p style="margin-top:12px;color:#7FE0D8;font-weight:700">Read now →</p></a>
-<a class="qz" href="{BASE}daily/quiz/"><div><b>Today's SIP Daily Quiz</b><span>5 quick questions from today's news. Build your streak, level up, share your score.</span></div><i>Play now →</i></a>
+<a class="qz" href="{BASE}daily/quiz/"><div><b>Today's DailySip Quiz</b><span>5 quick questions from today's news. Build your streak, level up, share your score.</span></div><i>Play now →</i></a>
 <div class="tabs" role="tablist">{tabs}</div>
 <div class="list" id="plist">{"".join(pcard(p) for p in posts[1:60])}</div></div>
 <aside style="margin-top:24px"><div class="box"><h3>Opportunities board</h3><p class="meta" style="margin:0 0 6px">Open now, closing soonest first. Always apply on the official site.</p>{opps_html(opps, today)}</div>
-<div class="box"><h3>Get SIP Daily on WhatsApp</h3><p class="meta">One message a day. No spam.</p><a class="btn wa" href="https://wa.me/2348103059416?text=Please%20add%20me%20to%20SIP%20Daily%20updates">Add me</a></div>
+<div class="box"><h3>Get DailySip on WhatsApp</h3><p class="meta">One message a day. No spam.</p><a class="btn wa" href="https://wa.me/2348103059416?text=Please%20add%20me%20to%20DailySip%20updates">Add me</a></div>
 <div class="box"><h3>Your quiz streak</h3><p class="meta" id="stk">Play today's quiz to start your streak.</p><a class="btn" href="{BASE}daily/quiz/">Play today's quiz</a></div>
 <div class="box"><h3>Make 2027 count</h3><p class="meta">Set three goals the way research says works, and track them weekly.</p><a class="btn" href="{BASE}2027/">Start my plan</a></div></aside></div></main>
 {IDXJS}''' + FOOT
@@ -175,12 +175,12 @@ def build():
     # RSS
     def rfc(d): return datetime.datetime.fromisoformat(d + 'T06:00:00').strftime('%a, %d %b %Y %H:%M:%S +0100')
     items = ''.join(f'<item><title>{E(p["title"])}</title><link>{BASE}daily/{p["slug"]}/</link><guid>{BASE}daily/{p["slug"]}/</guid><pubDate>{rfc(p["date"])}</pubDate><category>{E(p["category"])}</category>{('<enclosure url="' + imgurl(p) + '" type="image/jpeg" length="0"/>') if p['_img'] else ''}<description>{E(p["summary"])}</description></item>' for p in posts[:30])
-    open(os.path.join(D, 'feed.xml'), 'w').write(f'<?xml version="1.0" encoding="UTF-8"?><rss version="2.0"><channel><title>SIP Daily</title><link>{BASE}daily/</link><description>Money, business and opportunity, every morning. By SIPCONSULTS.</description><language>en</language>{items}</channel></rss>')
+    open(os.path.join(D, 'feed.xml'), 'w').write(f'<?xml version="1.0" encoding="UTF-8"?><rss version="2.0"><channel><title>DailySip</title><link>{BASE}daily/</link><description>Money, business and opportunity, every morning. By SIPCONSULTS.</description><language>en</language>{items}</channel></rss>')
     # sitemap
     core = [('', '1.0'), ('2027/', '1.0'), ('daily/', '0.9'), ('daily/quiz/', '0.9'), ('individuals/', '0.9'), ('students/', '0.9'), ('desk/', '0.9'), ('organizations/', '0.8'), ('leaders/', '0.8'), ('nation/', '0.8')]
     sm = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">\n' + ''.join(f'  <url><loc>{BASE}{u}</loc><lastmod>{today}</lastmod><priority>{pr}</priority></url>\n' for u, pr in core) + ''.join(f'  <url><loc>{BASE}daily/{p["slug"]}/</loc><lastmod>{p["date"]}</lastmod><priority>0.7</priority>' + (f'<image:image><image:loc>{imgurl(p)}</image:loc></image:image><image:image><image:loc>{imgurl(p, True)}</image:loc></image:image>' if p['_img'] else '') + '</url>\n' for p in posts) + '</urlset>\n'
     open(os.path.join(ROOT, 'sitemap.xml'), 'w').write(sm)
-    print(f'SIP Daily built: {len(posts)} posts, {len(opps)} opportunities')
+    print(f'DailySip built: {len(posts)} posts, {len(opps)} opportunities')
 
 QCSS = """
 .qwrap{max-width:680px;margin:0 auto;padding:26px 18px 50px}
@@ -227,7 +227,7 @@ function pick(k,b){var q=Q[i],all=document.querySelectorAll('.opt');[].forEach.c
  $('#why').style.display='block';var n=$('#next');n.style.display='block';n.onclick=function(){i++;if(i<Q.length)show();else finish()}}
 function finish(){var last=S.last;if(last!==DAY){S.streak=(last===dayAdd(DAY,-1))?(S.streak||0)+1:1;S.best=Math.max(S.best||0,S.streak);S.last=DAY;S.correct=(S.correct||0)+score;S.games=(S.games||0)+1}
  S.played[DAY]={score:score,ans:ans,n:Q.length};save();result()}
-function shareText(r){var st=S.streak||1;return 'SIP Daily Quiz, '+window.SIPQNICE+'\nI scored '+r.score+'/'+r.n+'  '+r.ans.map(function(x){return x?'\u25A0':'\u25A1'}).join('')+'\nStreak: '+st+' day'+(st===1?'':'s')+' | Level: '+level().name+'\nCan you beat me? '+location.origin+location.pathname}
+function shareText(r){var st=S.streak||1;return 'DailySip Quiz, '+window.SIPQNICE+'\nI scored '+r.score+'/'+r.n+'  '+r.ans.map(function(x){return x?'\u25A0':'\u25A1'}).join('')+'\nStreak: '+st+' day'+(st===1?'':'s')+' | Level: '+level().name+'\nCan you beat me? '+location.origin+location.pathname}
 function result(){var r=S.played[DAY];chips();$('#bar').style.width='100%';var L=level();
  var msg=r.score===r.n?'Perfect score. You are ahead of the news.':r.score>=r.n-1?'Brilliant. Nearly perfect.':r.score>=Math.ceil(r.n/2)?'Good work. Read the stories and come back tomorrow.':'Tough one. The stories will catch you up in minutes.';
  $('#qbox').innerHTML='<div class="res"><p class="meta">Your score today</p><div class="big">'+r.score+'/'+r.n+'</div><p style="margin:0;font-weight:700">'+msg+'</p><span class="lvl">Level: '+L.name+'</span>'+(L.next?'<p class="meta" style="margin:8px 0 0">'+(L.next[0]-L.c)+' more correct answers to reach '+L.next[1]+'</p>':'')+
@@ -240,7 +240,7 @@ function tick(){var n=new Date(),t=new Date(Date.UTC(n.getUTCFullYear(),n.getUTC
 function rr(x,a,b,w,h,r){x.beginPath();if(x.roundRect)x.roundRect(a,b,w,h,r);else x.rect(a,b,w,h);x.fill()}
 function card(r){var c=document.createElement('canvas');c.width=1080;c.height=1350;var x=c.getContext('2d');var g=x.createLinearGradient(0,0,1080,1350);g.addColorStop(0,'#1A1040');g.addColorStop(.5,'#070B14');g.addColorStop(1,'#062C33');x.fillStyle=g;x.fillRect(0,0,1080,1350);
  var C=['#E11D74','#8B5CF6','#33BFB4','#4C7BE0','#10B981','#E0475F'];C.forEach(function(cl,k){x.fillStyle=cl;x.fillRect(k*180,0,180,10)});
- x.fillStyle='#fff';x.font='600 50px Georgia,serif';x.fillText('SIP Daily Quiz',90,150);x.fillStyle='#9FB0C8';x.font='700 34px system-ui,sans-serif';x.fillText(window.SIPQNICE,90,205);
+ x.fillStyle='#fff';x.font='600 50px Georgia,serif';x.fillText('DailySip Quiz',90,150);x.fillStyle='#9FB0C8';x.font='700 34px system-ui,sans-serif';x.fillText(window.SIPQNICE,90,205);
  x.fillStyle='#fff';x.font='600 300px Georgia,serif';x.fillText(r.score+'/'+r.n,90,560);
  r.ans.forEach(function(a,k){x.fillStyle=a?'#10B981':'#E0475F';rr(x,90+k*130,630,105,105,22)});
  x.fillStyle='#fff';x.font='800 54px system-ui,sans-serif';x.fillText((S.streak||1)+'-day streak',90,870);x.fillStyle='#C5CEDC';x.font='700 40px system-ui,sans-serif';x.fillText('Level: '+level().name,90,935);
@@ -262,22 +262,22 @@ def build_quiz(posts, today):
         return
     url = BASE + 'daily/quiz/'
     ld = {"@context": "https://schema.org", "@graph": [
-        {"@type": "Quiz", "name": f"SIP Daily Quiz: {nice(day)}", "url": url, "about": "Daily news, money, business and sports quiz", "educationalLevel": "General", "inLanguage": "en", "datePublished": day,
+        {"@type": "Quiz", "name": f"DailySip Quiz: {nice(day)}", "url": url, "about": "Daily news, money, business and sports quiz", "educationalLevel": "General", "inLanguage": "en", "datePublished": day,
          "publisher": {"@type": "Organization", "name": "SIPCONSULTS Company Limited", "url": BASE},
          "hasPart": [{"@type": "Question", "name": html.unescape(q['q']), "eduQuestionType": "Multiple choice", "acceptedAnswer": {"@type": "Answer", "text": html.unescape(q['o'][q['a']])}} for q in qs]},
         {"@type": "FAQPage", "mainEntity": [
-            {"@type": "Question", "name": "What is the SIP Daily Quiz?", "acceptedAnswer": {"@type": "Answer", "text": "A free 5-question quiz on the day's trending news, money, business and sports stories from SIP Daily. A new quiz goes live every morning."}},
+            {"@type": "Question", "name": "What is the DailySip Quiz?", "acceptedAnswer": {"@type": "Answer", "text": "A free 5-question quiz on the day's trending news, money, business and sports stories from DailySip. A new quiz goes live every morning."}},
             {"@type": "Question", "name": "How does the streak work?", "acceptedAnswer": {"@type": "Answer", "text": "Play on consecutive days to grow your streak. Miss a day and it starts again from one. Your streak and level are saved on your phone."}},
-            {"@type": "Question", "name": "Is the SIP Daily Quiz free?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. No sign-up, no app, and it works on any phone."}}]},
-        {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "SIPCONSULTS", "item": BASE}, {"@type": "ListItem", "position": 2, "name": "SIP Daily", "item": BASE + 'daily/'}, {"@type": "ListItem", "position": 3, "name": "Daily Quiz", "item": url}]}]}
+            {"@type": "Question", "name": "Is the DailySip Quiz free?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. No sign-up, no app, and it works on any phone."}}]},
+        {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "SIPCONSULTS", "item": BASE}, {"@type": "ListItem", "position": 2, "name": "DailySip", "item": BASE + 'daily/'}, {"@type": "ListItem", "position": 3, "name": "Daily Quiz", "item": url}]}]}
     lead = posts[0]
     todays = ' '.join(f'<a href="{BASE}daily/{p["slug"]}/">{E(p["title"])}</a>.' for p in posts if p['date'] == day)
-    page = head(f"SIP Daily Quiz: today's news quiz, {nice(day)}", "Play the free SIP Daily Quiz: 5 quick questions on today's trending news, money, business and sports. Build your streak, level up and challenge your friends. New quiz every morning.", url, ld, 'website', imgurl(lead), 'SIP Daily Quiz') + f'''
+    page = head(f"DailySip Quiz: today's news quiz, {nice(day)}", "Play the free DailySip Quiz: 5 quick questions on today's trending news, money, business and sports. Build your streak, level up and challenge your friends. New quiz every morning.", url, ld, 'website', imgurl(lead), 'DailySip Quiz') + f'''
 <style>{QCSS}</style>
-<main class="qwrap"><p class="eb" style="color:#0B8C80">SIP Daily Quiz · {nice(day)}</p><h1 style="font-size:clamp(32px,6vw,46px);margin:6px 0 0;color:var(--ink)">How well do you know <em>today?</em></h1>
+<main class="qwrap"><p class="eb" style="color:#0B8C80">DailySip Quiz · {nice(day)}</p><h1 style="font-size:clamp(32px,6vw,46px);margin:6px 0 0;color:var(--ink)">How well do you know <em>today?</em></h1>
 <div class="qtop" style="margin-top:14px"><span class="chip s" id="stkChip">Streak 0</span><span class="chip" id="lvChip">Newcomer</span><span class="chip">{len(qs)} questions · 1 minute</span></div>
 <div class="bar"><i id="bar"></i></div><div class="qcard" id="qbox"><noscript>Turn on JavaScript to play the quiz.</noscript></div>
-<div class="faq"><h2>About the daily quiz</h2><h3>A new quiz every morning</h3><p>Five questions drawn from today's SIP Daily stories on trending news, money, business and sports. Each answer links to the story, so you learn something real in a minute.</p>
+<div class="faq"><h2>About the daily quiz</h2><h3>A new quiz every morning</h3><p>Five questions drawn from today's DailySip stories on trending news, money, business and sports. Each answer links to the story, so you learn something real in a minute.</p>
 <h3>Keep your streak</h3><p>Play every day to grow your streak and climb from Newcomer to Sharp, Insider, Expert and Legend. Your progress stays on your phone, with no sign-up.</p>
 <h3>Today's stories</h3><p>{todays}</p></div></main>
 <script>window.SIPQ={json.dumps(qs, ensure_ascii=False)};window.SIPQDAY="{day}";window.SIPQNICE="{nice(day)}";</script><script>{QJS}</script>''' + FOOT
