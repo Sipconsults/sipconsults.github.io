@@ -9,7 +9,7 @@
   var standalone = (W.matchMedia && W.matchMedia('(display-mode: standalone)').matches) || W.navigator.standalone === true;
   var ua = navigator.userAgent || '';
   var ios = /iphone|ipad|ipod/i.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
-  var inApp = /FBAN|FBAV|Instagram|Line\/|Snapchat|TikTok|Twitter/i.test(ua);
+  var inApp = /FBAN|FBAV|Instagram|WhatsApp|Line\/|Snapchat|TikTok|Twitter/i.test(ua);
 
   /* 1. Offline engine */
   if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) {
@@ -47,7 +47,7 @@
   function dismissed() { var d = get('sipapp.dismiss', 0); return d && (Date.now() - d) < 5 * 864e5; }
   function eligible() { return !standalone && !get('sipapp.installed', 0); }
   function showPill() {
-    if (shown || !eligible() || dismissed() || path.indexOf('/app/') === 0) return; shown = true; addCss();
+    if (shown || !eligible() || dismissed() || path.indexOf('/app/') === 0 || path.indexOf('/get/') === 0) return; shown = true; addCss();
     pill = D.createElement('div'); pill.className = 'sipapp-pill'; pill.setAttribute('role', 'button'); pill.setAttribute('aria-label', 'Install SipApp');
     pill.innerHTML = '<img src="/img/app/icon-192.png" alt=""><span>Get SipApp<small>Free app, no app store</small></span><button class="sipapp-x" aria-label="Close">×</button>';
     D.body.appendChild(pill); requestAnimationFrame(function () { setTimeout(function () { pill.classList.add('on'); }, 30); });
