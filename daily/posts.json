@@ -20,11 +20,37 @@
    "<p>Pick no more than three goals. Every extra goal competes for the same time, money and energy. Three serious goals achieved beat ten goals abandoned.</p>",
    "<p>The fresh start of a new year is real. Wharton researchers found that people are more likely to pursue goals after landmarks like the start of a year, a month or even a week. Use today. Then use every Monday after it.</p>"
   ],
-  "tool": {"label": "Make 2027 Count", "href": "/2027/", "text": "A free planner that builds your three goals with if-then plans and weekly actions, tracks every week, connects you to an accountability partner and makes a 2027 card for your Status."},
+  "tool": {
+   "label": "Make 2027 Count",
+   "href": "/2027/",
+   "text": "A free planner that builds your three goals with if-then plans and weekly actions, tracks every week, connects you to an accountability partner and makes a 2027 card for your Status."
+  },
   "sources": [
-   ["Gail Matthews, goals research summary, Dominican University of California", "https://www.dominican.edu/sites/default/files/2020-02/gailmatthews-harvard-goals-researchsummary.pdf"],
-   ["Gollwitzer and Sheeran (2006), Implementation intentions and goal achievement: a meta-analysis", "https://www.socmot.uni-konstanz.de/publications/implementation-intentions-and-goal-achievement-meta-analysis-effects-and-processes"],
-   ["Dai, Milkman and Riis (2014), The Fresh Start Effect, Management Science", "https://econpapers.repec.org/RePEc:inm:ormnsc:v:60:y:2014:i:10:p:2563-2582"]
+   [
+    "Gail Matthews, goals research summary, Dominican University of California",
+    "https://www.dominican.edu/sites/default/files/2020-02/gailmatthews-harvard-goals-researchsummary.pdf"
+   ],
+   [
+    "Gollwitzer and Sheeran (2006), Implementation intentions and goal achievement: a meta-analysis",
+    "https://www.socmot.uni-konstanz.de/publications/implementation-intentions-and-goal-achievement-meta-analysis-effects-and-processes"
+   ],
+   [
+    "Dai, Milkman and Riis (2014), The Fresh Start Effect, Management Science",
+    "https://econpapers.repec.org/RePEc:inm:ormnsc:v:60:y:2014:i:10:p:2563-2582"
+   ]
+  ],
+  "quiz": [
+   {
+    "q": "What does research call a plan like 'If I get paid, then I move ₦100,000 to savings the same day'?",
+    "o": [
+     "A vision board",
+     "An if-then plan",
+     "A New Year resolution",
+     "A budget cap"
+    ],
+    "a": 1,
+    "why": "Psychologists call it an if-then plan. A review of 94 studies found these plans have a medium-to-large effect on reaching goals."
+   }
   ]
  },
  {
@@ -43,11 +69,37 @@
    "<h2>A warning about scams</h2>",
    "<p>Applying is free. The foundation does not charge registration, application or processing fees. Ignore anyone who asks you to pay to “guarantee” selection, and never share your BVN, card PIN or OTP.</p>"
   ],
-  "tool": {"label": "One-Page Business Plan", "href": "/desk/#plan", "text": "Write the business summary, customers, numbers and use of funds that grant reviewers look for, then use the Business Model Canvas and Pricing Lab to sharpen it."},
+  "tool": {
+   "label": "One-Page Business Plan",
+   "href": "/desk/#plan",
+   "text": "Write the business summary, customers, numbers and use of funds that grant reviewers look for, then use the Business Model Canvas and Pricing Lab to sharpen it."
+  },
   "sources": [
-   ["Nigeria Startup Act: TEF announces return of the $5,000 grant programme in January 2027", "https://www.nigeriastartupact.ng/tony-elumelu-foundation-announces-return-of-5000-business-grant-programme-in-january-2027/"],
-   ["Nigeria Startup Act: TEF releases eligibility requirements for 2027 applications", "https://www.nigeriastartupact.ng/5000-business-grant-tony-elumelu-foundation-releases-eligibility-requirements-for-2027-applications/"],
-   ["TEFConnect, the official application platform", "https://www.tefconnect.com/"]
+   [
+    "Nigeria Startup Act: TEF announces return of the $5,000 grant programme in January 2027",
+    "https://www.nigeriastartupact.ng/tony-elumelu-foundation-announces-return-of-5000-business-grant-programme-in-january-2027/"
+   ],
+   [
+    "Nigeria Startup Act: TEF releases eligibility requirements for 2027 applications",
+    "https://www.nigeriastartupact.ng/5000-business-grant-tony-elumelu-foundation-releases-eligibility-requirements-for-2027-applications/"
+   ],
+   [
+    "TEFConnect, the official application platform",
+    "https://www.tefconnect.com/"
+   ]
+  ],
+  "quiz": [
+   {
+    "q": "When do applications for the Tony Elumelu Foundation 2027 programme close?",
+    "o": [
+     "31 January 2027",
+     "1 March 2027",
+     "30 June 2027",
+     "They never close"
+    ],
+    "a": 1,
+    "why": "Applications opened on 1 January and close on 1 March 2027 on TEFConnect. Applying is free."
+   }
   ]
  },
  {
@@ -70,12 +122,171 @@
    "<ul><li>Check whether you are a small company, using your last 12 months of sales.</li><li>Put the 10th and 21st in your calendar as monthly reminders.</li><li>Start recording every sale and expense. Good records are your best protection.</li></ul>",
    "<p>This is general information, not tax advice. Confirm your position with the Nigeria Revenue Service or a tax professional.</p>"
   ],
-  "tool": {"label": "Tax Centre 2026", "href": "/desk/#tax", "text": "Check if you are a small company in seconds, see your next tax dates with a countdown, add monthly reminders to your phone and work out the true cost of each staff member."},
+  "tool": {
+   "label": "Tax Centre 2026",
+   "href": "/desk/#tax",
+   "text": "Check if you are a small company in seconds, see your next tax dates with a countdown, add monthly reminders to your phone and work out the true cost of each staff member."
+  },
   "sources": [
-   ["PwC Nigeria: The Nigeria Tax Reform Acts, top 20 changes", "https://www.pwc.com/ng/en/assets/pdf/the-nigeria-tax-reform-acts-top-20-changes-to-know-and-top-6-things-to-do-pwc.pdf"],
-   ["Mondaq: Implementation of the Nigeria Tax Act 2025, practical guidance for businesses", "https://www.mondaq.com/nigeria/capital-gains-tax/1730324/the-implementation-of-the-nigeria-tax-act-2025-practical-guidance-for-businesses"],
-   ["PwC Worldwide Tax Summaries: Nigeria, tax administration", "https://taxsummaries.pwc.com/nigeria/corporate/tax-administration"],
-   ["Forvis Mazars: Key transitional provisions and compliance considerations for 2026", "https://www.forvismazars.com/ng/en/insights/local-publications/local-insights/nigeria-tax-reforms-2026"]
+   [
+    "PwC Nigeria: The Nigeria Tax Reform Acts, top 20 changes",
+    "https://www.pwc.com/ng/en/assets/pdf/the-nigeria-tax-reform-acts-top-20-changes-to-know-and-top-6-things-to-do-pwc.pdf"
+   ],
+   [
+    "Mondaq: Implementation of the Nigeria Tax Act 2025, practical guidance for businesses",
+    "https://www.mondaq.com/nigeria/capital-gains-tax/1730324/the-implementation-of-the-nigeria-tax-act-2025-practical-guidance-for-businesses"
+   ],
+   [
+    "PwC Worldwide Tax Summaries: Nigeria, tax administration",
+    "https://taxsummaries.pwc.com/nigeria/corporate/tax-administration"
+   ],
+   [
+    "Forvis Mazars: Key transitional provisions and compliance considerations for 2026",
+    "https://www.forvismazars.com/ng/en/insights/local-publications/local-insights/nigeria-tax-reforms-2026"
+   ]
+  ],
+  "quiz": [
+   {
+    "q": "By what day of each month must employers remit PAYE?",
+    "o": [
+     "The 1st",
+     "The 10th",
+     "The 21st",
+     "The last day"
+    ],
+    "a": 1,
+    "why": "PAYE is due by the 10th. VAT and withholding tax are due by the 21st."
+   }
+  ]
+ },
+ {
+  "slug": "tax-free-income-1-2-million-finance-bill-2027-what-it-means",
+  "date": "2027-01-01",
+  "pri": 9,
+  "category": "Trending",
+  "title": "Tax-free income to rise to ₦1.2 million? What the Finance Bill 2027 could mean for your pay",
+  "summary": "The President's budget speech and New Year message put a bigger tax-free band at the centre of 2027. Here is what is proposed, who gains, how much, and what is still to happen.",
+  "body": [
+   "<p>It is the money story everyone is sharing this New Year: workers may soon keep more of their pay. In his 2027 budget speech on 29 December 2026, President Bola Tinubu said the government proposes <strong>raising the tax-free personal income band from ₦800,000 to ₦1.2 million a year</strong>, with rent relief for low-income earners retained. He repeated the promise in his New Year message.</p>",
+   "<h2>First, the important detail: it is a proposal</h2>",
+   "<p>The change sits in the <strong>Finance Bill 2027</strong>, which the President said he is sending to the National Assembly. It becomes law only when the bill is passed and signed. Until then, the current rule from the Nigeria Tax Act 2025 applies: the first ₦800,000 of taxable income a year is taxed at 0%.</p>",
+   "<h2>Who gains, and by how much</h2>",
+   "<ul><li><strong>If you earn ₦100,000 a month or less</strong> (₦1.2 million a year of taxable income), you would pay no personal income tax at all.</li><li><strong>If you earn more than that</strong>, the extra ₦400,000 moves out of the 15% band. That is a saving of up to <strong>₦60,000 a year, about ₦5,000 a month</strong>.</li><li>The saving is worked out on taxable income, after allowed reliefs such as pension contributions and rent relief, so your exact figure depends on your payslip.</li></ul>",
+   "<h2>The other proposals in the package</h2>",
+   "<ul><li>Company income tax cut from 30% to 25% for qualifying companies listed on the Nigerian Exchange. Small companies keep the 0% rate.</li><li>Income tax exemption for profits from non-oil exports whose proceeds come back through official channels.</li><li>Capital gains tax exemption, in phases, for investors who hold listed shares for at least one year.</li></ul>",
+   "<h2>What to do now</h2>",
+   "<ul><li>Keep your January payslip. When the bill is passed, compare it with the first payslip after the change.</li><li>Check that your employer applies your pension and rent relief correctly today. That saving is already in the law.</li><li>Business owners: 2027 is a good year to review your tax position and your monthly filing dates.</li></ul>",
+   "<p>2027 is also an election year, with the national elections scheduled for 16 January and 6 February 2027. SIP Daily reports what is announced and what the law says. It does not take sides.</p>"
+  ],
+  "tool": {
+   "label": "Tax Centre",
+   "href": "/desk/#tax",
+   "text": "See your tax dates with a countdown, check if your business is a small company and work out what each staff member really costs."
+  },
+  "sources": [
+   [
+    "Nairametrics: Tinubu proposes five tax reliefs for workers, businesses and investors in 2027",
+    "https://nairametrics.com/2026/12/29/tinubu-proposes-five-tax-reliefs-for-workers-businesses-and-investors-in-2027/"
+   ],
+   [
+    "Daily Trust: Tinubu presents ₦69.38tn 2027 budget",
+    "https://dailytrust.com/just-in-tinubu-presents-n69-38tn-2027-budget"
+   ],
+   [
+    "Legit.ng: Tinubu announces major changes to personal income tax",
+    "https://www.legit.ng/business-economy/money/1749186-tinubu-announces-major-personal-income-tax/"
+   ],
+   [
+    "Naija News: Tinubu's New Year message",
+    "https://www.naijanews.com/2027/01/01/tinubu-makes-promises-to-nigerians-in-new-year-message/"
+   ]
+  ],
+  "quiz": [
+   {
+    "q": "Under the Finance Bill 2027 proposal, how much of your yearly taxable income would be tax-free?",
+    "o": [
+     "₦800,000",
+     "₦1.2 million",
+     "₦2 million",
+     "₦3 million"
+    ],
+    "a": 1,
+    "why": "The proposal raises the tax-free band from ₦800,000 to ₦1.2 million a year. It still needs the National Assembly to pass it."
+   },
+   {
+    "q": "About how much would a worker earning above the new band save each year?",
+    "o": [
+     "₦6,000",
+     "₦25,000",
+     "₦60,000",
+     "₦400,000"
+    ],
+    "a": 2,
+    "why": "The extra ₦400,000 leaves the 15% band: 15% of ₦400,000 is ₦60,000 a year, about ₦5,000 a month."
+   }
+  ]
+ },
+ {
+  "slug": "arsenal-end-2026-six-points-clear-premier-league-weekend-fixtures",
+  "date": "2027-01-01",
+  "pri": 5,
+  "category": "Sports",
+  "title": "Arsenal end 2026 six points clear. Liverpool hit five at Villa. The weekend games that matter",
+  "summary": "The Premier League closed 2026 with 26 goals in seven games. Here are the results, the top of the table and the fixtures to watch this weekend, in Nigerian time.",
+  "body": [
+   "<p>English football said goodbye to 2026 in style. The final round of the year on Wednesday 30 December produced 26 goals in seven matches, and the title race now has a clear leader going into January.</p>",
+   "<h2>The results</h2>",
+   "<ul><li><strong>Aston Villa 2 - 5 Liverpool.</strong> Villa led 2-0, then Liverpool scored five without reply, ending Villa's 13-game unbeaten run.</li><li><strong>Fulham 1 - 2 Arsenal.</strong> The champions came from behind.</li><li><strong>Ipswich 0 - 4 Chelsea.</strong></li><li><strong>Manchester United 2 - 0 Sunderland.</strong></li><li><strong>Newcastle 2 - 2 Nottingham Forest.</strong></li><li><strong>Crystal Palace 0 - 2 Bournemouth.</strong></li><li><strong>Coventry 1 - 3 Brentford.</strong></li></ul>",
+   "<p>A day earlier, Manchester City were held 0-0 at Everton, and Leeds won 5-0 at Hull.</p>",
+   "<h2>Top of the table at the end of 2026</h2>",
+   "<ol><li>Arsenal, 41 points</li><li>Manchester City, 35</li><li>Brighton, 34</li><li>Liverpool, 33</li><li>Leeds, 30</li><li>Brentford, 29</li></ol>",
+   "<p>Erling Haaland leads the scoring charts with 16 goals. Tottenham are 12th and Manchester United are well off the pace.</p>",
+   "<h2>This weekend, in Nigerian time</h2>",
+   "<ul><li><strong>Friday 1 January:</strong> Leeds v Everton, 9:00pm</li><li><strong>Saturday 2 January:</strong> Brighton v Man United, 1:30pm. Arsenal v Ipswich, 4:00pm. Liverpool v Coventry, 4:00pm. Bournemouth v Aston Villa, 6:30pm</li><li><strong>Sunday 3 January:</strong> Chelsea v Newcastle, 3:00pm. Man City v Tottenham, 5:30pm</li></ul>",
+   "<p>The one to watch: Arsenal at home to Ipswich on Saturday, a chance to stretch the lead before City play on Sunday. Kick-off times can change, so check before you head to the viewing centre.</p>"
+  ],
+  "tool": {
+   "label": "Make 2027 Count",
+   "href": "/2027/",
+   "text": "Champions plan their season week by week. Set your three goals for 2027 the same way and track them every week, free."
+  },
+  "sources": [
+   [
+    "EPLsite: Premier League results",
+    "https://www.eplsite.net/matches"
+   ],
+   [
+    "Within Nigeria: Premier League table 2026",
+    "https://www.withinnigeria.com/2026/12/31/premier-league-table-2026-arsenal-end-year-on-top-as-man-utd-spurs-struggle/"
+   ],
+   [
+    "The Bay Area Brief: Premier League 30 December results",
+    "https://thebayareabrief.com/articles/premier-league-dec-30-2026-results-arsenal-fulham-liverpool-villa-man-utd-chelsea-dec-31-2026"
+   ]
+  ],
+  "quiz": [
+   {
+    "q": "Which team ended 2026 top of the Premier League?",
+    "o": [
+     "Manchester City",
+     "Liverpool",
+     "Arsenal",
+     "Brighton"
+    ],
+    "a": 2,
+    "why": "Arsenal end the year on 41 points, six clear of Manchester City."
+   },
+   {
+    "q": "What was the final score when Liverpool visited Aston Villa on 30 December?",
+    "o": [
+     "Villa 2 - 2 Liverpool",
+     "Villa 2 - 5 Liverpool",
+     "Villa 1 - 0 Liverpool",
+     "Villa 0 - 4 Liverpool"
+    ],
+    "a": 1,
+    "why": "Villa led 2-0 before Liverpool scored five unanswered goals."
+   }
   ]
  }
 ]

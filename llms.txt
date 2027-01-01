@@ -12,7 +12,8 @@
 - [Make 2027 Count](https://sipconsults.github.io/2027/): Free 2027 goal setting and weekly tracking tool built on goal research
 
 ## Daily
-- [SIP Daily](https://sipconsults.github.io/daily/): a short daily column on money, finance, business and entrepreneurship, plus an opportunities board.
+- [SIP Daily](https://sipconsults.github.io/daily/): what Nigeria and the world are talking about, explained every morning: trending news, money, business, sports and open grants, plus an opportunities board.
+- [SIP Daily Quiz](https://sipconsults.github.io/daily/quiz/): a free 5-question quiz on the day’s stories, with streaks and levels.
 
 ## Services
 - CAC business and NGO registration, research and data, branding and printing, leadership and staff training. WhatsApp +2348103059416, sipconsultsgroup@gmail.com

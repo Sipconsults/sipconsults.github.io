@@ -8,14 +8,19 @@ Post format (newest last or any order):
  "tool":{"label":"Open the tool","href":"/desk/#loan","text":"why the tool helps"},"sources":[["Title","https://..."]]}
 Opportunity format: {"title":"...","org":"...","type":"Grant|Scholarship|Fellowship|Job|Competition|Tender","opens":"2027-01-01","deadline":"2027-03-01","value":"$5,000","who":"...","url":"https://official-site"}
 """
-import json, os, re, html, datetime
+import json, os, re, html, datetime, sys
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+try:
+    import cover
+except Exception as _e:  # Pillow missing: pages still build, without new images
+    cover = None; print('cover images skipped:', _e)
 from urllib.parse import quote as QUOTE
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 D = os.path.join(ROOT, 'daily')
 BASE = 'https://sipconsults.github.io/'
 GA = '''<script async src="https://www.googletagmanager.com/gtag/js?id=G-R76DNTWFEF"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-R76DNTWFEF');</script>'''
-CAT = {'Money': '#E11D74', 'Finance': '#4C7BE0', 'Business': '#0B8C80', 'Entrepreneurship': '#10B981', 'Opportunity': '#E0475F', 'Growth': '#8B5CF6'}
+CAT = {'Money': '#E11D74', 'Finance': '#4C7BE0', 'Business': '#0B8C80', 'Entrepreneurship': '#10B981', 'Opportunity': '#E0475F', 'Growth': '#8B5CF6', 'Sports': '#0EA5E9', 'Trending': '#D946EF'}
 E = lambda s: html.escape(str(s or ''), quote=True)
 MON = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December']
 def nice(d):
@@ -56,8 +61,19 @@ article h2{font:600 28px/1.2 var(--fr);margin:32px 0 8px}article ul,article ol{p
 .more{display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));margin:12px 0 40px}
 footer{background:var(--mid);color:#9FB0C8;padding:34px 0;font-size:14px;margin-top:40px}footer a{color:#7FE0D8}
 .desks{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}.desks a{font:700 13px var(--sans);text-decoration:none;color:#fff;padding:7px 12px;border-radius:999px;border:1px solid rgba(255,255,255,.2)}
+
+.thumb{display:block;width:100%;height:auto;aspect-ratio:1200/630;object-fit:cover;border-radius:14px;margin:0 0 12px;background:#0F1626}
+.pc .thumb{margin:-6px 0 10px}.feat .thumb{border-radius:16px;margin:4px 0 14px}
+.cover{width:100%;height:auto;border-radius:20px;margin:18px 0 8px;box-shadow:0 30px 60px -34px rgba(7,11,20,.55)}
+.grid>div,.grid>aside{min-width:0}.tabs{display:flex;gap:8px;overflow-x:auto;padding:16px 0 4px;scrollbar-width:none}.tabs button{flex:0 0 auto;font:800 13.5px var(--sans);padding:10px 16px;border-radius:999px;border:1.5px solid var(--line);background:#fff;color:var(--ink);cursor:pointer}
+.tabs button.on{background:var(--mid);color:#fff;border-color:var(--mid)}
+.qz{display:flex;gap:16px;align-items:center;justify-content:space-between;flex-wrap:wrap;text-decoration:none;color:#fff;border-radius:22px;padding:22px 24px;margin:22px 0 0;background:radial-gradient(500px 200px at 100% 0%,rgba(217,70,239,.45),transparent 60%),radial-gradient(400px 200px at 0% 100%,rgba(14,165,233,.4),transparent 60%),var(--mid2)}
+.qz b{font:600 26px/1.15 var(--fr);display:block}.qz span{color:#C5CEDC;font-size:15px}.qz i{font-style:normal;font:800 15px var(--sans);background:#fff;color:var(--mid);padding:12px 18px;border-radius:999px;white-space:nowrap}
+.dlimg{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:8px 0 6px}.dlimg a{font:700 13.5px var(--sans)}
 '''
-def head(title, desc, url, ld, ogtype='website'):
+IDXJS = "<script>(function(){var b=document.querySelectorAll('.tabs button'),l=document.querySelectorAll('#plist .pc');b.forEach(function(x){x.onclick=function(){b.forEach(function(y){y.classList.remove('on')});x.classList.add('on');var c=x.dataset.c;l.forEach(function(p){p.style.display=(c==='All'||p.dataset.cat===c)?'':'none'})}});\ntry{var s=JSON.parse(localStorage.getItem('sipdaily.q')||'{}');if(s.streak){document.getElementById('stk').textContent='You are on a '+s.streak+'-day streak. Best: '+(s.best||s.streak)+' days. Do not break it today.'}}catch(e){}})();</script>"
+def head(title, desc, url, ld, ogtype='website', img=None, alt='SIP Daily by SIPCONSULTS'):
+    img = img or BASE + 'img/og-2027.jpg'
     return f'''<!DOCTYPE html>
 <html lang="en"><head>
 <meta charset="utf-8">
@@ -68,14 +84,14 @@ def head(title, desc, url, ld, ogtype='website'):
 <link rel="canonical" href="{url}">
 <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
 <meta name="theme-color" content="#070B14">
-<meta property="og:type" content="{ogtype}"><meta property="og:site_name" content="SIPCONSULTS"><meta property="og:title" content="{E(title)}"><meta property="og:description" content="{E(desc)}"><meta property="og:url" content="{url}"><meta property="og:image" content="{BASE}img/pj-speaking.jpg"><meta name="twitter:card" content="summary_large_image">
+<meta property="og:type" content="{ogtype}"><meta property="og:site_name" content="SIPCONSULTS"><meta property="og:title" content="{E(title)}"><meta property="og:description" content="{E(desc)}"><meta property="og:url" content="{url}"><meta property="og:image" content="{img}"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="{E(alt)}"><meta name="twitter:image" content="{img}"><meta name="twitter:card" content="summary_large_image">
 <link rel="alternate" type="application/rss+xml" title="SIP Daily" href="{BASE}daily/feed.xml">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='11' fill='%23070B14'/%3E%3Ctext x='20' y='27' font-size='17' text-anchor='middle' font-family='Georgia' font-weight='700' fill='%2333BFB4'%3ED%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,600;1,9..144,600&family=DM+Sans:wght@400;500;700;800&display=swap" rel="stylesheet">
 <script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>
 <style>{CSS}</style></head><body>
-<header class="t"><div class="wrap"><a class="brand" href="{BASE}daily/"><b>SIP Daily</b><span><small>BY SIPCONSULTS</small></span></a><nav><a href="{BASE}">SIPCONSULTS</a><a href="{BASE}2027/">Make 2027 Count</a><a href="{BASE}desk/">Business Desk</a><a class="c" href="https://wa.me/2348103059416?text=Please%20add%20me%20to%20SIP%20Daily%20updates">Get it on WhatsApp</a></nav></div></header>'''
+<header class="t"><div class="wrap"><a class="brand" href="{BASE}daily/"><b>SIP Daily</b><span><small>BY SIPCONSULTS</small></span></a><nav><a href="{BASE}">SIPCONSULTS</a><a href="{BASE}daily/quiz/">Daily Quiz</a><a href="{BASE}2027/">Make 2027 Count</a><a class="c" href="https://wa.me/2348103059416?text=Please%20add%20me%20to%20SIP%20Daily%20updates">Get it on WhatsApp</a></nav></div></header>'''
 FOOT = f'''<footer><div class="wrap"><p><b style="color:#fff;font:600 22px var(--fr)">SIP Daily</b><br>A short daily column on money, finance, business and entrepreneurship, plus a board of open opportunities. By <a href="{BASE}">SIPCONSULTS Company Limited</a>, RC 3250262, Owerri, Nigeria.</p>
 <p>Educational content only, not financial, tax or legal advice. Always confirm opportunities on the official website, and never pay anyone to apply for a grant.</p>
 <div class="desks"><a href="{BASE}individuals/">Individuals</a><a href="{BASE}students/">Students</a><a href="{BASE}desk/">Business</a><a href="{BASE}organizations/">Organizations</a><a href="{BASE}leaders/">Leaders</a><a href="{BASE}nation/">Nations</a></div>
@@ -92,21 +108,33 @@ def opps_html(opps, today, limit=None):
         out.append(f'<a class="op" href="{E(o["url"])}" target="_blank" rel="noopener"><b>{E(o["title"])}</b><span>{E(o.get("org",""))} · {E(o.get("type",""))}{" · "+E(o["value"]) if o.get("value") else ""}</span><br><span>{E(o.get("who",""))}</span><br><i>{status}</i></a>')
     return ''.join(out) or '<p class="meta">New opportunities are added every morning.</p>'
 
+def imgurl(p, post=False):
+    return p.get('_img') and (BASE + 'daily/img/' + p['slug'] + ('-post' if post else '') + '.jpg')
+def thumb(p):
+    u = imgurl(p)
+    return f'<img class="thumb" src="{u}" alt="{E(p["title"])}" width="1200" height="630" loading="lazy" decoding="async">' if u else ''
 def pcard(p):
-    return f'<a class="pc" href="{BASE}daily/{p["slug"]}/" style="--c:{CAT.get(p["category"],"#0B8C80")}"><span class="tag" style="--c:{CAT.get(p["category"],"#0B8C80")}">{E(p["category"])}</span> <span class="meta">{nice(p["date"])} · {mins(p)} min read</span><h3>{E(p["title"])}</h3><p>{E(p["summary"])}</p></a>'
+    return f'<a class="pc" data-cat="{E(p["category"])}" href="{BASE}daily/{p["slug"]}/" style="--c:{CAT.get(p["category"],"#0B8C80")}">{thumb(p)}<span class="tag" style="--c:{CAT.get(p["category"],"#0B8C80")}">{E(p["category"])}</span> <span class="meta">{nice(p["date"])} · {mins(p)} min read</span><h3>{E(p["title"])}</h3><p>{E(p["summary"])}</p></a>'
 
 def build():
     posts = json.load(open(os.path.join(D, 'posts.json')))
     opps = json.load(open(os.path.join(D, 'opps.json'))) if os.path.exists(os.path.join(D, 'opps.json')) else []
-    posts.sort(key=lambda p: (p['date'], p['slug']), reverse=True)
+    posts.sort(key=lambda p: (p['date'], p.get('pri', 0), p['slug']), reverse=True)
     today = os.environ.get('SIP_TODAY') or datetime.date.today().isoformat()
     posts = [p for p in posts if p['date'] <= today] or posts[-1:]
     org = {"@type": "Organization", "name": "SIPCONSULTS Company Limited", "url": BASE}
     for p in posts:
+        if cover:
+            try:
+                cover.make(p, CAT.get(p['category'], '#0B8C80'), os.path.join(D, 'img'))
+            except Exception as e:
+                print('cover failed for', p['slug'], e)
+        p['_img'] = os.path.exists(os.path.join(D, 'img', p['slug'] + '.jpg'))
+    for p in posts:
         url = f'{BASE}daily/{p["slug"]}/'
         ld = {"@context": "https://schema.org", "@graph": [
             {"@type": "Article", "headline": p['title'][:110], "description": p['summary'], "datePublished": p['date'], "dateModified": p['date'], "articleSection": p['category'],
-             "author": {"@type": "Organization", "name": "SIP Daily", "url": BASE + 'daily/'}, "publisher": org, "mainEntityOfPage": url, "image": BASE + 'img/pj-speaking.jpg', "inLanguage": "en"},
+             "author": {"@type": "Organization", "name": "SIP Daily", "url": BASE + 'daily/'}, "publisher": org, "mainEntityOfPage": url, "image": ([imgurl(p), imgurl(p, True)] if p['_img'] else BASE + 'img/og-2027.jpg'), "inLanguage": "en"},
             {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "SIPCONSULTS", "item": BASE}, {"@type": "ListItem", "position": 2, "name": "SIP Daily", "item": BASE + 'daily/'}, {"@type": "ListItem", "position": 3, "name": p['title'], "item": url}]}]}
         t = p.get('tool')
         tool = f'<div class="tool"><b>{E(t["label"])}</b><p>{E(t["text"])}</p><a class="btn" href="{E(t["href"] if t["href"].startswith("http") else BASE + t["href"].lstrip("/"))}">Open it free →</a></div>' if t else ''
@@ -116,33 +144,146 @@ def build():
         share = f'<div class="share"><a href="https://wa.me/?text={E(QUOTE(st))}" target="_blank" rel="noopener">Share on WhatsApp</a><a href="https://twitter.com/intent/tweet?text={E(QUOTE(st))}" target="_blank" rel="noopener">Share on X</a><a href="https://www.facebook.com/sharer/sharer.php?u={E(url)}" target="_blank" rel="noopener">Facebook</a><a href="https://www.linkedin.com/sharing/share-offsite/?url={E(url)}" target="_blank" rel="noopener">LinkedIn</a></div>'
         more = ''.join(pcard(q) for q in [q for q in posts if q['slug'] != p['slug']][:3])
         body = '\n'.join(p['body'])
-        page = head(p['title'] + ' · SIP Daily', p['summary'], url, ld, 'article') + f'''
+        cov = (f'<img class="cover" src="{imgurl(p)}" alt="{E(p["title"])}" width="1200" height="630" decoding="async">'
+               f'<div class="dlimg"><span class="meta">Share this on your Status:</span><a href="{imgurl(p, True)}" download="{p["slug"]}-sip-daily.jpg">Download the image</a></div>') if p['_img'] else ''
+        quizbox = f'<a class="qz" href="{BASE}daily/quiz/"><div><b>Think you read it well?</b><span>Take today\'s 5-question SIP Daily Quiz and keep your streak alive.</span></div><i>Play the quiz →</i></a>'
+        page = head(p['title'] + ' · SIP Daily', p['summary'], url, ld, 'article', imgurl(p), p['title']) + f'''
 <main class="wrap narrow"><article><span class="tag" style="--c:{CAT.get(p["category"],"#0B8C80")}">{E(p["category"])}</span> <span class="meta">SIP Daily · {nice(p["date"])} · {mins(p)} min read</span>
-<h1>{E(p["title"])}</h1><p class="lede">{E(p["summary"])}</p>{body}{tool}{share}{src}</article>
+<h1>{E(p["title"])}</h1><p class="lede">{E(p["summary"])}</p>{cov}{body}{tool}{share}{quizbox}{src}</article>
 <h2 style="font:600 26px var(--fr)">Open opportunities</h2><div class="box" style="background:#fff;border:1px solid var(--line);border-radius:20px;padding:6px 20px">{opps_html(opps, today, 4)}</div>
 <h2 style="font:600 26px var(--fr);margin-top:30px">More from SIP Daily</h2><div class="more">{more}</div></main>''' + FOOT
         os.makedirs(os.path.join(D, p['slug']), exist_ok=True)
         open(os.path.join(D, p['slug'], 'index.html'), 'w').write(page)
     f = posts[0]
     ld = {"@context": "https://schema.org", "@graph": [{"@type": "Blog", "name": "SIP Daily", "url": BASE + 'daily/', "publisher": org, "inLanguage": "en", "blogPost": [{"@type": "BlogPosting", "headline": p['title'][:110], "datePublished": p['date'], "url": f'{BASE}daily/{p["slug"]}/'} for p in posts[:20]]}]}
-    idx = head('SIP Daily: money, business and opportunity, every morning', 'A short daily read on money, finance, business and entrepreneurship, plus open grants, scholarships and fellowships. Free from SIPCONSULTS.', BASE + 'daily/', ld) + f'''
-<section class="hero"><div class="wrap"><p class="eb">New every morning</p><h1>SIP Daily: <em>money, business and opportunity</em></h1><p class="sub">One short, useful read every day on money, finance, business and entrepreneurship, each linked to a free tool you can use straight away. Plus open grants, scholarships and fellowships with their deadlines.</p></div></section>
+    cats = ['All'] + [c for c in ['Trending', 'Sports', 'Money', 'Business', 'Opportunity', 'Growth', 'Finance', 'Entrepreneurship'] if any(p['category'] == c for p in posts)]
+    tabs = ''.join(f'<button class="{"on" if c == "All" else ""}" data-c="{c}">{c}</button>' for c in cats)
+    idx = head('SIP Daily: news, money, sports and opportunity, every morning', 'What Nigeria and the world are talking about, explained in minutes: trending news, money, business, sports and open grants, plus a daily quiz. Free from SIPCONSULTS.', BASE + 'daily/', ld, 'website', imgurl(f), f['title']) + f'''
+<section class="hero"><div class="wrap"><p class="eb">New every morning</p><h1>SIP Daily: <em>know it first</em></h1><p class="sub">What everyone is talking about, explained in minutes. Trending news, money, business, sports and open opportunities, every morning. Then test yourself in the daily quiz and keep your streak.</p></div></section>
 <main class="wrap"><div class="grid"><div>
-<a class="feat" href="{BASE}daily/{f["slug"]}/" style="--c:{CAT.get(f["category"],"#33BFB4")}"><span class="tag" style="--c:{CAT.get(f["category"],"#33BFB4")}">Today · {E(f["category"])}</span><h2>{E(f["title"])}</h2><p>{E(f["summary"])}</p><p style="margin-top:12px;color:#7FE0D8;font-weight:700">Read now →</p></a>
-<div class="list">{"".join(pcard(p) for p in posts[1:60])}</div></div>
+<a class="feat" href="{BASE}daily/{f["slug"]}/" style="--c:{CAT.get(f["category"],"#33BFB4")}">{thumb(f)}<span class="tag" style="--c:{CAT.get(f["category"],"#33BFB4")}">Today · {E(f["category"])}</span><h2>{E(f["title"])}</h2><p>{E(f["summary"])}</p><p style="margin-top:12px;color:#7FE0D8;font-weight:700">Read now →</p></a>
+<a class="qz" href="{BASE}daily/quiz/"><div><b>Today's SIP Daily Quiz</b><span>5 quick questions from today's news. Build your streak, level up, share your score.</span></div><i>Play now →</i></a>
+<div class="tabs" role="tablist">{tabs}</div>
+<div class="list" id="plist">{"".join(pcard(p) for p in posts[1:60])}</div></div>
 <aside style="margin-top:24px"><div class="box"><h3>Opportunities board</h3><p class="meta" style="margin:0 0 6px">Open now, closing soonest first. Always apply on the official site.</p>{opps_html(opps, today)}</div>
 <div class="box"><h3>Get SIP Daily on WhatsApp</h3><p class="meta">One message a day. No spam.</p><a class="btn wa" href="https://wa.me/2348103059416?text=Please%20add%20me%20to%20SIP%20Daily%20updates">Add me</a></div>
-<div class="box"><h3>Make 2027 count</h3><p class="meta">Set three goals the way research says works, and track them weekly.</p><a class="btn" href="{BASE}2027/">Start my plan</a></div></aside></div></main>''' + FOOT
+<div class="box"><h3>Your quiz streak</h3><p class="meta" id="stk">Play today's quiz to start your streak.</p><a class="btn" href="{BASE}daily/quiz/">Play today's quiz</a></div>
+<div class="box"><h3>Make 2027 count</h3><p class="meta">Set three goals the way research says works, and track them weekly.</p><a class="btn" href="{BASE}2027/">Start my plan</a></div></aside></div></main>
+{IDXJS}''' + FOOT
     open(os.path.join(D, 'index.html'), 'w').write(idx)
+    build_quiz(posts, today)
     # RSS
     def rfc(d): return datetime.datetime.fromisoformat(d + 'T06:00:00').strftime('%a, %d %b %Y %H:%M:%S +0100')
-    items = ''.join(f'<item><title>{E(p["title"])}</title><link>{BASE}daily/{p["slug"]}/</link><guid>{BASE}daily/{p["slug"]}/</guid><pubDate>{rfc(p["date"])}</pubDate><category>{E(p["category"])}</category><description>{E(p["summary"])}</description></item>' for p in posts[:30])
+    items = ''.join(f'<item><title>{E(p["title"])}</title><link>{BASE}daily/{p["slug"]}/</link><guid>{BASE}daily/{p["slug"]}/</guid><pubDate>{rfc(p["date"])}</pubDate><category>{E(p["category"])}</category>{('<enclosure url="' + imgurl(p) + '" type="image/jpeg" length="0"/>') if p['_img'] else ''}<description>{E(p["summary"])}</description></item>' for p in posts[:30])
     open(os.path.join(D, 'feed.xml'), 'w').write(f'<?xml version="1.0" encoding="UTF-8"?><rss version="2.0"><channel><title>SIP Daily</title><link>{BASE}daily/</link><description>Money, business and opportunity, every morning. By SIPCONSULTS.</description><language>en</language>{items}</channel></rss>')
     # sitemap
-    core = [('', '1.0'), ('2027/', '1.0'), ('daily/', '0.9'), ('individuals/', '0.9'), ('students/', '0.9'), ('desk/', '0.9'), ('organizations/', '0.8'), ('leaders/', '0.8'), ('nation/', '0.8')]
-    sm = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + ''.join(f'  <url><loc>{BASE}{u}</loc><lastmod>{today}</lastmod><priority>{pr}</priority></url>\n' for u, pr in core) + ''.join(f'  <url><loc>{BASE}daily/{p["slug"]}/</loc><lastmod>{p["date"]}</lastmod><priority>0.7</priority></url>\n' for p in posts) + '</urlset>\n'
+    core = [('', '1.0'), ('2027/', '1.0'), ('daily/', '0.9'), ('daily/quiz/', '0.9'), ('individuals/', '0.9'), ('students/', '0.9'), ('desk/', '0.9'), ('organizations/', '0.8'), ('leaders/', '0.8'), ('nation/', '0.8')]
+    sm = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">\n' + ''.join(f'  <url><loc>{BASE}{u}</loc><lastmod>{today}</lastmod><priority>{pr}</priority></url>\n' for u, pr in core) + ''.join(f'  <url><loc>{BASE}daily/{p["slug"]}/</loc><lastmod>{p["date"]}</lastmod><priority>0.7</priority>' + (f'<image:image><image:loc>{imgurl(p)}</image:loc></image:image><image:image><image:loc>{imgurl(p, True)}</image:loc></image:image>' if p['_img'] else '') + '</url>\n' for p in posts) + '</urlset>\n'
     open(os.path.join(ROOT, 'sitemap.xml'), 'w').write(sm)
     print(f'SIP Daily built: {len(posts)} posts, {len(opps)} opportunities')
+
+QCSS = """
+.qwrap{max-width:680px;margin:0 auto;padding:26px 18px 50px}
+.qtop{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.chip{font:800 12.5px var(--sans);letter-spacing:.06em;padding:8px 13px;border-radius:999px;background:#fff;border:1.5px solid var(--line);color:var(--ink)}
+.chip.s{background:var(--mid);color:#fff;border-color:var(--mid)}
+.bar{height:8px;border-radius:9px;background:#E7E3DA;margin:18px 0 22px;overflow:hidden}.bar i{display:block;height:100%;width:0;background:var(--spec);transition:width .4s}
+.qcard{background:#fff;border:1px solid var(--line);border-radius:24px;padding:24px;box-shadow:0 24px 50px -36px rgba(7,11,20,.4)}
+.qcard h2{font:600 clamp(24px,4.4vw,32px)/1.2 var(--fr);margin:6px 0 18px}
+.opt{display:block;width:100%;text-align:left;font:600 17px/1.35 var(--sans);padding:15px 18px;margin:10px 0;border-radius:16px;border:2px solid var(--line);background:#FBFAF7;color:var(--ink);cursor:pointer;transition:transform .12s,background .2s,border-color .2s}
+.opt:hover{border-color:#B9C2D0}.opt:active{transform:scale(.98)}
+.opt.ok{background:#DCFCE7;border-color:#16A34A;animation:pop .35s}.opt.no{background:#FFE4E6;border-color:#E11D48;animation:shake .35s}
+@keyframes pop{50%{transform:scale(1.04)}}@keyframes shake{20%,60%{transform:translateX(-6px)}40%,80%{transform:translateX(6px)}}
+.why{display:none;margin-top:12px;padding:14px 16px;border-radius:14px;background:#F1F5F9;font-size:15.5px;color:var(--ink2)}.why a{font-weight:700}
+.next{display:none;margin-top:16px;width:100%;font:800 17px var(--sans);padding:15px;border-radius:999px;border:0;background:var(--mid);color:#fff;cursor:pointer}
+.res{text-align:center}.big{font:600 96px/1 var(--fr);margin:6px 0;background:var(--spec);-webkit-background-clip:text;background-clip:text;color:transparent}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:20px 0}.stats div{background:#F7F5F0;border-radius:16px;padding:14px 6px}.stats b{display:block;font:600 30px var(--fr)}.stats span{font-size:12px;color:var(--ink3);font-weight:700;text-transform:uppercase;letter-spacing:.08em}
+.sharebtns{display:grid;gap:10px;margin-top:10px}.sharebtns a,.sharebtns button{display:block;font:800 16px var(--sans);padding:14px;border-radius:999px;border:0;cursor:pointer;text-decoration:none;text-align:center}
+.wa2{background:#1FA855;color:#fff}.dk{background:var(--mid);color:#fff}.lt{background:#fff;color:var(--ink);border:1.5px solid var(--line)!important}
+.cd{margin-top:18px;font-size:15px;color:var(--ink2)}.cd b{font:600 22px var(--fr);color:var(--ink)}
+.burst{position:fixed;pointer-events:none;width:9px;height:9px;border-radius:50%;z-index:99;animation:fly .8s ease-out forwards}
+@keyframes fly{to{transform:translate(var(--x),var(--y)) scale(.3);opacity:0}}
+.lvl{display:inline-block;margin-top:8px;font:800 12px var(--sans);letter-spacing:.12em;text-transform:uppercase;padding:6px 12px;border-radius:999px;background:#EDE9FE;color:#5B21B6}
+.faq{margin-top:34px}.faq h2{font:600 26px var(--fr)}.faq h3{font:600 19px var(--fr);margin:18px 0 4px}.faq p{margin:0;color:var(--ink2)}
+"""
+
+QJS = r"""
+(function(){
+var Q=window.SIPQ,DAY=window.SIPQDAY,K='sipdaily.q',$=function(s){return document.querySelector(s)};
+var S;try{S=JSON.parse(localStorage.getItem(K)||'{}')}catch(e){S={}}S.played=S.played||{};
+function save(){try{localStorage.setItem(K,JSON.stringify(S))}catch(e){}}
+function dayAdd(d,n){var t=new Date(d+'T12:00:00Z');t.setUTCDate(t.getUTCDate()+n);return t.toISOString().slice(0,10)}
+var LV=[[0,'Newcomer'],[10,'Sharp'],[30,'Insider'],[75,'Expert'],[150,'Legend']];
+function level(){var c=S.correct||0,n=LV[0][1],nx=null;for(var i=0;i<LV.length;i++){if(c>=LV[i][0])n=LV[i][1];else{nx=LV[i];break}}return {name:n,next:nx,c:c}}
+function beep(ok){try{var a=new (window.AudioContext||window.webkitAudioContext)(),o=a.createOscillator(),g=a.createGain();o.frequency.value=ok?880:220;o.type='sine';g.gain.value=.05;o.connect(g);g.connect(a.destination);o.start();o.frequency.exponentialRampToValueAtTime(ok?1320:160,a.currentTime+.15);o.stop(a.currentTime+.18)}catch(e){}}
+function burst(el){if(!el)return;var r=el.getBoundingClientRect(),C=['#E11D74','#8B5CF6','#33BFB4','#4C7BE0','#10B981','#E0475F'];for(var i=0;i<18;i++){var d=document.createElement('i');d.className='burst';d.style.left=(r.left+r.width/2)+'px';d.style.top=(r.top+r.height/2)+'px';d.style.background=C[i%6];var a=Math.random()*6.28,v=60+Math.random()*90;d.style.setProperty('--x',Math.cos(a)*v+'px');d.style.setProperty('--y',Math.sin(a)*v+'px');document.body.appendChild(d);setTimeout(function(x){x.remove()}.bind(null,d),900)}}
+var i=0,score=0,ans=[];
+function chips(){$('#stkChip').textContent='Streak '+(S.streak||0);$('#lvChip').textContent=level().name}
+function show(){var q=Q[i];$('#bar').style.width=(i/Q.length*100)+'%';
+ $('#qbox').innerHTML='<p class="meta">Question '+(i+1)+' of '+Q.length+' · '+q.cat+'</p><h2>'+q.q+'</h2>'+q.o.map(function(o,k){return '<button class="opt" data-k="'+k+'">'+o+'</button>'}).join('')+'<div class="why" id="why">'+q.why+' <a href="'+q.url+'">Read the story →</a></div><button class="next" id="next">'+(i+1<Q.length?'Next question →':'See my score →')+'</button>';
+ [].forEach.call(document.querySelectorAll('.opt'),function(b){b.onclick=function(){pick(+b.dataset.k,b)}})}
+function pick(k,b){var q=Q[i],all=document.querySelectorAll('.opt');[].forEach.call(all,function(x){x.disabled=true});var ok=k===q.a;ans.push(ok?1:0);
+ if(ok){score++;b.classList.add('ok');burst(b)}else{b.classList.add('no');all[q.a].classList.add('ok')}beep(ok);if(navigator.vibrate)navigator.vibrate(ok?25:[30,40,30]);
+ $('#why').style.display='block';var n=$('#next');n.style.display='block';n.onclick=function(){i++;if(i<Q.length)show();else finish()}}
+function finish(){var last=S.last;if(last!==DAY){S.streak=(last===dayAdd(DAY,-1))?(S.streak||0)+1:1;S.best=Math.max(S.best||0,S.streak);S.last=DAY;S.correct=(S.correct||0)+score;S.games=(S.games||0)+1}
+ S.played[DAY]={score:score,ans:ans,n:Q.length};save();result()}
+function shareText(r){var st=S.streak||1;return 'SIP Daily Quiz, '+window.SIPQNICE+'\nI scored '+r.score+'/'+r.n+'  '+r.ans.map(function(x){return x?'\u25A0':'\u25A1'}).join('')+'\nStreak: '+st+' day'+(st===1?'':'s')+' | Level: '+level().name+'\nCan you beat me? '+location.origin+location.pathname}
+function result(){var r=S.played[DAY];chips();$('#bar').style.width='100%';var L=level();
+ var msg=r.score===r.n?'Perfect score. You are ahead of the news.':r.score>=r.n-1?'Brilliant. Nearly perfect.':r.score>=Math.ceil(r.n/2)?'Good work. Read the stories and come back tomorrow.':'Tough one. The stories will catch you up in minutes.';
+ $('#qbox').innerHTML='<div class="res"><p class="meta">Your score today</p><div class="big">'+r.score+'/'+r.n+'</div><p style="margin:0;font-weight:700">'+msg+'</p><span class="lvl">Level: '+L.name+'</span>'+(L.next?'<p class="meta" style="margin:8px 0 0">'+(L.next[0]-L.c)+' more correct answers to reach '+L.next[1]+'</p>':'')+
+ '<div class="stats"><div><b>'+(S.streak||0)+'</b><span>Day streak</span></div><div><b>'+(S.best||0)+'</b><span>Best streak</span></div><div><b>'+(S.correct||0)+'</b><span>Total correct</span></div></div>'+
+ '<div class="sharebtns"><a class="wa2" target="_blank" rel="noopener" href="https://wa.me/?text='+encodeURIComponent(shareText(r))+'">Challenge friends on WhatsApp</a><button class="dk" id="card">Download my score card</button><button class="lt" id="copy">Copy my result</button></div>'+
+ '<p class="cd">Next quiz in <b id="cdn">...</b><br>Come back tomorrow to keep your '+(S.streak||1)+'-day streak.</p></div>';
+ $('#copy').onclick=function(){var t=shareText(r);(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(function(){$('#copy').textContent='Copied. Paste it anywhere.'}).catch(function(){prompt('Copy this',t)})};
+ $('#card').onclick=function(){card(r)};tick();setInterval(tick,1000);if(r.score>=r.n-1)setTimeout(function(){burst($('.big'));burst($('.big'))},200)}
+function tick(){var n=new Date(),t=new Date(Date.UTC(n.getUTCFullYear(),n.getUTCMonth(),n.getUTCDate(),5,0,0));if(t<=n)t.setUTCDate(t.getUTCDate()+1);var s=Math.floor((t-n)/1000),e=$('#cdn');if(e)e.textContent=Math.floor(s/3600)+'h '+Math.floor(s/60)%60+'m '+s%60+'s'}
+function rr(x,a,b,w,h,r){x.beginPath();if(x.roundRect)x.roundRect(a,b,w,h,r);else x.rect(a,b,w,h);x.fill()}
+function card(r){var c=document.createElement('canvas');c.width=1080;c.height=1350;var x=c.getContext('2d');var g=x.createLinearGradient(0,0,1080,1350);g.addColorStop(0,'#1A1040');g.addColorStop(.5,'#070B14');g.addColorStop(1,'#062C33');x.fillStyle=g;x.fillRect(0,0,1080,1350);
+ var C=['#E11D74','#8B5CF6','#33BFB4','#4C7BE0','#10B981','#E0475F'];C.forEach(function(cl,k){x.fillStyle=cl;x.fillRect(k*180,0,180,10)});
+ x.fillStyle='#fff';x.font='600 50px Georgia,serif';x.fillText('SIP Daily Quiz',90,150);x.fillStyle='#9FB0C8';x.font='700 34px system-ui,sans-serif';x.fillText(window.SIPQNICE,90,205);
+ x.fillStyle='#fff';x.font='600 300px Georgia,serif';x.fillText(r.score+'/'+r.n,90,560);
+ r.ans.forEach(function(a,k){x.fillStyle=a?'#10B981':'#E0475F';rr(x,90+k*130,630,105,105,22)});
+ x.fillStyle='#fff';x.font='800 54px system-ui,sans-serif';x.fillText((S.streak||1)+'-day streak',90,870);x.fillStyle='#C5CEDC';x.font='700 40px system-ui,sans-serif';x.fillText('Level: '+level().name,90,935);
+ x.fillStyle='#fff';x.font='600 64px Georgia,serif';x.fillText('Can you beat me?',90,1080);
+ x.fillStyle='#D946EF';rr(x,90,1150,900,100,50);x.fillStyle='#fff';x.font='800 40px system-ui,sans-serif';x.fillText('sipconsults.github.io/daily/quiz',150,1214);
+ c.toBlob(function(b){var f;try{f=new File([b],'sip-daily-quiz.png',{type:'image/png'})}catch(e){}if(f&&navigator.canShare&&navigator.canShare({files:[f]})){navigator.share({files:[f],text:shareText(r)}).catch(function(){})}else{var a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='sip-daily-quiz.png';document.body.appendChild(a);a.click();a.remove()}})}
+chips();if(S.played[DAY])result();else show();
+})();
+"""
+
+def build_quiz(posts, today):
+    day = posts[0]['date'] if posts else today
+    pool = []
+    for p in sorted(posts, key=lambda p: (p['date'] == day, p['date']), reverse=True):
+        for q in p.get('quiz', []):
+            pool.append({'q': E(q['q']), 'o': [E(o) for o in q['o']], 'a': int(q['a']), 'why': E(q.get('why', '')), 'cat': E(p['category']), 'url': f'{BASE}daily/{p["slug"]}/'})
+    qs = pool[:5]
+    if not qs:
+        return
+    url = BASE + 'daily/quiz/'
+    ld = {"@context": "https://schema.org", "@graph": [
+        {"@type": "Quiz", "name": f"SIP Daily Quiz: {nice(day)}", "url": url, "about": "Daily news, money, business and sports quiz", "educationalLevel": "General", "inLanguage": "en", "datePublished": day,
+         "publisher": {"@type": "Organization", "name": "SIPCONSULTS Company Limited", "url": BASE},
+         "hasPart": [{"@type": "Question", "name": html.unescape(q['q']), "eduQuestionType": "Multiple choice", "acceptedAnswer": {"@type": "Answer", "text": html.unescape(q['o'][q['a']])}} for q in qs]},
+        {"@type": "FAQPage", "mainEntity": [
+            {"@type": "Question", "name": "What is the SIP Daily Quiz?", "acceptedAnswer": {"@type": "Answer", "text": "A free 5-question quiz on the day's trending news, money, business and sports stories from SIP Daily. A new quiz goes live every morning."}},
+            {"@type": "Question", "name": "How does the streak work?", "acceptedAnswer": {"@type": "Answer", "text": "Play on consecutive days to grow your streak. Miss a day and it starts again from one. Your streak and level are saved on your phone."}},
+            {"@type": "Question", "name": "Is the SIP Daily Quiz free?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. No sign-up, no app, and it works on any phone."}}]},
+        {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "SIPCONSULTS", "item": BASE}, {"@type": "ListItem", "position": 2, "name": "SIP Daily", "item": BASE + 'daily/'}, {"@type": "ListItem", "position": 3, "name": "Daily Quiz", "item": url}]}]}
+    lead = posts[0]
+    todays = ' '.join(f'<a href="{BASE}daily/{p["slug"]}/">{E(p["title"])}</a>.' for p in posts if p['date'] == day)
+    page = head(f"SIP Daily Quiz: today's news quiz, {nice(day)}", "Play the free SIP Daily Quiz: 5 quick questions on today's trending news, money, business and sports. Build your streak, level up and challenge your friends. New quiz every morning.", url, ld, 'website', imgurl(lead), 'SIP Daily Quiz') + f'''
+<style>{QCSS}</style>
+<main class="qwrap"><p class="eb" style="color:#0B8C80">SIP Daily Quiz · {nice(day)}</p><h1 style="font-size:clamp(32px,6vw,46px);margin:6px 0 0;color:var(--ink)">How well do you know <em>today?</em></h1>
+<div class="qtop" style="margin-top:14px"><span class="chip s" id="stkChip">Streak 0</span><span class="chip" id="lvChip">Newcomer</span><span class="chip">{len(qs)} questions · 1 minute</span></div>
+<div class="bar"><i id="bar"></i></div><div class="qcard" id="qbox"><noscript>Turn on JavaScript to play the quiz.</noscript></div>
+<div class="faq"><h2>About the daily quiz</h2><h3>A new quiz every morning</h3><p>Five questions drawn from today's SIP Daily stories on trending news, money, business and sports. Each answer links to the story, so you learn something real in a minute.</p>
+<h3>Keep your streak</h3><p>Play every day to grow your streak and climb from Newcomer to Sharp, Insider, Expert and Legend. Your progress stays on your phone, with no sign-up.</p>
+<h3>Today's stories</h3><p>{todays}</p></div></main>
+<script>window.SIPQ={json.dumps(qs, ensure_ascii=False)};window.SIPQDAY="{day}";window.SIPQNICE="{nice(day)}";</script><script>{QJS}</script>''' + FOOT
+    os.makedirs(os.path.join(D, 'quiz'), exist_ok=True)
+    open(os.path.join(D, 'quiz', 'index.html'), 'w').write(page)
+
 
 if __name__ == '__main__':
     build()
