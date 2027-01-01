@@ -10,6 +10,7 @@
 <meta name="description" content="Set your 2027 goals the way research says works, track them every week, get an accountability partner, write a sealed letter to your future self and share your 2027 card. Free, no sign-up.">
 <link rel="canonical" href="https://sipconsults.github.io/2027/">
 <meta name="theme-color" content="#0E0A12">
+<link rel="manifest" href="/2027/manifest.webmanifest"><link rel="apple-touch-icon" href="/img/app/y27-apple.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="My 2027"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="SIPCONSULTS">
 <meta property="og:title" content="Make 2027 Count: set goals, track them, achieve them">
@@ -99,9 +100,11 @@ footer{background:var(--ob);color:#C9B3BF;padding:40px 0 90px;font-size:14px}foo
 #printArea{display:none}
 @media print{body.pr>*:not(#printArea){display:none!important}body.pr #printArea{display:block!important;font-family:Georgia,serif;color:#111;padding:8mm}#printArea h1{font-size:30px;margin:0 0 6px;color:#111}#printArea h2{font-size:17px;margin:16px 0 4px;color:#B3125A}#printArea p{margin:3px 0;font-size:12px}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.pbx-wrap{background:var(--ob);padding:0 0 18px}.pbx{display:flex;gap:16px;align-items:center;flex-wrap:wrap;color:#fff;border-radius:24px;padding:18px 20px;border:1px solid rgba(255,255,255,.12);background:radial-gradient(500px 220px at 100% 0%,rgba(225,29,116,.3),transparent 60%),linear-gradient(160deg,#1C0B1E,#120812)}
+.pbx img{width:64px;height:64px;border-radius:16px;flex:0 0 64px}.pbx-t{flex:1;min-width:220px}.pbx-k{margin:0;font:600 22px/1.2 var(--serif,Georgia),serif}.pbx-s{margin:4px 0 0;color:#E6D6DE;font-size:15px}.pbx-s i{color:var(--fu2)}
+.pbx-b{display:flex;gap:10px;flex-wrap:wrap}.pbx-b .btn{padding:12px 18px;font-size:14.5px}
 </style>
 <!--sip-seo-->
-<link rel="manifest" href="/manifest.webmanifest"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="SipApp"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <script src="/pwa.js" defer></script>
 <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
 <!--sip-seo-end-->
@@ -117,6 +120,12 @@ footer{background:var(--ob);color:#C9B3BF;padding:40px 0 90px;font-size:14px}foo
  <div class="clock" aria-live="off"><p class="k" id="ckK">2027 · live</p><div class="big" id="ckBig">365<small>days left</small></div><div class="bar"><i id="ckBar" style="width:0"></i></div><p class="small" id="ckLine" style="margin:0;color:#E6D6DE"></p><div class="ticks"><div><b id="tD">0</b><span>Days</span></div><div><b id="tH">0</b><span>Hours</span></div><div><b id="tM">0</b><span>Minutes</span></div><div><b id="tS">0</b><span>Seconds</span></div></div><div class="days" id="ckDays" aria-hidden="true"></div></div>
 </div></section>
 
+
+<section class="pbx-wrap"><div class="wrap"><div class="pbx" id="sipPlanBox">
+ <img src="/img/app/y27-192.png" alt="My 2027 app icon" width="64" height="64">
+ <div class="pbx-t"><p class="pbx-k">Keep your plan one tap away</p><p class="pbx-s" data-sum>Your plan saves on this phone automatically.</p></div>
+ <div class="pbx-b"><a class="btn" href="/2027/install/" data-install>Put My 2027 on my home screen</a><a class="btn ghost" href="#" data-backup>Save my plan link</a><a class="btn ghost" href="#" data-wa>Send it to myself</a></div>
+</div></div></section>
 <nav class="steps" aria-label="Your plan"><div class="wrap"><a href="#look" data-s="look"><b>1</b>Look back</a><a href="#word" data-s="word"><b>2</b>Word of the year</a><a href="#goals" data-s="goals"><b>3</b>Three goals</a><a href="#track" data-s="track"><b>4</b>Track weekly</a><a href="#partner" data-s="partner"><b>5</b>Partner</a><a href="#letter" data-s="letter"><b>6</b>Letter to future me</a><a href="#card" data-s="card"><b>7</b>My 2027 card</a></div></nav>
 
 <section class="s" id="look"><div class="wrap">
