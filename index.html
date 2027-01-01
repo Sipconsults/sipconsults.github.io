@@ -690,8 +690,14 @@ main h2 em,main h1 em{font-style:italic}
 .sx-daily{padding-block:clamp(48px,6vw,80px) 0}.sx-dh{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:14px;margin-bottom:20px}.sx-dh h2{font:600 clamp(30px,4vw,46px)/1.05 var(--fr);margin:8px 0 0}.sx-dh h2 em{font-style:italic;color:var(--teal-ink)}.sx-dl{display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr))}.sx-dl a{display:flex;flex-direction:column;gap:6px;text-decoration:none;color:var(--ink);background:var(--surface);border:1px solid var(--line);border-top:4px solid var(--c,#33BFB4);border-radius:18px;padding:20px}.sx-dl span{font:800 11px var(--display);letter-spacing:.14em;text-transform:uppercase;color:var(--c,#0B8C80)}.sx-dl b{font:600 22px/1.2 var(--fr)}.sx-dl i{font-style:normal;color:var(--ink-2);font-size:14.5px}
 
 .sx-dl a img{display:block;width:100%;height:auto;aspect-ratio:1200/630;object-fit:cover;border-radius:14px;margin:0 0 12px;background:#0F1626}
+
+.sx-app{padding-block:clamp(40px,5vw,64px) 0}.sx-appc{display:flex;gap:20px;align-items:center;flex-wrap:wrap;text-decoration:none;color:#fff;border-radius:28px;padding:clamp(20px,3vw,30px);background:radial-gradient(520px 260px at 100% 0%,rgba(139,92,246,.45),transparent 60%),radial-gradient(420px 240px at 0% 100%,rgba(51,191,180,.3),transparent 60%),#070B14;box-shadow:0 30px 60px -34px rgba(7,11,20,.6)}
+.sx-appc img{width:72px;height:72px;border-radius:18px;flex:0 0 72px}.sx-appc div{flex:1;min-width:230px}.sx-appc .eyebrow{color:#7FE0D8;margin:0}.sx-appc h2{font:600 clamp(26px,3.4vw,38px)/1.1 var(--fr);margin:6px 0}.sx-appc h2 em{font-style:italic;color:#F0ABFC}.sx-appc p{margin:0;color:#C5CEDC}
+.sx-appc .btn{background:#fff;color:#070B14;white-space:nowrap}
 </style>
 <!--sip-seo-->
+<link rel="manifest" href="/manifest.webmanifest"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="SipApp"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<script src="/pwa.js" defer></script>
 <link rel="canonical" href="https://sipconsults.github.io/">
 <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
 <meta property="og:site_name" content="SIPCONSULTS">
@@ -771,6 +777,7 @@ main h2 em,main h1 em{font-style:italic}
  </div>
 </section>
 
+<section class="sx-app"><div class="wrap"><a class="sx-appc" href="app/" onclick="if(window.SipInstall&&!matchMedia('(display-mode: standalone)').matches){}"><img src="img/app/icon-192.png" alt="SipApp icon" width="72" height="72" loading="lazy"><div><p class="eyebrow">New · SipApp</p><h2>All of SIPCONSULTS, <em>one tap away</em></h2><p>DailySip, the daily quiz, your 2027 goals and 100+ free tools on your home screen, next to WhatsApp. No app store, no sign-up.</p></div><span class="btn">Get SipApp →</span></a></div></section>
 <section class="sx-daily"><div class="wrap"><div class="sx-dh"><div><p class="eyebrow">DailySip · new every morning</p><h2>Know it first: <em>today’s stories</em></h2></div><div style="display:flex;gap:10px;flex-wrap:wrap"><a class="btn" href="daily/quiz/" style="background:#070B14;color:#fff">Play today’s quiz</a><a class="btn btn-line" href="daily/">All stories</a></div></div><div class="sx-dl" id="sxDaily"><a href="daily/"><span>DailySip</span><b>Money, business and opportunity, every morning</b></a></div></div></section>
 <section class="sx-start">
  <div class="wrap">

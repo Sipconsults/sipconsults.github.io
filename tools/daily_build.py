@@ -85,6 +85,7 @@ def head(title, desc, url, ld, ogtype='website', img=None, alt='DailySip by SIPC
 <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
 <meta name="theme-color" content="#070B14">
 <meta property="og:type" content="{ogtype}"><meta property="og:site_name" content="SIPCONSULTS"><meta property="og:title" content="{E(title)}"><meta property="og:description" content="{E(desc)}"><meta property="og:url" content="{url}"><meta property="og:image" content="{img}"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="{E(alt)}"><meta name="twitter:image" content="{img}"><meta name="twitter:card" content="summary_large_image">
+<link rel="manifest" href="/manifest.webmanifest"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="SipApp"><script src="/pwa.js" defer></script>
 <link rel="alternate" type="application/rss+xml" title="DailySip" href="{BASE}daily/feed.xml">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='11' fill='%23070B14'/%3E%3Ctext x='20' y='27' font-size='17' text-anchor='middle' font-family='Georgia' font-weight='700' fill='%2333BFB4'%3ED%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -165,7 +166,8 @@ def build():
 <a class="qz" href="{BASE}daily/quiz/"><div><b>Today's DailySip Quiz</b><span>5 quick questions from today's news. Build your streak, level up, share your score.</span></div><i>Play now →</i></a>
 <div class="tabs" role="tablist">{tabs}</div>
 <div class="list" id="plist">{"".join(pcard(p) for p in posts[1:60])}</div></div>
-<aside style="margin-top:24px"><div class="box"><h3>Opportunities board</h3><p class="meta" style="margin:0 0 6px">Open now, closing soonest first. Always apply on the official site.</p>{opps_html(opps, today)}</div>
+<aside style="margin-top:24px"><div class="box" id="opps" style="scroll-margin-top:80px"><h3>Opportunities board</h3><p class="meta" style="margin:0 0 6px">Open now, closing soonest first. Always apply on the official site.</p>{opps_html(opps, today)}</div>
+<div class="box"><h3>Get SipApp</h3><p class="meta">DailySip, the quiz and every SIPCONSULTS tool on your home screen. Free, no app store.</p><a class="btn" href="/app/" onclick="if(window.SipInstall){{event.preventDefault();SipInstall()}}">Install SipApp</a></div>
 <div class="box"><h3>Get DailySip on WhatsApp</h3><p class="meta">One message a day. No spam.</p><a class="btn wa" href="https://wa.me/2348103059416?text=Please%20add%20me%20to%20DailySip%20updates">Add me</a></div>
 <div class="box"><h3>Your quiz streak</h3><p class="meta" id="stk">Play today's quiz to start your streak.</p><a class="btn" href="{BASE}daily/quiz/">Play today's quiz</a></div>
 <div class="box"><h3>Make 2027 count</h3><p class="meta">Set three goals the way research says works, and track them weekly.</p><a class="btn" href="{BASE}2027/">Start my plan</a></div></aside></div></main>

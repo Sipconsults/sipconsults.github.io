@@ -1,0 +1,132 @@
+{
+  "id": "/app/",
+  "name": "SipApp by SIPCONSULTS",
+  "short_name": "SipApp",
+  "description": "DailySip news and quiz, free tools for life, study, business, leadership and nations, and Make 2027 Count. One app, no sign-up.",
+  "start_url": "/app/?source=sipapp",
+  "scope": "/",
+  "display": "standalone",
+  "display_override": [
+    "standalone",
+    "minimal-ui"
+  ],
+  "orientation": "portrait",
+  "background_color": "#070B14",
+  "theme_color": "#070B14",
+  "lang": "en",
+  "dir": "ltr",
+  "categories": [
+    "news",
+    "education",
+    "business",
+    "productivity",
+    "lifestyle"
+  ],
+  "prefer_related_applications": false,
+  "icons": [
+    {
+      "src": "/img/app/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/img/app/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/img/app/maskable-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "maskable"
+    },
+    {
+      "src": "/img/app/maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "DailySip",
+      "short_name": "DailySip",
+      "description": "Today's stories",
+      "url": "/daily/?source=sipapp",
+      "icons": [
+        {
+          "src": "/img/app/icon-192.png",
+          "sizes": "192x192"
+        }
+      ]
+    },
+    {
+      "name": "Daily Quiz",
+      "short_name": "Quiz",
+      "description": "Play today's quiz and keep your streak",
+      "url": "/daily/quiz/?source=sipapp",
+      "icons": [
+        {
+          "src": "/img/app/icon-192.png",
+          "sizes": "192x192"
+        }
+      ]
+    },
+    {
+      "name": "Make 2027 Count",
+      "short_name": "2027",
+      "description": "Your goals and weekly tracker",
+      "url": "/2027/?source=sipapp",
+      "icons": [
+        {
+          "src": "/img/app/icon-192.png",
+          "sizes": "192x192"
+        }
+      ]
+    },
+    {
+      "name": "Business Desk",
+      "short_name": "Business",
+      "description": "Receipts, pricing, tax and more",
+      "url": "/desk/?source=sipapp",
+      "icons": [
+        {
+          "src": "/img/app/icon-192.png",
+          "sizes": "192x192"
+        }
+      ]
+    }
+  ],
+  "screenshots": [
+    {
+      "src": "/img/app/shot-home.jpg",
+      "sizes": "780x1688",
+      "type": "image/jpeg",
+      "form_factor": "narrow",
+      "label": "SipApp home: your daily ritual, streak and today's stories"
+    },
+    {
+      "src": "/img/app/shot-quiz.jpg",
+      "sizes": "780x1688",
+      "type": "image/jpeg",
+      "form_factor": "narrow",
+      "label": "The DailySip Quiz: 5 questions a day, keep your streak"
+    },
+    {
+      "src": "/img/app/shot-daily.jpg",
+      "sizes": "780x1688",
+      "type": "image/jpeg",
+      "form_factor": "narrow",
+      "label": "DailySip: what everyone is talking about, explained"
+    },
+    {
+      "src": "/img/app/shot-wide.jpg",
+      "sizes": "1280x800",
+      "type": "image/jpeg",
+      "form_factor": "wide",
+      "label": "SipApp on a laptop"
+    }
+  ]
+}
