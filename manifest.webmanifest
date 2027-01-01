@@ -51,6 +51,18 @@
   ],
   "shortcuts": [
     {
+      "name": "SipSwipe",
+      "short_name": "Swipe",
+      "description": "Swipe and learn something new",
+      "url": "/swipe/?source=sipapp",
+      "icons": [
+        {
+          "src": "/img/app/icon-192.png",
+          "sizes": "192x192"
+        }
+      ]
+    },
+    {
       "name": "DailySip",
       "short_name": "DailySip",
       "description": "Today's stories",

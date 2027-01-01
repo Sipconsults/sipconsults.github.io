@@ -10,6 +10,8 @@
 - [SIP Leaders Desk](https://sipconsults.github.io/leaders/): Absence Test, Leadership Index with 360 feedback, Hall of Leaders, succession and delegation tools
 - [SIP Nations Desk](https://sipconsults.github.io/nation/): History, economy, leaders, passports, migration and the future of every nation on earth
 - [SipApp](https://sipconsults.github.io/app/): DailySip news and daily quiz, 2027 goal tracker and 100+ free tools for life, study, business, leadership and nations, installable on any phone
+- [SipSwipe](https://sipconsults.github.io/swipe/): Endless swipe feed of money tips, world facts, leader lessons, career advice, quick quizzes and daily challenges, new cards every day
+- [Install SipApp](https://sipconsults.github.io/get/): Install SipApp free on Android or iPhone in 10 seconds, no app store
 - [Make 2027 Count](https://sipconsults.github.io/2027/): Free 2027 goal setting and weekly tracking tool built on goal research
 
 ## Daily

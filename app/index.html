@@ -74,6 +74,9 @@ nav.tabs{position:fixed;left:0;right:0;bottom:0;z-index:30;background:rgba(7,11,
 nav.tabs .in{max-width:620px;margin:0 auto;display:grid;grid-template-columns:repeat(5,1fr)}
 nav.tabs a{display:flex;flex-direction:column;align-items:center;gap:3px;padding:10px 0 9px;font:700 11px var(--sans);color:var(--ink3)}nav.tabs a.on{color:#fff}nav.tabs a.on svg{stroke:#fff}nav.tabs svg{width:23px;height:23px;stroke:var(--ink3)}
 .dot{position:relative}.dot:after{content:"";position:absolute;top:7px;right:calc(50% - 17px);width:8px;height:8px;border-radius:50%;background:#E11D74;border:2px solid var(--mid)}
+.swp{display:flex;gap:18px;align-items:center;flex-wrap:wrap;margin-top:16px;padding:20px;border-radius:24px;border:1px solid var(--line);background:radial-gradient(420px 220px at 100% 0%,rgba(217,70,239,.38),transparent 60%),radial-gradient(360px 200px at 0% 100%,rgba(16,185,129,.22),transparent 60%),linear-gradient(160deg,var(--card),var(--mid2))}
+.swp>div:nth-child(2){flex:1;min-width:210px}.swp h2{font:600 24px/1.15 var(--fr);margin:0 0 4px}
+.swc{position:relative;width:74px;height:92px;flex:0 0 74px}.swc span{position:absolute;width:56px;height:80px;border-radius:12px;border:2px solid var(--c);background:color-mix(in srgb,var(--c) 30%,#0B1020)}.swc span:nth-child(1){left:0;top:10px;transform:rotate(-10deg)}.swc span:nth-child(2){left:9px;top:5px;transform:rotate(-2deg)}.swc span:nth-child(3){left:18px;top:0;transform:rotate(7deg)}
 .toast{position:fixed;left:50%;bottom:calc(96px + var(--safe));transform:translateX(-50%);background:#fff;color:var(--mid);font-weight:800;padding:12px 18px;border-radius:999px;z-index:40;box-shadow:0 16px 40px -10px rgba(0,0,0,.6)}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style>
@@ -90,13 +93,14 @@ nav.tabs a{display:flex;flex-direction:column;align-items:center;gap:3px;padding
 <main class="wrap" id="top">
 <section class="hi"><p id="date">Today</p><h1><span id="greet">Welcome</span>. <em>Make today count.</em></h1></section>
 
+<a class="swp" href="/swipe/"><div class="swc"><span style="--c:#10B981"></span><span style="--c:#4C7BE0"></span><span style="--c:#E11D74"></span></div><div><p class="eyebrow" style="color:#F0ABFC">SipSwipe · endless and free</p><h2>Swipe. Learn something new every second.</h2><p class="sub" style="margin:0" id="swpL">Money tips, world facts, leader lessons, quick quizzes and daily challenges.</p></div><span class="btn">Start swiping</span></a>
 <div class="grid two">
  <section class="card" aria-labelledby="ritH">
   <p class="eyebrow">Your 3-minute daily ritual</p><h2 id="ritH">Small steps, every day</h2><p class="sub">Do any one to keep your streak. Do all three to win the day.</p>
   <div class="rit">
    <div class="ring"><svg width="112" height="112" viewBox="0 0 112 112"><defs><linearGradient id="rg" x1="0" x2="1"><stop offset="0" stop-color="#E11D74"/><stop offset=".5" stop-color="#8B5CF6"/><stop offset="1" stop-color="#33BFB4"/></linearGradient></defs><circle cx="56" cy="56" r="48" fill="none" stroke="rgba(255,255,255,.09)" stroke-width="10"/><circle id="ringArc" cx="56" cy="56" r="48" fill="none" stroke="url(#rg)" stroke-width="10" stroke-linecap="round" stroke-dasharray="301.6" stroke-dashoffset="301.6" style="transition:stroke-dashoffset .8s"/></svg><div class="n"><div><b id="ritN">0/3</b><span>today</span></div></div></div>
    <div class="steps">
-    <a class="step" id="stRead" href="/daily/"><i></i><span>Read today's DailySip<small id="stReadS">One story, two minutes</small></span><span class="go">›</span></a>
+    <a class="step" id="stRead" href="/daily/"><i></i><span>Read DailySip or swipe 10 cards<small id="stReadS">One story, or ten quick cards</small></span><span class="go">›</span></a>
     <a class="step" id="stQuiz" href="/daily/quiz/"><i></i><span>Play the daily quiz<small id="stQuizS">5 questions, 1 minute</small></span><span class="go">›</span></a>
     <a class="step" id="stGoal" href="/2027/"><i></i><span>Check your 2027 plan<small>Tick this week's action</small></span><span class="go">›</span></a>
    </div>
@@ -150,7 +154,7 @@ nav.tabs a{display:flex;flex-direction:column;align-items:center;gap:3px;padding
  <a href="/daily/"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3" width="16" height="18" rx="3"/><path d="M8 8h8M8 12h8M8 16h5"/></svg>DailySip</a>
  <a href="/daily/quiz/" id="tabQuiz"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .8-1 1.5V14"/><path d="M12 17.5h.01"/></svg>Quiz</a>
  <a href="#tools" id="tabTools"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>Tools</a>
- <a href="#desks"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/></svg>Desks</a>
+ <a href="/swipe/"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="3" width="12" height="18" rx="3"/><path d="M12 15V9M9.5 11.5L12 9l2.5 2.5"/></svg>Swipe</a>
 </div></nav>
 
 <script>
@@ -169,13 +173,14 @@ $('#date').textContent=now.toLocaleDateString('en-GB',{weekday:'long',day:'numer
 var R=J('sipapp.r',{}),Q=J('sipdaily.q',{});Q.played=Q.played||{};
 var r=R[T]||{},qd=!!Q.played[T];
 function mark(id,on,txt){var e=$(id);if(on)e.classList.add('done');if(txt)e.querySelector('small').textContent=txt}
-mark('#stRead',!!r.read,r.read?'Done today':null);
+var SW={};try{SW=JSON.parse(localStorage.getItem('sipswipe')||'{}')}catch(e){}var swN=(SW.day&&SW.day.d===T)?SW.day.n:0;if(swN)$('#swpL').textContent='You learned '+swN+' things on SipSwipe today. Keep going.';
+mark('#stRead',!!(r.read||r.swipe),r.read?'Done today':r.swipe?'Swiped '+swN+' cards today':null);
 mark('#stQuiz',qd,qd?('Scored '+Q.played[T].score+'/'+Q.played[T].n+' today'):null);
 mark('#stGoal',!!r.goal,r.goal?'Done today':null);
-var n=(r.read?1:0)+(qd?1:0)+(r.goal?1:0);$('#ritN').textContent=n+'/3';
+var n=((r.read||r.swipe)?1:0)+(qd?1:0)+(r.goal?1:0);$('#ritN').textContent=n+'/3';
 setTimeout(function(){$('#ringArc').style.strokeDashoffset=301.6*(1-n/3)},120);
 if(!qd)$('#tabQuiz svg').parentNode.classList.add('dot');
-function active(d){var x=R[d]||{};return x.read||x.goal||Q.played[d]}
+function active(d){var x=R[d]||{};return x.read||x.swipe||x.goal||Q.played[d]}
 function prev(d){var t=new Date(d+'T12:00:00Z');t.setUTCDate(t.getUTCDate()-1);return t.toISOString().slice(0,10)}
 var s=0,d=active(T)?T:prev(T);while(active(d)&&s<400){s++;d=prev(d)}
 $('#stk').textContent=s;$('#stkL').textContent='day streak';$('#stkH').textContent=active(T)?'You kept it alive today. See you tomorrow.':(s?'Do one step today to keep it alive.':'Do one step today to start your streak.');
@@ -198,7 +203,7 @@ fetch('/daily/feed.xml',{cache:'no-cache'}).then(function(x){return x.text()}).t
  var html='<a class="lead" href="'+esc(loc(g(a,'link')))+'">'+(img(a)?'<img src="'+esc(img(a))+'" alt="'+esc(g(a,'title'))+'" width="1200" height="630">':'')+'<div><span class="tag" style="--c:'+(C[c]||'#33BFB4')+'">'+esc(c)+'</span><b>'+esc(g(a,'title'))+'</b><p>'+esc(g(a,'description'))+'</p></div></a>';
  html+=it.slice(1).map(function(i){var c=g(i,'category');return '<a class="mini" href="'+esc(loc(g(i,'link')))+'">'+(img(i)?'<img src="'+esc(img(i))+'" alt="" loading="lazy" width="1200" height="630">':'')+'<div><span style="color:'+(C[c]||'#7FE0D8')+'">'+esc(c)+'</span><b>'+esc(g(i,'title'))+'</b></div></a>'}).join('');
  $('#dsBox').innerHTML=html;
- $('#stReadS').textContent=r.read?'Done today':g(a,'title').slice(0,60)+(g(a,'title').length>60?'…':'');
+ $('#stReadS').textContent=(r.read||r.swipe)?$('#stReadS').textContent:g(a,'title').slice(0,60)+(g(a,'title').length>60?'…':'');
  if(!r.read)$('#stRead').href=loc(g(a,'link'));
 }).catch(function(){});
 
