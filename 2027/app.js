@@ -12,7 +12,9 @@ const start=new Date(Y,0,1),end=new Date(Y+1,0,1);
 const DAYS=Math.round((end-start)/864e5);
 /* ---------- week of the year (weeks start Monday; week 1 contains 1 Jan) ---------- */
 function weekNo(d){const s=new Date(Y,0,1);const off=(s.getDay()+6)%7;return Math.floor((Math.floor((d-s)/864e5)+off)/7)+1}
-const now=()=>new Date();
+let SKEW=0;const now=()=>new Date(Date.now()+SKEW);
+/* use the web server's clock, so a phone with a wrong date still shows the right countdown */
+try{fetch(location.pathname+'?t='+Date.now(),{method:'HEAD',cache:'no-store'}).then(r=>{const h=r.headers.get('Date');if(h){const s=new Date(h).getTime();if(!isNaN(s)&&Math.abs(s-Date.now())>120000){SKEW=s-Date.now();try{clock()}catch(e){}}}}).catch(()=>{})}catch(e){}
 const curWeek=()=>{const d=now();if(d<start)return 1;if(d>=end)return 53;return weekNo(d)};
 const TOTALW=weekNo(new Date(Y,11,31));
 
