@@ -58,7 +58,7 @@ footer{color:var(--ink3);font-size:13px;margin-top:28px}footer a{color:#7FE0D8}
 <div class="tabs" role="tablist"><button data-t="android">Android</button><button data-t="iphone">iPhone</button><button data-t="inapp">From WhatsApp</button></div>
 
 <div class="steps" data-s="android"><h2>On Android</h2><ol>
-<li>Open this page in <b>Chrome</b> (or Samsung Internet).</li>
+<li>Using SPIN, Opera Mini, Phoenix or another browser? Tap <b>Install SipApp</b> above and it opens Chrome for you.</li>
 <li>Tap <b>Install SipApp</b> above, then <b>Install</b>.</li>
 <li>No pop-up? Tap the menu <svg class="ico" viewBox="0 0 24 24" fill="#fff"><circle cx="12" cy="5" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="12" cy="19" r="2"/></svg> at the top right, then <b>Install app</b> or <b>Add to Home screen</b>.</li></ol></div>
 
@@ -95,7 +95,8 @@ tabs.forEach(function(b){b.onclick=function(){pick(b.dataset.t)}});
 pick(inApp?'inapp':ios?'iphone':'android');
 var go=document.getElementById('go');
 if(sa){document.getElementById('goT').textContent='Open SipApp';go.onclick=function(){location.href='/app/'};document.getElementById('ok').style.display='block'}
-else go.onclick=function(){if(window.SipInstall)SipInstall();else location.href='/app/'};
+else go.onclick=function(){if(window.SipAndroid&&!window.SipCapable&&window.SipOpenChrome){SipOpenChrome();return}if(window.SipInstall)SipInstall();else location.href='/app/'};
+setTimeout(function(){if(window.SipAndroid&&!window.SipCapable&&!sa){document.getElementById('goT').textContent='Install SipApp with Chrome';var n=document.createElement('p');n.style.cssText='color:#C5CEDC;font-size:14px;margin:10px 0 0';n.textContent='Your browser cannot install apps. This button opens Chrome, where one more tap installs SipApp.';go.after(n)}},300);
 window.addEventListener('appinstalled',function(){document.getElementById('ok').style.display='block';document.getElementById('goT').textContent='Open SipApp';go.onclick=function(){location.href='/app/'}});
 var L='https://sipconsults.github.io/get/',T='Get SipApp free: DailySip news, the daily quiz and 100+ free tools on your home screen. 10 seconds, no app store: ';
 document.getElementById('wa').href='https://wa.me/?text='+encodeURIComponent(T+L);

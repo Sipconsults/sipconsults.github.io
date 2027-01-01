@@ -10,6 +10,13 @@
   var ua = navigator.userAgent || '';
   var ios = /iphone|ipad|ipod/i.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
   var inApp = /FBAN|FBAV|Instagram|WhatsApp|Line\/|Snapchat|TikTok|Twitter/i.test(ua);
+  var android = /Android/i.test(ua);
+  var samsung = /SamsungBrowser/.test(ua), edge = /EdgA?\//.test(ua);
+  var chrome = /Chrome\/\d+/.test(ua) && !/Edg|OPR|Opera|SamsungBrowser|UCBrowser|MiuiBrowser|HeyTap|PHX|Phoenix|YaBrowser|Vivaldi|Brave|DuckDuckGo|SPIN|Spin|wv\)|Version\/\d/.test(ua);
+  var capable = ios || chrome || samsung || edge;   /* browsers that can install web apps */
+  var FALL = encodeURIComponent('https://play.google.com/store/apps/details?id=com.android.chrome');
+  var intent = 'intent://' + location.host + '/get/?install=1#Intent;scheme=https;package=com.android.chrome;S.browser_fallback_url=' + FALL + ';end';
+  W.SipCapable = capable; W.SipAndroid = android; W.SipOpenChrome = function () { location.href = intent; };
 
   /* 1. Offline engine */
   if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) {
@@ -57,7 +64,7 @@
   function schedule() { if (!eligible()) return; setTimeout(showPill, visits > 1 ? 2500 : 9000); }
 
   function sheet(html) {
-    addCss(); var s = D.createElement('div'); s.className = 'sipapp-sheet'; s.innerHTML = '<div class="sipapp-card" role="dialog" aria-modal="true" aria-label="Install SipApp">' + html + '<button class="bn l" data-close>Not now</button></div>';
+    addCss(); var s = D.createElement('div'); s.className = 'sipapp-sheet'; s.innerHTML = '<div class="sipapp-card" role="dialog" aria-modal="true" aria-label="Install SipApp">' + html + '<button class="bn l" data-close>Close</button></div>';
     D.body.appendChild(s); requestAnimationFrame(function () { s.classList.add('on'); });
     s.addEventListener('click', function (e) { if (e.target === s || e.target.hasAttribute('data-close')) { s.classList.remove('on'); setTimeout(function () { s.remove(); }, 250); } });
     return s;
@@ -69,8 +76,20 @@
     if (deferred) { deferred.prompt(); deferred.userChoice.then(function (c) { if (c && c.outcome === 'accepted') { set('sipapp.installed', 1); hide(); } deferred = null; }); return; }
     if (standalone) { location.href = '/app/'; return; }
     if (ios) { sheet(HEAD + '<p><b>On iPhone or iPad, in Safari:</b></p><ol><li>Tap the Share button ' + SHARE + ' at the bottom of the screen.</li><li>Scroll down and tap <b>Add to Home Screen</b> ' + PLUS + '.</li><li>Tap <b>Add</b>. SipApp appears next to your other apps.</li></ol>'); return; }
-    if (inApp) { sheet(HEAD + '<p><b>You are inside another app\'s browser.</b></p><ol><li>Tap the menu ' + DOTS + ' at the top.</li><li>Choose <b>Open in Chrome</b> (or your browser).</li><li>Tap <b>Get SipApp</b> again and then <b>Install</b>.</li></ol>'); return; }
-    sheet(HEAD + '<p><b>To install:</b></p><ol><li>Tap your browser menu ' + DOTS + ' (top right in Chrome).</li><li>Tap <b>Install app</b> or <b>Add to Home screen</b>.</li><li>Tap <b>Install</b>. SipApp appears next to your other apps.</li></ol>');
+    if (android && (!capable || inApp)) {
+      var ns = sheet(HEAD + '<a class="bn" href="' + intent + '" style="display:block;text-align:center;text-decoration:none">Install SipApp with Chrome</a><p style="margin:10px 0 0;font-size:14px">This browser cannot install apps, so we open this page in Chrome, where one more tap installs SipApp. No Chrome? The button takes you to get it free.</p><button class="bn l" id="sipappCopy" style="margin-top:10px">Copy the link instead</button>');
+      ns.querySelector('#sipappCopy').onclick = function () { var b = this, L = location.origin + '/get/'; (navigator.clipboard ? navigator.clipboard.writeText(L) : Promise.reject()).then(function () { b.textContent = 'Copied. Paste it into Chrome.'; }).catch(function () { prompt('Copy this link and open it in Chrome', L); }); };
+      return;
+    }
+    if (inApp) { sheet(HEAD + '<p><b>You are inside another app\'s browser.</b></p><ol><li>Tap the menu ' + DOTS + ' or the compass icon.</li><li>Choose <b>Open in Safari</b>.</li><li>Tap <b>Get SipApp</b> again and follow the steps.</li></ol>'); return; }
+    var manual = '<p style="margin-top:10px"><b>Or do it from the menu:</b></p><ol><li>Tap the browser menu ' + DOTS + ' (top right).</li><li>Tap <b>Install app</b> or <b>Add to Home screen</b>.</li><li>Tap <b>Install</b>. SipApp appears next to your other apps.</li></ol>';
+    // Chrome, Samsung Internet, Edge: wait for the browser to allow one-tap install
+    var s = sheet(HEAD + '<button class="bn" id="sipappGo" disabled style="opacity:.55">Getting SipApp ready…</button><p id="sipappWait" style="margin:10px 0 0;font-size:14px;text-align:center">Keep this open for a few seconds.</p>' + manual);
+    var btn = s.querySelector('#sipappGo'), waitP = s.querySelector('#sipappWait'), tries = 0;
+    function ready() { btn.disabled = false; btn.style.opacity = 1; btn.textContent = 'Install SipApp now'; waitP.textContent = 'One tap, then Install.';
+      btn.onclick = function () { if (!deferred) return; deferred.prompt(); deferred.userChoice.then(function (c) { if (c && c.outcome === 'accepted') { set('sipapp.installed', 1); hide(); s.remove(); } deferred = null; }); }; }
+    if (deferred) ready();
+    else { var iv = setInterval(function () { tries++; if (deferred) { clearInterval(iv); ready(); } else if (tries > 75 || !D.body.contains(s)) { clearInterval(iv); if (D.body.contains(s)) { btn.style.display = 'none'; waitP.innerHTML = 'Use the menu steps below. It takes 10 seconds.'; } } }, 600); }
   };
   W.SipShare = function () {
     var data = { title: 'SipApp by SIPCONSULTS', text: 'DailySip news, the daily quiz and free tools for life, study and business. Get SipApp free:', url: location.origin + '/app/' };
@@ -87,6 +106,7 @@
       D.body.appendChild(h);
     }
     if (standalone) { try { W.gtag && gtag('event', 'sipapp_open'); } catch (e) {} }
+    if (/[?&]install=1/.test(location.search) && eligible()) setTimeout(function () { W.SipInstall(); }, 700);
   }
   if (D.readyState === 'loading') D.addEventListener('DOMContentLoaded', boot); else boot();
 })();
