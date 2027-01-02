@@ -146,6 +146,71 @@ table.t{width:100%;border-collapse:collapse;background:#fff;border-radius:16px;o
 footer{color:var(--ink3);font-size:13.5px;padding:10px 0 30px}footer .desks{display:flex;gap:12px;flex-wrap:wrap;margin:8px 0}footer a{color:var(--ink2);font-weight:700;text-decoration:none}
 .wl{display:flex;gap:8px;align-items:center;justify-content:space-between;flex-wrap:wrap}
 .toast{position:fixed;left:50%;bottom:calc(90px + env(safe-area-inset-bottom));transform:translateX(-50%);background:var(--navy);color:#fff;font-weight:800;padding:12px 18px;border-radius:999px;z-index:60;box-shadow:0 16px 40px -10px rgba(0,0,0,.5)}
+
+/* ===== Classic financial theme ===== */
+:root{--bg:#F8F5EE;--card:#FFFDF8;--ink:#14161B;--ink2:#3C4250;--ink3:#6E6A60;--line:#DCD5C6;--navy:#0B1F3A;--navy2:#13294B;--mint:#0B6B4F;--mint2:#E7F1EC;--red:#B42318;--amb:#B7791F;--fr:"Fraunces",Georgia,"Times New Roman",serif}
+body{background:var(--bg);font-variant-numeric:tabular-nums}
+.spec{display:none}
+header.top{background:var(--navy);box-shadow:none;border-bottom:3px double #C9C1AF}
+.brand .ic{border-radius:4px;background:#FFFDF8;color:var(--navy)}.brand b em{color:#9FD9C2}
+.home-link{border-radius:4px}
+nav.tabs a{border-radius:4px!important}
+.tape{background:#081629;color:#C9D2DF;font:600 12.5px var(--sans);white-space:nowrap;overflow:hidden;border-bottom:1px solid rgba(255,255,255,.08);height:28px;line-height:28px}
+.tape-in{display:inline-block;padding-left:100%;animation:tape 90s linear infinite}.tape:hover .tape-in{animation-play-state:paused}
+.tape-in span{margin-right:26px}.tape-in b{color:#fff;margin-right:6px}.tape-in .u{color:#6FD3A8}.tape-in .d{color:#FF8A80}
+@keyframes tape{to{transform:translateX(-100%)}}
+@media(prefers-reduced-motion:reduce){.tape-in{animation:none;padding-left:16px}}
+h1,h2,h3{font-family:var(--fr);font-weight:600;letter-spacing:-.01em}h1 em,h2 em{color:var(--mint)}
+.eb{font:800 11.5px var(--sans);letter-spacing:.16em;text-transform:uppercase;color:var(--ink3);border-top:2px solid var(--ink);display:inline-block;padding-top:6px}
+.card,.tile,details.lesson,.fs,.panel,table.t,.tw,.guide,.note,.out,.faith{border-radius:6px!important;box-shadow:none!important}
+.card,.tile,details.lesson,.fs,.guide{background:var(--card);border:1px solid var(--line)}
+.hero{background:var(--card)!important;color:var(--ink)!important;border:1px solid var(--line);border-top:4px solid var(--navy);border-radius:6px!important}
+.hero h1{color:var(--ink)!important}.hero h1 em{color:var(--mint)!important}.hero .lead{color:var(--ink2)!important}.hero .eb{color:var(--ink3)!important}
+.hero .start a{background:#fff!important;color:var(--ink)!important;border:1px solid var(--line)!important;border-radius:4px!important}.hero .start a.hot{background:var(--navy)!important;color:#fff!important;border-color:var(--navy)!important}
+.tile.dark{background:var(--navy)!important}
+.btn{border-radius:4px!important;background:var(--navy)}.btn.ghost{background:#fff}.btn.dark{background:#0B6B4F}
+.seg button,label.rq{border-radius:4px!important}
+table.t th{background:#EFE9DC;text-transform:uppercase;font-size:11.5px;letter-spacing:.08em;color:var(--ink2)}
+.out{background:var(--navy)}
+.disc{border:1px solid var(--line);background:#FBF6EA;border-left:4px solid var(--navy);border-radius:4px!important;color:var(--ink2)}
+nav.bottom{background:#FFFDF8;border-top:1px solid var(--line)}
+details.manual{margin:22px 0 8px;border:1px solid var(--line);border-radius:6px;background:var(--card)}details.manual>summary{cursor:pointer;padding:14px 16px;font-weight:800;color:var(--ink2)}details.manual[open]>summary{border-bottom:1px solid var(--line)}details.manual>div{padding:12px}
+/* analyser */
+.az{background:var(--card);border:1px solid var(--line);border-top:4px solid var(--navy);border-radius:6px;padding:18px}
+.az h3{margin:0 0 8px;font-size:15px;font:800 12px var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--ink3)}
+.mkts{display:flex;gap:0;border:1px solid var(--line);border-radius:4px;overflow:hidden;width:max-content;max-width:100%;margin-bottom:10px}.mkts button{border:0;border-right:1px solid var(--line);background:#fff;padding:8px 14px;font-weight:800;font-size:13.5px;cursor:pointer;color:var(--ink2)}.mkts button:last-child{border-right:0}.mkts button.on{background:var(--navy);color:#fff}
+.combo{position:relative}.combo input{width:100%;padding:14px 44px 14px 14px;font-size:17px;border:1.5px solid var(--ink);border-radius:4px;background:#fff;color:var(--ink)}.combo input:focus{outline:none;box-shadow:0 0 0 3px rgba(11,31,58,.15)}
+.combo .caret{position:absolute;right:14px;top:50%;transform:translateY(-50%);pointer-events:none;color:var(--ink3)}
+.combo ul{position:absolute;left:0;right:0;top:calc(100% + 4px);z-index:20;max-height:330px;overflow:auto;margin:0;padding:0;list-style:none;background:#fff;border:1px solid var(--ink);border-radius:4px;box-shadow:0 18px 40px -18px rgba(0,0,0,.35)}
+.combo li{display:grid;grid-template-columns:auto 1fr auto;gap:10px;align-items:center;padding:10px 12px;border-bottom:1px solid #EEE8DB;cursor:pointer}.combo li:last-child{border-bottom:0}.combo li.on,.combo li:hover{background:#F1ECE0}
+.combo li .sy{font:800 12.5px var(--sans);background:var(--navy);color:#fff;padding:3px 7px;border-radius:3px;min-width:64px;text-align:center}.combo li .nm{font-weight:700;line-height:1.25}.combo li .nm small{display:block;color:var(--ink3);font-weight:600;font-size:12.5px}.combo li .px{font-weight:800;text-align:right;font-size:14px}
+.combo li.none{display:block;color:var(--ink3);cursor:default}
+.sheet{margin-top:16px;border:1px solid var(--line);border-radius:6px;overflow:hidden}
+.sheet .sh-top{display:flex;justify-content:space-between;gap:12px;align-items:flex-start;padding:14px 16px;background:#F3EEE2;border-bottom:1px solid var(--line);flex-wrap:wrap}
+.sheet .sh-top h2{margin:0;font-size:24px;line-height:1.15}.sheet .sh-top .tk{font:800 12.5px var(--sans);letter-spacing:.06em;color:var(--ink3)}
+.sheet .sh-top .pr{text-align:right}.sheet .sh-top .pr b{display:block;font:600 28px var(--fr)}.sheet .sh-top .pr small{color:var(--ink3);font-weight:700}
+.facts{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));margin:0}.facts div{padding:11px 16px;border-right:1px solid #EEE8DB;border-bottom:1px solid #EEE8DB}.facts dt{font:800 11px var(--sans);letter-spacing:.1em;text-transform:uppercase;color:var(--ink3)}.facts dd{margin:2px 0 0;font-weight:800;font-size:16px}
+.rng{padding:12px 16px}.rng .bar{position:relative;height:6px;background:linear-gradient(90deg,#B42318,#B7791F,#0B6B4F);border-radius:3px;margin:8px 0 4px}.rng .bar i{position:absolute;top:-5px;width:3px;height:16px;background:var(--ink)}.rng .lab{display:flex;justify-content:space-between;font-size:12.5px;color:var(--ink3);font-weight:700}
+.conf{padding:12px 16px;border-top:1px solid #EEE8DB;display:grid;gap:6px}.conf label{font-weight:800;font-size:14px}.conf label small{font-weight:600;color:var(--ink3)}.conf input{padding:11px 12px;font-size:16px;border:1.5px solid var(--line);border-radius:4px;background:#fff;max-width:260px}
+.asof{padding:9px 16px;font-size:12.5px;color:var(--ink3);background:#FBF8F1;border-top:1px solid #EEE8DB}.asof a{color:var(--ink2);font-weight:700}
+.lights{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:18px 0 12px}
+.lt{text-align:center;padding:16px 6px;border-radius:6px;border:1.5px solid #CFC8B8;background:#ECE8DF;color:#9A9487;font:800 20px var(--sans);letter-spacing:.12em;transition:all .45s}
+.lt small{display:block;font:700 11px var(--sans);letter-spacing:.06em;margin-top:2px;text-transform:none}
+.lt.on.buy{background:#0B6B4F;border-color:#0B6B4F;color:#fff;box-shadow:0 0 0 4px rgba(11,107,79,.18),0 10px 30px -10px rgba(11,107,79,.7)}
+.lt.on.hold{background:#B7791F;border-color:#B7791F;color:#fff;box-shadow:0 0 0 4px rgba(183,121,31,.2),0 10px 30px -10px rgba(183,121,31,.7)}
+.lt.on.sell{background:#B42318;border-color:#B42318;color:#fff;box-shadow:0 0 0 4px rgba(180,35,24,.18),0 10px 30px -10px rgba(180,35,24,.7)}
+.lt.dim{opacity:.45}
+.go{width:100%;display:flex;align-items:center;justify-content:center;gap:12px;padding:17px;border:0;border-radius:6px;background:var(--navy);color:#fff;font:800 18px var(--sans);cursor:pointer;letter-spacing:.02em}.go:disabled{background:#B9B3A6;cursor:not-allowed}
+.go .spin{width:22px;height:22px;border-radius:50%;border:3px solid rgba(255,255,255,.35);border-top-color:#fff;animation:sp .8s linear infinite}@keyframes sp{to{transform:rotate(360deg)}}
+.steps-live{text-align:center;color:var(--ink3);font-weight:700;font-size:14px;min-height:22px;margin-top:8px}
+.verdict-line{margin:14px 0 6px;padding:14px 16px;border-radius:6px;background:#F3EEE2;border-left:5px solid var(--navy);font-size:16.5px}.verdict-line.buy{border-left-color:#0B6B4F}.verdict-line.hold{border-left-color:#B7791F}.verdict-line.sell{border-left-color:#B42318}
+.seebtn{width:100%;margin-top:10px;padding:14px;border:1.5px solid var(--navy);background:#fff;color:var(--navy);font:800 16px var(--sans);border-radius:6px;cursor:pointer}
+.reasons{margin-top:14px}.reasons h4{font:800 12px var(--sans);letter-spacing:.12em;text-transform:uppercase;margin:16px 0 6px;color:var(--ink3)}
+.rs{list-style:none;margin:0;padding:0}.rs li{display:flex;gap:10px;padding:10px 0;border-bottom:1px solid #EEE8DB}.rs li i{flex:0 0 10px;height:10px;border-radius:50%;margin-top:7px}.rs.g li i{background:#0B6B4F}.rs.r li i{background:#B42318}.rs li small{display:block;color:var(--ink3);font-size:12.5px}
+.scorebar{display:flex;align-items:center;gap:12px;margin:8px 0}.scorebar .tr{flex:1;height:10px;border-radius:5px;background:linear-gradient(90deg,#B42318 0 45%,#B7791F 45% 68%,#0B6B4F 68%);position:relative}.scorebar .tr i{position:absolute;top:-5px;width:4px;height:20px;background:var(--ink);border-radius:2px}.scorebar b{font:600 22px var(--fr);white-space:nowrap}
+.vchip.hold,.vz.hold{background:#B7791F!important}.vchip.buy,.vz.buy{background:#0B6B4F!important}.vchip.sell,.vz.sell{background:#B42318!important}
+.gauge .gt{background:linear-gradient(90deg,#B42318 0 45%,#B7791F 45% 68%,#0B6B4F 68%)!important}
+@media(max-width:560px){.lt{font-size:16px;padding:13px 4px}.sheet .sh-top .pr{text-align:left}}
 """
 
 def page():
@@ -158,7 +223,7 @@ def page():
       ('tools', '#tools', 'Free calculators', 'Growth, T-bills, bonds, dividends, fees, returns and tax.', 'Open tools'),
     ]
     tiles_html = ''.join(f'<a class="tile" href="{h}"><i>{svg(k)}</i><b>{E(t)}</b><span>{E(s)}</span><em>{E(c)} →</em></a>' for k, h, t, s, c in tiles)
-    tiles_html += f'<a class="tile dark" href="#check"><i>{svg("check")}</i><b>Check any stock</b><span>Score a Nigerian, US or African stock with a clear checklist, sentiment and a psychology check.</span><em>Check a stock →</em></a>'
+    tiles_html += f'<a class="tile dark" href="#check"><i>{svg("check")}</i><b>Analyse a stock</b><span>Pick a Nigerian, US or African stock and get BUY, HOLD or SELL on our checklist, with every reason in plain words.</span><em>Analyse a stock →</em></a>'
     tiles_html += f'<a class="tile" href="#faith"><i>{svg("faith")}</i><b>Faith and Finance</b><span>Money with values: the weekly community with Peejay.</span><em>Join us →</em></a>'
     tools_cards = ''.join(f'<a class="tile" href="#tools/{k}"><i>{svg("tools",20)}</i><b>{E(t)}</b><span>{E(s)}</span><em>Open →</em></a>' for k, t, s in TOOLS)
     invest_cards = ''.join(f'<a class="tile" href="{h}"><i>{svg(k)}</i><b>{E(t)}</b><span>{E(s)}</span><em>{E(c)} →</em></a>' for k, h, t, s, c in tiles[1:5])
@@ -180,9 +245,9 @@ def page():
             {"@type": "Question", "name": "Can I buy Treasury bills with small money?", "acceptedAnswer": {"@type": "Answer", "text": "Direct CBN purchase needs over ₦50 million, but many banks pool customers' money and accept from about ₦100,000."}},
             {"@type": "Question", "name": "Is SipFinance investment advice?", "acceptedAnswer": {"@type": "Answer", "text": "No. SipFinance is free education. The Stock Checker scores the figures you enter with a transparent checklist. SIPCONSULTS is not an SEC-registered investment adviser."}}]},
         {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "SIPCONSULTS", "item": BASE}, {"@type": "ListItem", "position": 2, "name": "SipFinance", "item": BASE + 'finance/'}]}]}
-    tabs = [('home', 'Home'), ('learn', 'Learn'), ('invest', 'Invest'), ('tools', 'Tools'), ('check', 'Check a stock')]
+    tabs = [('home', 'Home'), ('learn', 'Learn'), ('invest', 'Invest'), ('tools', 'Tools'), ('check', 'Analyse a stock')]
     toptabs = ''.join(f'<a href="#{k}" data-tab="{k}">{svg({"invest":"stocks"}.get(k,k),18)}{t}</a>' for k, t in tabs)
-    bottom = ''.join(f'<a href="#{k}" data-tab="{k}">{svg({"invest":"stocks"}.get(k,k),22)}{ {"check":"Check"}.get(k,t) }</a>' for k, t in tabs)
+    bottom = ''.join(f'<a href="#{k}" data-tab="{k}">{svg({"invest":"stocks"}.get(k,k),22)}{ {"check":"Analyse"}.get(k,t) }</a>' for k, t in tabs)
     crumb = lambda name: f'<div class="crumb"><a class="back" href="#home">← SipFinance</a><span>/</span><span>{E(name)}</span></div>'
     return f'''<!DOCTYPE html>
 <html lang="en">
@@ -191,7 +256,7 @@ def page():
 <title>SipFinance: learn the stock market, money market and investing free · SIPCONSULTS</title>
 <meta name="description" content="Learn investing free: a 23-lesson academy with fundamental and technical analysis, step-by-step guides to buy Nigerian shares, US stocks, Treasury bills and FGN Savings Bonds, free calculators and a stock checker with sentiment and psychology.">
 <link rel="canonical" href="{BASE}finance/">
-<meta name="theme-color" content="#071426">
+<meta name="theme-color" content="#0B1F3A">
 <meta property="og:type" content="website"><meta property="og:site_name" content="SIPCONSULTS"><meta property="og:url" content="{BASE}finance/">
 <meta property="og:title" content="SipFinance: learn investing and check any stock, free">
 <meta property="og:description" content="Stocks, bonds, T-bills and money market funds explained, how to buy each one, free calculators and a stock checker.">
@@ -206,14 +271,14 @@ def page():
 </head>
 <body>
 <div class="spec"></div>
-<header class="top"><div class="wrap"><div class="bar"><a class="brand" href="#home"><span class="ic">S$</span><span><b>Sip<em>Finance</em></b><small>BY SIPCONSULTS</small></span></a><a class="home-link" href="/">SIPCONSULTS home</a></div>
+<header class="top"><div class="tape" aria-hidden="true"><div class="tape-in" id="tape"></div></div><div class="wrap"><div class="bar"><a class="brand" href="#home"><span class="ic">S$</span><span><b>Sip<em>Finance</em></b><small>BY SIPCONSULTS</small></span></a><a class="home-link" href="/">SIPCONSULTS home</a></div>
 <nav class="tabs" aria-label="SipFinance">{toptabs}</nav></div></header>
 <main class="wrap">
 
 <section class="view" id="v-home" data-view="home">
  <div class="hero"><p class="eb" style="color:#7CF0C8">Free for everyone, everywhere</p><h1>What people pay for, <em>now free.</em></h1>
  <p class="lead">Learn how money grows, how to buy shares, bonds and Treasury bills step by step, run the numbers with free calculators, and check any stock with a clear checklist.</p>
- <div class="start"><a href="#learn">I am a complete beginner</a><a href="#buy/ngx">I want to buy Nigerian shares</a><a href="#buy/us">I want US stocks</a><a href="#money">Where do I keep emergency money?</a><a href="#buy/bond">I have ₦5,000 to start</a><a href="#check">Check a stock now</a></div></div>
+ <div class="start"><a href="#learn">I am a complete beginner</a><a href="#buy/ngx">I want to buy Nigerian shares</a><a href="#buy/us">I want US stocks</a><a href="#money">Where do I keep emergency money?</a><a href="#buy/bond">I have ₦5,000 to start</a><a href="#check" class="hot">Analyse a stock now</a></div></div>
  <div class="tiles">{tiles_html}</div>
  <div class="trust"><div><b>Built on official sources</b>SEC Nigeria, NGX, CBN, DMO and the Nigeria Tax Act 2025, checked January 2027.</div><div><b>No sign-up</b>Everything works in your browser. Your notes and watchlist stay on your phone.</div><div><b>Plain English</b>Written so a secondary school student can follow every step.</div></div>
  <p class="disc">SipFinance is free financial education. It is not investment, tax or legal advice, and SIPCONSULTS is not an SEC-registered investment adviser. Rules, fees and rates change: confirm with the official source or a registered professional before you invest. Investments can fall in value.</p>
@@ -250,7 +315,7 @@ def page():
  <li>Nigerians can buy US shares and ETFs through apps registered with SEC Nigeria that hold the shares through regulated US brokers. Many allow fractional shares from a few dollars.</li>
  <li>Your return depends on the share price and on the naira to dollar exchange rate.</li>
  <li>Big African exchanges include Johannesburg (JSE), Nairobi (NSE) and Ghana (GSE). Access usually needs a local broker or a fund that invests there.</li></ul>
- <div class="lfoot"><a class="btn sm" href="#buy/ngx">Buy Nigerian shares</a><a class="btn sm ghost" href="#buy/us">Buy US stocks</a><a class="btn sm dark" href="#check">Check a stock</a></div></div>
+ <div class="lfoot"><a class="btn sm" href="#buy/ngx">Buy Nigerian shares</a><a class="btn sm ghost" href="#buy/us">Buy US stocks</a><a class="btn sm dark" href="#check">Analyse a stock</a></div></div>
 </section>
 
 <section class="view" id="v-capital" data-view="capital">{crumb("Capital market")}
@@ -293,11 +358,12 @@ def page():
  <div id="toolPanels"></div>
 </section>
 
-<section class="view" id="v-check" data-view="check">{crumb("Check a stock")}
- <p class="eb">Stock Checker</p><h1>Check any stock, <em>your way.</em></h1>
- <p class="lead">Nigerian, US or African: enter the stock's figures from its latest results, add what the market is saying, check your own mindset, and get a clear score with every reason shown. Save as many stocks as you like and compare them.</p>
- <div id="checker"></div>
- <p class="disc"><b>Important:</b> The Stock Checker is an educational scoring tool. The result comes only from the figures you enter and a fixed, published checklist. It is not a recommendation from SIPCONSULTS to buy, hold or sell any security. SIPCONSULTS is not registered with the SEC as an investment adviser. Always verify figures in the company's official filings, consider your own situation, and speak with an SEC-registered adviser before investing. Past results do not guarantee future returns.</p>
+<section class="view" id="v-check" data-view="check">{crumb("Analyse a stock")}
+ <p class="eb">Stock analyser</p><h1>Analyse a stock <em>in three taps.</em></h1>
+ <p class="lead">Choose a stock, look at its key facts, then tap <b>Analyse this stock</b>. You get BUY, HOLD or SELL on our checklist, and every reason in plain words.</p>
+ <div id="analyser"><p class="lead">Loading market data…</p></div>
+ <details class="manual"><summary>Stock not in the list? Enter its figures yourself</summary><div id="checker"></div></details>
+ <p class="disc"><b>Important:</b> For educational purposes only. Do your own research (DYOR). Results come from published figures and a fixed checklist, shown in full. They are not a recommendation from SIPCONSULTS to buy, hold or sell any security. SIPCONSULTS is not registered with the SEC as an investment adviser. Figures can be out of date or wrong: check the company's official filings and speak with an SEC-registered adviser before you invest. Past results do not guarantee future returns. Investments can fall in value.</p>
 </section>
 
 <section class="view" id="v-glossary" data-view="glossary">{crumb("Glossary")}

@@ -40,6 +40,7 @@
       if (v === 'tools' && sub) { openTool(sub); return show('tools', 'tool-' + sub); }
       if (v === 'learn' && sub) return show('learn', 'learn-' + sub);
       if (v === 'buy' && sub) return show('buy', 'buy-' + sub);
+      if (v === 'check' && sub) { show('check'); if (DB.length) { var f = DB.filter(function (x) { return x.sym.toLowerCase() === sub.toLowerCase(); })[0]; if (f && (!AZ.sel || AZ.sel.sym !== f.sym)) pick(f); } return; }
       return show(v);
     }
     var el = D.getElementById(h);
@@ -318,9 +319,10 @@
     if (isFinite(P) && isFinite(E)) {
       if (E <= 0) add('Fundamental', 'P/E ratio', 'Loss-making', 0, 10, 'The company lost money, so there is no P/E. Losses make a share riskier.', 'A return to profit would change this.');
       else {
-        var pe = P / E, pp = tier(pe, [[function (x) { return x <= 8; }, 10], [function (x) { return x <= 12; }, 8], [function (x) { return x <= 18; }, 6], [function (x) { return x <= 25; }, 4], [function (x) { return x <= 40; }, 2]]);
-        var nxt = pe > 8 ? [[8, 12, 18, 25, 40].filter(function (t) { return t < pe; }).pop()] : [];
-        add('Fundamental', 'P/E ratio', fmt(pe, 1), pp, 10, pe <= 12 ? 'You pay a low price for each naira or dollar of profit.' : pe <= 25 ? 'A moderate price for the profit. Compare with peers in the sector.' : 'An expensive price for today\'s profit. It needs strong growth to justify it.',
+        var mf = { ngx: 1, us: 1.8, af: 1.2 }[o.k_mkt] || 1, T = [8, 12, 18, 25, 40].map(function (t) { return Math.round(t * mf); });
+        var pe = P / E, pp = tier(pe, [[function (x) { return x <= T[0]; }, 10], [function (x) { return x <= T[1]; }, 8], [function (x) { return x <= T[2]; }, 6], [function (x) { return x <= T[3]; }, 4], [function (x) { return x <= T[4]; }, 2]]);
+        var nxt = pe > T[0] ? [T.filter(function (t) { return t < pe; }).pop()] : [];
+        add('Fundamental', 'P/E ratio', fmt(pe, 1), pp, 10, pe <= T[1] ? 'You pay a low price for each unit of profit, compared with what is normal in this market.' : pe <= T[3] ? 'A moderate price for the profit. Compare with peers in the sector.' : 'An expensive price for today\'s profit. It needs strong growth to justify it.',
           nxt[0] ? 'A P/E of ' + nxt[0] + ' would mean a price near ' + cur + fmt(E * nxt[0], 2) + ', or EPS near ' + fmt(P / nxt[0], 2) + '.' : '');
       }
       var pg2 = isFinite(pg) ? pg : NaN;
@@ -420,6 +422,179 @@
       'Check any stock free: https://sipconsults.github.io/finance/#check';
   }
 
+
+  /* ---------- Stock analyser (pick, facts, analyse, lights, reasons) ---------- */
+  var CUR = { NGN: '₦', USD: '$', ZAR: 'R', KES: 'KSh ', GHS: 'GH₵', XOF: 'CFA ' };
+  var MKN = { ngx: 'Nigeria', us: 'USA', af: 'Africa' };
+  var DB = [], AZ = { mkt: 'all', sel: null, hi: -1 };
+  function money(n, c) {
+    if (!isFinite(n)) return 'n/a';
+    var a = Math.abs(n), u = '';
+    if (a >= 1e12) { n = n / 1e12; u = ' trillion'; } else if (a >= 1e9) { n = n / 1e9; u = ' billion'; } else if (a >= 1e6) { n = n / 1e6; u = ' million'; }
+    return (CUR[c] || '') + fmt(n, u ? 2 : (a < 100 ? 2 : 0)) + u;
+  }
+  function qty(n) { if (!isFinite(n)) return 'n/a'; if (n >= 1e9) return fmt(n / 1e9, 2) + ' billion'; if (n >= 1e6) return fmt(n / 1e6, 2) + ' million'; if (n >= 1e3) return fmt(n / 1e3, 1) + ' thousand'; return fmt(n); }
+  function nice(d) { if (!d) return ''; var x = new Date(d + 'T12:00:00'); return isNaN(x) ? d : x.toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' }); }
+  function toO(st) {
+    var o = { k_mkt: st.mkt, k_name: st.name, k_tick: st.sym, k_date: st.price_asof, k_src: (st.src && st.src[0] && st.src[0][1]) || '', bias: [] };
+    o.k_price = st.price; o.k_eps = st.eps; o.k_dps = st.dps == null ? '' : st.dps;
+    o.k_bvps = st.bvps != null ? st.bvps : ''; o.k_roe = st.roe != null ? st.roe : ''; o.k_de = st.de != null ? st.de : '';
+    o.k_rg = st.rg != null ? st.rg : ''; o.k_pg = st.pg != null ? st.pg : ''; o.k_yp = st.yp != null ? String(st.yp) : '';
+    o.k_hi = st.hi52 != null ? st.hi52 : ''; o.k_lo = st.lo52 != null ? st.lo52 : '';
+    var P = st.price;
+    o.k_ma200 = st.ma200 ? (P >= st.ma200 ? 'above' : 'below') : ''; o.k_ma50 = st.ma50 ? (P >= st.ma50 ? 'above' : 'below') : '';
+    o.k_rsi = st.rsi != null ? st.rsi : '';
+    o.k_tr = (st.ma50 && st.ma200) ? (P > st.ma50 && st.ma50 > st.ma200 ? 'up' : (P < st.ma50 && st.ma50 < st.ma200 ? 'down' : 'side')) : '';
+    o.k_vol = ''; o.k_news = st.news || ''; o.k_an = st.analyst || ''; o.k_ins = ''; o.k_sec = ''; o.k_mood = '';
+    o.k_fin = !!st.fin; ['f_audit', 'f_gc', 'f_reg', 'f_thin', 'f_one', 'f_pump'].forEach(function (f) { o[f] = (st.flags || []).indexOf(f) >= 0; });
+    return o;
+  }
+  var PLAIN = {
+    'P/E ratio': 'Price compared with profit', 'PEG (P/E ÷ growth)': 'Price compared with profit growth', 'Price to book': 'Price compared with what the company owns',
+    'Dividend yield': 'Cash paid to shareholders', 'Dividend cover': 'Can profit pay the dividend?', 'Return on equity': 'How well it uses shareholders\' money',
+    'Debt to equity': 'How much it has borrowed', 'Revenue growth': 'Are sales growing?', 'Profit growth': 'Is profit growing?', 'Consistency': 'Steady profits over 5 years',
+    'vs 200-day average': 'Long-term price trend', 'vs 50-day average': 'Recent price trend', 'RSI (14)': 'Has the price run too far, too fast?', '3-month trend': 'Price direction',
+    'News': 'Recent news', 'Analysts': 'What analysts say', 'Volume': 'Trading activity'
+  };
+  function buildAnalyser() {
+    var box = $('#analyser'); if (!box) return;
+    fetch('stocks.json?v=' + new Date().toISOString().slice(0, 10)).then(function (r) { return r.json(); }).then(function (d) {
+      DB = (d.stocks || []).filter(function (x) { return x.price > 0 && isFinite(x.eps); }).sort(function (a, b) { return b.mcap - a.mcap; });
+      if (!DB.length) { box.innerHTML = '<div class="az"><h3>Market data</h3><p class="lead" style="margin:0">Today\'s stock figures are being prepared and checked. Please check back shortly. You can enter any stock\'s figures yourself below.</p></div>'; D.querySelector('details.manual').open = true; return; }
+      drawAnalyser(box, d); tape();
+    }).catch(function () { box.innerHTML = '<div class="alert y">Market data could not load. Check your connection and refresh. You can still enter a stock\'s figures yourself below.</div>'; });
+  }
+  function tape() {
+    var t = $('#tape'); if (!t || !DB.length) return;
+    var items = DB.slice(0, 30).map(function (x) { var c = isFinite(x.chg) ? x.chg : null; return '<span><b>' + esc(x.sym) + '</b>' + (CUR[x.cur] || '') + fmt(x.price, x.price < 100 ? 2 : 0) + (c != null ? ' <em class="' + (c >= 0 ? 'u' : 'd') + '">' + (c >= 0 ? '▲' : '▼') + fmt(Math.abs(c), 2) + '%</em>' : '') + '</span>'; }).join('');
+    t.innerHTML = items + items;
+  }
+  function drawAnalyser(box, d) {
+    var counts = { all: DB.length, ngx: 0, us: 0, af: 0 }; DB.forEach(function (x) { counts[x.mkt]++; });
+    box.innerHTML = '<div class="az">' +
+      '<h3>Step 1 · Choose a stock</h3>' +
+      '<div class="mkts" role="tablist">' + [['all', 'All'], ['ngx', 'Nigeria'], ['us', 'USA'], ['af', 'Africa']].filter(function (m) { return m[0] === 'all' || counts[m[0]]; }).map(function (m) { return '<button type="button" data-m="' + m[0] + '" class="' + (m[0] === 'all' ? 'on' : '') + '">' + m[1] + ' <small>' + counts[m[0]] + '</small></button>'; }).join('') + '</div>' +
+      '<div class="combo"><input id="azq" type="text" role="combobox" aria-expanded="false" aria-controls="azlist" aria-autocomplete="list" autocomplete="off" placeholder="Tap to pick, or type a name: Dangote, MTN, Apple…"><svg class="caret" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M6 9l6 6 6-6"/></svg><ul id="azlist" role="listbox" hidden></ul></div>' +
+      '<div id="azSheet"></div>' +
+      '<h3 style="margin-top:18px">Step 2 · Analyse</h3>' +
+      '<div class="lights" aria-live="polite"><div class="lt buy" id="ltB">BUY<small>Strong on our checklist</small></div><div class="lt hold" id="ltH">HOLD<small>Mixed: wait and watch</small></div><div class="lt sell" id="ltS">SELL<small>Weak or risky</small></div></div>' +
+      '<button class="go" id="azGo" type="button" disabled>Choose a stock first</button><div class="steps-live" id="azLive"></div>' +
+      '<div id="azRes"></div>' +
+      '<p class="disc" style="margin-top:14px"><b>Educational purposes only. DYOR.</b> This is a checklist result from published figures, not advice from SIPCONSULTS to buy, hold or sell. SIPCONSULTS is not an SEC-registered investment adviser.</p>' +
+      '</div>' +
+      '<div class="card" id="wlBox2" style="margin-top:16px"></div>';
+    var q = $('#azq'), ul = $('#azlist');
+    function list() {
+      var t = q.value.trim().toLowerCase();
+      var L = DB.filter(function (x) { return (AZ.mkt === 'all' || x.mkt === AZ.mkt) && (!t || (x.name + ' ' + x.sym + ' ' + (x.sector || '')).toLowerCase().indexOf(t) >= 0); });
+      AZ.list = L; AZ.hi = L.length ? 0 : -1;
+      ul.innerHTML = L.length ? L.slice(0, 60).map(function (x, i) { return '<li role="option" data-i="' + i + '" class="' + (i === 0 ? 'on' : '') + '"><span class="sy">' + esc(x.sym) + '</span><span class="nm">' + esc(x.name) + '<small>' + esc(x.ex) + (x.sector ? ' · ' + esc(x.sector) : '') + '</small></span><span class="px">' + (CUR[x.cur] || '') + fmt(x.price, x.price < 100 ? 2 : 0) + '</span></li>'; }).join('') : '<li class="none">No stock matches "' + esc(q.value) + '" yet. More stocks are added every day. You can enter its figures yourself below.</li>';
+      ul.hidden = false; q.setAttribute('aria-expanded', 'true');
+    }
+    function close() { ul.hidden = true; q.setAttribute('aria-expanded', 'false'); }
+    function hl(i) { var li = $$('li[data-i]', ul); if (!li.length) return; AZ.hi = (i + li.length) % li.length; li.forEach(function (x, j) { x.classList.toggle('on', j === AZ.hi); }); li[AZ.hi].scrollIntoView({ block: 'nearest' }); }
+    q.addEventListener('focus', list); q.addEventListener('click', list); q.addEventListener('input', list);
+    q.addEventListener('keydown', function (e) {
+      if (e.key === 'ArrowDown') { e.preventDefault(); if (ul.hidden) list(); else hl(AZ.hi + 1); }
+      else if (e.key === 'ArrowUp') { e.preventDefault(); hl(AZ.hi - 1); }
+      else if (e.key === 'Enter') { e.preventDefault(); if (AZ.list && AZ.list[AZ.hi]) pick(AZ.list[AZ.hi]); }
+      else if (e.key === 'Escape') close();
+    });
+    ul.addEventListener('mousedown', function (e) { var li = e.target.closest('li[data-i]'); if (li) { e.preventDefault(); pick(AZ.list[+li.getAttribute('data-i')]); } });
+    D.addEventListener('click', function (e) { if (!e.target.closest('.combo')) close(); });
+    $$('.mkts button', box).forEach(function (b) { b.addEventListener('click', function () { AZ.mkt = b.getAttribute('data-m'); $$('.mkts button', box).forEach(function (x) { x.classList.toggle('on', x === b); }); q.value = ''; list(); q.focus(); }); });
+    $('#azGo').addEventListener('click', analyse);
+    var want = (location.hash.match(/check\/([A-Za-z0-9._-]+)/) || [])[1];
+    if (want) { var f = DB.filter(function (x) { return x.sym.toLowerCase() === want.toLowerCase(); })[0]; if (f) pick(f); }
+    paintWL();
+  }
+  function resetLights() { ['ltB', 'ltH', 'ltS'].forEach(function (i) { var e = D.getElementById(i); e.classList.remove('on', 'dim'); }); }
+  function pick(st) {
+    AZ.sel = st; var q = $('#azq'); q.value = st.name + ' (' + st.sym + ')'; $('#azlist').hidden = true; q.blur();
+    resetLights(); $('#azRes').innerHTML = ''; $('#azLive').textContent = '';
+    var go = $('#azGo'); go.disabled = false; go.innerHTML = 'Analyse this stock';
+    AZ.stale = st.price_asof ? Math.round((Date.now() - new Date(st.price_asof + 'T12:00:00').getTime()) / 864e5) > 10 : true;
+    var c = st.cur, pos = (isFinite(st.hi52) && isFinite(st.lo52) && st.hi52 > st.lo52) ? Math.max(0, Math.min(1, (st.price - st.lo52) / (st.hi52 - st.lo52))) : null;
+    var src = (st.src || []).map(function (s) { return '<a href="' + esc(s[1]) + '" target="_blank" rel="noopener">' + esc(s[0]) + '</a>'; }).join(' · ');
+    $('#azSheet').innerHTML = '<div class="sheet">' +
+      '<div class="sh-top"><div><span class="tk">' + esc(st.sym) + ' · ' + esc(st.ex) + ' · ' + MKN[st.mkt] + '</span><h2>' + esc(st.name) + '</h2>' + (st.about ? '<p style="margin:4px 0 0;color:var(--ink2);font-size:14.5px">' + esc(st.about) + '</p>' : '') + '</div>' +
+      '<div class="pr"><small>Last price</small><b>' + (CUR[c] || '') + fmt(st.price, st.price < 100 ? 2 : 2) + '</b>' + (isFinite(st.chg) ? '<small style="color:' + (st.chg >= 0 ? '#0B6B4F' : '#B42318') + '">' + (st.chg >= 0 ? '▲ ' : '▼ ') + fmt(Math.abs(st.chg), 2) + '% on the day</small>' : '') + '</div></div>' +
+      '<dl class="facts">' +
+      '<div><dt>Ticker</dt><dd>' + esc(st.sym) + '</dd></div>' +
+      '<div><dt>Exchange</dt><dd>' + esc(st.ex) + '</dd></div>' +
+      '<div><dt>Sector</dt><dd>' + esc(st.sector || 'n/a') + '</dd></div>' +
+      '<div><dt>Listed since</dt><dd>' + esc(st.listed ? String(st.listed).slice(0, 4) : 'n/a') + '</dd></div>' +
+      '<div><dt>Market value</dt><dd>' + money(st.mcap, c) + '</dd></div>' +
+      '<div><dt>Shares traded daily</dt><dd>' + (isFinite(st.vol) ? qty(st.vol) : 'n/a') + '</dd></div>' +
+      '<div><dt>Profit per share</dt><dd>' + (CUR[c] || '') + fmt(st.eps, 2) + '</dd></div>' +
+      '<div><dt>Dividend per share</dt><dd>' + (isFinite(st.dps) ? (CUR[c] || '') + fmt(st.dps, 2) : 'n/a') + '</dd></div>' +
+      '</dl>' +
+      (pos != null ? '<div class="rng"><b style="font-size:13px">52-week range</b><div class="bar"><i style="left:calc(' + (pos * 100) + '% - 1px)"></i></div><div class="lab"><span>Low ' + (CUR[c] || '') + fmt(st.lo52, 2) + '</span><span>High ' + (CUR[c] || '') + fmt(st.hi52, 2) + '</span></div></div>' : '') +
+      '<div class="conf"><label for="azP">Today\'s price from your broker app <small>(optional: makes the result match today)</small></label><input id="azP" inputmode="decimal" placeholder="' + fmt(st.price, 2) + '"></div>' +
+      '<div class="asof">Price as of ' + nice(st.price_asof) + ' · Results: ' + esc(st.fund_period || nice(st.fund_asof)) + (src ? ' · Sources: ' + src : '') + '</div>' +
+      '</div>';
+    var pin = $('#azP'); pin.addEventListener('input', function () { resetLights(); $('#azRes').innerHTML = ''; gate(); }); gate();
+    try { history.replaceState(null, '', '#check/' + st.sym); } catch (e) {}
+    setTimeout(function () { $('#azGo').scrollIntoView({ behavior: 'smooth', block: 'center' }); }, 120);
+  }
+  function userPrice() { var v = num(($('#azP') || {}).value); return v > 0 ? v : null; }
+  function gate() {
+    var go = $('#azGo'), live = $('#azLive');
+    if (AZ.stale && !userPrice()) { go.disabled = true; go.innerHTML = 'Type today\'s price above to analyse'; live.textContent = 'The saved price is from ' + nice(AZ.sel.price_asof) + ', too old for a fair result.'; }
+    else { go.disabled = false; go.innerHTML = 'Analyse this stock'; live.textContent = ''; }
+  }
+  function analyse() {
+    var st = AZ.sel; if (!st) return; if (AZ.stale && !userPrice()) return gate();
+    var go = $('#azGo'), live = $('#azLive'); go.disabled = true; go.innerHTML = '<span class="spin"></span>Analysing ' + esc(st.sym) + '…';
+    resetLights(); $('#azRes').innerHTML = '';
+    var msgs = ['Reading the latest results…', 'Checking price against profit…', 'Looking at debt and dividends…', 'Reading the price trend…', 'Weighing the warning signs…'], i = 0;
+    live.textContent = msgs[0];
+    var iv = setInterval(function () { i++; if (i < msgs.length) live.textContent = msgs[i]; }, 520);
+    setTimeout(function () {
+      clearInterval(iv); live.textContent = '';
+      var up = userPrice(), st2 = up ? Object.assign({}, st, { price: up, price_asof: new Date().toISOString().slice(0, 10), _you: true }) : st;
+      var o = toO(st2), r = score(o);
+      var due = st.next_results ? Math.round((new Date(st.next_results + 'T12:00:00').getTime() - Date.now()) / 864e5) : null;
+      if (r.zone === 'buy' && due != null && due >= 0 && due <= 7) { r.zone = 'hold'; r.notes.push('It scores in the BUY zone, but new results are due within 7 days (' + nice(st.next_results) + '). Wait for them.'); }
+      if (up && Math.abs(up / st.price - 1) > 0.25) r.notes.push('Your price is very different from the saved price. Check you picked the right stock and currency.');
+      AZ.r = r; AZ.o = o;
+      var id = { buy: 'ltB', hold: 'ltH', sell: 'ltS' }[r.zone];
+      ['ltB', 'ltH', 'ltS'].forEach(function (x) { D.getElementById(x).classList.add(x === id ? 'on' : 'dim'); });
+      if (navigator.vibrate) navigator.vibrate(35);
+      go.disabled = false; go.innerHTML = 'Analyse again';
+      var line = { buy: esc(st.name) + ' scores <b>' + r.s + ' out of 100</b>: strong on our checklist.', hold: esc(st.name) + ' scores <b>' + r.s + ' out of 100</b>: a mixed picture. Wait and watch.', sell: esc(st.name) + ' scores <b>' + r.s + ' out of 100</b>: weak or risky on our checklist.' }[r.zone];
+      $('#azRes').innerHTML = '<div class="verdict-line ' + r.zone + '">' + line + '</div><button class="seebtn" type="button" id="azSee">See results and reasons ▾</button><div id="azWhy" hidden></div>';
+      $('#azSee').addEventListener('click', function () { var w = $('#azWhy'); w.hidden = !w.hidden; this.innerHTML = w.hidden ? 'See results and reasons ▾' : 'Hide results and reasons ▴'; if (!w.innerHTML) w.innerHTML = why(st2, o, r); bindWhy(st2, o, r); });
+      try { if (W.gtag) W.gtag('event', 'analyse_stock', { stock: st.sym, zone: r.zone }); } catch (e) {}
+    }, 2700);
+  }
+  function why(st, o, r) {
+    var good = r.m.filter(function (x) { return x.p / x.x >= 0.6; }).sort(function (a, b) { return b.p / b.x - a.p / a.x; });
+    var bad = r.m.filter(function (x) { return x.p / x.x < 0.4; }).sort(function (a, b) { return a.p / a.x - b.p / b.x; });
+    function li(x) { return '<li><i></i><span><b>' + esc(PLAIN[x.n] || x.n) + '</b> (' + esc(x.v) + '). ' + esc(x.w) + '<small>' + esc(x.n) + ' · ' + x.p + ' of ' + x.x + ' points</small></span></li>'; }
+    var rows = r.m.map(function (x) { var c = x.p / x.x, col = c >= 0.7 ? '#0B6B4F' : c >= 0.4 ? '#B7791F' : '#B42318'; return '<tr><td><b>' + esc(PLAIN[x.n] || x.n) + '</b><br><small>' + esc(x.n) + '</small></td><td>' + esc(x.v) + '</td><td><span class="sc" style="background:' + col + '">' + x.p + '/' + x.x + '</span></td></tr>'; }).join('');
+    return '<div class="reasons">' +
+      '<div class="scorebar"><div class="tr"><i style="left:calc(' + r.s + '% - 2px)"></i></div><b>' + r.s + '/100</b></div>' +
+      '<p style="margin:4px 0 0;color:var(--ink3);font-size:13px">SELL below 45 · HOLD 45 to 67 · BUY 68 and above · Confidence: ' + r.conf + '</p>' +
+      (r.notes.length ? '<div class="alert r" style="margin-top:10px">' + esc(r.notes.join(' ')) + '</div>' : '') +
+      (good.length ? '<h4>What looks good</h4><ul class="rs g">' + good.map(li).join('') + '</ul>' : '') +
+      (bad.length ? '<h4>What to watch</h4><ul class="rs r">' + bad.map(li).join('') + '</ul>' : '') +
+      '<h4>Full scorecard</h4><div class="tw"><table class="t"><thead><tr><th>Check</th><th>Figure</th><th>Points</th></tr></thead><tbody>' + rows + '</tbody></table></div>' +
+      ((st.risks && st.risks.length) ? '<h4>What could go wrong</h4><ul class="rs r">' + st.risks.map(function (x) { return '<li><i></i><span>' + esc(x[0]) + (x[1] ? ' <a href="' + esc(x[1]) + '" target="_blank" rel="noopener">Source</a>' : '') + '</span></li>'; }).join('') + '</ul>' : '') +
+      '<p style="font-size:13px;color:var(--ink3)">Figures: price ' + (st._you ? 'entered by you today' : 'as of ' + nice(st.price_asof)) + ', results ' + esc(st.fund_period || nice(st.fund_asof)) + '. Sources: ' + (st.src || []).map(function (s) { return '<a href="' + esc(s[1]) + '" target="_blank" rel="noopener">' + esc(s[0]) + '</a>'; }).join(', ') + '. Learn what each check means in the <a href="#learn/track-fund">Fundamental analysis</a> lessons.</p>' +
+      '<div class="start"><button class="btn" type="button" id="azSave">Save to my watchlist</button><button class="btn ghost" type="button" id="azCopy">Copy result</button><button class="btn ghost" type="button" id="azShare">Share</button></div>' +
+      '<p class="disc">' + esc(DYOR) + '</p></div>';
+  }
+  function bindWhy(st, o, r) {
+    var s1 = $('#azSave'); if (!s1 || s1._b) return; s1._b = 1;
+    s1.addEventListener('click', function () { save(o, r); paintWL(); });
+    $('#azCopy').addEventListener('click', function () { copy(summary(o, r)); });
+    $('#azShare').addEventListener('click', function () {
+      var t = 'SipFinance analysed ' + st.name + ' (' + st.sym + '): ' + ZL[r.zone] + ', ' + r.s + '/100 on the checklist. Educational only, DYOR.', u = location.origin + '/finance/#check/' + st.sym;
+      if (navigator.share) navigator.share({ title: 'SipFinance', text: t, url: u }).catch(function () {}); else copy(t + ' ' + u);
+    });
+  }
+
   /* ---------- Watchlist ---------- */
   function wl() { return store('sipfin.wl') || []; }
   function save(o, r) {
@@ -429,7 +604,9 @@
     store('sipfin.wl', list); paintWL(); toast('Saved to your watchlist');
   }
   function paintWL() {
-    var box = $('#wlBox'); if (!box) return;
+    ['#wlBox', '#wlBox2'].forEach(function (id) { var b = $(id); if (b) paintWLinto(b); });
+  }
+  function paintWLinto(box) {
     var list = wl().sort(function (a, b) { return b.s - a.s; });
     var ML = { ngx: 'NGX', us: 'US', af: 'Africa' };
     box.innerHTML = '<div class="wl"><h3 style="margin:0">My watchlist and comparison</h3><small style="color:var(--ink3)">' + list.length + ' saved · stays on this device</small></div>' +
@@ -440,10 +617,10 @@
   }
   D.addEventListener('click', function (e) {
     var l = e.target.closest('[data-wl-load]'), d = e.target.closest('[data-wl-del]');
-    if (l) { var x = wl().filter(function (i) { return i.key === l.getAttribute('data-wl-load'); })[0]; if (x) { fill(x.o); runCheck(true); } }
+    if (l) { var x = wl().filter(function (i) { return i.key === l.getAttribute('data-wl-load'); })[0]; if (x) { var f = DB.filter(function (s) { return s.sym === x.tick && s.mkt === x.mkt; })[0]; if (f) { location.hash = 'check/' + f.sym; pick(f); analyse(); } else { fill(x.o); runCheck(true); D.querySelector('details.manual').open = true; } } }
     if (d) { store('sipfin.wl', wl().filter(function (i) { return i.key !== d.getAttribute('data-wl-del'); })); paintWL(); toast('Removed'); }
   });
 
   /* ---------- Start ---------- */
-  buildTools(); buildChecker(); paintProgress(); route();
+  buildTools(); buildChecker(); buildAnalyser(); paintProgress(); route();
 })();
