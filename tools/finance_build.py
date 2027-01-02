@@ -217,6 +217,14 @@ details.manual{margin:22px 0 8px;border:1px solid var(--line);border-radius:6px;
 .gauge .gt{background:linear-gradient(90deg,#B42318 0 45%,#B7791F 45% 68%,#0B6B4F 68%)!important}
 @media(max-width:560px){.lt{font-size:16px;padding:13px 4px}.sheet .sh-top .pr{text-align:left}}
 
+/* compare */
+.cmp{max-width:900px;margin:0 auto}.cmpin{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px}.cmpin label{display:grid;gap:5px;font-weight:800;font-size:12.5px;letter-spacing:.1em;text-transform:uppercase;color:#C9D6E8}.cmpin input,.cmpin select{padding:13px 12px;font-size:16.5px;border:0;border-radius:4px;background:#fff;color:var(--ink);font-weight:700}
+.rates{margin-top:12px;font-size:13px;color:#9FB3CC}.rates summary{cursor:pointer;font-weight:800;color:#C9D6E8}.rates .cmpin{margin-top:10px}
+.opts{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:16px}.opt{background:var(--card);color:var(--ink);border-radius:6px;padding:14px;border-top:5px solid var(--c)}.opt h3{margin:0;font-size:19px}.opt .big{font:600 26px var(--fr);margin:6px 0 0}.opt .sub{color:var(--ink3);font-size:13px;font-weight:700}.opt dl{margin:10px 0 0;display:grid;gap:6px}.opt dl div{display:flex;justify-content:space-between;gap:8px;border-top:1px solid #EEE8DB;padding-top:6px;font-size:14px}.opt dt{color:var(--ink3);font-weight:700}.opt dd{margin:0;font-weight:800;text-align:right}
+.opt.best{box-shadow:0 0 0 3px var(--c)!important}.opt .tag{display:inline-block;background:var(--c);color:#fff;font:800 11px var(--sans);letter-spacing:.08em;padding:3px 8px;border-radius:3px;margin-bottom:6px}
+.bars{margin-top:14px;background:var(--card);color:var(--ink);border-radius:6px;padding:14px}.bars .b{display:grid;grid-template-columns:140px 1fr 120px;gap:10px;align-items:center;margin:8px 0;font-size:14px;font-weight:700}.bars .tr{height:14px;background:#EEE8DB;border-radius:3px;overflow:hidden}.bars .tr i{display:block;height:100%;background:var(--c)}.bars .b span:last-child{text-align:right}
+.mix{margin-top:14px;background:var(--card);color:var(--ink);border-radius:6px;padding:16px}.mix h4{margin:0 0 8px;font:600 20px var(--fr)}.mixbar{display:flex;height:26px;border-radius:4px;overflow:hidden;margin:8px 0}.mixbar i{display:flex;align-items:center;justify-content:center;color:#fff;font:800 12px var(--sans);font-style:normal}
+@media(max-width:760px){.opts{grid-template-columns:1fr}.bars .b{grid-template-columns:100px 1fr 90px}}
 /* purchase planner */
 .plan{margin-top:14px;background:#FFFDF8;color:var(--ink);border-radius:6px;padding:16px;border-top:4px solid #2EA078}.plan h4{margin:0 0 10px;font:600 20px var(--fr);letter-spacing:0;text-transform:none;color:var(--ink)}
 .pg{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px}.pg label{display:grid;gap:5px;font-weight:800;font-size:13.5px}.pg input,.pg select{padding:11px 12px;font-size:16px;border:1.5px solid var(--line);border-radius:4px;background:#fff;color:var(--ink)}
@@ -279,9 +287,9 @@ def page():
             {"@type": "Question", "name": "Can I buy Treasury bills with small money?", "acceptedAnswer": {"@type": "Answer", "text": "Direct CBN purchase needs over ₦50 million, but many banks pool customers' money and accept from about ₦100,000."}},
             {"@type": "Question", "name": "Is SipFinance investment advice?", "acceptedAnswer": {"@type": "Answer", "text": "No. SipFinance is free education. The Stock Checker scores the figures you enter with a transparent checklist. SIPCONSULTS is not an SEC-registered investment adviser."}}]},
         {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "SIPCONSULTS", "item": BASE}, {"@type": "ListItem", "position": 2, "name": "SipFinance", "item": BASE + 'finance/'}]}]}
-    tabs = [('check', 'Analyse a stock'), ('home', 'Home'), ('learn', 'Learn'), ('invest', 'Invest'), ('tools', 'Tools')]
-    toptabs = ''.join(f'<a href="#{k}" data-tab="{k}">{svg({"invest":"stocks"}.get(k,k),18)}{t}</a>' for k, t in tabs)
-    bottom = ''.join(f'<a href="#{k}" data-tab="{k}">{svg({"invest":"stocks"}.get(k,k),22)}{ {"check":"Analyse"}.get(k,t) }</a>' for k, t in tabs)
+    tabs = [('check', 'Analyse a stock'), ('compare', 'Compare'), ('home', 'Home'), ('learn', 'Learn'), ('invest', 'Invest'), ('tools', 'Tools')]
+    toptabs = ''.join(f'<a href="#{k}" data-tab="{k}">{svg({"invest":"stocks","compare":"stocks"}.get(k,k),18)}{t}</a>' for k, t in tabs)
+    bottom = ''.join(f'<a href="#{k}" data-tab="{k}">{svg({"invest":"stocks","compare":"stocks"}.get(k,k),22)}{ {"check":"Analyse"}.get(k,t) }</a>' for k, t in tabs)
     crumb = lambda name: f'<div class="crumb"><a class="back" href="#home">← SipFinance</a><span>/</span><span>{E(name)}</span></div>'
     return f'''<!DOCTYPE html>
 <html lang="en">
@@ -397,6 +405,12 @@ def page():
  <p class="lead" style="text-align:center;margin:0 auto 14px">Pick a country, pick a stock, tap Analyse.</p>
  <div id="analyser"><p class="lead">Loading market data…</p></div>
  <p class="disc" style="max-width:560px;margin:18px auto 0"><b>Important:</b> For educational purposes only. Do your own research (DYOR). Results come from published figures and a fixed checklist, shown in full. They are not a recommendation from SIPCONSULTS to buy, hold or sell any security. SIPCONSULTS is not registered with the SEC as an investment adviser. Figures can be out of date or wrong: check the company's official filings and speak with an SEC-registered adviser before you invest. Past results do not guarantee future returns. Investments can fall in value.</p>
+</section>
+
+<section class="view" id="v-compare" data-view="compare">{crumb("Compare")}
+ <p class="eb" style="display:table;margin:10px auto 6px">Compare and decide</p><h1 style="text-align:center;margin-top:0">Stocks, mutual funds or <em>Treasury bills?</em></h1>
+ <p class="lead" style="text-align:center;margin:0 auto 14px">Enter your money and how long you can leave it. See what each option could give you, side by side.</p>
+ <div id="cmp"></div>
 </section>
 
 <section class="view" id="v-glossary" data-view="glossary">{crumb("Glossary")}

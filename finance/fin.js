@@ -19,7 +19,7 @@
 
   /* ---------- Router ---------- */
   var VIEWS = $$('section.view').map(function (s) { return s.getAttribute('data-view'); });
-  var TABOF = { home: 'home', faith: 'home', learn: 'learn', glossary: 'learn', invest: 'invest', stocks: 'invest', capital: 'invest', money: 'invest', buy: 'invest', tools: 'tools', check: 'check' };
+  var TABOF = { compare: 'compare', home: 'home', faith: 'home', learn: 'learn', glossary: 'learn', invest: 'invest', stocks: 'invest', capital: 'invest', money: 'invest', buy: 'invest', tools: 'tools', check: 'check' };
   var first = true;
   function show(view, target) {
     $$('section.view').forEach(function (s) { s.classList.toggle('on', s.getAttribute('data-view') === view); });
@@ -489,7 +489,7 @@
       '<div class="lights" aria-live="polite"><div class="lt buy" id="ltB"><i></i>BUY</div><div class="lt hold" id="ltH"><i></i>HOLD</div><div class="lt sell" id="ltS"><i></i>SELL</div></div>' +
       '<button class="go" id="azGo" type="button" disabled>Analyse</button><div class="steps-live" id="azLive"></div>' +
       '<div id="azRes"></div>' +
-      '<p class="azdisc">For educational purposes only. DYOR.</p>' +
+      '<p class="azdisc">For educational purposes only. DYOR. · <a href="#compare" style="color:#9FD9C2">Not sure about stocks? Compare with funds and T-bills</a></p>' +
       '</div>' +
       '<div class="card" id="wlBox2" style="margin-top:16px" hidden></div>';
     var q = $('#azq'), ul = $('#azlist');
@@ -646,6 +646,72 @@
     });
   }
 
+
+  /* ---------- Compare: stocks vs mutual funds vs Treasury bills ---------- */
+  function buildCompare() {
+    var box = $('#cmp'); if (!box) return;
+    box.innerHTML = '<div class="az term cmp">' +
+      '<div class="term-top"><span class="dot"></span><span>SIPFINANCE COMPARE</span><span class="cnt">Rates checked Jan 2027</span></div>' +
+      '<div class="cmpin">' +
+      '<label>Amount to invest (₦)<input id="cA" inputmode="decimal" value="1,000,000"></label>' +
+      '<label>How long can you leave it?<select id="cT"><option value="0.25">3 months</option><option value="0.5">6 months</option><option value="1" selected>1 year</option><option value="2">2 years</option><option value="3">3 years</option><option value="5">5 years</option></select></label>' +
+      '<label>If it fell 20% in a year, you would…<select id="cR"><option value="low">Panic and sell</option><option value="mid" selected>Worry but wait</option><option value="high">Stay calm or buy more</option></select></label>' +
+      '</div>' +
+      '<details class="rates"><summary>Rates used (tap to change)</summary><div class="cmpin">' +
+      '<label>T-bill rate, 364-day (%)<input id="rTB" inputmode="decimal" value="17.72"></label>' +
+      '<label>T-bill rate, 91-day (%)<input id="rTB3" inputmode="decimal" value="16.49"></label>' +
+      '<label>Money market fund yield (%)<input id="rMM" inputmode="decimal" value="19.5"></label>' +
+      '<label>Inflation (%)<input id="rIN" inputmode="decimal" value="13.92"></label>' +
+      '<label>Stocks: average year (%)<input id="rSA" inputmode="decimal" value="18"></label>' +
+      '<label>Stocks: bad year (%)<input id="rSB" inputmode="decimal" value="-25"></label>' +
+      '<label>Stocks: good year (%)<input id="rSG" inputmode="decimal" value="45"></label>' +
+      '</div><p style="margin:10px 0 0">T-bill rates: CBN auction of 23 December 2026 (364-day 17.72%, 91-day 16.49%). Money market funds: top funds paid about 19% to 21% year to date to 27 November 2026 (SEC data via Nairametrics). Inflation: NBS, 13.92% in November 2026. Stocks: the NGX All-Share Index rose 51.19% in 2025 and 52.33% in 2026, but fell 7.73% in two weeks of December 2026. The stock figures are scenarios to show the range, not forecasts.</p></details>' +
+      '<div id="cOut"></div></div>';
+    $$('#cmp input, #cmp select').forEach(function (e) { e.addEventListener('input', runCompare); e.addEventListener('change', runCompare); });
+    runCompare();
+  }
+  function runCompare() {
+    var A = num(v('cA')), T = num(v('cT')), R = v('cR'), tb = num(v('rTB')) / 100, tb3 = num(v('rTB3')) / 100, mm = num(v('rMM')) / 100, inf = num(v('rIN')) / 100, sa = num(v('rSA')) / 100, sb = num(v('rSB')) / 100, sg = num(v('rSG')) / 100;
+    var out = $('#cOut'); if (!(A > 0)) { out.innerHTML = '<p>Enter an amount.</p>'; return; }
+    // T-bills: true yield from discount rate, rolled over
+    var tbr = T < 1 ? tb3 : tb, days = T < 1 ? 91 : 364, ty = (1 / (1 - tbr * days / 365) - 1) * 365 / days;
+    var tbEnd = A * Math.pow(1 + ty * days / 365, T * 365 / days);
+    var mmEnd = A * Math.pow(1 + mm, T);
+    var cost = 0.033; // NGX fees both ways, about 3.3% at 1.35% brokerage
+    var stA = A * (1 - cost) * Math.pow(1 + sa, T), stB = A * (1 - cost) * Math.pow(1 + sb, Math.min(T, 1)) * Math.pow(1 + sa, Math.max(0, T - 1)) , stG = A * (1 - cost) * Math.pow(1 + sg, Math.min(T, 1)) * Math.pow(1 + sa, Math.max(0, T - 1));
+    var real = function (x) { return x / Math.pow(1 + inf, T); };
+    var O = [
+      { k: 'tb', n: 'Treasury bills', c: '#1F4E79', end: tbEnd, lo: tbEnd, hi: tbEnd, risk: 'Very low', riskN: 1, liq: 'Locked until maturity (can sell early through a bank, sometimes at a loss)', min: 'From about ₦100,000 through banks; over ₦50 million direct at CBN', best: 'Money you will not need before the bill matures', how: '#buy/tbill' },
+      { k: 'mm', n: 'Money market fund', c: '#0B6B4F', end: mmEnd, lo: A * Math.pow(1 + mm - 0.03, T), hi: A * Math.pow(1 + mm + 0.02, T), risk: 'Low', riskN: 2, liq: 'Withdraw in 1 to 3 working days', min: 'Often ₦1,000 to ₦10,000', best: 'Emergency money and short goals', how: '#buy/mmf' },
+      { k: 'st', n: 'Stocks (shares)', c: '#B7791F', end: stA, lo: stB, hi: stG, risk: 'High', riskN: 3, liq: 'Sell any trading day, but the price may be down', min: 'Price of the shares plus fees', best: 'Money you can leave for 5 years or more', how: '#buy/ngx' }
+    ];
+    var score = function (o) { var sc = 0; if (o.k === 'st') { sc += T >= 5 ? 3 : T >= 3 ? 1 : -3; sc += R === 'high' ? 2 : R === 'mid' ? 0 : -3; } if (o.k === 'mm') { sc += T <= 1 ? 2 : 1; sc += R === 'low' ? 2 : 1; } if (o.k === 'tb') { sc += T >= 0.5 && T <= 3 ? 2 : 1; sc += R === 'low' ? 2 : 1; sc += (o.end - A) > (mmEnd - A) ? 1 : 0; } return sc; };
+    O.forEach(function (o) { o.sc = score(o); });
+    var best = O.slice().sort(function (a, b) { return b.sc - a.sc; })[0];
+    var mix = T < 1 ? [70, 30, 0] : T < 3 ? (R === 'high' ? [40, 40, 20] : [50, 40, 10]) : T < 5 ? (R === 'low' ? [40, 50, 10] : R === 'mid' ? [30, 40, 30] : [20, 30, 50]) : (R === 'low' ? [30, 50, 20] : R === 'mid' ? [20, 30, 50] : [10, 20, 70]);
+    var maxV = Math.max.apply(null, O.map(function (o) { return o.hi; }));
+    var yrs = T < 1 ? (T * 12) + ' months' : T + (T === 1 ? ' year' : ' years');
+    out.innerHTML = '<div class="opts">' + O.map(function (o) {
+      var g = o.end - A;
+      return '<div class="opt' + (o === best ? ' best' : '') + '" style="--c:' + o.c + '">' + (o === best ? '<span class="tag">BEST FIT FOR YOU</span>' : '') + '<h3>' + o.n + '</h3>' +
+        '<p class="big">' + N + fmt(o.end) + '</p><p class="sub">' + (o.k === 'st' ? 'in an average year · range ' + N + fmt(o.lo) + ' to ' + N + fmt(o.hi) : 'after ' + yrs) + '</p>' +
+        '<dl><div><dt>You gain</dt><dd>' + N + fmt(g) + ' (' + pct(g / A) + ')</dd></div><div><dt>After inflation</dt><dd>' + N + fmt(real(o.end)) + '</dd></div><div><dt>Risk</dt><dd>' + o.risk + '</dd></div><div><dt>Getting your money</dt><dd>' + o.liq + '</dd></div><div><dt>Start with</dt><dd>' + o.min + '</dd></div><div><dt>Best for</dt><dd>' + o.best + '</dd></div></dl>' +
+        '<p style="margin:10px 0 0"><a href="' + o.how + '">How to buy</a></p></div>';
+    }).join('') + '</div>' +
+      '<div class="bars"><b>What ' + N + fmt(A) + ' could become in ' + yrs + '</b>' + O.map(function (o) { return '<div class="b" style="--c:' + o.c + '"><span>' + o.n + '</span><span class="tr"><i style="width:' + Math.max(3, o.end / maxV * 100) + '%"></i></span><span>' + N + fmt(o.end) + '</span></div>'; }).join('') +
+      '<div class="b" style="--c:#B42318"><span>Stocks, bad year</span><span class="tr"><i style="width:' + Math.max(3, O[2].lo / maxV * 100) + '%"></i></span><span>' + N + fmt(O[2].lo) + '</span></div>' +
+      '<div class="b" style="--c:#6E6A60"><span>Cash kept idle</span><span class="tr"><i style="width:' + Math.max(3, real(A) / maxV * 100) + '%"></i></span><span>' + N + fmt(real(A)) + ' in today\'s money</span></div></div>' +
+      '<div class="mix"><h4>A common way to split it</h4><div class="mixbar"><i style="width:' + mix[0] + '%;background:#0B6B4F">' + (mix[0] ? mix[0] + '%' : '') + '</i><i style="width:' + mix[1] + '%;background:#1F4E79">' + (mix[1] ? mix[1] + '%' : '') + '</i><i style="width:' + mix[2] + '%;background:#B7791F">' + (mix[2] ? mix[2] + '%' : '') + '</i></div>' +
+      '<p style="margin:4px 0 0"><b style="color:#0B6B4F">Money market fund ' + mix[0] + '%</b> (' + N + fmt(A * mix[0] / 100) + ') · <b style="color:#1F4E79">Treasury bills ' + mix[1] + '%</b> (' + N + fmt(A * mix[1] / 100) + ') · <b style="color:#B7791F">Stocks ' + mix[2] + '%</b> (' + N + fmt(A * mix[2] / 100) + ')</p>' +
+      '<ul style="margin:10px 0 0;padding-left:18px">' +
+      (T < 3 ? '<li>For ' + yrs + ', keep most of it safe: share prices can fall and take years to recover.</li>' : '<li>Over ' + yrs + ', shares have more time to recover from bad years, so a bigger share can make sense.</li>') +
+      (R === 'low' ? '<li>You said a 20% fall would make you sell. Selling after a fall turns a temporary drop into a real loss, so keep stocks small.</li>' : '') +
+      '<li>Keep 3 to 6 months of expenses in a money market fund first.</li>' +
+      '<li>T-bill and fund returns beat inflation (' + pct(inf, 2) + ') at today\'s rates; cash does not.</li>' +
+      (mix[2] ? '<li>For the stock part, use <a href="#check">Analyse a stock</a> and spread it across several companies.</li>' : '') +
+      '</ul><p class="plf">Educational guide only, not advice. DYOR. Rates change every week: check the latest CBN auction and your fund\'s factsheet. Tax may apply to some returns.</p></div>';
+  }
+
   /* ---------- Watchlist ---------- */
   function wl() { return store('sipfin.wl') || []; }
   function save(o, r) {
@@ -674,5 +740,5 @@
   });
 
   /* ---------- Start ---------- */
-  buildTools(); buildChecker(); buildAnalyser(); paintProgress(); route();
+  buildTools(); buildChecker(); buildAnalyser(); buildCompare(); paintProgress(); route();
 })();
