@@ -35,6 +35,7 @@
   }
   function route() {
     var h = decodeURIComponent(location.hash.replace(/^#/, '')) || 'check';
+    if (h === 'board') { show('check'); setTimeout(function () { var b = D.getElementById('azBoard'); if (b) b.scrollIntoView({ behavior: 'smooth', block: 'start' }); }, 1500); return; }
     var parts = h.split('/'), v = parts[0], sub = parts[1];
     if (VIEWS.indexOf(v) >= 0) {
       if (v === 'tools' && sub) { openTool(sub); return show('tools', 'tool-' + sub); }
@@ -646,7 +647,7 @@
     var mkt = AZ.bmkt || 'ngx', L = boardScores(mkt), top = L.slice(0, 10), low = L.slice(-5).reverse();
     var counts = { buy: 0, hold: 0, sell: 0 }; L.forEach(function (x) { counts[x.zone]++; });
     function row(x, i) { return '<button type="button" class="brow" data-sym="' + esc(x.st.sym) + '"><span class="bn">' + (i + 1) + '</span><span class="bl ' + x.zone + '"></span><span class="bt"><b>' + esc(x.st.name) + '</b><small>' + esc(x.st.sym) + ' · ' + esc(x.st.ex) + '</small></span><span class="bs">' + x.s + '</span></button>'; }
-    box.innerHTML = '<div class="board"><div class="bh"><h3>Stock board</h3><div class="mkts">' + [['ngx', 'Nigeria'], ['us', 'USA'], ['af', 'Africa'], ['all', 'All']].map(function (m) { return '<button type="button" data-bm="' + m[0] + '" class="' + (m[0] === mkt ? 'on' : '') + '">' + m[1] + '</button>'; }).join('') + '</div></div>' +
+    box.innerHTML = '<div class="board" id="board"><p class="bq">Don\'t know which stock to buy? Start here.</p><div class="bh"><h3>Stock board</h3><div class="mkts">' + [['ngx', 'Nigeria'], ['us', 'USA'], ['af', 'Africa'], ['all', 'All']].map(function (m) { return '<button type="button" data-bm="' + m[0] + '" class="' + (m[0] === mkt ? 'on' : '') + '">' + m[1] + '</button>'; }).join('') + '</div></div>' +
       '<p class="bsum"><span class="bl buy"></span>' + counts.buy + ' in BUY zone <span class="bl hold"></span>' + counts.hold + ' HOLD <span class="bl sell"></span>' + counts.sell + ' SELL, out of ' + L.length + ' stocks with full figures</p>' +
       '<h4>Highest checklist scores</h4>' + top.map(row).join('') +
       (L.length > 10 ? '<h4>Lowest checklist scores</h4>' + low.map(function (x, i) { return row(x, L.length - 1 - i); }).join('') : '') +
