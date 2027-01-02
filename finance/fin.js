@@ -458,7 +458,7 @@
   };
   function buildAnalyser() {
     var box = $('#analyser'); if (!box) return;
-    fetch('stocks.json?v=' + new Date().toISOString().slice(0, 10)).then(function (r) { return r.json(); }).then(function (d) {
+    fetch('stocks.json?t=' + Date.now(), { cache: 'no-store' }).then(function (r) { return r.json(); }).then(function (d) {
       DB = (d.stocks || []).filter(function (x) { return x.price > 0 && isFinite(x.eps); }).sort(function (a, b) { return b.mcap - a.mcap; });
       if (!DB.length) { box.innerHTML = '<div class="az az-simple"><p class="lead" style="margin:0;text-align:center">The stock list is being loaded and checked. Please refresh in a few minutes.</p></div>'; return; }
       drawAnalyser(box, d); tape();
@@ -517,9 +517,7 @@
     $('#azMini').innerHTML = '<dl class="mini">' +
       '<div class="w"><dt>Official name</dt><dd>' + esc(st.name) + '</dd></div>' +
       '<div><dt>Abbreviation</dt><dd>' + esc(st.sym) + '</dd></div>' +
-      '<div><dt>Market</dt><dd>' + esc(st.ex) + '</dd></div>' +
       '<div><dt>Market cap</dt><dd>' + money(st.mcap, c) + '</dd></div>' +
-      '<div><dt>Price</dt><dd>' + (CUR[c] || '') + fmt(st.price, 2) + '</dd></div>' +
       '</dl>';
     try { history.replaceState(null, '', '#check/' + st.sym); } catch (e) {}
   }
