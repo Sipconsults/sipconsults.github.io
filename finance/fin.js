@@ -460,7 +460,7 @@
     var box = $('#analyser'); if (!box) return;
     fetch('stocks.json?t=' + Date.now(), { cache: 'no-store' }).then(function (r) { return r.json(); }).then(function (d) {
       DB = (d.stocks || []).filter(function (x) { return x.price > 0 && isFinite(x.eps); }).sort(function (a, b) { return b.mcap - a.mcap; });
-      if (!DB.length) { box.innerHTML = '<div class="az az-simple"><p class="lead" style="margin:0;text-align:center">The stock list is being loaded and checked. Please refresh in a few minutes.</p></div>'; return; }
+      if (!DB.length) { box.innerHTML = '<div class="az az-simple"><p class="lead" style="margin:0;text-align:center">Loading the stock list…</p></div>'; setTimeout(buildAnalyser, 20000); return; }
       drawAnalyser(box, d); tape();
     }).catch(function () { box.innerHTML = '<div class="alert y">Market data could not load. Check your connection and refresh. You can still enter a stock\'s figures yourself below.</div>'; });
   }
