@@ -1898,6 +1898,667 @@
      "https://nairametrics.com/2026/10/30/oandos-9m-post-tax-profit-reaches-n106-45-billion-as-revenue-rises-to-n2-78-trillion/"
     ]
    ]
+  },
+  {
+   "sym": "JBERGER",
+   "name": "Julius Berger Nigeria Plc",
+   "mkt": "ngx",
+   "ex": "NGX",
+   "cur": "NGN",
+   "sector": "Construction",
+   "about": "It is a large building company that constructs roads, bridges and buildings in Nigeria, mostly for governments.",
+   "price": 279.8,
+   "mcap": 447680000000,
+   "vol": 14480,
+   "hi52": 315.0,
+   "lo52": 152.9,
+   "eps": 13.56,
+   "dps": 4.25,
+   "bvps": 180.6,
+   "roe": 7.02,
+   "de": 0.35,
+   "fin": false,
+   "rg": 21.5,
+   "pg": -44.2,
+   "yp": 5,
+   "risks": [
+    [
+     "About 84% of revenue comes from government clients, so budget cuts or late payments could hurt results.",
+     "https://dmarketforces.com/julius-berger-earnings-drop-by-44-as-fx-losses-tax-burden-weigh/"
+    ],
+    [
+     "Profit after tax fell 44.2% in the first nine months of 2026, partly because of foreign exchange losses and a much higher tax charge.",
+     "https://dmarketforces.com/julius-berger-earnings-drop-by-44-as-fx-losses-tax-burden-weigh/"
+    ],
+    [
+     "Its cashew processing and regional expansion unit lost N25.8bn in nine months, which drags on group profit.",
+     "https://dmarketforces.com/julius-berger-earnings-drop-by-44-as-fx-losses-tax-burden-weigh/"
+    ],
+    [
+     "The shares trade in small amounts each day, so it can be hard to buy or sell without moving the price.",
+     "https://uk.investing.com/equities/jberger"
+    ]
+   ],
+   "flags": [],
+   "price_asof": "2026-12-31",
+   "fund_asof": "2026-09-30",
+   "fund_period": "9M 2026",
+   "src": [
+    [
+     "Investing.com JBERGER",
+     "https://uk.investing.com/equities/jberger"
+    ],
+    [
+     "StockAnalysis JBERGER statistics",
+     "https://stockanalysis.com/quote/ngx/JBERGER/statistics"
+    ],
+    [
+     "StockAnalysis JBERGER financials",
+     "https://stockanalysis.com/quote/ngx/JBERGER/financials/"
+    ],
+    [
+     "Dmarketforces Julius Berger 9M 2026",
+     "https://dmarketforces.com/julius-berger-earnings-drop-by-44-as-fx-losses-tax-burden-weigh/"
+    ]
+   ]
+  },
+  {
+   "sym": "NASCON",
+   "name": "Nascon Allied Industries Plc",
+   "mkt": "ngx",
+   "ex": "NGX",
+   "cur": "NGN",
+   "sector": "Food (salt and seasoning)",
+   "about": "It makes and sells table salt and food seasonings in Nigeria.",
+   "price": 159.0,
+   "mcap": 429690000000,
+   "vol": 505690,
+   "hi52": 222.0,
+   "lo52": 110.2,
+   "eps": 14.02,
+   "dps": 6.0,
+   "bvps": 27.59,
+   "roe": 58.73,
+   "de": 0.05,
+   "fin": false,
+   "rg": -0.3,
+   "pg": 18,
+   "yp": 5,
+   "risks": [
+    [
+     "Revenue was flat in the first nine months of 2026, and third quarter sales appear to have fallen about 8.7%.",
+     "https://streamlinefeed.co.ke/news/nascon-adds-seasoning-lines-as-revenue-stalls-profit-climbs"
+    ],
+    [
+     "Part of the profit growth came from interest earned on cash, which may shrink if deposit rates fall.",
+     "https://streamlinefeed.co.ke/news/nascon-adds-seasoning-lines-as-revenue-stalls-profit-climbs"
+    ],
+    [
+     "Unreliable electricity, high transport costs and changing tax policy in Nigeria raise the cost of making products.",
+     "https://streamlinefeed.co.ke/news/nascon-adds-seasoning-lines-as-revenue-stalls-profit-climbs"
+    ],
+    [
+     "New seasoning products face strong competition, so they may not lift sales as hoped.",
+     "https://streamlinefeed.co.ke/news/nascon-adds-seasoning-lines-as-revenue-stalls-profit-climbs"
+    ]
+   ],
+   "flags": [],
+   "price_asof": "2026-12-31",
+   "fund_asof": "2026-09-30",
+   "fund_period": "9M 2026",
+   "src": [
+    [
+     "Investing.com NASCON",
+     "https://uk.investing.com/equities/nascon"
+    ],
+    [
+     "Daba Finance NASCON",
+     "https://dabafinance.com/en/capitalmarkets/ngx/nascon"
+    ],
+    [
+     "StockAnalysis NASCON overview",
+     "https://stockanalysis.com/quote/ngx/NASCON/"
+    ],
+    [
+     "StockAnalysis NASCON statistics",
+     "https://stockanalysis.com/quote/ngx/NASCON/statistics/"
+    ],
+    [
+     "StockAnalysis NASCON financials",
+     "https://stockanalysis.com/quote/ngx/NASCON/financials/"
+    ],
+    [
+     "Streamline Feed NASCON 9M 2026",
+     "https://streamlinefeed.co.ke/news/nascon-adds-seasoning-lines-as-revenue-stalls-profit-climbs"
+    ]
+   ]
+  },
+  {
+   "sym": "TRANSCORP",
+   "name": "Transnational Corporation Plc",
+   "mkt": "ngx",
+   "ex": "NGX",
+   "cur": "NGN",
+   "sector": "Power and hotels",
+   "about": "It is a Nigerian holding company that owns power plants, hotels and an oil and gas business.",
+   "price": 33.4,
+   "mcap": 339410000000,
+   "vol": 7580000,
+   "hi52": 55.05,
+   "lo52": 29.4,
+   "eps": 7.39,
+   "dps": 2.0,
+   "bvps": 24.97,
+   "roe": 34.3,
+   "de": 0.34,
+   "fin": false,
+   "rg": -13.35,
+   "pg": -19.65,
+   "yp": 5,
+   "risks": [
+    [
+     "Power customers, mostly the government-owned buyer NBET, owe about N591.7bn, over half of total assets, and late payment could strain cash.",
+     "https://www.proshare.co/articles/transcorp-group-9m-2026-profit-after-tax-falls-17-85-as-power-revenue-declines"
+    ],
+    [
+     "Revenue fell 13.35% and profit after tax fell 17.85% in the first nine months of 2026 as power revenue declined.",
+     "https://www.proshare.co/articles/transcorp-group-9m-2026-profit-after-tax-falls-17-85-as-power-revenue-declines"
+    ],
+    [
+     "Grid problems and gas supply shortages can cut how much electricity its plants can sell.",
+     "https://www.proshare.co/articles/transcorp-group-9m-2026-profit-after-tax-falls-17-85-as-power-revenue-declines"
+    ]
+   ],
+   "flags": [],
+   "price_asof": "2026-12-31",
+   "fund_asof": "2026-09-30",
+   "fund_period": "9M 2026",
+   "src": [
+    [
+     "Investing.com TRANSCORP",
+     "https://uk.investing.com/equities/transcorp"
+    ],
+    [
+     "Daba Finance TRANSCORP",
+     "https://dabafinance.com/en/capitalmarkets/ngx/transcorp"
+    ],
+    [
+     "StockAnalysis TRANSCORP statistics",
+     "https://stockanalysis.com/quote/ngx/TRANSCORP/statistics/"
+    ],
+    [
+     "StockAnalysis TRANSCORP financials",
+     "https://stockanalysis.com/quote/ngx/TRANSCORP/financials/"
+    ],
+    [
+     "Proshare Transcorp Group 9M 2026",
+     "https://www.proshare.co/articles/transcorp-group-9m-2026-profit-after-tax-falls-17-85-as-power-revenue-declines"
+    ]
+   ]
+  },
+  {
+   "sym": "CUSTODIAN",
+   "name": "Custodian Investment Plc",
+   "mkt": "ngx",
+   "ex": "NGX",
+   "cur": "NGN",
+   "sector": "Insurance",
+   "about": "It is a Nigerian financial group that sells insurance and pensions and invests the money it collects.",
+   "price": 66.85,
+   "mcap": 393200000000,
+   "vol": 850830,
+   "hi52": 89.95,
+   "lo52": 40.0,
+   "eps": 11.88,
+   "dps": 2.75,
+   "bvps": 39.98,
+   "roe": 35.23,
+   "fin": true,
+   "rg": 46.92,
+   "pg": 8.96,
+   "yp": 5,
+   "risks": [
+    [
+     "Profit growth in 2026 came mostly from investment income, which could fall if interest rates drop.",
+     "https://nairametrics.com/2026/10/30/custodian-investments-nine-month-pre-tax-profit-rises-25-52-to-n66-20-billion/"
+    ],
+    [
+     "Insurance service revenue fell 4.81% in nine months while management expenses more than doubled.",
+     "https://nairametrics.com/2026/10/30/custodian-investments-nine-month-pre-tax-profit-rises-25-52-to-n66-20-billion/"
+    ],
+    [
+     "Operating cash flow turned negative at about minus N27bn in nine months, against a positive figure a year earlier.",
+     "https://nairametrics.com/2026/10/30/custodian-investments-nine-month-pre-tax-profit-rises-25-52-to-n66-20-billion/"
+    ]
+   ],
+   "flags": [],
+   "price_asof": "2026-12-31",
+   "fund_asof": "2026-09-30",
+   "fund_period": "9M 2026",
+   "src": [
+    [
+     "Investing.com CUSTODIAN",
+     "https://uk.investing.com/equities/custodying"
+    ],
+    [
+     "Daba Finance CUSTODIAN",
+     "https://dabafinance.com/en/capitalmarkets/ngx/custodian"
+    ],
+    [
+     "StockAnalysis CUSTODIAN statistics",
+     "https://stockanalysis.com/quote/ngx/CUSTODIAN/statistics"
+    ],
+    [
+     "StockAnalysis CUSTODIAN financials",
+     "https://stockanalysis.com/quote/ngx/CUSTODIAN/financials/"
+    ],
+    [
+     "Nairametrics Custodian 9M 2026",
+     "https://nairametrics.com/2026/10/30/custodian-investments-nine-month-pre-tax-profit-rises-25-52-to-n66-20-billion/"
+    ]
+   ]
+  },
+  {
+   "sym": "AAPL",
+   "name": "Apple Inc.",
+   "mkt": "us",
+   "ex": "NASDAQ",
+   "cur": "USD",
+   "sector": "Technology",
+   "about": "Apple designs and sells iPhones, Mac computers, iPads, watches and online services like the App Store.",
+   "price": 337.33,
+   "chg": -0.78,
+   "mcap": 4902000000000,
+   "vol": 43383612,
+   "hi52": 360.83,
+   "lo52": 243.42,
+   "eps": 8.98,
+   "dps": 1.08,
+   "bvps": 7.71,
+   "roe": 142.26,
+   "de": 0.84,
+   "fin": false,
+   "rg": 11.72,
+   "pg": 14.09,
+   "yp": 5,
+   "analyst": "buy",
+   "risks": [
+    [
+     "Apple faces a US government antitrust lawsuit and a large App Store class action that could force changes to how it earns money.",
+     "https://markets.financialcontent.com/stocks/article/marketminute-2026-1-1-apple-braces-for-2026-pivot-can-upcoming-earnings-reverse-the-year-end-tech-slump"
+    ],
+    [
+     "Strong local competitors in China could take sales from Apple in one of its big markets.",
+     "https://markets.financialcontent.com/stocks/article/marketminute-2026-1-1-apple-braces-for-2026-pivot-can-upcoming-earnings-reverse-the-year-end-tech-slump"
+    ],
+    [
+     "Rising costs for memory chips could squeeze the profit Apple makes on each device.",
+     "https://kalkine.com/news/technology/apple-nasdaqaapl-stock-edges-up-with-memory-supply-deal-and-late-january-earnings-in-focus"
+    ]
+   ],
+   "flags": [],
+   "price_asof": "2026-12-31",
+   "fund_asof": "2026-09-26",
+   "fund_period": "Q4 FY2026 (TTM Sep 2026)",
+   "src": [
+    [
+     "Yahoo Finance AAPL quote",
+     "https://finance.yahoo.com/quote/aapl"
+    ],
+    [
+     "Stock Analysis AAPL statistics",
+     "https://stockanalysis.com/stocks/aapl/statistics/"
+    ],
+    [
+     "Stock Analysis AAPL quarterly financials",
+     "https://stockanalysis.com/stocks/aapl/financials/?period=quarterly"
+    ],
+    [
+     "Stock Analysis AAPL annual financials",
+     "https://stockanalysis.com/stocks/aapl/financials/?p=annual"
+    ],
+    [
+     "Kalkine: Apple stock edges up with memory supply deal",
+     "https://kalkine.com/news/technology/apple-nasdaqaapl-stock-edges-up-with-memory-supply-deal-and-late-january-earnings-in-focus"
+    ],
+    [
+     "MarketMinute: Apple braces for 2026 pivot",
+     "https://markets.financialcontent.com/stocks/article/marketminute-2026-1-1-apple-braces-for-2026-pivot-can-upcoming-earnings-reverse-the-year-end-tech-slump"
+    ]
+   ]
+  },
+  {
+   "sym": "MSFT",
+   "name": "Microsoft Corporation",
+   "mkt": "us",
+   "ex": "NASDAQ",
+   "cur": "USD",
+   "sector": "Software",
+   "about": "Microsoft makes Windows, Office apps, the Xbox and the Azure cloud computing service that businesses rent.",
+   "price": 457.31,
+   "chg": -1.05,
+   "mcap": 3400000000000,
+   "vol": 24234175,
+   "hi52": 559.15,
+   "lo52": 349.2,
+   "eps": 19.15,
+   "dps": 3.92,
+   "bvps": 63.35,
+   "roe": 34.22,
+   "de": 0.28,
+   "fin": false,
+   "rg": 18.8,
+   "pg": 32.0,
+   "ma50": 489.88,
+   "ma200": 451.71,
+   "rsi": 45.18,
+   "analyst": "buy",
+   "risks": [
+    [
+     "Microsoft is spending very large sums on AI data centres, and profits could suffer if AI sales do not grow fast enough to pay for them.",
+     "https://www.trefis.com/stock/msft/articles/636217/msft-stock-in-2027-is-a-rebound-to-625-realistic/2026-12-18?.tsrc=rss"
+    ],
+    [
+     "A big share of Microsoft's revenue comes from OpenAI, so trouble at OpenAI could hurt Microsoft's sales.",
+     "https://www.trefis.com/stock/msft/articles/636217/msft-stock-in-2027-is-a-rebound-to-625-realistic/2026-12-18?.tsrc=rss"
+    ],
+    [
+     "Cloud profit margins have been falling as the cost of new equipment rises.",
+     "https://www.trefis.com/stock/msft/articles/636217/msft-stock-in-2027-is-a-rebound-to-625-realistic/2026-12-18?.tsrc=rss"
+    ]
+   ],
+   "flags": [],
+   "price_asof": "2026-12-31",
+   "fund_asof": "2026-09-30",
+   "fund_period": "Q1 FY2027 (TTM Sep 2026)",
+   "src": [
+    [
+     "Stock Analysis MSFT statistics",
+     "https://stockanalysis.com/stocks/msft/statistics"
+    ],
+    [
+     "Yahoo Finance MSFT quote",
+     "https://finance.yahoo.com/quote/msft"
+    ],
+    [
+     "Yahoo Finance MSFT key statistics",
+     "https://finance.yahoo.com/quote/MSFT/key-statistics/"
+    ],
+    [
+     "Trefis: MSFT stock in 2027",
+     "https://www.trefis.com/stock/msft/articles/636217/msft-stock-in-2027-is-a-rebound-to-625-realistic/2026-12-18?.tsrc=rss"
+    ]
+   ]
+  },
+  {
+   "sym": "NVDA",
+   "name": "NVIDIA Corporation",
+   "mkt": "us",
+   "ex": "NASDAQ",
+   "cur": "USD",
+   "sector": "Semiconductors",
+   "about": "NVIDIA designs powerful computer chips used for video games and for running artificial intelligence in data centres.",
+   "price": 134.85,
+   "chg": -1.33,
+   "mcap": 3236000000000,
+   "vol": 236063022,
+   "hi52": 243.37,
+   "lo52": 118.25,
+   "eps": 9.31,
+   "dps": 0.52,
+   "bvps": 11.08,
+   "roe": 117.36,
+   "de": 0.15,
+   "fin": false,
+   "rg": 103.2,
+   "pg": 104.6,
+   "yp": 5,
+   "analyst": "buy",
+   "risks": [
+    [
+     "US export rules have led NVIDIA to stop some chip shipments to China, which could cut its sales there.",
+     "https://www.gadgetreview.com/nvidia-shares-fall-40-as-export-rules-and-federal-probes-mount"
+    ],
+    [
+     "US government agencies are reportedly investigating export compliance, the chief executive's conduct and the company's disclosures, which could lead to penalties.",
+     "https://www.gadgetreview.com/nvidia-shares-fall-40-as-export-rules-and-federal-probes-mount"
+    ],
+    [
+     "Higher interest rates could slow spending on AI data centres, which buy most of NVIDIA's chips.",
+     "https://www.wealthprofessional.ca/investments/equity-markets/nvidia-sinks-to-its-lowest-close-since-may-2025-and-pulls-the-dow-into-the-red-for-2026/394265"
+    ]
+   ],
+   "flags": [],
+   "price_asof": "2026-12-31",
+   "fund_asof": "2026-10-25",
+   "fund_period": "Q3 FY2027 (TTM Oct 2026)",
+   "src": [
+    [
+     "Yahoo Finance NVDA quote",
+     "https://finance.yahoo.com/quote/nvDA"
+    ],
+    [
+     "Stock Analysis NVDA statistics",
+     "https://stockanalysis.com/stocks/nvda/statistics/"
+    ],
+    [
+     "Yahoo Finance NVDA key statistics",
+     "https://finance.yahoo.com/quote/NVDA/key-statistics/"
+    ],
+    [
+     "Stock Analysis NVDA financials",
+     "https://stockanalysis.com/stocks/nvda/financials/"
+    ],
+    [
+     "Wealth Professional: Nvidia sinks to lowest close since May 2025",
+     "https://www.wealthprofessional.ca/investments/equity-markets/nvidia-sinks-to-its-lowest-close-since-may-2025-and-pulls-the-dow-into-the-red-for-2026/394265"
+    ],
+    [
+     "GadgetReview: Nvidia shares fall as export rules and federal probes mount",
+     "https://www.gadgetreview.com/nvidia-shares-fall-40-as-export-rules-and-federal-probes-mount"
+    ]
+   ]
+  },
+  {
+   "sym": "AMZN",
+   "name": "Amazon.com, Inc.",
+   "mkt": "us",
+   "ex": "NASDAQ",
+   "cur": "USD",
+   "sector": "E-commerce and Cloud",
+   "about": "Amazon runs a huge online shop and also rents computing power to businesses through Amazon Web Services.",
+   "price": 270.02,
+   "chg": -0.67,
+   "mcap": 2920000000000,
+   "vol": 42633535,
+   "hi52": 287.2,
+   "lo52": 196.0,
+   "eps": 12.37,
+   "dps": 0,
+   "bvps": 56.76,
+   "roe": 27.42,
+   "de": 0.5,
+   "fin": false,
+   "rg": 12.09,
+   "pg": -3.08,
+   "yp": 4,
+   "analyst": "buy",
+   "risks": [
+    [
+     "Amazon plans to spend about 220 billion dollars on equipment in 2026 and more in 2027, which may take a long time to pay back.",
+     "https://www.trefis.com/stock/amzn/articles/637917/what-s-the-one-risk-amazon-stock-investors-should-know/2026-12-23"
+    ],
+    [
+     "Most of Amazon's operating profit comes from its AWS cloud unit, so a small fall in AWS margins would hit total profit hard.",
+     "https://www.trefis.com/stock/amzn/articles/637917/what-s-the-one-risk-amazon-stock-investors-should-know/2026-12-23"
+    ],
+    [
+     "Rising prices for computer parts could push up Amazon's costs, and management says it cannot predict them.",
+     "https://www.trefis.com/stock/amzn/articles/637917/what-s-the-one-risk-amazon-stock-investors-should-know/2026-12-23"
+    ]
+   ],
+   "flags": [],
+   "price_asof": "2026-12-31",
+   "fund_asof": "2026-09-30",
+   "fund_period": "Q3 2026 (TTM Sep 2026)",
+   "src": [
+    [
+     "Yahoo Finance AMZN quote",
+     "https://finance.yahoo.com/quote/amzn"
+    ],
+    [
+     "Stock Analysis AMZN statistics",
+     "https://stockanalysis.com/stocks/amzn/statistics/"
+    ],
+    [
+     "Stock Analysis AMZN quarterly income statement",
+     "https://stockanalysis.com/stocks/amzn/financials/income-statement-quarterly"
+    ],
+    [
+     "Stock Analysis AMZN annual financials",
+     "https://stockanalysis.com/stocks/amzn/financials/"
+    ],
+    [
+     "Trefis: What's the one risk Amazon stock investors should know",
+     "https://www.trefis.com/stock/amzn/articles/637917/what-s-the-one-risk-amazon-stock-investors-should-know/2026-12-23"
+    ]
+   ]
+  },
+  {
+   "sym": "GOOGL",
+   "name": "Alphabet Inc.",
+   "mkt": "us",
+   "ex": "NASDAQ",
+   "cur": "USD",
+   "sector": "Internet and Advertising",
+   "about": "Alphabet owns Google, YouTube and Google Cloud, and earns most of its money from online advertising.",
+   "price": 282.05,
+   "chg": -1.23,
+   "mcap": 3470000000000,
+   "vol": 30529250,
+   "eps": 19.12,
+   "dps": 0.88,
+   "bvps": 53.65,
+   "roe": 44.29,
+   "de": 0.22,
+   "fin": false,
+   "rg": 24.65,
+   "pg": -26.13,
+   "yp": 5,
+   "ma50": 289.1,
+   "ma200": 333.63,
+   "rsi": 47.31,
+   "analyst": "buy",
+   "risks": [
+    [
+     "Investors worry that AI chatbots could take users away from Google Search, its main source of advertising money.",
+     "https://ny1.com/nyc/all-boroughs/ap-top-news/2026/10/28/google-misses-revenue-expectations-alphabet-stock-sinks-in-early-after-hours-trading"
+    ],
+    [
+     "Alphabet expects its spending on equipment to rise sharply in 2027, which could weigh on profits.",
+     "https://ny1.com/nyc/all-boroughs/ap-top-news/2026/10/28/google-misses-revenue-expectations-alphabet-stock-sinks-in-early-after-hours-trading"
+    ],
+    [
+     "Losses on Alphabet's investments in other companies cut its profit in the latest quarter and can make earnings jump around.",
+     "https://www.sec.gov/Archives/edgar/data/0001652044/000165204426000080/googexhibit991q32026.htm"
+    ]
+   ],
+   "flags": [],
+   "price_asof": "2026-12-30",
+   "fund_asof": "2026-09-30",
+   "fund_period": "Q3 2026 (TTM Sep 2026)",
+   "src": [
+    [
+     "Stock Analysis GOOGL statistics",
+     "https://stockanalysis.com/stocks/googl/statistics"
+    ],
+    [
+     "Stock Analysis GOOGL annual financials",
+     "https://stockanalysis.com/stocks/googl/financials/?p=annual"
+    ],
+    [
+     "Alphabet Q3 2026 earnings release (SEC 8-K exhibit)",
+     "https://www.sec.gov/Archives/edgar/data/0001652044/000165204426000080/googexhibit991q32026.htm"
+    ],
+    [
+     "AP via NY1: Google misses revenue expectations",
+     "https://ny1.com/nyc/all-boroughs/ap-top-news/2026/10/28/google-misses-revenue-expectations-alphabet-stock-sinks-in-early-after-hours-trading"
+    ]
+   ]
+  },
+  {
+   "sym": "META",
+   "name": "Meta Platforms, Inc.",
+   "mkt": "us",
+   "ex": "NASDAQ",
+   "cur": "USD",
+   "sector": "Social Media",
+   "about": "Meta owns Facebook, Instagram and WhatsApp and makes most of its money by showing adverts to their users.",
+   "price": 703.13,
+   "chg": -0.29,
+   "mcap": 1797000000000,
+   "vol": 17680458,
+   "hi52": 779.82,
+   "lo52": 520.26,
+   "eps": 29.31,
+   "dps": 2.1,
+   "bvps": 106.57,
+   "roe": 32.26,
+   "de": 0.42,
+   "fin": false,
+   "rg": 26.1,
+   "yp": 5,
+   "ma50": 649.0,
+   "ma200": 630.68,
+   "analyst": "buy",
+   "risks": [
+    [
+     "Meta is spending over 100 billion dollars a year on data centres and equipment, leaving much less free cash for shareholders.",
+     "https://www.trefis.com/stock/meta/articles/638626/meta-spends-104-billion-a-year-on-buildings-and-machines-would-halving-that-lift-the-stock/2026-12-28"
+    ],
+    [
+     "Meta has 455 billion dollars of payments it cannot cancel, plus 81 billion dollars of long-term debt.",
+     "https://www.trefis.com/stock/meta/articles/638626/meta-spends-104-billion-a-year-on-buildings-and-machines-would-halving-that-lift-the-stock/2026-12-28"
+    ],
+    [
+     "If the economy weakens, advertisers may cut spending, which would hurt Meta's main source of income.",
+     "https://www.trefis.com/stock/meta/articles/638626/meta-spends-104-billion-a-year-on-buildings-and-machines-would-halving-that-lift-the-stock/2026-12-28"
+    ],
+    [
+     "Leaked remarks by Meta's AI chief caused a public controversy that could harm the company's reputation.",
+     "https://journalarta.com/en/2026/12/30/meta-stock-holds-a-14-monthly-gain-even-after-ai-chief-alexandr-wang-apologizes-for-leaked-remarks/"
+    ]
+   ],
+   "flags": [],
+   "price_asof": "2026-12-31",
+   "fund_asof": "2026-09-30",
+   "fund_period": "Q3 2026 (TTM Sep 2026)",
+   "src": [
+    [
+     "Yahoo Finance META details",
+     "https://finance.yahoo.com/quote/META/details/"
+    ],
+    [
+     "Stock Analysis META statistics",
+     "https://stockanalysis.com/stocks/meta/statistics"
+    ],
+    [
+     "Stock Analysis META financials",
+     "https://stockanalysis.com/stocks/meta/financials/"
+    ],
+    [
+     "The Stock Observer: Meta stock price down 1.1%",
+     "https://www.thestockobserver.com/2026/12/30/meta-platforms-nasdaqmeta-stock-price-down-1-1-heres-why.html"
+    ],
+    [
+     "Journal Arta: Meta stock holds a 14% monthly gain",
+     "https://journalarta.com/en/2026/12/30/meta-stock-holds-a-14-monthly-gain-even-after-ai-chief-alexandr-wang-apologizes-for-leaked-remarks/"
+    ],
+    [
+     "Trefis: Meta spends 104 billion a year",
+     "https://www.trefis.com/stock/meta/articles/638626/meta-spends-104-billion-a-year-on-buildings-and-machines-would-halving-that-lift-the-stock/2026-12-28"
+    ]
+   ]
   }
  ]
 }
