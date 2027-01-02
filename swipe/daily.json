@@ -1,0 +1,128 @@
+[
+ {
+  "t": "money",
+  "h": "The ₦1,000 a day habit",
+  "b": "₦1,000 saved every day is ₦365,000 in a year, before any interest. Small, steady amounts beat big plans you never start.",
+  "l": "/individuals/",
+  "d": "2027-01-02"
+ },
+ {
+  "t": "money",
+  "h": "Transfer fees add up",
+  "b": "A ₦50 charge on 4 transfers a day is ₦200 a day, about ₦73,000 a year. Check your statement for charges you can cut.",
+  "l": "/individuals/",
+  "d": "2027-01-02"
+ },
+ {
+  "t": "money",
+  "h": "Give your savings a name",
+  "b": "A pot called \"Rent\" or \"Emergency\" is easier to protect than one general savings pile. Give every naira a job before you spend it.",
+  "l": "/individuals/",
+  "d": "2027-01-02"
+ },
+ {
+  "t": "fact",
+  "h": "The Niger runs away from the sea",
+  "b": "The River Niger rises in the Guinea highlands, only about 240 km from the Atlantic, yet flows inland towards the Sahara and Timbuktu before curving back south to the Gulf of Guinea.",
+  "d": "2027-01-02"
+ },
+ {
+  "t": "fact",
+  "h": "Lake Chad has shrunk",
+  "b": "Lake Chad has lost about 90% of its surface area since the 1960s. Millions of people in Nigeria, Niger, Chad and Cameroon depend on it for fishing, farming and water.",
+  "d": "2027-01-02"
+ },
+ {
+  "t": "fact",
+  "h": "Nok art is ancient",
+  "b": "The Nok culture of central Nigeria made terracotta sculptures more than 2,000 years ago. They are among the oldest known figurative sculptures in sub-Saharan Africa.",
+  "d": "2027-01-02"
+ },
+ {
+  "t": "business",
+  "h": "Reply fast, sell more",
+  "b": "A customer asking about price on WhatsApp is often ready to buy now. A quick, clear reply with the price and how to pay wins sales that slow replies lose.",
+  "l": "/desk/",
+  "d": "2027-01-02"
+ },
+ {
+  "t": "business",
+  "h": "Know your cost per order",
+  "b": "Add delivery, packaging, transfer charges and your time to every order. Skip them and a sale that looks profitable can quietly lose money.",
+  "l": "/desk/",
+  "d": "2027-01-02"
+ },
+ {
+  "t": "career",
+  "h": "Keep a wins file",
+  "b": "Each month, note one result you delivered, with a number if you can. Your CV, your appraisal and your next salary talk become much easier.",
+  "l": "/individuals/",
+  "d": "2027-01-02"
+ },
+ {
+  "t": "career",
+  "h": "Read the advert twice",
+  "b": "Most job adverts tell you exactly what they want. Use their key words in your CV and cover letter, and show proof for each one.",
+  "l": "/students/",
+  "d": "2027-01-02"
+ },
+ {
+  "t": "quiz",
+  "h": "What is 20% of ₦50,000?",
+  "q": {
+   "o": [
+    "₦5,000",
+    "₦10,000",
+    "₦20,000",
+    "₦25,000"
+   ],
+   "a": 1,
+   "w": "20% is one fifth, and one fifth of ₦50,000 is ₦10,000."
+  },
+  "d": "2027-01-02"
+ },
+ {
+  "t": "quiz",
+  "h": "Which is the longest river in West Africa?",
+  "q": {
+   "o": [
+    "Volta",
+    "Senegal",
+    "Niger",
+    "Gambia"
+   ],
+   "a": 2,
+   "w": "The Niger runs about 4,180 km, the longest river in West Africa and third longest in Africa."
+  },
+  "d": "2027-01-02"
+ },
+ {
+  "t": "quiz",
+  "h": "Save ₦2,000 every week for 52 weeks. How much do you have?",
+  "q": {
+   "o": [
+    "₦52,000",
+    "₦96,000",
+    "₦104,000",
+    "₦120,000"
+   ],
+   "a": 2,
+   "w": "₦2,000 times 52 weeks is ₦104,000, before any interest."
+  },
+  "d": "2027-01-02"
+ },
+ {
+  "t": "challenge",
+  "h": "Add up your monthly essentials",
+  "b": "Write down rent, food, transport, data and bills for one month. Multiply the total by three. That is your first emergency fund target.",
+  "l": "/individuals/",
+  "d": "2027-01-02"
+ },
+ {
+  "t": "growth",
+  "h": "Keep small promises to yourself",
+  "b": "Every small promise you keep, like 10 minutes of reading, builds the self-trust you need for bigger goals. Start with one you cannot fail.",
+  "l": "/2027/",
+  "d": "2027-01-02"
+ }
+]
