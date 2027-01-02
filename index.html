@@ -709,6 +709,14 @@ main h2 em,main h1 em{font-style:italic}
 .top-fin{font-weight:800!important;color:#2EA078!important}.top-fin .finlt{display:inline-block;width:9px;height:9px;border-radius:50%;background:#2EE6A0;box-shadow:0 0 8px #2EE6A0;margin-right:7px;vertical-align:middle}
 @media(min-width:900px) and (max-width:1560px){nav.main .menu>li>.top{padding-left:6px!important;padding-right:6px!important;font-size:13.5px!important}nav.main .menu{gap:2px!important}nav.main .cta{padding-left:12px!important;padding-right:12px!important}}
 @media(min-width:1281px) and (max-width:1420px){nav.main .menu>li>.top{padding-left:5px!important;padding-right:5px!important;font-size:13px!important}nav.main .cta{font-size:13px!important;padding-left:10px!important;padding-right:10px!important}}
+
+.sx-beacon{position:fixed;left:16px;bottom:calc(16px + env(safe-area-inset-bottom));z-index:2147482000;display:flex;align-items:center;gap:10px;padding:10px 16px 10px 12px;border-radius:999px;background:#0B1F3A;color:#fff;text-decoration:none;font:800 14.5px/1 system-ui,-apple-system,"DM Sans",sans-serif;border:1px solid rgba(46,230,160,.45);box-shadow:0 14px 34px -12px rgba(8,22,41,.7)}
+.sx-beacon .bp{position:relative;width:12px;height:12px;border-radius:50%;background:#2EE6A0}.sx-beacon .bp:before,.sx-beacon .bp:after{content:"";position:absolute;inset:0;border-radius:50%;border:2px solid #2EE6A0;animation:beep 1.8s ease-out infinite}.sx-beacon .bp:after{animation-delay:.9s}
+@keyframes beep{0%{transform:scale(1);opacity:.9}100%{transform:scale(3.2);opacity:0}}
+.sx-beacon:hover{background:#13294B}
+.top-fin .finlt{animation:finbl 1.6s infinite}@keyframes finbl{50%{opacity:.35}}
+@media(prefers-reduced-motion:reduce){.sx-beacon .bp:before,.sx-beacon .bp:after,.top-fin .finlt{animation:none}}
+@media(max-width:640px){.sx-beacon{bottom:calc(78px + env(safe-area-inset-bottom));font-size:13.5px;padding:9px 14px 9px 11px}}
 </style>
 <!--sip-seo-->
 <link rel="manifest" href="/manifest.webmanifest"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="SipApp"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -739,7 +747,7 @@ main h2 em,main h1 em{font-style:italic}
       <li class="has-mega"><button class="top" type="button" aria-expanded="false" aria-controls="mm-leaders" data-aud="1">Leaders<svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
         <div class="mega" id="mm-leaders"><div class="mega-in"><div class="items vis"><p class="eyebrow-m">The Leaders Desk</p><div class="vcs"><a class="vc" href="leaders/"><div class="vc-m"><img src="img/trainer-adults.jpg" alt="" loading="lazy" style="object-position:center 30%"></div><b>The Absence Test</b><span>Would your team still win if you disappeared for 30 days?</span><em>Take the test →</em></a><a class="vc" href="leaders/#hall"><div class="vc-m"><img src="img/pj-stage.jpg" alt="" loading="lazy" style="object-position:center 20%"></div><b>Hall of Leaders</b><span>Search any leader, see their life in a flash and copy what they did</span><em>Open the Hall →</em></a><a class="vc" href="leaders/#index"><div class="vc-m"><img src="img/trainer-class.jpg" alt="" loading="lazy" style="object-position:center 40%"></div><b>Leadership Index</b><span>Your leadership shape, plus anonymous 360 feedback from your team</span><em>Find your shape →</em></a></div></div><div class="promo"><span class="k">FOR LEADERS</span><h4>Lead people. Leave a legacy.</h4><p>Political, business, student and faith leaders: tools built on global research, plus training with SIPCONSULTS.</p><a href="leaders/">Open the Leaders Desk</a><a href="leaders/#train" class="ghost">Train your leaders</a></div></div></div></li>
       <li><a class="top top-aud" href="nation/">Nations</a></li>
-      <li><a class="top top-aud top-fin" href="finance/#check"><span class="finlt" aria-hidden="true"></span>Analyse a stock</a></li>
+      <li><a class="top top-aud top-fin" href="finance/#check"><span class="finlt" aria-hidden="true"></span>SipFinance</a></li>
       <li class="has-mega"><button class="top" type="button" aria-expanded="false" aria-controls="mm-tools">Free Tools<span class="new">NEW</span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
         <div class="mega" id="mm-tools"><div class="mega-in"><div class="items vis"><p class="eyebrow-m">SIP Business Desk · free, no sign-up</p><div class="vcs"><a class="vc" href="desk/#check"><div class="vc-m"><div class="mk mk-score"><div class="ring-m"><b>87</b></div><div class="lines"><span class="g"></span><span class="g"></span><span class="w"></span><span class="b"></span></div></div></div><b>Compliance Check</b><span>Your CAC and tax score in 2 minutes</span><em>Check my business →</em></a><a class="vc" href="desk/#letterhead"><div class="vc-m"><div class="mk mk-paper"><div class="pp"><div class="pp-h"><i></i><div><b></b><s></s></div></div><p></p><p></p><p class="sh"></p><p></p><div class="pp-f"></div></div></div></div><b>Letterhead Maker</b><span>11 designs, RC number and every director</span><em>Make my letterhead →</em></a><a class="vc" href="desk/#invoice"><div class="vc-m"><div class="mk mk-paper"><div class="pp"><div class="pp-t">INVOICE</div><div class="pp-row"></div><div class="pp-row"></div><div class="pp-row"></div><div class="pp-tot"></div></div></div></div><b>Receipts on WhatsApp</b><span>Stop printing. Send receipts straight to clients</span><em>Send a receipt →</em></a></div><div class="more-tools"><a href="desk/#book">Sales Book</a><a href="desk/#debtors">Who owes me</a><a href="desk/#stock">Stock counter</a><a href="desk/#customers">Customers</a><a href="desk/#payslip">Payslips</a><a href="desk/#delivery">Delivery notes</a><a href="desk/#resolution">Resolutions</a><a href="desk/#calc">Calculators</a></div><div class="more-tools st-more"><a href="students/" style="border-color:var(--teal)">New: SIP Student Desk →</a><a href="students/#cgpa">CGPA calculator</a><a href="students/#project">Project topics</a><a href="students/#defence">Defence prep</a><a href="students/#abroad">Study abroad</a></div></div><div class="promo"><span class="k">NEW · SIP BUSINESS DESK</span><h4>Run your business properly, from your phone</h4><p>13 free tools: sales book, debts, stock, customers, receipts on WhatsApp, payslips and more. Your records stay on your phone.</p><a href="desk/">Open the Business Desk</a><a href="desk/#guide" class="ghost">How to use the tools</a></div></div></div></li>
       <li class="has-mega"><button class="top" type="button" aria-expanded="false" aria-controls="mm-library">Library<svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
@@ -757,12 +765,6 @@ main h2 em,main h1 em{font-style:italic}
 <!-- ===================== HOME ===================== -->
 <div class="view" id="v-home">
   <a class="sx-ann" href="finance/#check"><span>New</span><b>SipFinance:</b> don't just buy a stock. Check if you should, with one click. Free <i>→</i></a>
-<section class="sx-fin"><div class="wrap"><div class="sx-finc">
- <div class="sx-finl" aria-hidden="true"><i class="g"></i><i class="a"></i><i class="r"></i></div>
- <div class="sx-fint"><p class="k">SipFinance · free stock analyser</p><h2>Don't just buy a stock. <em>Check if you should.</em></h2><p>Don't struggle with technical or fundamental analysis. Get it straight from SipFinance: pick any Nigerian (NGX), US or African stock, tap Analyse, and see BUY, HOLD or SELL with every reason in plain words.</p>
- <div class="sx-finq"><a href="finance/#check/DANGCEM/go">Dangote Cement</a><a href="finance/#check/MTNN/go">MTN Nigeria</a><a href="finance/#check/GTCO/go">GTCO</a><a href="finance/#check/ZENITHBANK/go">Zenith Bank</a><a href="finance/#check/AAPL/go">Apple</a><a href="finance/#check/SCOM/go">Safaricom</a></div></div>
- <a class="sx-fingo" href="finance/#check">Analyse a stock here →</a>
-</div></div></section>
 <section class="sx-hero" id="top">
  <div class="sx-aurora" aria-hidden="true"><i class="a1"></i><i class="a2"></i><i class="a3"></i><i class="a4"></i></div>
  <div class="wrap sx-grid">
@@ -785,6 +787,13 @@ main h2 em,main h1 em{font-style:italic}
  <div class="wrap"><div class="sx-trust"><span><b>100+</b> free tools</span><span><b>250</b> nations profiled</span><span><b>6</b> desks</span><span><b>0</b> sign-ups needed</span><span>RC 3250262 · Registered in Nigeria · Serving the world</span></div></div>
 </section>
 
+
+<section class="sx-fin"><div class="wrap"><div class="sx-finc">
+ <div class="sx-finl" aria-hidden="true"><i class="g"></i><i class="a"></i><i class="r"></i></div>
+ <div class="sx-fint"><p class="k">SipFinance · free stock analyser</p><h2>Don't just buy a stock. <em>Check if you should.</em></h2><p>Don't struggle with technical or fundamental analysis. Get it straight from SipFinance: pick any Nigerian (NGX), US or African stock, tap Analyse, and see BUY, HOLD or SELL with every reason in plain words.</p>
+ <div class="sx-finq"><a href="finance/#check/DANGCEM/go">Dangote Cement</a><a href="finance/#check/MTNN/go">MTN Nigeria</a><a href="finance/#check/GTCO/go">GTCO</a><a href="finance/#check/ZENITHBANK/go">Zenith Bank</a><a href="finance/#check/AAPL/go">Apple</a><a href="finance/#check/SCOM/go">Safaricom</a></div></div>
+ <a class="sx-fingo" href="finance/#check">Analyse a stock here →</a>
+</div></div></section>
 
 <section class="sx-desks" id="free-tools">
  <div class="wrap">
@@ -835,6 +844,8 @@ main h2 em,main h1 em{font-style:italic}
   <div class="sx-ctas"><a class="btn btn-teal" href="#companies">Work with SIPCONSULTS</a><a class="btn btn-line" href="#about">Meet Peejay</a><a class="btn btn-line" href="https://wa.me/2348103059416?text=Hello%20SIPCONSULTS%2C%20I%20would%20like%20to%20talk%20to%20you." target="_blank" rel="noopener">WhatsApp</a></div></div>
  </div>
 </section>
+
+<a class="sx-beacon" href="finance/#check" aria-label="Analyse a stock on SipFinance"><span class="bp" aria-hidden="true"></span><span class="bt">Analyse a stock</span></a>
 
 
   <section class="gx-impact">
