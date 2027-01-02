@@ -460,7 +460,7 @@
     var box = $('#analyser'); if (!box) return;
     fetch('stocks.json?t=' + Date.now(), { cache: 'no-store' }).then(function (r) { return r.json(); }).then(function (d) {
       DB = (d.stocks || []).filter(function (x) { return x.price > 0 && isFinite(x.eps); }).sort(function (a, b) { return b.mcap - a.mcap; });
-      if (!DB.length) { box.innerHTML = '<div class="az az-simple"><p class="lead" style="margin:0;text-align:center">Loading the stock list…</p></div>'; setTimeout(buildAnalyser, 20000); return; }
+      if (!DB.length) { box.innerHTML = '<div class="az az-simple"><p class="lead" style="margin:0;text-align:center">Loading the stock list…</p></div>'; setTimeout(buildAnalyser, 15000); return; }
       drawAnalyser(box, d); tape();
     }).catch(function () { box.innerHTML = '<div class="alert y">Market data could not load. Check your connection and refresh. You can still enter a stock\'s figures yourself below.</div>'; });
   }
@@ -471,13 +471,16 @@
   }
   function drawAnalyser(box, d) {
     var counts = { all: DB.length, ngx: 0, us: 0, af: 0 }; DB.forEach(function (x) { counts[x.mkt]++; });
-    box.innerHTML = '<div class="az az-simple">' +
+    var snap = DB.slice(0, 4).map(function (x) { var c = isFinite(x.chg) ? x.chg : null; return '<div class="sn"><b>' + esc(x.sym) + '</b><span>' + (CUR[x.cur] || '') + fmt(x.price, 2) + '</span>' + (c != null ? '<em class="' + (c >= 0 ? 'u' : 'd') + '">' + (c >= 0 ? '▲' : '▼') + fmt(Math.abs(c), 2) + '%</em>' : '<em>' + esc(x.ex) + '</em>') + '</div>'; }).join('');
+    box.innerHTML = '<div class="az az-simple term">' +
+      '<div class="term-top"><span class="dot"></span><span>SIPFINANCE STOCK ANALYSER</span><span class="cnt">' + DB.length + ' stocks</span></div>' +
+      '<div class="snap">' + snap + '</div>' +
       '<label class="azl" for="azc">1. Country</label>' +
       '<select id="azc" class="azsel"><option value="all">All countries</option>' + [['ngx', 'Nigeria'], ['us', 'United States'], ['af', 'Other African markets']].filter(function (m) { return DB.some(function (x) { return x.mkt === m[0]; }); }).map(function (m) { return '<option value="' + m[0] + '">' + m[1] + '</option>'; }).join('') + '</select>' +
       '<label class="azl" for="azq" style="margin-top:12px">2. Stock</label>' +
       '<div class="combo"><input id="azq" type="text" role="combobox" aria-expanded="false" aria-controls="azlist" aria-autocomplete="list" autocomplete="off" placeholder="Tap to choose, or type a name"><svg class="caret" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M6 9l6 6 6-6"/></svg><ul id="azlist" role="listbox" hidden></ul></div>' +
       '<div id="azMini"></div>' +
-      '<div class="lights" aria-live="polite"><div class="lt buy" id="ltB">BUY</div><div class="lt hold" id="ltH">HOLD</div><div class="lt sell" id="ltS">SELL</div></div>' +
+      '<div class="lights" aria-live="polite"><div class="lt buy" id="ltB"><i></i>BUY</div><div class="lt hold" id="ltH"><i></i>HOLD</div><div class="lt sell" id="ltS"><i></i>SELL</div></div>' +
       '<button class="go" id="azGo" type="button" disabled>Analyse</button><div class="steps-live" id="azLive"></div>' +
       '<div id="azRes"></div>' +
       '<p class="azdisc">For educational purposes only. DYOR.</p>' +
