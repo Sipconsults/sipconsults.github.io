@@ -69,9 +69,6 @@ a{color:inherit}button{font:inherit;color:inherit;cursor:pointer}
 .big{font:600 88px/1 var(--fr);text-align:center;background:var(--spec);-webkit-background-clip:text;background-clip:text;color:transparent;margin:0 0 6px}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}#feed{scroll-behavior:auto}}
 </style>
-<!--sip-seo-->
-<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
-<!--sip-seo-end-->
 </head>
 <body>
 <header class="top">
@@ -121,7 +118,7 @@ a{color:inherit}button{font:inherit;color:inherit;cursor:pointer}
 </main>
 <script>
 (function(){
-var VER='202701021126',$=function(s,e){return (e||document).querySelector(s)},feed=$('#feed');
+var VER='202701021130',$=function(s,e){return (e||document).querySelector(s)},feed=$('#feed');
 function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
 function today(){try{return new Date().toLocaleDateString('en-CA',{timeZone:'Africa/Lagos'})}catch(e){return new Date().toISOString().slice(0,10)}}
 var T=today(),K='sipswipe',S;try{S=JSON.parse(localStorage.getItem(K)||'{}')}catch(e){S={}}

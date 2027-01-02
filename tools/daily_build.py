@@ -5,7 +5,9 @@ Run from the repository root:  python3 tools/daily_build.py
 Post format (newest last or any order):
 {"slug":"my-post","date":"2027-01-01","title":"...","category":"Money|Business|Entrepreneurship|Finance|Opportunity|Growth",
  "summary":"one or two sentences","body":["<p>..</p>","<h2>..</h2>","<ul><li>..</li></ul>"],
- "tool":{"label":"Open the tool","href":"/desk/#loan","text":"why the tool helps"},"sources":[["Title","https://..."]]}
+ "tool":{"label":"Open the tool","href":"/desk/#loan","text":"why the tool helps"},"sources":[["Title","https://..."]],
+ "photo":{"url":"https://images.unsplash.com/photo-...","by":"Photographer name","page":"https://unsplash.com/photos/...","alt":"what the photo shows"}}
+ "photo" is optional: without it a real photo is picked from tools/photo_library.json by topic.
 Opportunity format: {"title":"...","org":"...","type":"Grant|Scholarship|Fellowship|Job|Competition|Tender","opens":"2027-01-01","deadline":"2027-03-01","value":"$5,000","who":"...","url":"https://official-site"}
 """
 import json, os, re, html, datetime, sys
@@ -64,7 +66,7 @@ footer{background:var(--mid);color:#9FB0C8;padding:34px 0;font-size:14px;margin-
 
 .thumb{display:block;width:100%;height:auto;aspect-ratio:1200/630;object-fit:cover;border-radius:14px;margin:0 0 12px;background:#0F1626}
 .pc .thumb{margin:-6px 0 10px}.feat .thumb{border-radius:16px;margin:4px 0 14px}
-.cover{width:100%;height:auto;border-radius:20px;margin:18px 0 8px;box-shadow:0 30px 60px -34px rgba(7,11,20,.55)}
+.cover{width:100%;height:auto;aspect-ratio:1200/630;object-fit:cover;border-radius:20px;margin:18px 0 8px;box-shadow:0 30px 60px -34px rgba(7,11,20,.55);background:#0F1626}figure.ph{margin:0}figure.ph figcaption{font-size:12.5px;color:#6B7A90;margin:-2px 0 10px}figure.ph figcaption a{color:inherit}
 .grid>div,.grid>aside{min-width:0}.tabs{display:flex;gap:8px;overflow-x:auto;padding:16px 0 4px;scrollbar-width:none}.tabs button{flex:0 0 auto;font:800 13.5px var(--sans);padding:10px 16px;border-radius:999px;border:1.5px solid var(--line);background:#fff;color:var(--ink);cursor:pointer}
 .tabs button.on{background:var(--mid);color:#fff;border-color:var(--mid)}
 .qz{display:flex;gap:16px;align-items:center;justify-content:space-between;flex-wrap:wrap;text-decoration:none;color:#fff;border-radius:22px;padding:22px 24px;margin:22px 0 0;background:radial-gradient(500px 200px at 100% 0%,rgba(217,70,239,.45),transparent 60%),radial-gradient(400px 200px at 0% 100%,rgba(14,165,233,.4),transparent 60%),var(--mid2)}
@@ -109,11 +111,47 @@ def opps_html(opps, today, limit=None):
         out.append(f'<a class="op" href="{E(o["url"])}" target="_blank" rel="noopener"><b>{E(o["title"])}</b><span>{E(o.get("org",""))} · {E(o.get("type",""))}{" · "+E(o["value"]) if o.get("value") else ""}</span><br><span>{E(o.get("who",""))}</span><br><i>{status}</i></a>')
     return ''.join(out) or '<p class="meta">New opportunities are added every morning.</p>'
 
+
+# ---------- real photos (Unsplash License, hotlinked) ----------
+try:
+    PH = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'photo_library.json')))
+except Exception:
+    PH = {}
+def _norm(ph):
+    if not ph or not (ph.get('url') or ph.get('id')): return None
+    u = (ph.get('id') or ph.get('url')).split('?')[0]
+    if not u.startswith('https://images.unsplash.com/'): return None
+    return {'id': u, 'by': ph.get('by', ''), 'page': ph.get('page', 'https://unsplash.com/'), 'alt': ph.get('alt', '')}
+def assign_photos(posts):
+    recent = []
+    for p in sorted(posts, key=lambda q: (q['date'], q['slug'])):
+        own = _norm(p.get('photo'))
+        if own:
+            p['_ph'] = own; recent.append(own['id']); continue
+        text = (p['title'] + ' ' + p.get('summary', '')).lower()
+        groups = [g for g, kws in PH.get('_keywords', {}).items() if any(k in text for k in kws)]
+        groups += [g for g in PH.get('_category', {}).get(p.get('category'), ['city']) if g not in groups]
+        cands = [x for g in groups for x in PH.get(g, [])]
+        if not cands: p['_ph'] = None; continue
+        start = int(__import__('hashlib').md5(p['slug'].encode()).hexdigest(), 16) % len(cands)
+        order = cands[start:] + cands[:start]
+        pref = [x for x in order if x in PH.get(groups[0], [])] + order
+        pick = next((x for x in pref if x['id'] not in recent[-8:]), pref[0])
+        p['_ph'] = _norm(pick); recent.append(pick['id'])
+def phurl(p, w=1200, h=630):
+    ph = p.get('_ph')
+    return ph and f"{ph['id']}?auto=format&fit=crop&w={w}&h={h}&q=72"
+def credit(p):
+    ph = p.get('_ph')
+    return ph and f'<figcaption>Photo: <a href="{E(ph["page"])}?utm_source=sipconsults&amp;utm_medium=referral" target="_blank" rel="noopener">{E(ph["by"])}</a> on <a href="https://unsplash.com/?utm_source=sipconsults&amp;utm_medium=referral" target="_blank" rel="noopener">Unsplash</a></figcaption>'
+
 def imgurl(p, post=False):
     return p.get('_img') and (BASE + 'daily/img/' + p['slug'] + ('-post' if post else '') + '.jpg')
 def thumb(p):
-    u = imgurl(p)
-    return f'<img class="thumb" src="{u}" alt="{E(p["title"])}" width="1200" height="630" loading="lazy" decoding="async">' if u else ''
+    u = phurl(p, 800, 420) or imgurl(p)
+    fb = imgurl(p)
+    oe = f' onerror="this.onerror=null;this.srcset=\'\';this.src=\'{fb}\'"' if fb and u != fb else ''
+    return f'<img class="thumb"{oe} src="{u}" alt="{E((p.get("_ph") or {}).get("alt") or p["title"])}" width="1200" height="630" loading="lazy" decoding="async">' if u else ''
 def pcard(p):
     return f'<a class="pc" data-cat="{E(p["category"])}" href="{BASE}daily/{p["slug"]}/" style="--c:{CAT.get(p["category"],"#0B8C80")}">{thumb(p)}<span class="tag" style="--c:{CAT.get(p["category"],"#0B8C80")}">{E(p["category"])}</span> <span class="meta">{nice(p["date"])} · {mins(p)} min read</span><h3>{E(p["title"])}</h3><p>{E(p["summary"])}</p></a>'
 
@@ -131,11 +169,12 @@ def build():
             except Exception as e:
                 print('cover failed for', p['slug'], e)
         p['_img'] = os.path.exists(os.path.join(D, 'img', p['slug'] + '.jpg'))
+    assign_photos(posts)
     for p in posts:
         url = f'{BASE}daily/{p["slug"]}/'
         ld = {"@context": "https://schema.org", "@graph": [
             {"@type": "Article", "headline": p['title'][:110], "description": p['summary'], "datePublished": p['date'], "dateModified": p['date'], "articleSection": p['category'],
-             "author": {"@type": "Organization", "name": "DailySip", "url": BASE + 'daily/'}, "publisher": org, "mainEntityOfPage": url, "image": ([imgurl(p), imgurl(p, True)] if p['_img'] else BASE + 'img/og-2027.jpg'), "inLanguage": "en"},
+             "author": {"@type": "Organization", "name": "DailySip", "url": BASE + 'daily/'}, "publisher": org, "mainEntityOfPage": url, "image": [x for x in [phurl(p), imgurl(p), imgurl(p, True)] if x] or BASE + 'img/og-2027.jpg', "inLanguage": "en"},
             {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "SIPCONSULTS", "item": BASE}, {"@type": "ListItem", "position": 2, "name": "DailySip", "item": BASE + 'daily/'}, {"@type": "ListItem", "position": 3, "name": p['title'], "item": url}]}]}
         t = p.get('tool')
         tool = f'<div class="tool"><b>{E(t["label"])}</b><p>{E(t["text"])}</p><a class="btn" href="{E(t["href"] if t["href"].startswith("http") else BASE + t["href"].lstrip("/"))}">Open it free →</a></div>' if t else ''
@@ -145,10 +184,12 @@ def build():
         share = f'<div class="share"><a href="https://wa.me/?text={E(QUOTE(st))}" target="_blank" rel="noopener">Share on WhatsApp</a><a href="https://twitter.com/intent/tweet?text={E(QUOTE(st))}" target="_blank" rel="noopener">Share on X</a><a href="https://www.facebook.com/sharer/sharer.php?u={E(url)}" target="_blank" rel="noopener">Facebook</a><a href="https://www.linkedin.com/sharing/share-offsite/?url={E(url)}" target="_blank" rel="noopener">LinkedIn</a></div>'
         more = ''.join(pcard(q) for q in [q for q in posts if q['slug'] != p['slug']][:3])
         body = '\n'.join(p['body'])
-        cov = (f'<img class="cover" src="{imgurl(p)}" alt="{E(p["title"])}" width="1200" height="630" decoding="async">'
-               f'<div class="dlimg"><span class="meta">Share this on your Status:</span><a href="{imgurl(p, True)}" download="{p["slug"]}-sip-daily.jpg">Download the image</a></div>') if p['_img'] else ''
+        oe = f' onerror="this.onerror=null;this.srcset=\'\';this.src=\'{imgurl(p)}\'"' if p['_img'] else ''
+        photo = (f'<figure class="ph"><img class="cover"{oe} src="{phurl(p)}" srcset="{phurl(p, 800, 420)} 800w, {phurl(p)} 1200w" sizes="(max-width:760px) 100vw, 760px" alt="{E(p["_ph"]["alt"] or p["title"])}" width="1200" height="630" decoding="async" fetchpriority="high">{credit(p)}</figure>') if p.get('_ph') else ''
+        cov = photo + ((f'<div class="dlimg"><span class="meta">Share this on your Status:</span><a href="{imgurl(p, True)}" download="{p["slug"]}-sip-daily.jpg">Download the image</a></div>') if p['_img'] else '')
+        if not p.get('_ph') and p['_img']: cov = f'<img class="cover" src="{imgurl(p)}" alt="{E(p["title"])}" width="1200" height="630" decoding="async">' + cov
         quizbox = f'<a class="qz" href="{BASE}daily/quiz/"><div><b>Think you read it well?</b><span>Take today\'s 5-question DailySip Quiz and keep your streak alive.</span></div><i>Play the quiz →</i></a>'
-        page = head(p['title'] + ' · DailySip', p['summary'], url, ld, 'article', imgurl(p), p['title']) + f'''
+        page = head(p['title'] + ' · DailySip', p['summary'], url, ld, 'article', phurl(p) or imgurl(p), (p.get('_ph') or {}).get('alt') or p['title']) + f'''
 <main class="wrap narrow"><article><span class="tag" style="--c:{CAT.get(p["category"],"#0B8C80")}">{E(p["category"])}</span> <span class="meta">DailySip · {nice(p["date"])} · {mins(p)} min read</span>
 <h1>{E(p["title"])}</h1><p class="lede">{E(p["summary"])}</p>{cov}{body}{tool}{share}{quizbox}{src}</article>
 <h2 style="font:600 26px var(--fr)">Open opportunities</h2><div class="box" style="background:#fff;border:1px solid var(--line);border-radius:20px;padding:6px 20px">{opps_html(opps, today, 4)}</div>

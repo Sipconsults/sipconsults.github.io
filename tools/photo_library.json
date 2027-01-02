@@ -1,0 +1,276 @@
+{
+ "city": [
+  {
+   "id": "https://images.unsplash.com/photo-1559833064-6f4573ec1ac9",
+   "by": "Stephen Olatunde",
+   "page": "https://unsplash.com/photos/city-skyline-at-daytime-EBcKOqWzc9M",
+   "alt": "Lagos city skyline on a clear day"
+  },
+  {
+   "id": "https://images.unsplash.com/photo-1728597476224-1843cf5384f2",
+   "by": "Namnso Ukpanah",
+   "page": "https://unsplash.com/photos/gff8Y7MBTEE",
+   "alt": "Victoria Island, Lagos, seen from above"
+  },
+  {
+   "id": "https://images.unsplash.com/photo-1593717191400-84f38ee95485",
+   "by": "Seun Idowu",
+   "page": "https://unsplash.com/photos/time-lapse-photography-of-city-lights-during-night-time-0EhDwwtMDks",
+   "alt": "Victoria Island, Lagos, lit up at night"
+  },
+  {
+   "id": "https://images.unsplash.com/photo-1618828665347-d870c38c95c7",
+   "by": "Nupo Deyon Daniel",
+   "page": "https://unsplash.com/fr/photos/horizon-de-la-ville-sous-le-ciel-bleu-pendant-la-journee-9ySEZ-ugtJA",
+   "alt": "Lagos skyline under a blue sky"
+  },
+  {
+   "id": "https://images.unsplash.com/photo-1719314073622-9399d167725b",
+   "by": "Tunde Buremo",
+   "page": "https://unsplash.com/fr/photos/un-tres-grand-pont-au-dessus-dune-grande-etendue-deau-kF0-RhpHhRA",
+   "alt": "A long bridge across the lagoon in Lagos"
+  },
+  {
+   "id": "https://images.unsplash.com/photo-1648023200201-8fcede127835",
+   "by": "Opeyemi Adisa",
+   "page": "https://unsplash.com/fr/photos/un-grand-pont-au-dessus-dun-plan-deau-la-nuit-Ww2j734hEcA",
+   "alt": "A Lagos bridge at night"
+  }
+ ],
+ "street": [
+  {
+   "id": "https://images.unsplash.com/photo-1526735334552-daff0bd6d53f",
+   "by": "Dami Akinbode",
+   "page": "https://unsplash.com/photos/yellow-vans-on-side-of-road-pwMCmK_6-OI",
+   "alt": "Yellow buses at rush hour in Lagos"
+  },
+  {
+   "id": "https://images.unsplash.com/photo-1648023199223-25d3622bcb13",
+   "by": "Opeyemi Adisa",
+   "page": "https://unsplash.com/fr/photos/une-rue-animee-de-la-ville-remplie-de-beaucoup-de-circulation-cFT_Xq4XyA0",
+   "alt": "A busy Lagos street full of traffic"
+  },
+  {
+   "id": "https://images.unsplash.com/photo-1549383433-0d8ef3f38afa",
+   "by": "Babatunde Olajide",
+   "page": "https://unsplash.com/fr/photos/vehicule-jaune-jcQdBcW7Tmw",
+   "alt": "A yellow Lagos bus on the road"
+  },
+  {
+   "id": "https://images.unsplash.com/photo-1572816225927-d08fb138f2b2",
+   "by": "Muhammad-Taha Ibrahim",
+   "page": "https://unsplash.com/fr/photos/les-personnes-dans-la-rue-et-les-differents-vehicules-pres-des-batiments-pendant-la-journee-K32RRhbupME",
+   "alt": "People and vehicles on a busy Nigerian street"
+  }
+ ],
+ "civic": [
+  {
+   "id": "https://images.unsplash.com/photo-1733122051092-c19022119205",
+   "by": "Praise Godwin",
+   "page": "https://unsplash.com/photos/a-city-street-with-a-lot-of-flags-on-the-side-of-it-MxDF3-ysw_g",
+   "alt": "A street in Abuja lined with Nigerian flags"
+  },
+  {
+   "id": "https://images.unsplash.com/photo-1554457606-ed16c39db884",
+   "by": "David Rotimi",
+   "page": "https://unsplash.com/photos/white-arc-LxENUKJXh_k",
+   "alt": "A white arch monument in Abuja"
+  },
+  {
+   "id": "https://images.unsplash.com/photo-1633116937591-f312921e99b9",
+   "by": "Emmanuel Ikwuegbu",
+   "page": "https://unsplash.com/photos/a-group-of-people-walking-down-a-street-holding-a-flag-fmPdMlgcaeY",
+   "alt": "People walking down a street holding the Nigerian flag"
+  },
+  {
+   "id": "https://images.unsplash.com/photo-1741900024959-c406f5e4eaa1",
+   "by": "Praise Godwin",
+   "page": "https://unsplash.com/photos/modern-building-complex-with-a-clear-blue-sky--n9_5JHoLyg",
+   "alt": "A modern building complex in Abuja"
+  }
+ ],
+ "money": [
+  {
+   "id": "https://images.unsplash.com/photo-1678693361607-2b7b66dce8f3",
+   "by": "Sunday Abegunde",
+   "page": "https://unsplash.com/photos/a-bunch-of-money-sitting-on-top-of-a-table-AKMdNK0nT0A",
+   "alt": "Naira notes on a table"
+  },
+  {
+   "id": "https://images.unsplash.com/photo-1678693361474-d9aa8a7a96cc",
+   "by": "Sunday Abegunde",
+   "page": "https://unsplash.com/photos/a-stack-of-folded-bills-sitting-on-top-of-a-table-xPcoPdZX9YU",
+   "alt": "A stack of folded naira notes"
+  },
+  {
+   "id": "https://images.unsplash.com/photo-1631653645914-9325f3967f7a",
+   "by": "Oyemike Princewill",
+   "page": "https://unsplash.com/photos/a-pile-of-money-sitting-on-top-of-a-table-ZP7cq__1kAc",
+   "alt": "A pile of naira notes"
+  },
+  {
+   "id": "https://images.unsplash.com/photo-1678693362793-e2fffac536d0",
+   "by": "Sunday Abegunde",
+   "page": "https://unsplash.com/photos/a-persons-hand-reaching-for-a-piece-of-paper-money-C8N-j4ZmZBU",
+   "alt": "A hand reaching for a naira note"
+  },
+  {
+   "id": "https://images.unsplash.com/photo-1747367143603-f335ec66fff0",
+   "by": "Gabriel Ogulu",
+   "page": "https://unsplash.com/photos/a-large-building-of-the-central-bank-of-nigeria-xRAewjeW0_I",
+   "alt": "The Central Bank of Nigeria building in Abuja"
+  }
+ ],
+ "business": [
+  {
+   "id": "https://images.unsplash.com/photo-1734255026082-82fdc81991f0",
+   "by": "Tunde Buremo",
+   "page": "https://unsplash.com/photos/a-group-of-people-standing-around-a-table-filled-with-tomatoes-cnVn4Gg4b00",
+   "alt": "Tomato and pepper sellers at Bodija Market, Ibadan"
+  },
+  {
+   "id": "https://images.unsplash.com/photo-1573497701119-52dbe8832c17",
+   "by": "Christina @ wocintechchat.com",
+   "page": "https://unsplash.com/photos/selective-focus-photography-of-woman-using-laptop-computer-1Kf3jFemsPk",
+   "alt": "A woman working on a laptop"
+  },
+  {
+   "id": "https://images.unsplash.com/photo-1684337399050-0412ebed8005",
+   "by": "Micheal Ogungbe",
+   "page": "https://unsplash.com/photos/a-man-holding-a-laptop-with-a-lot-of-stickers-on-it-SHgueDAHJFk",
+   "alt": "A young Nigerian tech worker holding a laptop"
+  },
+  {
+   "id": "https://images.unsplash.com/photo-1651131998464-638a5ae7544d",
+   "by": "Praise Godwin",
+   "page": "https://unsplash.com/photos/a-tall-building-with-cars-parked-in-front-of-it-q_SmDVuA8h0",
+   "alt": "A tall office building in Abuja"
+  }
+ ],
+ "sports": [
+  {
+   "id": "https://images.unsplash.com/photo-1504016798967-59a258e9386d",
+   "by": "Liam McKay",
+   "page": "https://unsplash.com/photos/green-soccer-field-with-crowd-at-daytime-QYeEoTv6Gbw",
+   "alt": "A green football pitch and crowd"
+  },
+  {
+   "id": "https://images.unsplash.com/photo-1679391029864-d46f366a456b",
+   "by": "Howard Bouchevereau",
+   "page": "https://unsplash.com/photos/a-soccer-stadium-filled-with-lots-of-people-yKHZ65nuEtE",
+   "alt": "A packed football stadium at night"
+  },
+  {
+   "id": "https://images.unsplash.com/photo-1522778119026-d647f0596c20",
+   "by": "Vienna Reyes",
+   "page": "https://unsplash.com/photos/soccer-field-qCrKTET_09o",
+   "alt": "A football stadium from the stands"
+  },
+  {
+   "id": "https://images.unsplash.com/photo-1705593973313-75de7bf95b56",
+   "by": "Igor Batista",
+   "page": "https://unsplash.com/photos/a-stadium-full-of-people-watching-a-soccer-game-MPhf5gE1qrI",
+   "alt": "Fans filling a stadium for a football match"
+  },
+  {
+   "id": "https://images.unsplash.com/photo-1558151748-f2621b5e52f0",
+   "by": "Hanson Lu",
+   "page": "https://unsplash.com/photos/crowd-of-people-cheering-in-stadium-WrNbw7UeNqI",
+   "alt": "A stadium crowd cheering with arms raised"
+  }
+ ],
+ "_category": {
+  "Money": [
+   "money",
+   "business"
+  ],
+  "Finance": [
+   "money",
+   "city"
+  ],
+  "Business": [
+   "business",
+   "money",
+   "city"
+  ],
+  "Entrepreneurship": [
+   "business",
+   "street"
+  ],
+  "Opportunity": [
+   "business",
+   "city"
+  ],
+  "Growth": [
+   "city",
+   "business",
+   "street"
+  ],
+  "Sports": [
+   "sports"
+  ],
+  "Trending": [
+   "civic",
+   "street",
+   "city"
+  ]
+ },
+ "_keywords": {
+  "sports": [
+   "football",
+   "premier league",
+   "match",
+   "afcon",
+   "super eagles",
+   "arsenal",
+   "chelsea",
+   "league",
+   "cup",
+   "fixtures",
+   "goals scored",
+   "kick-off"
+  ],
+  "money": [
+   "naira",
+   "tax",
+   "cbn",
+   "bank",
+   "salary",
+   "income",
+   "budget",
+   "inflation",
+   "savings",
+   "save",
+   "money",
+   "fund",
+   "loan",
+   "price"
+  ],
+  "civic": [
+   "election",
+   "vote",
+   "voter",
+   "pvc",
+   "inec",
+   "senate",
+   "assembly",
+   "governor",
+   "president",
+   "policy",
+   "government",
+   "bill",
+   "law"
+  ],
+  "business": [
+   "business",
+   "startup",
+   "grant",
+   "sme",
+   "market",
+   "trader",
+   "entrepreneur",
+   "company"
+  ]
+ },
+ "_note": "Free photos under the Unsplash License (free to use, credit appreciated). Hotlinked from images.unsplash.com. Never add photos of named public figures."
+}
