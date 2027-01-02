@@ -11,7 +11,7 @@
 - [SIP Nations Desk](https://sipconsults.github.io/nation/): History, economy, leaders, passports, migration and the future of every nation on earth
 - [SipApp](https://sipconsults.github.io/app/): DailySip news and daily quiz, 2027 goal tracker and 100+ free tools for life, study, business, leadership and nations, installable on any phone
 - [SipSwipe](https://sipconsults.github.io/swipe/): Endless swipe feed of money tips, world facts, leader lessons, career advice, quick quizzes and daily challenges, new cards every day
-- [SipFinance](https://sipconsults.github.io/finance/): Free investing academy with fundamental and technical analysis lessons, how to buy Nigerian shares, US stocks, Treasury bills and FGN Savings Bonds, calculators and a stock checker
+- [SipFinance](https://sipconsults.github.io/finance/): One-click stock analyser: pick any NGX-listed, US or African stock and get BUY, HOLD or SELL with plain reasons, no technical or fundamental analysis needed; compare stocks, money market funds and Treasury bills; free investing academy and calculators
 - [Install SipApp](https://sipconsults.github.io/get/): Install SipApp free on Android or iPhone in 10 seconds, no app store
 - [Install My 2027](https://sipconsults.github.io/2027/install/): Put your 2027 goal plan on your home screen on Android or iPhone, with your plan carried across browsers
 - [Make 2027 Count](https://sipconsults.github.io/2027/): Free 2027 goal setting and weekly tracking tool built on goal research

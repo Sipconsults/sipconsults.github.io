@@ -498,7 +498,7 @@
       var words = t.split(/\s+/).filter(Boolean);
       var L = DB.filter(function (x) { var h = (x.name + ' ' + x.sym + ' ' + (x.sector || '') + ' ' + x.ex).toLowerCase().replace(/[.,()]/g, ' '); return (AZ.mkt === 'all' || x.mkt === AZ.mkt) && words.every(function (w) { return h.indexOf(w.replace(/[.,()]/g, '')) >= 0; }); });
       AZ.list = L; AZ.hi = L.length ? 0 : -1;
-      ul.innerHTML = L.length ? L.slice(0, 100).map(function (x, i) { return '<li role="option" data-i="' + i + '" class="' + (i === 0 ? 'on' : '') + '"><span class="sy">' + esc(x.sym) + '</span><span class="nm">' + esc(x.name) + '<small>' + esc(x.ex) + (x.sector ? ' · ' + esc(x.sector) : '') + '</small></span><span class="px">' + (CUR[x.cur] || '') + fmt(x.price, x.price < 100 ? 2 : 0) + '</span></li>'; }).join('') : '<li class="none">No stock matches "' + esc(q.value) + '" yet. More stocks are added every day. You can enter its figures yourself below.</li>';
+      ul.innerHTML = L.length ? L.slice(0, 250).map(function (x, i) { return '<li role="option" data-i="' + i + '" class="' + (i === 0 ? 'on' : '') + '"><span class="sy">' + esc(x.sym) + '</span><span class="nm">' + esc(x.name) + '<small>' + esc(x.ex) + (x.sector ? ' · ' + esc(x.sector) : '') + '</small></span><span class="px">' + (CUR[x.cur] || '') + fmt(x.price, x.price < 100 ? 2 : 0) + '</span></li>'; }).join('') : '<li class="none">No stock matches "' + esc(q.value) + '" yet. More stocks are added every day. You can enter its figures yourself below.</li>';
       ul.hidden = false; q.setAttribute('aria-expanded', 'true');
     }
     function close() { ul.hidden = true; q.setAttribute('aria-expanded', 'false'); }
@@ -515,7 +515,7 @@
         $('#azc').addEventListener('change', function () { AZ.mkt = this.value; q.value = ''; AZ.sel = null; $('#azMini').innerHTML = ''; resetLights(); $('#azRes').innerHTML = ''; var g = $('#azGo'); g.disabled = true; g.innerHTML = 'Analyse'; list(); q.focus(); });
     $('#azGo').addEventListener('click', analyse);
     var want = (location.hash.match(/check\/([A-Za-z0-9._-]+)/) || [])[1];
-    if (want) { var f = DB.filter(function (x) { return x.sym.toLowerCase() === want.toLowerCase(); })[0]; if (f) pick(f); }
+    if (want) { var f = DB.filter(function (x) { return x.sym.toLowerCase() === want.toLowerCase(); })[0]; if (f) { var autogo = /\/go$/.test(location.hash); pick(f); if (autogo) setTimeout(analyse, 350); } }
     paintWL();
   }
   function resetLights() { ['ltB', 'ltH', 'ltS'].forEach(function (i) { var e = D.getElementById(i); e.classList.remove('on', 'dim'); }); }
@@ -529,6 +529,9 @@
       '<div><dt>Abbreviation</dt><dd>' + esc(st.sym) + '</dd></div>' +
       '<div><dt>Market cap</dt><dd>' + (st.mcap ? money(st.mcap, c) : 'Loading') + '</dd></div>' +
       '</dl>';
+    var it = [['Company', st.name], ['Ticker', st.sym], ['Exchange', st.ex], ['Sector', st.sector], ['Price', st.price ? (CUR[c] || '') + fmt(st.price, 2) : null], ['Change today', isFinite(st.chg) && st.chg != null ? (st.chg >= 0 ? '▲ ' : '▼ ') + fmt(Math.abs(st.chg), 2) + '%' : null], ['Market cap', st.mcap ? money(st.mcap, c) : null], ['Shares traded daily', isFinite(st.vol) && st.vol ? qty(st.vol) : null], ['52-week high', isFinite(st.hi52) && st.hi52 ? (CUR[c] || '') + fmt(st.hi52, 2) : null], ['52-week low', isFinite(st.lo52) && st.lo52 ? (CUR[c] || '') + fmt(st.lo52, 2) : null], ['Profit per share', isFinite(st.eps) && st.eps != null ? (CUR[c] || '') + fmt(st.eps, 2) : null], ['P/E', st.eps > 0 && st.price ? fmt(st.price / st.eps, 1) : null], ['Dividend', isFinite(st.dps) && st.dps != null ? (CUR[c] || '') + fmt(st.dps, 2) : null], ['Founded', st.founded ? String(st.founded) : null], ['Listed since', st.listed ? String(st.listed).slice(0, 4) : null], ['Next results', st.next_results ? nice(st.next_results) : null], ['Figures as of', st.price_asof ? nice(st.price_asof) : null]].filter(function (x) { return x[1]; });
+    var row = it.map(function (x) { return '<span><em>' + esc(x[0]) + '</em> ' + esc(x[1]) + '</span>'; }).join('<b>•</b>');
+    $('#azMini').insertAdjacentHTML('beforeend', '<div class="stape" aria-label="Stock details"><div class="stape-in" style="animation-duration:' + Math.max(18, it.length * 3.2) + 's">' + row + '<b>•</b>' + row + '<b>•</b></div></div>');
     try { history.replaceState(null, '', '#check/' + st.sym); } catch (e) {}
   }
   function sheet(st) {

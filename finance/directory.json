@@ -1,5 +1,5 @@
 {
- "note": "Company directory for the SipFinance stock picker. Market cap and price for NGX are from the StockAnalysis NGX list, as of the date given. Full figures for analysis live in stocks.json.",
+ "note": "Company directory for the SipFinance stock picker: every equity listed on the Nigerian Exchange (from the StockAnalysis NGX list, Dec 2026) plus leading US and African shares. Full figures for analysis live in stocks.json.",
  "companies": [
   {
    "sym": "DANGREF",
@@ -611,6 +611,685 @@
    "mkt": "af",
    "ex": "GSE",
    "cur": "GHS"
+  },
+  {
+   "sym": "PZ",
+   "name": "PZ Cussons Nigeria Plc",
+   "mkt": "ngx",
+   "ex": "NGX",
+   "cur": "NGN"
+  },
+  {
+   "sym": "SKYAVN",
+   "name": "Skyway Aviation Handling Company Plc",
+   "mkt": "ngx",
+   "ex": "NGX",
+   "cur": "NGN"
+  },
+  {
+   "sym": "MECURE",
+   "name": "Mecure Industries PLC",
+   "mkt": "ngx",
+   "ex": "NGX",
+   "cur": "NGN"
+  },
+  {
+   "sym": "VITAFOAM",
+   "name": "Vitafoam Nigeria Plc",
+   "mkt": "ngx",
+   "ex": "NGX",
+   "cur": "NGN"
+  },
+  {
+   "sym": "TOTAL",
+   "name": "TotalEnergies Marketing Nigeria Plc",
+   "mkt": "ngx",
+   "ex": "NGX",
+   "cur": "NGN"
+  },
+  {
+   "sym": "VFDGROUP",
+   "name": "VFD Group PLC",
+   "mkt": "ngx",
+   "ex": "NGX",
+   "cur": "NGN"
+  },
+  {
+   "sym": "CONOIL",
+   "name": "Conoil Plc",
+   "mkt": "ngx",
+   "ex": "NGX",
+   "cur": "NGN"
+  },
+  {
+   "sym": "NEM",
+   "name": "NEM Insurance Plc",
+   "mkt": "ngx",
+   "ex": "NGX",
+   "cur": "NGN"
+  },
+  {
+   "sym": "AIICO",
+   "name": "AIICO Insurance Plc",
+   "mkt": "ngx",
+   "ex": "NGX",
+   "cur": "NGN"
+  },
+  {
+   "sym": "CADBURY",
+   "name": "Cadbury Nigeria Plc",
+   "mkt": "ngx",
+   "ex": "NGX",
+   "cur": "NGN"
+  },
+  {
+   "sym": "ETRANZACT",
+   "name": "eTranzact International Plc",
+   "mkt": "ngx",
+   "ex": "NGX",
+   "cur": "NGN"
+  },
+  {
+   "sym": "CHAMPION",
+   "name": "Champion Breweries Plc",
+   "mkt": "ngx",
+   "ex": "NGX",
+   "cur": "NGN"
+  },
+  {
+   "sym": "MANSARD",
+   "name": "AXA Mansard Insurance Plc",
+   "mkt": "ngx",
+   "ex": "NGX",
+   "cur": "NGN"
+  },
+  {
+   "sym": "INFINITY",
+   "name": "Infinity Trust Mortgage Bank Plc",
+   "mkt": "ngx",
+   "ex": "NGX",
+   "cur": "NGN"
+  },
+  {
+   "sym": "IKEJAHOTEL",
+   "name": "Ikeja Hotel Plc",
+   "mkt": "ngx",
+   "ex": "NGX",
+   "cur": "NGN"
+  },
+  {
+   "sym": "CAP",
+   "name": "Chemical and Allied Products Plc",
+   "mkt": "ngx",
+   "ex": "NGX",
+   "cur": "NGN"
+  },
+  {
+   "sym": "CORNERST",
+   "name": "Cornerstone Plc",
+   "mkt": "ngx",
+   "ex": "NGX",
+   "cur": "NGN"
+  },
+  {
+   "sym": "ETERNA",
+   "name": "Eterna Plc",
+   "mkt": "ngx",
+   "ex": "NGX",
+   "cur": "NGN"
+  },
+  {
+   "sym": "CONHALLPLC",
+   "name": "Consolidated Hallmark Holdings Plc",
+   "mkt": "ngx",
+   "ex": "NGX",
+   "cur": "NGN"
+  },
+  {
+   "sym": "MAYBAKER",
+   "name": "May & Baker Nigeria plc",
+   "mkt": "ngx",
+   "ex": "NGX",
+   "cur": "NGN"
+  },
+  {
+   "sym": "WAPIC",
+   "name": "Coronation Insurance Plc",
+   "mkt": "ngx",
+   "ex": "NGX",
+   "cur": "NGN"
+  },
+  {
+   "sym": "UPDC",
+   "name": "UPDC Plc",
+   "mkt": "ngx",
+   "ex": "NGX",
+   "cur": "NGN"
+  },
+  {
+   "sym": "EUNISELL",
+   "name": "Eunisell Interlinked Plc",
+   "mkt": "ngx",
+   "ex": "NGX",
+   "cur": "NGN"
+  },
+  {
+   "sym": "MBENEFIT",
+   "name": "Mutual Benefits Assurance Plc",
+   "mkt": "ngx",
+   "ex": "NGX",
+   "cur": "NGN"
+  },
+  {
+   "sym": "UPDCREIT",
+   "name": "UPDC Real Estate Investment Trust",
+   "mkt": "ngx",
+   "ex": "NGX",
+   "cur": "NGN"
+  },
+  {
+   "sym": "TIP",
+   "name": "The Initiates Plc",
+   "mkt": "ngx",
+   "ex": "NGX",
+   "cur": "NGN"
+  },
+  {
+   "sym": "LINKASSURE",
+   "name": "Linkage Assurance Plc",
+   "mkt": "ngx",
+   "ex": "NGX",
+   "cur": "NGN"
+  },
+  {
+   "sym": "CWG",
+   "name": "CWG Plc",
+   "mkt": "ngx",
+   "ex": "NGX",
+   "cur": "NGN"
+  },
+  {
+   "sym": "AVACAP",
+   "name": "Ava Capital PLC",
+   "mkt": "ngx",
+   "ex": "NGX",
+   "cur": "NGN"
+  },
+  {
+   "sym": "AFRIPRUD",
+   "name": "Africa Prudential Plc",
+   "mkt": "ngx",
+   "ex": "NGX",
+   "cur": "NGN"
+  },
+  {
+   "sym": "BERGER",
+   "name": "Berger Paints Nigeria Plc",
+   "mkt": "ngx",
+   "ex": "NGX",
+   "cur": "NGN"
+  },
+  {
+   "sym": "ELLAHLAKES",
+   "name": "Ellah Lakes Plc",
+   "mkt": "ngx",
+   "ex": "NGX",
+   "cur": "NGN"
+  },
+  {
+   "sym": "LASACO",
+   "name": "LASACO Assurance Plc",
+   "mkt": "ngx",
+   "ex": "NGX",
+   "cur": "NGN"
+  },
+  {
+   "sym": "NEIMETH",
+   "name": "Neimeth International Pharmaceuticals Plc",
+   "mkt": "ngx",
+   "ex": "NGX",
+   "cur": "NGN"
+  },
+  {
+   "sym": "JAPAULGOLD",
+   "name": "Japaul Gold & Ventures Plc",
+   "mkt": "ngx",
+   "ex": "NGX",
+   "cur": "NGN"
+  },
+  {
+   "sym": "LIVESTOCK",
+   "name": "Livestock Feeds Plc",
+   "mkt": "ngx",
+   "ex": "NGX",
+   "cur": "NGN"
+  },
+  {
+   "sym": "SOVRENINS",
+   "name": "Sovereign Trust Insurance Plc",
+   "mkt": "ngx",
+   "ex": "NGX",
+   "cur": "NGN"
+  },
+  {
+   "sym": "CHAMS",
+   "name": "Chams Holding Company Plc",
+   "mkt": "ngx",
+   "ex": "NGX",
+   "cur": "NGN"
+  },
+  {
+   "sym": "NPFMCRFBK",
+   "name": "NPF Microfinance Bank Plc",
+   "mkt": "ngx",
+   "ex": "NGX",
+   "cur": "NGN"
+  },
+  {
+   "sym": "INTENEGINS",
+   "name": "International Energy Insurance Plc",
+   "mkt": "ngx",
+   "ex": "NGX",
+   "cur": "NGN"
+  },
+  {
+   "sym": "FTNCOCOA",
+   "name": "FTN Cocoa Processors Plc",
+   "mkt": "ngx",
+   "ex": "NGX",
+   "cur": "NGN"
+  },
+  {
+   "sym": "IMG",
+   "name": "Industrial and Medical Gases Nigeria Plc",
+   "mkt": "ngx",
+   "ex": "NGX",
+   "cur": "NGN"
+  },
+  {
+   "sym": "SUNUASSUR",
+   "name": "Sunu Assurances Nigeria Plc",
+   "mkt": "ngx",
+   "ex": "NGX",
+   "cur": "NGN"
+  },
+  {
+   "sym": "SCOA",
+   "name": "SCOA Nigeria Plc",
+   "mkt": "ngx",
+   "ex": "NGX",
+   "cur": "NGN"
+  },
+  {
+   "sym": "PRESTIGE",
+   "name": "Prestige Assurance Plc",
+   "mkt": "ngx",
+   "ex": "NGX",
+   "cur": "NGN"
+  },
+  {
+   "sym": "UNITYBNK",
+   "name": "Unity Bank Plc",
+   "mkt": "ngx",
+   "ex": "NGX",
+   "cur": "NGN"
+  },
+  {
+   "sym": "NCR",
+   "name": "NCR (Nigeria) Plc",
+   "mkt": "ngx",
+   "ex": "NGX",
+   "cur": "NGN"
+  },
+  {
+   "sym": "CILEASING",
+   "name": "C & I Leasing Plc",
+   "mkt": "ngx",
+   "ex": "NGX",
+   "cur": "NGN"
+  },
+  {
+   "sym": "ZICHIS",
+   "name": "Zichis Agro Allied Industries PLC",
+   "mkt": "ngx",
+   "ex": "NGX",
+   "cur": "NGN"
+  },
+  {
+   "sym": "TANTALIZER",
+   "name": "Tantalizers PLC",
+   "mkt": "ngx",
+   "ex": "NGX",
+   "cur": "NGN"
+  },
+  {
+   "sym": "MORISON",
+   "name": "Morison Industries Plc",
+   "mkt": "ngx",
+   "ex": "NGX",
+   "cur": "NGN"
+  },
+  {
+   "sym": "GUINEAINS",
+   "name": "Guinea Insurance Plc",
+   "mkt": "ngx",
+   "ex": "NGX",
+   "cur": "NGN"
+  },
+  {
+   "sym": "CUTIX",
+   "name": "Cutix Plc",
+   "mkt": "ngx",
+   "ex": "NGX",
+   "cur": "NGN"
+  },
+  {
+   "sym": "VERITASKAP",
+   "name": "Veritas Kapital Assurance Plc",
+   "mkt": "ngx",
+   "ex": "NGX",
+   "cur": "NGN"
+  },
+  {
+   "sym": "NNFM",
+   "name": "Northern Nigeria Flour Mills Plc",
+   "mkt": "ngx",
+   "ex": "NGX",
+   "cur": "NGN"
+  },
+  {
+   "sym": "LIVINGTRUST",
+   "name": "Livingtrust Mortgage Bank PLC",
+   "mkt": "ngx",
+   "ex": "NGX",
+   "cur": "NGN"
+  },
+  {
+   "sym": "CAVERTON",
+   "name": "Caverton Offshore Support Group Plc",
+   "mkt": "ngx",
+   "ex": "NGX",
+   "cur": "NGN"
+  },
+  {
+   "sym": "REGALINS",
+   "name": "Regency Alliance Insurance Plc",
+   "mkt": "ngx",
+   "ex": "NGX",
+   "cur": "NGN"
+  },
+  {
+   "sym": "UHREIT",
+   "name": "UH Real Estate Investment Trust",
+   "mkt": "ngx",
+   "ex": "NGX",
+   "cur": "NGN"
+  },
+  {
+   "sym": "ABCTRANS",
+   "name": "ABC Transport Plc",
+   "mkt": "ngx",
+   "ex": "NGX",
+   "cur": "NGN"
+  },
+  {
+   "sym": "UNIVINSURE",
+   "name": "Universal Insurance Plc",
+   "mkt": "ngx",
+   "ex": "NGX",
+   "cur": "NGN"
+  },
+  {
+   "sym": "DAARCOMM",
+   "name": "Daar Communications Plc",
+   "mkt": "ngx",
+   "ex": "NGX",
+   "cur": "NGN"
+  },
+  {
+   "sym": "REDSTAREX",
+   "name": "Red Star Express Plc",
+   "mkt": "ngx",
+   "ex": "NGX",
+   "cur": "NGN"
+  },
+  {
+   "sym": "RTBRISCOE",
+   "name": "R.T Briscoe (Nigeria) Plc",
+   "mkt": "ngx",
+   "ex": "NGX",
+   "cur": "NGN"
+  },
+  {
+   "sym": "HMCALL",
+   "name": "Haldane McCall Plc",
+   "mkt": "ngx",
+   "ex": "NGX",
+   "cur": "NGN"
+  },
+  {
+   "sym": "CHELLARAM",
+   "name": "Chellarams Plc",
+   "mkt": "ngx",
+   "ex": "NGX",
+   "cur": "NGN"
+  },
+  {
+   "sym": "SFSREIT",
+   "name": "SFS Real Estate Investment Trust Fund",
+   "mkt": "ngx",
+   "ex": "NGX",
+   "cur": "NGN"
+  },
+  {
+   "sym": "ROYALEX",
+   "name": "Royal Exchange Plc",
+   "mkt": "ngx",
+   "ex": "NGX",
+   "cur": "NGN"
+  },
+  {
+   "sym": "CMFC",
+   "name": "DEAP Capital Management & Trust Plc",
+   "mkt": "ngx",
+   "ex": "NGX",
+   "cur": "NGN"
+  },
+  {
+   "sym": "MEYER",
+   "name": "Meyer Plc",
+   "mkt": "ngx",
+   "ex": "NGX",
+   "cur": "NGN"
+  },
+  {
+   "sym": "RONCHESS",
+   "name": "Ronchess Global Resources PLC",
+   "mkt": "ngx",
+   "ex": "NGX",
+   "cur": "NGN"
+  },
+  {
+   "sym": "GOLDBREW",
+   "name": "Golden Guinea Breweries Plc",
+   "mkt": "ngx",
+   "ex": "NGX",
+   "cur": "NGN"
+  },
+  {
+   "sym": "UNIONDICON",
+   "name": "Union Dicon Salt Plc",
+   "mkt": "ngx",
+   "ex": "NGX",
+   "cur": "NGN"
+  },
+  {
+   "sym": "LEARNAFRCA",
+   "name": "Learn Africa Plc",
+   "mkt": "ngx",
+   "ex": "NGX",
+   "cur": "NGN"
+  },
+  {
+   "sym": "LEGENDINT",
+   "name": "Legend Internet Plc",
+   "mkt": "ngx",
+   "ex": "NGX",
+   "cur": "NGN"
+  },
+  {
+   "sym": "MULTIVERSE",
+   "name": "Multiverse Mining and Exploration Plc",
+   "mkt": "ngx",
+   "ex": "NGX",
+   "cur": "NGN"
+  },
+  {
+   "sym": "MULTITREX",
+   "name": "Multi-Trex Integrated Foods Plc",
+   "mkt": "ngx",
+   "ex": "NGX",
+   "cur": "NGN"
+  },
+  {
+   "sym": "FTGINSURE",
+   "name": "Fortis Global Insurance Plc",
+   "mkt": "ngx",
+   "ex": "NGX",
+   "cur": "NGN"
+  },
+  {
+   "sym": "MCNICHOLS",
+   "name": "McNichols PLC",
+   "mkt": "ngx",
+   "ex": "NGX",
+   "cur": "NGN"
+  },
+  {
+   "sym": "AFRINSURE",
+   "name": "African Alliance Insurance Plc",
+   "mkt": "ngx",
+   "ex": "NGX",
+   "cur": "NGN"
+  },
+  {
+   "sym": "PREMPAINTS",
+   "name": "Premier Paints Plc",
+   "mkt": "ngx",
+   "ex": "NGX",
+   "cur": "NGN"
+  },
+  {
+   "sym": "OMATEK",
+   "name": "Omatek Ventures Plc",
+   "mkt": "ngx",
+   "ex": "NGX",
+   "cur": "NGN"
+  },
+  {
+   "sym": "ACADEMY",
+   "name": "Academy Press Plc",
+   "mkt": "ngx",
+   "ex": "NGX",
+   "cur": "NGN"
+  },
+  {
+   "sym": "NSLTECH",
+   "name": "Secure Electronic Technology Plc",
+   "mkt": "ngx",
+   "ex": "NGX",
+   "cur": "NGN"
+  },
+  {
+   "sym": "JOHNHOLT",
+   "name": "John Holt Plc",
+   "mkt": "ngx",
+   "ex": "NGX",
+   "cur": "NGN"
+  },
+  {
+   "sym": "EKOCORP",
+   "name": "Ekocorp Plc",
+   "mkt": "ngx",
+   "ex": "NGX",
+   "cur": "NGN"
+  },
+  {
+   "sym": "TRIPPLEG",
+   "name": "Tripple Gee & Company Plc",
+   "mkt": "ngx",
+   "ex": "NGX",
+   "cur": "NGN"
+  },
+  {
+   "sym": "ENAMELWA",
+   "name": "Nigerian Enamelware PLC",
+   "mkt": "ngx",
+   "ex": "NGX",
+   "cur": "NGN"
+  },
+  {
+   "sym": "AUSTINLAZ",
+   "name": "Austin Laz & Company Plc",
+   "mkt": "ngx",
+   "ex": "NGX",
+   "cur": "NGN"
+  },
+  {
+   "sym": "ALEX",
+   "name": "Aluminium Extrusion Industries Plc",
+   "mkt": "ngx",
+   "ex": "NGX",
+   "cur": "NGN"
+  },
+  {
+   "sym": "TRANSEXPR",
+   "name": "Trans-Nationwide Express Plc",
+   "mkt": "ngx",
+   "ex": "NGX",
+   "cur": "NGN"
+  },
+  {
+   "sym": "UPL",
+   "name": "University Press Plc",
+   "mkt": "ngx",
+   "ex": "NGX",
+   "cur": "NGN"
+  },
+  {
+   "sym": "JULI",
+   "name": "Juli plc",
+   "mkt": "ngx",
+   "ex": "NGX",
+   "cur": "NGN"
+  },
+  {
+   "sym": "AFROMEDIA",
+   "name": "Afromedia Plc",
+   "mkt": "ngx",
+   "ex": "NGX",
+   "cur": "NGN"
+  },
+  {
+   "sym": "THOMASWY",
+   "name": "Thomas Wyatt Nigeria Plc",
+   "mkt": "ngx",
+   "ex": "NGX",
+   "cur": "NGN"
+  },
+  {
+   "sym": "PHARMDEKO",
+   "name": "Pharma Deko Plc",
+   "mkt": "ngx",
+   "ex": "NGX",
+   "cur": "NGN"
+  },
+  {
+   "sym": "BAPLC",
+   "name": "Briclinks Africa Plc",
+   "mkt": "ngx",
+   "ex": "NGX",
+   "cur": "NGN"
   }
  ]
 }

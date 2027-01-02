@@ -217,6 +217,10 @@ details.manual{margin:22px 0 8px;border:1px solid var(--line);border-radius:6px;
 .gauge .gt{background:linear-gradient(90deg,#B42318 0 45%,#B7791F 45% 68%,#0B6B4F 68%)!important}
 @media(max-width:560px){.lt{font-size:16px;padding:13px 4px}.sheet .sh-top .pr{text-align:left}}
 
+.stape{margin-top:10px;overflow:hidden;white-space:nowrap;border:1px solid rgba(255,255,255,.14);border-radius:4px;background:rgba(0,0,0,.25);height:36px;line-height:36px;-webkit-mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent)}
+.stape-in{display:inline-block;animation:stape 30s linear infinite;font:700 14px var(--sans);color:#fff}.stape-in span{margin:0 4px}.stape-in em{font-style:normal;color:#6FD3A8;font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;margin-right:4px}.stape-in b{color:#5D6F88;margin:0 10px}
+.stape:hover .stape-in{animation-play-state:paused}@keyframes stape{to{transform:translateX(-50%)}}
+@media(prefers-reduced-motion:reduce){.stape-in{animation:none}.stape{overflow-x:auto}}
 /* compare */
 .cmp{max-width:900px;margin:0 auto}.cmpin{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px}.cmpin label{display:grid;gap:5px;font-weight:800;font-size:12.5px;letter-spacing:.1em;text-transform:uppercase;color:#C9D6E8}.cmpin input,.cmpin select{padding:13px 12px;font-size:16.5px;border:0;border-radius:4px;background:#fff;color:var(--ink);font-weight:700}
 .rates{margin-top:12px;font-size:13px;color:#9FB3CC}.rates summary{cursor:pointer;font-weight:800;color:#C9D6E8}.rates .cmpin{margin-top:10px}
@@ -271,7 +275,8 @@ def page():
     invest_cards = ''.join(f'<a class="tile" href="{h}"><i>{svg(k)}</i><b>{E(t)}</b><span>{E(s)}</span><em>{E(c)} →</em></a>' for k, h, t, s, c in tiles[1:5])
     guide_links = ''.join(f'<a class="btn sm ghost" href="#buy/{g[0]}">{E(g[1])}</a>' for g in GUIDES)
     ld = {"@context": "https://schema.org", "@graph": [
-        {"@type": "WebPage", "name": "SipFinance: learn investing, stock market and money market free", "url": BASE + 'finance/',
+        {"@type": "WebApplication", "name": "SipFinance Stock Analyser", "applicationCategory": "FinanceApplication", "operatingSystem": "Any", "isAccessibleForFree": True, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "NGN"}, "featureList": "One-click BUY, HOLD or SELL checklist for every NGX-listed stock plus US and African shares; plain-language reasons; purchase planner with NGX fees; compare stocks, money market funds and Treasury bills", "url": BASE + 'finance/', "publisher": {"@type": "Organization", "name": "SIPCONSULTS Company Limited", "url": BASE}},
+        {"@type": "WebPage", "name": "SipFinance: analyse any stock in one click, learn investing free", "url": BASE + 'finance/',
          "description": "Free investing academy, step-by-step guides to buy Nigerian shares, US stocks, Treasury bills and FGN Savings Bonds, calculators and a stock checker with sentiment and psychology.",
          "publisher": {"@type": "Organization", "name": "SIPCONSULTS Company Limited", "url": BASE}},
         {"@type": "Course", "name": "SipFinance Investing Academy", "description": "23 free lessons in five tracks: start here, fundamental analysis (income statement, balance sheet, cash flow, valuation ratios, intrinsic value, business quality), technical analysis (candlesticks, trends, support and resistance, moving averages, RSI and MACD, chart patterns, risk management), bonds and the money market, and investor psychology and scams.",
@@ -285,27 +290,28 @@ def page():
             {"@type": "Question", "name": "What is the minimum for the FGN Savings Bond?", "acceptedAnswer": {"@type": "Answer", "text": "₦5,000, then multiples of ₦1,000, up to ₦50 million per offer, through the DMO portal or a DMO-appointed stockbroker."}},
             {"@type": "Question", "name": "Do I pay tax when I sell Nigerian shares?", "acceptedAnswer": {"@type": "Answer", "text": "Under the Nigeria Tax Act 2025, gains on Nigerian shares are exempt when total sale proceeds in 12 months stay below ₦150 million and gains do not exceed ₦10 million. Otherwise gains are taxed at your personal income tax band."}},
             {"@type": "Question", "name": "Can I buy Treasury bills with small money?", "acceptedAnswer": {"@type": "Answer", "text": "Direct CBN purchase needs over ₦50 million, but many banks pool customers' money and accept from about ₦100,000."}},
+            {"@type": "Question", "name": "How do I know if a stock is a buy, hold or sell?", "acceptedAnswer": {"@type": "Answer", "text": "On SipFinance, pick the country and the stock and tap Analyse. It scores the company's latest published figures on a fixed checklist and shows BUY, HOLD or SELL with every reason, so you do not need to learn technical or fundamental analysis first. It is educational, so do your own research."}},
             {"@type": "Question", "name": "Is SipFinance investment advice?", "acceptedAnswer": {"@type": "Answer", "text": "No. SipFinance is free education. The Stock Checker scores the figures you enter with a transparent checklist. SIPCONSULTS is not an SEC-registered investment adviser."}}]},
         {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "SIPCONSULTS", "item": BASE}, {"@type": "ListItem", "position": 2, "name": "SipFinance", "item": BASE + 'finance/'}]}]}
     tabs = [('check', 'Analyse a stock'), ('compare', 'Compare'), ('home', 'Home'), ('learn', 'Learn'), ('invest', 'Invest'), ('tools', 'Tools')]
     toptabs = ''.join(f'<a href="#{k}" data-tab="{k}">{svg({"invest":"stocks","compare":"stocks"}.get(k,k),18)}{t}</a>' for k, t in tabs)
-    bottom = ''.join(f'<a href="#{k}" data-tab="{k}">{svg({"invest":"stocks","compare":"stocks"}.get(k,k),22)}{ {"check":"Analyse"}.get(k,t) }</a>' for k, t in tabs)
+    bottom = ''.join(f'<a href="#{k}" data-tab="{k}">{svg({"invest":"stocks","compare":"stocks"}.get(k,k),22)}{ {"check":"Analyse"}.get(k,t) }</a>' for k, t in tabs if k != 'home')
     crumb = lambda name: f'<div class="crumb"><a class="back" href="#home">← SipFinance</a><span>/</span><span>{E(name)}</span></div>'
     return f'''<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>SipFinance: learn the stock market, money market and investing free · SIPCONSULTS</title>
-<meta name="description" content="Learn investing free: a 23-lesson academy with fundamental and technical analysis, step-by-step guides to buy Nigerian shares, US stocks, Treasury bills and FGN Savings Bonds, free calculators and a stock checker with sentiment and psychology.">
+<title>Stock analyser: BUY, HOLD or SELL in one click, free · SipFinance</title>
+<meta name="description" content="No need to learn technical or fundamental analysis. Pick any Nigerian (NGX), US or African stock and get BUY, HOLD or SELL in one click, with every reason in plain words. Compare stocks, mutual funds and Treasury bills free.">
 <link rel="canonical" href="{BASE}finance/">
-<meta name="theme-color" content="#0B1F3A">
+<meta name="theme-color" content="#0B1F3A"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta property="og:type" content="website"><meta property="og:site_name" content="SIPCONSULTS"><meta property="og:url" content="{BASE}finance/">
-<meta property="og:title" content="SipFinance: learn investing and check any stock, free">
-<meta property="og:description" content="Stocks, bonds, T-bills and money market funds explained, how to buy each one, free calculators and a stock checker.">
+<meta property="og:title" content="BUY, HOLD or SELL? Analyse any stock in one click, free">
+<meta property="og:description" content="Don't just buy a stock. Check if you should, with just a click. Pick any Nigerian, US or African stock and see BUY, HOLD or SELL and why. Free on SipFinance.">
 <meta property="og:image" content="{BASE}img/app/og-sipfinance.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="manifest" href="/manifest.webmanifest"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><link rel="icon" type="image/png" href="/img/app/favicon-64.png">
-<meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="SipApp">
+<link rel="manifest" href="/finance/manifest.webmanifest"><link rel="apple-touch-icon" href="/img/app/fin-apple.png"><link rel="icon" type="image/png" href="/img/app/favicon-64.png">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="SipFinance">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,600;1,9..144,600&family=DM+Sans:wght@400;500;700;800&display=swap" rel="stylesheet">
 <script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>
@@ -402,7 +408,7 @@ def page():
 
 <section class="view" id="v-check" data-view="check">{crumb("Analyse a stock")}
  <p class="eb" style="display:table;margin:10px auto 6px">Stock analyser</p><h1 style="text-align:center;margin-top:0">Is this stock a <em>BUY</em>, HOLD or SELL?</h1>
- <p class="lead" style="text-align:center;margin:0 auto 14px">Pick a country, pick a stock, tap Analyse.</p>
+ <p class="lead" style="text-align:center;margin:0 auto 4px"><b>Don't just buy a stock. Check if you should, with just a click.</b></p><p class="lead" style="text-align:center;margin:0 auto 14px;font-size:15.5px">Don't struggle with technical or fundamental analysis. Get it straight from SipFinance: pick a country, pick a stock, tap Analyse.</p>
  <div id="analyser"><p class="lead">Loading market data…</p></div>
  <p class="disc" style="max-width:560px;margin:18px auto 0"><b>Important:</b> For educational purposes only. Do your own research (DYOR). Results come from published figures and a fixed checklist, shown in full. They are not a recommendation from SIPCONSULTS to buy, hold or sell any security. SIPCONSULTS is not registered with the SEC as an investment adviser. Figures can be out of date or wrong: check the company's official filings and speak with an SEC-registered adviser before you invest. Past results do not guarantee future returns. Investments can fall in value.</p>
 </section>

@@ -14,10 +14,10 @@
   var samsung = /SamsungBrowser/.test(ua), edge = /EdgA?\//.test(ua);
   var chrome = /Chrome\/\d+/.test(ua) && !/Edg|OPR|Opera|SamsungBrowser|UCBrowser|MiuiBrowser|HeyTap|PHX|Phoenix|YaBrowser|Vivaldi|Brave|DuckDuckGo|SPIN|Spin|wv\)|Version\/\d/.test(ua);
   var capable = (ios && !/CriOS|FxiOS|EdgiOS/.test(ua)) || chrome || samsung || edge;   /* browsers that can install web apps */
-  var on2027 = /^\/2027(\/|$)/.test(path);
-  var APP = on2027 ? 'My 2027' : 'SipApp';
-  var ICON = on2027 ? '/img/app/y27-192.png' : '/img/app/icon-192.png';
-  var TARGET = on2027 ? '/2027/install/' : '/get/';
+  var on2027 = /^\/2027(\/|$)/.test(path), onFin = /^\/finance(\/|$)/.test(path);
+  var APP = on2027 ? 'My 2027' : onFin ? 'SipFinance' : 'SipApp';
+  var ICON = on2027 ? '/img/app/y27-192.png' : onFin ? '/img/app/fin-192.png' : '/img/app/icon-192.png';
+  var TARGET = on2027 ? '/2027/install/' : onFin ? '/finance/' : '/get/';
   var FALL = encodeURIComponent('https://play.google.com/store/apps/details?id=com.android.chrome');
   var TOK = null;
   function intentURL() { return 'intent://' + location.host + TARGET + '?install=1' + (TOK ? '&plan=' + TOK : '') + '#Intent;scheme=https;package=com.android.chrome;S.browser_fallback_url=' + FALL + ';end'; }
@@ -118,13 +118,13 @@
   var COMPASS = '<svg class="sipapp-ico" viewBox="0 0 24 24" fill="none" stroke="#2563EB" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2 5-5 2 2-5z" fill="#2563EB"/></svg>';
   var deferred = null, shown = false, pill;
   W.addEventListener('beforeinstallprompt', function (e) { e.preventDefault(); deferred = e; W.SipCanInstall = true; try { D.dispatchEvent(new Event('sipapp:installable')); } catch (x) {} schedule(); });
-  W.addEventListener('appinstalled', function () { set('sipapp.installed', 1); hide(); try { W.gtag && gtag('event', on2027 ? 'my2027_installed' : 'sipapp_installed'); } catch (e) {} });
+  W.addEventListener('appinstalled', function () { set('sipapp.installed', 1); hide(); try { W.gtag && gtag('event', on2027 ? 'my2027_installed' : onFin ? 'sipfinance_installed' : 'sipapp_installed'); } catch (e) {} });
   function dismissed() { var d = get('sipapp.dismiss', 0); return d && (Date.now() - d) < 5 * 864e5; }
-  function eligible() { return !standalone && !get(on2027 ? 'sipapp.installed27' : 'sipapp.installed', 0); }
+  function eligible() { return !standalone && !get(on2027 ? 'sipapp.installed27' : onFin ? 'sipapp.installedFin' : 'sipapp.installed', 0); }
   function showPill() {
     if (shown || !eligible() || dismissed() || /^\/(app|get)\//.test(path) || /^\/2027\/install/.test(path)) return; shown = true; addCss();
     pill = D.createElement('div'); pill.className = 'sipapp-pill'; pill.setAttribute('role', 'button'); pill.setAttribute('aria-label', 'Install ' + APP);
-    pill.innerHTML = '<img src="' + ICON + '" alt=""><span>' + (on2027 ? 'Put My 2027 on your phone' : 'Get SipApp') + '<small>' + (on2027 ? 'Your plan, one tap away' : 'Free app, no app store') + '</small></span><button class="sipapp-x" aria-label="Close">×</button>';
+    pill.innerHTML = '<img src="' + ICON + '" alt=""><span>' + (on2027 ? 'Put My 2027 on your phone' : onFin ? 'Add SipFinance to your phone' : 'Get SipApp') + '<small>' + (on2027 ? 'Your plan, one tap away' : onFin ? 'Analyse any stock in one tap' : 'Free app, no app store') + '</small></span><button class="sipapp-x" aria-label="Close">×</button>';
     D.body.appendChild(pill); requestAnimationFrame(function () { setTimeout(function () { pill.classList.add('on'); }, 30); });
     pill.addEventListener('click', function (e) { if (e.target.classList.contains('sipapp-x')) { e.stopPropagation(); set('sipapp.dismiss', Date.now()); hide(); return; } W.SipInstall(); });
   }
@@ -138,8 +138,9 @@
   }
   function head() {
     var p = on2027 && planInfo();
-    var h = '<div class="bar"></div><div class="hd"><img src="' + ICON + '" alt="' + APP + ' icon"><div><h3>' + (on2027 ? 'Put My 2027 on your home screen' : 'Get SipApp') + '</h3><p style="margin:0">Free. No app store. No sign-up.</p></div></div>';
+    var h = '<div class="bar"></div><div class="hd"><img src="' + ICON + '" alt="' + APP + ' icon"><div><h3>' + (on2027 ? 'Put My 2027 on your home screen' : onFin ? 'Put SipFinance on your home screen' : 'Get SipApp') + '</h3><p style="margin:0">Free. No app store. No sign-up.</p></div></div>';
     if (p) h += '<div class="sum"><img src="' + ICON + '" alt="" style="width:40px;height:40px;border-radius:10px"><div><b>Your plan comes with you</b><span>' + (p.word ? 'Word: ' + esc(p.word) + ' · ' : '') + p.goals.length + ' goal' + (p.goals.length === 1 ? '' : 's') + (p.weeks ? ' · ' + p.weeks + ' week' + (p.weeks === 1 ? '' : 's') + ' tracked' : '') + '</span></div></div>';
+    else if (onFin) h += '<ul class="b"><li>Analyse any Nigerian, US or African stock in one tap</li><li>BUY, HOLD or SELL with plain reasons</li><li>Compare stocks, funds and Treasury bills</li></ul>';
     else if (on2027) h += '<ul class="b"><li>Your goals, weekly tracker and partner in one tap</li><li>A gentle weekly check-in so 2027 does not slip away</li><li>Works offline, uses almost no space</li></ul>';
     else h += '<ul class="b"><li>DailySip news and the daily quiz, one tap away</li><li>Every SIPCONSULTS tool: life, study, business, leaders, nations</li><li>Your 2027 goals, streak and progress in one place</li><li>Opens fast and works even with poor network</li></ul>';
     return h;
@@ -148,8 +149,8 @@
 
   W.SipInstall = function () {
     try { W.gtag && gtag('event', on2027 ? 'my2027_install_click' : 'sipapp_install_click'); } catch (e) {}
-    if (deferred) { deferred.prompt(); deferred.userChoice.then(function (c) { if (c && c.outcome === 'accepted') { set(on2027 ? 'sipapp.installed27' : 'sipapp.installed', 1); hide(); } deferred = null; }); return; }
-    if (standalone) { location.href = on2027 ? '/2027/' : '/app/'; return; }
+    if (deferred) { deferred.prompt(); deferred.userChoice.then(function (c) { if (c && c.outcome === 'accepted') { set(on2027 ? 'sipapp.installed27' : onFin ? 'sipapp.installedFin' : 'sipapp.installed', 1); hide(); } deferred = null; }); return; }
+    if (standalone) { location.href = on2027 ? '/2027/' : onFin ? '/finance/#check' : '/app/'; return; }
     refreshToken().then(function () { openGuide(); });
   };
   function openGuide() {
@@ -176,7 +177,7 @@
     var s3 = sheet(head() + '<button class="bn" id="sipappGo" disabled style="opacity:.55">Getting ' + APP + ' ready…</button><p id="sipappWait" style="margin:10px 0 0;font-size:14px;text-align:center">Keep this open for a few seconds.</p>' + manual);
     var btn = s3.querySelector('#sipappGo'), waitP = s3.querySelector('#sipappWait'), tries = 0;
     function ready() { btn.disabled = false; btn.style.opacity = 1; btn.textContent = 'Install ' + APP + ' now'; waitP.textContent = 'One tap, then Install.';
-      btn.onclick = function () { if (!deferred) return; deferred.prompt(); deferred.userChoice.then(function (c) { if (c && c.outcome === 'accepted') { set(on2027 ? 'sipapp.installed27' : 'sipapp.installed', 1); hide(); s3.remove(); } deferred = null; }); }; }
+      btn.onclick = function () { if (!deferred) return; deferred.prompt(); deferred.userChoice.then(function (c) { if (c && c.outcome === 'accepted') { set(on2027 ? 'sipapp.installed27' : onFin ? 'sipapp.installedFin' : 'sipapp.installed', 1); hide(); s3.remove(); } deferred = null; }); }; }
     if (deferred) ready();
     else { var iv = setInterval(function () { tries++; if (deferred) { clearInterval(iv); ready(); } else if (tries > 75 || !D.body.contains(s3)) { clearInterval(iv); if (D.body.contains(s3)) { btn.style.display = 'none'; waitP.innerHTML = 'Use the menu steps below. It takes 10 seconds.'; } } }, 600); }
   }

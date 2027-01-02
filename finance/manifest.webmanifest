@@ -1,0 +1,78 @@
+{
+  "id": "/finance/",
+  "name": "SipFinance: Stock Analyser",
+  "short_name": "SipFinance",
+  "description": "Pick any Nigerian, US or African stock and get BUY, HOLD or SELL in one click, with plain reasons. Compare stocks, funds and T-bills.",
+  "start_url": "/finance/#check",
+  "scope": "/finance/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#0B1F3A",
+  "theme_color": "#0B1F3A",
+  "categories": [
+    "finance",
+    "education"
+  ],
+  "lang": "en",
+  "icons": [
+    {
+      "src": "/img/app/fin-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/img/app/fin-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/img/app/fin-mask-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "maskable"
+    },
+    {
+      "src": "/img/app/fin-mask-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Analyse a stock",
+      "short_name": "Analyse",
+      "url": "/finance/#check",
+      "icons": [
+        {
+          "src": "/img/app/fin-192.png",
+          "sizes": "192x192"
+        }
+      ]
+    },
+    {
+      "name": "Compare stocks, funds and T-bills",
+      "short_name": "Compare",
+      "url": "/finance/#compare",
+      "icons": [
+        {
+          "src": "/img/app/fin-192.png",
+          "sizes": "192x192"
+        }
+      ]
+    },
+    {
+      "name": "Free calculators",
+      "short_name": "Tools",
+      "url": "/finance/#tools",
+      "icons": [
+        {
+          "src": "/img/app/fin-192.png",
+          "sizes": "192x192"
+        }
+      ]
+    }
+  ]
+}

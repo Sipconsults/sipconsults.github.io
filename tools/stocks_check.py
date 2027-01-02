@@ -9,6 +9,7 @@ File format:
    "sym": "DANGCEM", "name": "Dangote Cement Plc", "mkt": "ngx|us|af", "ex": "NGX|NYSE|NASDAQ|JSE|NSE Kenya|GSE|BRVM",
    "cur": "NGN|USD|ZAR|KES|GHS|XOF", "sector": "Cement", "about": "one plain sentence on what the company does",
    "listed": "year or YYYY-MM-DD the shares were first listed on this exchange (leave out if not confirmed)",
+   "founded": "year the company was founded or incorporated (leave out if not confirmed)",
    "price": 1190.7, "mcap": 19950000000000, "vol": 250000,            # last close, market value, average daily shares traded
    "hi52": 1250, "lo52": 480,                                          # 52-week high and low
    "eps": 27.36, "dps": 30, "bvps": 120.5, "roe": 26.9, "de": 0.75,     # EPS (trailing 12 months), dividend per share (last 12 months), book value per share, ROE %, debt to equity
