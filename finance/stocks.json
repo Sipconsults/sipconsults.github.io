@@ -2559,6 +2559,682 @@
      "https://www.trefis.com/stock/meta/articles/638626/meta-spends-104-billion-a-year-on-buildings-and-machines-would-halving-that-lift-the-stock/2026-12-28"
     ]
    ]
+  },
+  {
+   "sym": "TSLA",
+   "name": "Tesla, Inc.",
+   "mkt": "us",
+   "ex": "NASDAQ",
+   "cur": "USD",
+   "sector": "Electric Vehicles",
+   "about": "Tesla makes electric cars and home and grid batteries, and is working on self-driving taxis and robots.",
+   "price": 389.99,
+   "chg": 0.63,
+   "mcap": 1542000000000,
+   "vol": 34353188,
+   "hi52": 457.55,
+   "lo52": 297.38,
+   "eps": 0.91,
+   "dps": 0,
+   "bvps": 22.59,
+   "roe": 3.84,
+   "de": 0.18,
+   "fin": false,
+   "rg": -0.18,
+   "pg": -43.6,
+   "yp": 5,
+   "analyst": "buy",
+   "risks": [
+    [
+     "Tesla's profit fell sharply in the latest quarter because costs for research and new projects rose much faster than sales.",
+     "https://www.just-auto.com/news/teslas-q3-profit-falls-43/"
+    ],
+    [
+     "Car deliveries and average selling prices fell, showing weaker demand for its vehicles.",
+     "https://electrek.co/2026/10/21/tesla-tsla-q3-2026-financial-results/"
+    ],
+    [
+     "Income from selling regulatory credits to other carmakers dropped by about 73% and may not recover.",
+     "https://electrek.co/2026/10/21/tesla-tsla-q3-2026-financial-results/"
+    ]
+   ],
+   "flags": [],
+   "price_asof": "2026-12-31",
+   "fund_asof": "2026-09-30",
+   "fund_period": "Q3 2026 (TTM Sep 2026)",
+   "src": [
+    [
+     "Yahoo Finance TSLA details",
+     "https://finance.yahoo.com/quote/TSLA/details/"
+    ],
+    [
+     "Stock Analysis TSLA statistics",
+     "https://stockanalysis.com/stocks/tsla/statistics/"
+    ],
+    [
+     "Stock Analysis TSLA financials",
+     "https://stockanalysis.com/stocks/tsla/financials/?p=ttm"
+    ],
+    [
+     "Electrek: Tesla Q3 2026 financial results",
+     "https://electrek.co/2026/10/21/tesla-tsla-q3-2026-financial-results/"
+    ],
+    [
+     "Just Auto: Tesla's Q3 profit falls 43%",
+     "https://www.just-auto.com/news/teslas-q3-profit-falls-43/"
+    ]
+   ]
+  },
+  {
+   "sym": "BRK.B",
+   "name": "Berkshire Hathaway Inc.",
+   "mkt": "us",
+   "ex": "NYSE",
+   "cur": "USD",
+   "sector": "Insurance and Conglomerate",
+   "about": "Berkshire Hathaway owns insurance companies like Geico, the BNSF railway, energy firms and large stakes in other big companies.",
+   "price": 587.01,
+   "chg": -0.74,
+   "mcap": 1250000000000,
+   "vol": 4902896,
+   "eps": 35.86,
+   "dps": 0,
+   "bvps": 357.61,
+   "roe": 10.57,
+   "fin": true,
+   "rg": 11.2,
+   "pg": -27.66,
+   "yp": 4,
+   "ma50": 571.11,
+   "ma200": 513.36,
+   "rsi": 60.91,
+   "analyst": "mix",
+   "risks": [
+    [
+     "Insurance underwriting profit fell sharply in the latest quarter as claims and costs rose at Geico.",
+     "https://news.bloomberglaw.com/insurance/berkshire-hathaways-operating-earnings-fall-buybacks-rise"
+    ],
+    [
+     "Gains and losses on Berkshire's large stock investments can make its reported profit swing a lot from quarter to quarter.",
+     "https://pulse2.com/berkshire-hathaway-q3-revenue-rises-11-to-105-6-billion-as-net-earnings-reach-22-1-billion/"
+    ],
+    [
+     "Operating earnings from its businesses fell compared with a year earlier.",
+     "https://news.bloomberglaw.com/insurance/berkshire-hathaways-operating-earnings-fall-buybacks-rise"
+    ]
+   ],
+   "flags": [],
+   "price_asof": "2026-12-31",
+   "fund_asof": "2026-09-30",
+   "fund_period": "Q3 2026 (TTM Sep 2026)",
+   "src": [
+    [
+     "Stock Analysis BRK.B statistics",
+     "https://stockanalysis.com/stocks/brk-b/statistics/"
+    ],
+    [
+     "Stock Analysis BRK.B financials",
+     "https://stockanalysis.com/stocks/brk-b/financials/"
+    ],
+    [
+     "Pulse 2.0: Berkshire Hathaway Q3 revenue rises 11%",
+     "https://pulse2.com/berkshire-hathaway-q3-revenue-rises-11-to-105-6-billion-as-net-earnings-reach-22-1-billion/"
+    ],
+    [
+     "Bloomberg Law: Berkshire boosts buybacks as operating income slips",
+     "https://news.bloomberglaw.com/insurance/berkshire-hathaways-operating-earnings-fall-buybacks-rise"
+    ]
+   ]
+  },
+  {
+   "sym": "JPM",
+   "name": "JPMorgan Chase & Co.",
+   "mkt": "us",
+   "ex": "NYSE",
+   "cur": "USD",
+   "sector": "Banking",
+   "about": "JPMorgan Chase is the biggest bank in the United States, taking deposits, lending money and helping companies and investors around the world.",
+   "price": 305.29,
+   "chg": -0.95,
+   "mcap": 810730000000,
+   "vol": 8480410,
+   "hi52": 366.5,
+   "lo52": 279.1,
+   "eps": 23.81,
+   "dps": 6.6,
+   "bvps": 132.3,
+   "roe": 18.01,
+   "fin": true,
+   "rg": 8,
+   "pg": 9.86,
+   "yp": 5,
+   "analyst": "buy",
+   "next_results": "2027-01-14",
+   "risks": [
+    [
+     "Costs are rising fast, with noninterest expense up 12% in Q3 2026, which can squeeze profit if revenue growth slows.",
+     "https://pulse2.com/jpmorgan-chase-q3-2026-results"
+    ],
+    [
+     "The bank set aside 2.7 billion dollars for credit losses in Q3 2026, and more borrowers failing to repay loans would cut profit.",
+     "https://pulse2.com/jpmorgan-chase-q3-2026-results"
+    ],
+    [
+     "Management warns that large government deficits, sticky inflation, rising interest rates and world conflicts could hurt the economy and the bank.",
+     "https://pulse2.com/jpmorgan-chase-q3-2026-results"
+    ]
+   ],
+   "flags": [],
+   "price_asof": "2026-12-31",
+   "fund_asof": "2026-09-30",
+   "fund_period": "Q3 2026 (growth, revenue and EPS vs Q3 2025); EPS, BVPS, ROE, DPS TTM Sep 2026",
+   "src": [
+    [
+     "FinancialContent JPM quote (official close Dec 31 2026)",
+     "https://markets.financialcontent.com/stocks/quote?Symbol=NY%3AJPM"
+    ],
+    [
+     "CompaniesMarketCap JPM market cap (Dec 31 2026)",
+     "https://www.companiesmarketcap.com/jp-morgan-chase/marketcap/"
+    ],
+    [
+     "Stock Analysis JPM statistics (updated Dec 27 2026)",
+     "https://stockanalysis.com/stocks/jpm/statistics/"
+    ],
+    [
+     "Stock Analysis JPM annual financials",
+     "https://stockanalysis.com/stocks/jpm/financials/"
+    ],
+    [
+     "RTTNews JPMorgan Q3 net profit up 6%",
+     "https://www.rttnews.com/3698469/jpmorgan-q3-net-profit-up-6-update.aspx?type=ern"
+    ],
+    [
+     "Pulse 2.0 JPMorgan Q3 2026 results",
+     "https://pulse2.com/jpmorgan-chase-q3-2026-results"
+    ],
+    [
+     "JPMorgan Chase IR: Q4 and FY 2026 earnings call",
+     "https://www.jpmorganchase.com/ir/news/2026/jpmc-to-host-fourth-quarter-and-full-year-2026-earnings-call"
+    ]
+   ]
+  },
+  {
+   "sym": "V",
+   "name": "Visa Inc.",
+   "mkt": "us",
+   "ex": "NYSE",
+   "cur": "USD",
+   "sector": "Payments",
+   "about": "Visa runs a worldwide network that moves money between shoppers, shops and banks whenever someone pays with a Visa card.",
+   "price": 434.24,
+   "chg": -2.0,
+   "mcap": 818460000000,
+   "vol": 5683965,
+   "hi52": 448.63,
+   "lo52": 293.89,
+   "eps": 12.22,
+   "dps": 3.12,
+   "bvps": 19.17,
+   "roe": 63.51,
+   "de": 0.64,
+   "fin": false,
+   "rg": 14.76,
+   "pg": 21.06,
+   "yp": 5,
+   "ma50": 424.29,
+   "ma200": 364.56,
+   "rsi": 52.56,
+   "analyst": "buy",
+   "risks": [
+    [
+     "The US Justice Department is suing Visa, saying it illegally dominates debit card payments, and a loss could force changes to its business.",
+     "https://www.paymentsdive.com/news/visa-doj-discovery-dispute-goes-to-judge-antitrust-debit-lawsuit/816038/"
+    ],
+    [
+     "Operating costs rose 12% and payments to client banks (client incentives) rose 21% in the September 2026 quarter, which can eat into profit.",
+     "https://www.zacks.com/stock/news/3017346/visa-q4-earnings-beat-estimates-on-strong-payment-volumes"
+    ]
+   ],
+   "flags": [],
+   "price_asof": "2026-12-31",
+   "fund_asof": "2026-09-30",
+   "fund_period": "FY 2026 (year to Sep 30 2026) vs FY 2025",
+   "src": [
+    [
+     "Stock Analysis V statistics (At close Dec 31 2026)",
+     "https://stockanalysis.com/stocks/v/statistics/"
+    ],
+    [
+     "FinancialContent V quote (official close Dec 31 2026)",
+     "https://markets.financialcontent.com/stocks/quote?Symbol=V"
+    ],
+    [
+     "Stock Analysis V annual financials",
+     "https://stockanalysis.com/stocks/v/financials/"
+    ],
+    [
+     "Zacks: Visa Q4 earnings beat estimates",
+     "https://www.zacks.com/stock/news/3017346/visa-q4-earnings-beat-estimates-on-strong-payment-volumes"
+    ],
+    [
+     "Payments Dive: Visa DOJ discovery dispute",
+     "https://www.paymentsdive.com/news/visa-doj-discovery-dispute-goes-to-judge-antitrust-debit-lawsuit/816038/"
+    ]
+   ]
+  },
+  {
+   "sym": "KO",
+   "name": "The Coca-Cola Company",
+   "mkt": "us",
+   "ex": "NYSE",
+   "cur": "USD",
+   "sector": "Beverages",
+   "about": "Coca-Cola makes and sells soft drinks, juices, water and other drinks in more than 200 countries.",
+   "price": 93.24,
+   "chg": -0.92,
+   "mcap": 401800000000,
+   "vol": 17261280,
+   "hi52": 100.56,
+   "lo52": 67.27,
+   "eps": 3.39,
+   "dps": 2.12,
+   "bvps": 8.69,
+   "roe": 40.59,
+   "de": 1.07,
+   "fin": false,
+   "rg": 7,
+   "pg": 8,
+   "yp": 5,
+   "ma50": 95.14,
+   "ma200": 85.97,
+   "rsi": 47.75,
+   "analyst": "buy",
+   "risks": [
+    [
+     "Coca-Cola is in a long tax court fight with the US tax authority (IRS), and losing it could mean a large tax bill.",
+     "https://investors.coca-colacompany.com/news-events/press-releases/detail/1176/coca-cola-reports-third-quarter-2026-results-and-raises-full-year-guidance"
+    ],
+    [
+     "Sales in North America were flat in Q3 2026 as shoppers looked for cheaper options after inflation.",
+     "https://www.wabe.org/atlanta-based-coca-cola-raises-2026-outlook/"
+    ],
+    [
+     "The company says cost pressures have sped up and world conflicts are disrupting several markets, which could squeeze profit.",
+     "https://www.wabe.org/atlanta-based-coca-cola-raises-2026-outlook/"
+    ]
+   ],
+   "flags": [],
+   "price_asof": "2026-12-31",
+   "fund_asof": "2026-10-02",
+   "fund_period": "Q3 2026 vs Q3 2025 (growth); EPS TTM to Oct 2 2026",
+   "src": [
+    [
+     "FinancialContent KO quote (official close Dec 31 2026)",
+     "https://markets.financialcontent.com/stocks/quote?Symbol=KO"
+    ],
+    [
+     "Stock Analysis KO statistics (At close Dec 30 2026)",
+     "https://stockanalysis.com/stocks/ko/statistics/"
+    ],
+    [
+     "Stock Analysis KO annual financials",
+     "https://stockanalysis.com/stocks/ko/financials/"
+    ],
+    [
+     "Coca-Cola Q3 2026 results press release",
+     "https://investors.coca-colacompany.com/news-events/press-releases/detail/1176/coca-cola-reports-third-quarter-2026-results-and-raises-full-year-guidance"
+    ],
+    [
+     "WABE: Coca-Cola raises 2026 outlook",
+     "https://www.wabe.org/atlanta-based-coca-cola-raises-2026-outlook/"
+    ]
+   ]
+  },
+  {
+   "sym": "JNJ",
+   "name": "Johnson & Johnson",
+   "mkt": "us",
+   "ex": "NYSE",
+   "cur": "USD",
+   "sector": "Healthcare",
+   "about": "Johnson & Johnson makes prescription medicines and medical devices used by doctors and hospitals around the world.",
+   "price": 257.09,
+   "chg": -0.33,
+   "mcap": 618890000000,
+   "vol": 7760000,
+   "hi52": 290.25,
+   "lo52": 200.91,
+   "eps": 6.58,
+   "dps": 5.36,
+   "bvps": 33.87,
+   "roe": 20.02,
+   "de": 0.55,
+   "fin": false,
+   "rg": 5.86,
+   "pg": -95.89,
+   "yp": 5,
+   "analyst": "buy",
+   "next_results": "2027-01-26",
+   "risks": [
+    [
+     "A large one-time charge for settling ovarian talc lawsuits cut Q3 2026 profit by about 96%, and more legal costs could follow.",
+     "https://www.jnj.com/media-center/press-releases/johnson-johnson-reports-q3-2026-results-raises-2026-guidance"
+    ],
+    [
+     "Falling sales of its big drug Stelara dragged medicine sales growth down by about 6.9 percentage points in Q3 2026.",
+     "https://www.jnj.com/media-center/press-releases/johnson-johnson-reports-q3-2026-results-raises-2026-guidance"
+    ],
+    [
+     "The company warns that lawsuits over product safety and government action could hurt its results.",
+     "https://www.jnj.com/media-center/press-releases/johnson-johnson-reports-q3-2026-results-raises-2026-guidance"
+    ]
+   ],
+   "flags": [],
+   "price_asof": "2026-12-31",
+   "fund_asof": "2026-09-27",
+   "fund_period": "Q3 2026 vs Q3 2025 (growth); EPS TTM Sep 2026",
+   "src": [
+    [
+     "FinancialContent JNJ quote (official close Dec 31 2026)",
+     "https://markets.financialcontent.com/stocks/quote?Symbol=JNJ"
+    ],
+    [
+     "CompaniesMarketCap JNJ market cap (Dec 31 2026)",
+     "https://companiesmarketcap.com/johnson-and-johnson/marketcap/"
+    ],
+    [
+     "Stock Analysis JNJ statistics (updated Dec 13 2026)",
+     "https://stockanalysis.com/stocks/jnj/statistics/"
+    ],
+    [
+     "Stock Analysis JNJ annual financials",
+     "https://stockanalysis.com/stocks/jnj/financials/"
+    ],
+    [
+     "Stock Analysis JNJ quarterly income statement",
+     "https://stockanalysis.com/stocks/jnj/financials/income-statement-quarterly"
+    ],
+    [
+     "J&J Q3 2026 results press release",
+     "https://www.jnj.com/media-center/press-releases/johnson-johnson-reports-q3-2026-results-raises-2026-guidance"
+    ],
+    [
+     "J&J to host Q4 results call (Business Wire via Morningstar, Dec 16 2026)",
+     "https://www.morningstar.com/news/business-wire/20261216572140/johnson-johnson-to-host-investor-conference-call-on-fourth-quarter-results"
+    ]
+   ]
+  },
+  {
+   "sym": "WMT",
+   "name": "Walmart Inc.",
+   "mkt": "us",
+   "ex": "NASDAQ",
+   "cur": "USD",
+   "sector": "Retail",
+   "about": "Walmart runs thousands of supermarkets and discount stores and a large online shop selling groceries and everyday goods at low prices.",
+   "price": 123.21,
+   "chg": -0.07,
+   "mcap": 975630000000,
+   "vol": 22420000,
+   "hi52": 135.16,
+   "lo52": 102.15,
+   "eps": 2.62,
+   "dps": 0.99,
+   "bvps": 12.64,
+   "roe": 20.55,
+   "de": 0.76,
+   "fin": false,
+   "rg": 5.2,
+   "pg": -19.5,
+   "yp": 5,
+   "analyst": "buy",
+   "risks": [
+    [
+     "Net profit fell 19.5% in the quarter to October 2026 even though sales rose, so profit can swing even when the business grows.",
+     "https://www.rttnews.com/story.aspx?Id=3716425"
+    ],
+    [
+     "Government price limits on some medicines (Maximum Fair Price rules) are lowering pharmacy sales, cutting about 0.7 percentage points from US sales growth.",
+     "https://corporate.walmart.com/news/2026/11/walmart-releases-q3-fy27-earnings"
+    ]
+   ],
+   "flags": [],
+   "price_asof": "2026-12-31",
+   "fund_asof": "2026-10-31",
+   "fund_period": "Q3 FY2027 (quarter to Oct 31 2026) vs Q3 FY2026; EPS TTM Oct 2026",
+   "src": [
+    [
+     "FinancialContent WMT quote (Dec 31 2026 close)",
+     "https://markets.financialcontent.com/stocks/quote?Symbol=WMT"
+    ],
+    [
+     "CompaniesMarketCap Walmart market cap (Jan 1 2027)",
+     "https://companiesmarketcap.com/walmart/marketcap/"
+    ],
+    [
+     "Stock Analysis WMT statistics (updated Nov 28 2026)",
+     "https://stockanalysis.com/stocks/wmt/statistics/"
+    ],
+    [
+     "Stock Analysis WMT annual financials",
+     "https://stockanalysis.com/stocks/wmt/financials/"
+    ],
+    [
+     "Walmart Q3 FY27 earnings release",
+     "https://corporate.walmart.com/news/2026/11/walmart-releases-q3-fy27-earnings"
+    ],
+    [
+     "RTTNews Walmart Q3 results",
+     "https://www.rttnews.com/story.aspx?Id=3716425"
+    ]
+   ]
+  },
+  {
+   "sym": "NFLX",
+   "name": "Netflix, Inc.",
+   "mkt": "us",
+   "ex": "NASDAQ",
+   "cur": "USD",
+   "sector": "Entertainment",
+   "about": "Netflix is an online streaming service where people pay a monthly fee to watch films and TV series on their phones, TVs and computers.",
+   "price": 62.34,
+   "chg": 0.1,
+   "mcap": 255980000000,
+   "vol": 40260035,
+   "hi52": 108.94,
+   "lo52": 56.56,
+   "eps": 3.45,
+   "dps": 0,
+   "bvps": 7.13,
+   "roe": 53.46,
+   "de": 0.6,
+   "fin": false,
+   "rg": 12,
+   "pg": 49,
+   "yp": 5,
+   "analyst": "buy",
+   "next_results": "2027-01-21",
+   "risks": [
+    [
+     "Netflix cut its 2026 advertising revenue forecast to about 2.7 billion dollars from about 3 billion because some ad tools rolled out slower than planned.",
+     "https://licensinginternational.org/news/netflix-posts-higher-q3-profit-revenue-growth-worries-pull-shares-lower/"
+    ],
+    [
+     "It faces intense competition from many other shows, games and videos fighting for viewers' time, and investors worry about slower viewing hours growth.",
+     "https://licensinginternational.org/news/netflix-posts-higher-q3-profit-revenue-growth-worries-pull-shares-lower/"
+    ],
+    [
+     "Netflix lowered its 2026 free cash flow forecast to about 12.0 billion dollars from 12.5 billion and expects job cuts to reduce Q4 profit margin.",
+     "https://licensinginternational.org/news/netflix-posts-higher-q3-profit-revenue-growth-worries-pull-shares-lower/"
+    ]
+   ],
+   "flags": [],
+   "price_asof": "2026-12-31",
+   "fund_asof": "2026-09-30",
+   "fund_period": "Q3 2026 vs Q3 2025 (growth); EPS TTM Sep 2026",
+   "src": [
+    [
+     "FinancialContent NFLX quote (Dec 31 2026 close)",
+     "https://markets.financialcontent.com/gafri/quote?Symbol=nq%3Anflx"
+    ],
+    [
+     "CompaniesMarketCap Netflix market cap (Dec 31 2026)",
+     "https://companiesmarketcap.com/netflix/marketcap/"
+    ],
+    [
+     "Stock Analysis NFLX statistics (updated Dec 27 2026)",
+     "https://stockanalysis.com/stocks/nflx/statistics"
+    ],
+    [
+     "Stock Analysis NFLX income statement",
+     "https://stockanalysis.com/stocks/nflx/financials/income-statement/"
+    ],
+    [
+     "Licensing International: Netflix Q3 2026 results",
+     "https://licensinginternational.org/news/netflix-posts-higher-q3-profit-revenue-growth-worries-pull-shares-lower/"
+    ],
+    [
+     "Netflix to announce Q4 2026 results (PR Newswire via Morningstar, Dec 14 2026)",
+     "https://www.morningstar.com/news/pr-newswire/20261214sf16412/netflix-to-announce-fourth-quarter-2026-financial-results"
+    ]
+   ]
+  },
+  {
+   "sym": "AMD",
+   "name": "Advanced Micro Devices, Inc.",
+   "mkt": "us",
+   "ex": "NASDAQ",
+   "cur": "USD",
+   "sector": "Semiconductors",
+   "about": "AMD designs computer chips, including processors and graphics chips, used in PCs, game consoles and the big data centres that run artificial intelligence.",
+   "price": 466.37,
+   "chg": -1.41,
+   "mcap": 771870000000,
+   "vol": 24849718,
+   "hi52": 658.52,
+   "lo52": 188.22,
+   "eps": 4.61,
+   "dps": 0,
+   "bvps": 41.7,
+   "roe": 11.96,
+   "de": 0.13,
+   "fin": false,
+   "rg": 45,
+   "pg": 95,
+   "yp": 5,
+   "analyst": "buy",
+   "risks": [
+    [
+     "US export and national security rules can stop AMD from selling some chips to certain countries.",
+     "https://www.morningstar.com/news/globe-newswire/9869526/amd-reports-third-quarter-2026-financial-results"
+    ],
+    [
+     "AMD competes in very competitive chip markets and could lose sales if rivals make better or cheaper products.",
+     "https://www.morningstar.com/news/globe-newswire/9869526/amd-reports-third-quarter-2026-financial-results"
+    ],
+    [
+     "Shortages of key parts such as memory, or losing a big customer, could hurt sales.",
+     "https://www.morningstar.com/news/globe-newswire/9869526/amd-reports-third-quarter-2026-financial-results"
+    ]
+   ],
+   "flags": [],
+   "price_asof": "2026-12-31",
+   "fund_asof": "2026-09-26",
+   "fund_period": "Q3 2026 vs Q3 2025 (growth); EPS TTM Sep 2026",
+   "src": [
+    [
+     "FinancialContent AMD quote (Dec 31 2026 close)",
+     "https://markets.financialcontent.com/stocks/quote?Symbol=AMD"
+    ],
+    [
+     "CompaniesMarketCap AMD market cap (Dec 31 2026)",
+     "https://www.companiesmarketcap.com/amd/marketcap/"
+    ],
+    [
+     "Stock Analysis AMD statistics (updated Dec 27 2026)",
+     "https://stockanalysis.com/stocks/amd/statistics/"
+    ],
+    [
+     "Stock Analysis AMD income statement",
+     "https://stockanalysis.com/stocks/amd/financials/income-statement/"
+    ],
+    [
+     "AMD Q3 2026 results (GlobeNewswire via Morningstar)",
+     "https://www.morningstar.com/news/globe-newswire/9869526/amd-reports-third-quarter-2026-financial-results"
+    ]
+   ]
+  },
+  {
+   "sym": "NPN",
+   "name": "Naspers Limited",
+   "mkt": "af",
+   "ex": "JSE",
+   "cur": "ZAR",
+   "sector": "Internet",
+   "about": "Naspers is a South African company that owns stakes in big internet businesses around the world, such as online shopping, food delivery and classifieds sites.",
+   "price": 707.78,
+   "chg": -0.58,
+   "mcap": 519760000000,
+   "hi52": 1155.59,
+   "lo52": 604.35,
+   "eps": 89.35,
+   "bvps": 521.92,
+   "roe": 22.06,
+   "de": 0.34,
+   "fin": false,
+   "rg": 55,
+   "pg": -27,
+   "yp": 5,
+   "analyst": "buy",
+   "risks": [
+    [
+     "Half year profit fell 27%, mainly because gains from selling Tencent shares were much smaller than a year before.",
+     "https://www.billionaires.africa/2026/11/25/south-african-billionaire-koos-bekkers-naspers-revenue-jumps-55-as-profit-falls-27/"
+    ],
+    [
+     "Heavy spending on food delivery businesses pushed the group to an operating loss in the half year.",
+     "https://www.billionaires.africa/2026/11/25/south-african-billionaire-koos-bekkers-naspers-revenue-jumps-55-as-profit-falls-27/"
+    ],
+    [
+     "Debt has risen compared with equity over five years and is not well covered by operating cash flow.",
+     "https://simplywall.st/stocks/za/retail/jse-npn/naspers-shares"
+    ],
+    [
+     "The company reports in US dollars while its shares trade in rand, so exchange rate moves can change the rand value of its earnings.",
+     "https://stockanalysis.com/quote/jse/NPN/financials"
+    ]
+   ],
+   "flags": [],
+   "price_asof": "2026-12-31",
+   "fund_asof": "2026-09-30",
+   "fund_period": "H1 FY2027 (6M to Sep 2026, USD) vs H1 FY2026; EPS TTM Sep 2026",
+   "src": [
+    [
+     "Sharenet NPN (price, 52w, history to 31 Dec 2026)",
+     "https://www.sharenet.co.za/jse/NPN"
+    ],
+    [
+     "Stock Analysis NPN quote (EPS, mcap, analyst, Dec 18 2026)",
+     "https://stockanalysis.com/quote/jse/NPN"
+    ],
+    [
+     "Stock Analysis NPN statistics (BVPS, ROE, D/E, Nov 13 2026)",
+     "https://stockanalysis.com/quote/jse/NPN/statistics"
+    ],
+    [
+     "Stock Analysis NPN financials",
+     "https://stockanalysis.com/quote/jse/NPN/financials"
+    ],
+    [
+     "Billionaires.Africa, Naspers HY results Nov 25 2026",
+     "https://www.billionaires.africa/2026/11/25/south-african-billionaire-koos-bekkers-naspers-revenue-jumps-55-as-profit-falls-27/"
+    ],
+    [
+     "Simply Wall St NPN",
+     "https://simplywall.st/stocks/za/retail/jse-npn/naspers-shares"
+    ]
+   ]
   }
  ]
 }
