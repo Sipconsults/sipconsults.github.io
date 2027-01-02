@@ -193,6 +193,8 @@ details.manual{margin:22px 0 8px;border:1px solid var(--line);border-radius:6px;
 .rng{padding:12px 16px}.rng .bar{position:relative;height:6px;background:linear-gradient(90deg,#B42318,#B7791F,#0B6B4F);border-radius:3px;margin:8px 0 4px}.rng .bar i{position:absolute;top:-5px;width:3px;height:16px;background:var(--ink)}.rng .lab{display:flex;justify-content:space-between;font-size:12.5px;color:var(--ink3);font-weight:700}
 .conf{padding:12px 16px;border-top:1px solid #EEE8DB;display:grid;gap:6px}.conf label{font-weight:800;font-size:14px}.conf label small{font-weight:600;color:var(--ink3)}.conf input{padding:11px 12px;font-size:16px;border:1.5px solid var(--line);border-radius:4px;background:#fff;max-width:260px}
 .asof{padding:9px 16px;font-size:12.5px;color:var(--ink3);background:#FBF8F1;border-top:1px solid #EEE8DB}.asof a{color:var(--ink2);font-weight:700}
+.az-simple{max-width:560px;margin:0 auto;padding:22px}.azl{display:block;font-weight:800;margin-bottom:6px}.azdisc{text-align:center;font-size:12.5px;color:var(--ink3);margin:12px 0 0}
+.conf2{margin:14px 0;padding:12px 14px;border:1px solid var(--line);border-radius:6px;background:#FBF8F1}.conf2 label{font-weight:800;font-size:14px;display:block;margin-bottom:6px}.conf2 div{display:flex;gap:8px}.conf2 input{flex:1;min-width:0;padding:10px 12px;font-size:16px;border:1.5px solid var(--line);border-radius:4px}
 .lights{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:18px 0 12px}
 .lt{text-align:center;padding:16px 6px;border-radius:6px;border:1.5px solid #CFC8B8;background:#ECE8DF;color:#9A9487;font:800 20px var(--sans);letter-spacing:.12em;transition:all .45s}
 .lt small{display:block;font:700 11px var(--sans);letter-spacing:.06em;margin-top:2px;text-transform:none}
@@ -203,6 +205,7 @@ details.manual{margin:22px 0 8px;border:1px solid var(--line);border-radius:6px;
 .go{width:100%;display:flex;align-items:center;justify-content:center;gap:12px;padding:17px;border:0;border-radius:6px;background:var(--navy);color:#fff;font:800 18px var(--sans);cursor:pointer;letter-spacing:.02em}.go:disabled{background:#B9B3A6;cursor:not-allowed}
 .go .spin{width:22px;height:22px;border-radius:50%;border:3px solid rgba(255,255,255,.35);border-top-color:#fff;animation:sp .8s linear infinite}@keyframes sp{to{transform:rotate(360deg)}}
 .steps-live{text-align:center;color:var(--ink3);font-weight:700;font-size:14px;min-height:22px;margin-top:8px}
+.lights{scroll-margin-top:120px}.verdict-line b{font-size:19px}
 .verdict-line{margin:14px 0 6px;padding:14px 16px;border-radius:6px;background:#F3EEE2;border-left:5px solid var(--navy);font-size:16.5px}.verdict-line.buy{border-left-color:#0B6B4F}.verdict-line.hold{border-left-color:#B7791F}.verdict-line.sell{border-left-color:#B42318}
 .seebtn{width:100%;margin-top:10px;padding:14px;border:1.5px solid var(--navy);background:#fff;color:var(--navy);font:800 16px var(--sans);border-radius:6px;cursor:pointer}
 .reasons{margin-top:14px}.reasons h4{font:800 12px var(--sans);letter-spacing:.12em;text-transform:uppercase;margin:16px 0 6px;color:var(--ink3)}
@@ -359,8 +362,8 @@ def page():
 </section>
 
 <section class="view" id="v-check" data-view="check">{crumb("Analyse a stock")}
- <p class="eb">Stock analyser</p><h1>Analyse a stock <em>in three taps.</em></h1>
- <p class="lead">Choose a stock, look at its key facts, then tap <b>Analyse this stock</b>. You get BUY, HOLD or SELL on our checklist, and every reason in plain words.</p>
+ <h1 style="text-align:center;margin-top:10px">Analyse a stock</h1>
+ <p class="lead" style="text-align:center;margin:0 auto 14px">Type a company name. Tap Analyse.</p>
  <div id="analyser"><p class="lead">Loading market data…</p></div>
  <details class="manual"><summary>Stock not in the list? Enter its figures yourself</summary><div id="checker"></div></details>
  <p class="disc"><b>Important:</b> For educational purposes only. Do your own research (DYOR). Results come from published figures and a fixed checklist, shown in full. They are not a recommendation from SIPCONSULTS to buy, hold or sell any security. SIPCONSULTS is not registered with the SEC as an investment adviser. Figures can be out of date or wrong: check the company's official filings and speak with an SEC-registered adviser before you invest. Past results do not guarantee future returns. Investments can fall in value.</p>
