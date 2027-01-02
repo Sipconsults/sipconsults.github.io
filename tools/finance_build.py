@@ -193,7 +193,9 @@ details.manual{margin:22px 0 8px;border:1px solid var(--line);border-radius:6px;
 .rng{padding:12px 16px}.rng .bar{position:relative;height:6px;background:linear-gradient(90deg,#B42318,#B7791F,#0B6B4F);border-radius:3px;margin:8px 0 4px}.rng .bar i{position:absolute;top:-5px;width:3px;height:16px;background:var(--ink)}.rng .lab{display:flex;justify-content:space-between;font-size:12.5px;color:var(--ink3);font-weight:700}
 .conf{padding:12px 16px;border-top:1px solid #EEE8DB;display:grid;gap:6px}.conf label{font-weight:800;font-size:14px}.conf label small{font-weight:600;color:var(--ink3)}.conf input{padding:11px 12px;font-size:16px;border:1.5px solid var(--line);border-radius:4px;background:#fff;max-width:260px}
 .asof{padding:9px 16px;font-size:12.5px;color:var(--ink3);background:#FBF8F1;border-top:1px solid #EEE8DB}.asof a{color:var(--ink2);font-weight:700}
-.az-simple{max-width:560px;margin:0 auto;padding:22px}.azl{display:block;font-weight:800;margin-bottom:6px}.azdisc{text-align:center;font-size:12.5px;color:var(--ink3);margin:12px 0 0}
+.az-simple{max-width:560px;margin:0 auto;padding:22px}.azsel{width:100%;padding:13px 12px;font-size:16.5px;border:1.5px solid var(--ink);border-radius:4px;background:#fff;color:var(--ink);font-weight:700}
+.mini{display:grid;grid-template-columns:repeat(2,1fr);margin:14px 0 0;border:1px solid var(--line);border-radius:6px;background:#fff;overflow:hidden}.mini div{padding:9px 12px;border-bottom:1px solid #EEE8DB}.mini div:nth-child(even){border-left:1px solid #EEE8DB}.mini .w{grid-column:1/-1;border-left:0!important}.mini dt{font:800 10.5px var(--sans);letter-spacing:.1em;text-transform:uppercase;color:var(--ink3)}.mini dd{margin:1px 0 0;font-weight:800;font-size:15.5px}
+.azl{display:block;font-weight:800;margin-bottom:6px}.azdisc{text-align:center;font-size:12.5px;color:var(--ink3);margin:12px 0 0}
 .conf2{margin:14px 0;padding:12px 14px;border:1px solid var(--line);border-radius:6px;background:#FBF8F1}.conf2 label{font-weight:800;font-size:14px;display:block;margin-bottom:6px}.conf2 div{display:flex;gap:8px}.conf2 input{flex:1;min-width:0;padding:10px 12px;font-size:16px;border:1.5px solid var(--line);border-radius:4px}
 .lights{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:18px 0 12px}
 .lt{text-align:center;padding:16px 6px;border-radius:6px;border:1.5px solid #CFC8B8;background:#ECE8DF;color:#9A9487;font:800 20px var(--sans);letter-spacing:.12em;transition:all .45s}
@@ -363,7 +365,7 @@ def page():
 
 <section class="view" id="v-check" data-view="check">{crumb("Analyse a stock")}
  <h1 style="text-align:center;margin-top:10px">Analyse a stock</h1>
- <p class="lead" style="text-align:center;margin:0 auto 14px">Type a company name. Tap Analyse.</p>
+ <p class="lead" style="text-align:center;margin:0 auto 14px">Pick a country, pick a stock, tap Analyse.</p>
  <div id="analyser"><p class="lead">Loading market data…</p></div>
  <details class="manual"><summary>Stock not in the list? Enter its figures yourself</summary><div id="checker"></div></details>
  <p class="disc"><b>Important:</b> For educational purposes only. Do your own research (DYOR). Results come from published figures and a fixed checklist, shown in full. They are not a recommendation from SIPCONSULTS to buy, hold or sell any security. SIPCONSULTS is not registered with the SEC as an investment adviser. Figures can be out of date or wrong: check the company's official filings and speak with an SEC-registered adviser before you invest. Past results do not guarantee future returns. Investments can fall in value.</p>

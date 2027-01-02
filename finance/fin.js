@@ -472,8 +472,11 @@
   function drawAnalyser(box, d) {
     var counts = { all: DB.length, ngx: 0, us: 0, af: 0 }; DB.forEach(function (x) { counts[x.mkt]++; });
     box.innerHTML = '<div class="az az-simple">' +
-      '<label class="azl" for="azq">Company name</label>' +
-      '<div class="combo"><input id="azq" type="text" role="combobox" aria-expanded="false" aria-controls="azlist" aria-autocomplete="list" autocomplete="off" placeholder="e.g. Dangote, MTN, Apple"><svg class="caret" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M6 9l6 6 6-6"/></svg><ul id="azlist" role="listbox" hidden></ul></div>' +
+      '<label class="azl" for="azc">1. Country</label>' +
+      '<select id="azc" class="azsel"><option value="all">All countries</option>' + [['ngx', 'Nigeria'], ['us', 'United States'], ['af', 'Other African markets']].filter(function (m) { return DB.some(function (x) { return x.mkt === m[0]; }); }).map(function (m) { return '<option value="' + m[0] + '">' + m[1] + '</option>'; }).join('') + '</select>' +
+      '<label class="azl" for="azq" style="margin-top:12px">2. Stock</label>' +
+      '<div class="combo"><input id="azq" type="text" role="combobox" aria-expanded="false" aria-controls="azlist" aria-autocomplete="list" autocomplete="off" placeholder="Tap to choose, or type a name"><svg class="caret" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M6 9l6 6 6-6"/></svg><ul id="azlist" role="listbox" hidden></ul></div>' +
+      '<div id="azMini"></div>' +
       '<div class="lights" aria-live="polite"><div class="lt buy" id="ltB">BUY</div><div class="lt hold" id="ltH">HOLD</div><div class="lt sell" id="ltS">SELL</div></div>' +
       '<button class="go" id="azGo" type="button" disabled>Analyse</button><div class="steps-live" id="azLive"></div>' +
       '<div id="azRes"></div>' +
@@ -499,7 +502,8 @@
     });
     ul.addEventListener('mousedown', function (e) { var li = e.target.closest('li[data-i]'); if (li) { e.preventDefault(); pick(AZ.list[+li.getAttribute('data-i')]); } });
     D.addEventListener('click', function (e) { if (!e.target.closest('.combo')) close(); });
-        $('#azGo').addEventListener('click', analyse);
+        $('#azc').addEventListener('change', function () { AZ.mkt = this.value; q.value = ''; AZ.sel = null; $('#azMini').innerHTML = ''; resetLights(); $('#azRes').innerHTML = ''; var g = $('#azGo'); g.disabled = true; g.innerHTML = 'Analyse'; list(); q.focus(); });
+    $('#azGo').addEventListener('click', analyse);
     var want = (location.hash.match(/check\/([A-Za-z0-9._-]+)/) || [])[1];
     if (want) { var f = DB.filter(function (x) { return x.sym.toLowerCase() === want.toLowerCase(); })[0]; if (f) pick(f); }
     paintWL();
@@ -509,6 +513,14 @@
     AZ.sel = st; AZ.userP = null; var q = $('#azq'); q.value = st.name; $('#azlist').hidden = true; q.blur();
     resetLights(); $('#azRes').innerHTML = ''; $('#azLive').textContent = '';
     var go = $('#azGo'); go.disabled = false; go.innerHTML = 'Analyse ' + esc(st.name.replace(/ (Plc|PLC|Inc\.?|Limited|Ltd|Holdings? Company|Corporation|Corp\.?)$/, ''));
+    var c = st.cur;
+    $('#azMini').innerHTML = '<dl class="mini">' +
+      '<div class="w"><dt>Official name</dt><dd>' + esc(st.name) + '</dd></div>' +
+      '<div><dt>Abbreviation</dt><dd>' + esc(st.sym) + '</dd></div>' +
+      '<div><dt>Market</dt><dd>' + esc(st.ex) + '</dd></div>' +
+      '<div><dt>Market cap</dt><dd>' + money(st.mcap, c) + '</dd></div>' +
+      '<div><dt>Price</dt><dd>' + (CUR[c] || '') + fmt(st.price, 2) + '</dd></div>' +
+      '</dl>';
     try { history.replaceState(null, '', '#check/' + st.sym); } catch (e) {}
   }
   function sheet(st) {
