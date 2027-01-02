@@ -1258,6 +1258,646 @@
      "https://afx.kwayisi.org/ngx/dangsugar.html"
     ]
    ]
+  },
+  {
+   "sym": "ACCESSCORP",
+   "name": "Access Holdings Plc",
+   "mkt": "ngx",
+   "ex": "NGX",
+   "cur": "NGN",
+   "sector": "Banking",
+   "about": "Access Holdings owns Access Bank, one of the biggest banks in Nigeria, which also runs banks in other African countries and the UK.",
+   "price": 24.75,
+   "chg": -2.17,
+   "mcap": 1320000000000,
+   "vol": 43650000,
+   "hi52": 36.0,
+   "lo52": 21.5,
+   "eps": 13.48,
+   "bvps": 72.53,
+   "roe": 18.18,
+   "fin": true,
+   "pg": 5.95,
+   "yp": 5,
+   "analyst": "buy",
+   "risks": [
+    [
+     "Profit depends heavily on lower loan impairment charges, and if more borrowers fail to repay, profit could fall.",
+     "https://www.proshare.co/articles/access-holdings-9m-2026-pre-tax-profit-rises-8-29-as-impairments-fall-and-q3-profit-doubles"
+    ],
+    [
+     "Interest expenses and operating costs rose in 9M 2026, which can squeeze profit margins.",
+     "https://www.proshare.co/articles/access-holdings-9m-2026-pre-tax-profit-rises-8-29-as-impairments-fall-and-q3-profit-doubles"
+    ],
+    [
+     "Foreign exchange gains fell and the bank booked a large loss on hedges, so currency moves can hurt results.",
+     "https://www.proshare.co/articles/access-holdings-9m-2026-pre-tax-profit-rises-8-29-as-impairments-fall-and-q3-profit-doubles"
+    ],
+    [
+     "The capital adequacy ratio eased to 17.70% from 18.12%, leaving a smaller safety cushion against losses.",
+     "https://www.proshare.co/articles/access-holdings-9m-2026-pre-tax-profit-rises-8-29-as-impairments-fall-and-q3-profit-doubles"
+    ]
+   ],
+   "flags": [],
+   "price_asof": "2026-12-31",
+   "fund_asof": "2026-09-30",
+   "fund_period": "9M 2026",
+   "src": [
+    [
+     "Investing.com Access Holdings",
+     "https://ng.investing.com/equities/access-holdings-plc"
+    ],
+    [
+     "Daba Finance ACCESSCORP",
+     "https://dabafinance.com/en/capitalmarkets/ngx/accesscorp"
+    ],
+    [
+     "StockAnalysis Access Holdings Statistics",
+     "https://stockanalysis.com/quote/ngx/ACCESSCORP/statistics"
+    ],
+    [
+     "StockAnalysis Access Holdings Financials",
+     "https://stockanalysis.com/quote/ngx/ACCESSCORP/financials/"
+    ],
+    [
+     "Proshare Access Holdings 9M 2026",
+     "https://www.proshare.co/articles/access-holdings-9m-2026-pre-tax-profit-rises-8-29-as-impairments-fall-and-q3-profit-doubles"
+    ]
+   ]
+  },
+  {
+   "sym": "ETI",
+   "name": "Ecobank Transnational Incorporated",
+   "mkt": "ngx",
+   "ex": "NGX",
+   "cur": "NGN",
+   "sector": "Banking",
+   "about": "Ecobank is a pan-African bank group, based in Togo, that runs banks in more than 30 African countries.",
+   "listed": "2006",
+   "price": 72.8,
+   "chg": -0.48,
+   "mcap": 1320000000000,
+   "vol": 1500000,
+   "hi52": 97.4,
+   "lo52": 42.0,
+   "eps": 24.84,
+   "dps": 2.12,
+   "bvps": 113.89,
+   "roe": 23.91,
+   "fin": true,
+   "rg": -0.61,
+   "pg": 4.22,
+   "risks": [
+    [
+     "Ecobank reports in US dollars, so a stronger or weaker naira changes its naira results even when the business is steady.",
+     "https://proshare.co/articles/ecobank-9m-2026-dollar-pre-tax-profit-rises-12-24-as-a-firmer-naira-flattens-naira-results"
+    ],
+    [
+     "Its Nigerian business earned much less in 9M 2026 and was named the main source of loan quality risk for the group.",
+     "https://proshare.co/articles/ecobank-9m-2026-dollar-pre-tax-profit-rises-12-24-as-a-firmer-naira-flattens-naira-results"
+    ],
+    [
+     "Impairment charges on bad loans rose, which reduces profit.",
+     "https://proshare.co/articles/ecobank-9m-2026-dollar-pre-tax-profit-rises-12-24-as-a-firmer-naira-flattens-naira-results"
+    ]
+   ],
+   "flags": [],
+   "price_asof": "2026-12-31",
+   "fund_asof": "2026-09-30",
+   "fund_period": "9M 2026",
+   "src": [
+    [
+     "Investing.com Ecobank Transnational",
+     "https://ng.investing.com/equities/eti"
+    ],
+    [
+     "Investing.com ETI historical data",
+     "https://ng.investing.com/equities/eti-historical-data"
+    ],
+    [
+     "StockAnalysis Ecobank Statistics",
+     "https://stockanalysis.com/quote/ngx/ETI/statistics/"
+    ],
+    [
+     "StockAnalysis Ecobank quote",
+     "https://stockanalysis.com/quote/ngx/ETI/"
+    ],
+    [
+     "afx ETI",
+     "https://afx.kwayisi.org/ngx/eti.html"
+    ],
+    [
+     "Proshare Ecobank 9M 2026",
+     "https://proshare.co/articles/ecobank-9m-2026-dollar-pre-tax-profit-rises-12-24-as-a-firmer-naira-flattens-naira-results"
+    ]
+   ]
+  },
+  {
+   "sym": "FIDELITYBK",
+   "name": "Fidelity Bank Plc",
+   "mkt": "ngx",
+   "ex": "NGX",
+   "cur": "NGN",
+   "sector": "Banking",
+   "about": "Fidelity Bank is a Nigerian commercial bank that takes deposits and lends money to people and businesses.",
+   "price": 20.1,
+   "chg": 0.0,
+   "mcap": 1270000000000,
+   "vol": 12116722,
+   "hi52": 24.95,
+   "lo52": 17.5,
+   "eps": 3.42,
+   "bvps": 23.55,
+   "roe": 16.98,
+   "fin": true,
+   "rg": 10.4,
+   "pg": -12.6,
+   "ma50": 21.9,
+   "ma200": 20.8,
+   "rsi": 45.1,
+   "analyst": "buy",
+   "risks": [
+    [
+     "Profit after tax fell 12.6% in 9M 2026 as interest expenses grew much faster than interest income.",
+     "https://brandspurng.com/2026/12/16/fidelity-bank-9m-2026-results/"
+    ],
+    [
+     "Loans more than 90 days overdue jumped to about 9.85% of customer loans from 2.43%, so more borrowers may fail to repay.",
+     "https://brandspurng.com/2026/12/16/fidelity-bank-9m-2026-results/"
+    ],
+    [
+     "The income tax charge rose 51%, which took a bigger share of profit.",
+     "https://brandspurng.com/2026/12/16/fidelity-bank-9m-2026-results/"
+    ]
+   ],
+   "flags": [],
+   "price_asof": "2026-12-31",
+   "fund_asof": "2026-09-30",
+   "fund_period": "9M 2026",
+   "src": [
+    [
+     "Investing.com Fidelity Bank",
+     "https://uk.investing.com/equities/fidelitybk"
+    ],
+    [
+     "StockAnalysis Fidelity Bank Statistics",
+     "https://stockanalysis.com/quote/ngx/FIDELITYBK/statistics/"
+    ],
+    [
+     "Brandspur Fidelity Bank 9M 2026",
+     "https://brandspurng.com/2026/12/16/fidelity-bank-9m-2026-results/"
+    ]
+   ]
+  },
+  {
+   "sym": "OKOMUOIL",
+   "name": "The Okomu Oil Palm Company Plc",
+   "mkt": "ngx",
+   "ex": "NGX",
+   "cur": "NGN",
+   "sector": "Agriculture",
+   "about": "Okomu grows oil palm trees and rubber in Edo State, Nigeria, and sells palm oil and rubber.",
+   "price": 921.1,
+   "chg": -10.0,
+   "mcap": 878650000000,
+   "vol": 73660,
+   "hi52": 1765.0,
+   "lo52": 921.1,
+   "eps": 43.3,
+   "bvps": 81.97,
+   "roe": 58.77,
+   "de": 0.31,
+   "fin": false,
+   "pg": -27.6,
+   "analyst": "mix",
+   "risks": [
+    [
+     "A glut of palm oil and volatile world palm oil prices can push down the prices Okomu gets for its oil.",
+     "https://nairametrics.com/2026/12/14/okomu-presco-face-more-pain-amid-palm-oil-supply-glut/"
+    ],
+    [
+     "Costs, mainly imported fertilizer, have risen sharply, and the gross margin fell from 57% to 32% in Q3 2026.",
+     "https://nairametrics.com/2026/12/14/okomu-presco-face-more-pain-amid-palm-oil-supply-glut/"
+    ],
+    [
+     "Nine-month net profit fell 27.6%, and the share price has been falling heavily.",
+     "https://nairametrics.com/2026/12/14/okomu-presco-face-more-pain-amid-palm-oil-supply-glut/"
+    ],
+    [
+     "Nigerian refiners compare prices with cheaper imported alternatives, which limits what Okomu can charge.",
+     "https://nairametrics.com/2026/12/14/okomu-presco-face-more-pain-amid-palm-oil-supply-glut/"
+    ]
+   ],
+   "flags": [],
+   "price_asof": "2026-12-31",
+   "fund_asof": "2026-09-30",
+   "fund_period": "9M 2026",
+   "src": [
+    [
+     "Investing.com Okomu Oil Palm",
+     "https://ng.investing.com/equities/okomuoil"
+    ],
+    [
+     "Halo Technologies OKOMUOIL",
+     "https://www.halo-technologies.com/markets/shares/nsa/okomuoil/"
+    ],
+    [
+     "StockAnalysis Okomu Statistics",
+     "https://stockanalysis.com/quote/ngx/OKOMUOIL/statistics"
+    ],
+    [
+     "StockAnalysis Okomu history",
+     "https://stockanalysis.com/quote/ngx/OKOMUOIL/history"
+    ],
+    [
+     "Nairametrics Okomu and Presco palm oil glut",
+     "https://nairametrics.com/2026/12/14/okomu-presco-face-more-pain-amid-palm-oil-supply-glut/"
+    ]
+   ]
+  },
+  {
+   "sym": "GUINNESS",
+   "name": "Guinness Nigeria Plc",
+   "mkt": "ngx",
+   "ex": "NGX",
+   "cur": "NGN",
+   "sector": "Beverages",
+   "about": "Guinness Nigeria makes and sells beers and other drinks, such as Guinness stout and Malta Guinness, across Nigeria.",
+   "price": 399.9,
+   "chg": 0.0,
+   "mcap": 875930000000,
+   "vol": 156330,
+   "hi52": 499.0,
+   "lo52": 315.0,
+   "eps": 18.97,
+   "dps": 16.0,
+   "bvps": 29.36,
+   "de": 0.64,
+   "fin": false,
+   "rg": 20.4,
+   "pg": 53.1,
+   "analyst": "mix",
+   "risks": [
+    [
+     "Administrative, marketing and distribution expenses rose in 9M 2026, which could eat into profit.",
+     "https://nairametrics.com/2026/10/22/guinness-nigeria-posts-53-rise-in-nine-month-profit-to-₦40-69bn-declares-additional-₦7-interim-dividend-per-share/"
+    ],
+    [
+     "A weaker naira has shrunk revenue in US dollar terms by 36.2% between 2022 and 2025, even though naira sales grew.",
+     "https://brandspurng.com/2026/12/20/guinness-nigeria-sales-beat-inflation/"
+    ],
+    [
+     "It competes with other brewers such as Nigerian Breweries and International Breweries for the same drinkers.",
+     "https://brandspurng.com/2026/12/20/guinness-nigeria-sales-beat-inflation/"
+    ]
+   ],
+   "flags": [],
+   "price_asof": "2026-12-31",
+   "fund_asof": "2026-09-30",
+   "fund_period": "9M 2026",
+   "src": [
+    [
+     "Investing.com Guinness Nigeria",
+     "https://uk.investing.com/equities/guiness-nig"
+    ],
+    [
+     "StockAnalysis Guinness Nigeria Statistics",
+     "https://stockanalysis.com/quote/ngx/GUINNESS/statistics/"
+    ],
+    [
+     "Nairametrics Guinness 9M 2026",
+     "https://nairametrics.com/2026/10/22/guinness-nigeria-posts-53-rise-in-nine-month-profit-to-₦40-69bn-declares-additional-₦7-interim-dividend-per-share/"
+    ],
+    [
+     "Brandspur Guinness Nigeria beat inflation",
+     "https://brandspurng.com/2026/12/20/guinness-nigeria-sales-beat-inflation/"
+    ]
+   ]
+  },
+  {
+   "sym": "FCMB",
+   "name": "FCMB Group Plc",
+   "mkt": "ngx",
+   "ex": "NGX",
+   "cur": "NGN",
+   "sector": "Banking",
+   "about": "FCMB Group owns First City Monument Bank and other financial businesses that offer banking, loans and investments in Nigeria.",
+   "listed": "2013",
+   "price": 13.45,
+   "chg": 7.17,
+   "mcap": 887090000000,
+   "vol": 35800000,
+   "hi52": 14.5,
+   "lo52": 9.05,
+   "eps": 4.62,
+   "dps": 0.35,
+   "bvps": 18.7,
+   "roe": 27.89,
+   "fin": true,
+   "rg": 21,
+   "pg": 85.7,
+   "analyst": "buy",
+   "risks": [
+    [
+     "The non-performing loan ratio rose to 6.4% from 4.7% in June 2026, so more borrowers are falling behind on repayments.",
+     "https://brandspurng.com/2026/11/21/fcmb-group-9m-2026-profit/"
+    ],
+    [
+     "Credit impairment losses rose to N76.81 billion from N57.12 billion, which reduces profit.",
+     "https://brandspurng.com/2026/11/21/fcmb-group-9m-2026-profit/"
+    ],
+    [
+     "Loans and advances shrank by 8.3%, which could slow future interest income.",
+     "https://brandspurng.com/2026/11/21/fcmb-group-9m-2026-profit/"
+    ]
+   ],
+   "flags": [],
+   "price_asof": "2026-12-31",
+   "fund_asof": "2026-09-30",
+   "fund_period": "9M 2026",
+   "src": [
+    [
+     "Investing.com FCMB Group",
+     "https://uk.investing.com/equities/firstcity-bnk"
+    ],
+    [
+     "StockAnalysis FCMB Statistics",
+     "https://stockanalysis.com/quote/ngx/FCMB/statistics/"
+    ],
+    [
+     "afx FCMB",
+     "https://afx.kwayisi.org/ngx/fcmb.html"
+    ],
+    [
+     "Brandspur FCMB 9M 2026",
+     "https://brandspurng.com/2026/11/21/fcmb-group-9m-2026-profit/"
+    ],
+    [
+     "Proshare FCMB 9M 2026",
+     "https://proshare.co/reports/report-fcmb-group-9m-2026-pre-tax-profit-doubles-on-stronger-net-interest-margin-despite-loan-book-contraction"
+    ]
+   ]
+  },
+  {
+   "sym": "UNILEVER",
+   "name": "Unilever Nigeria Plc",
+   "mkt": "ngx",
+   "ex": "NGX",
+   "cur": "NGN",
+   "sector": "Consumer Goods",
+   "about": "Unilever Nigeria makes and sells everyday products such as Knorr seasoning, Lipton tea, Pepsodent toothpaste and soaps.",
+   "price": 146.9,
+   "chg": 8.01,
+   "mcap": 843940000000,
+   "vol": 1380000,
+   "hi52": 172.0,
+   "lo52": 72.0,
+   "eps": 6.37,
+   "bvps": 18.05,
+   "roe": 36.49,
+   "de": 0.02,
+   "fin": false,
+   "rg": 18.4,
+   "pg": 20.1,
+   "analyst": "mix",
+   "risks": [
+    [
+     "Personal care sales are falling, down 20.5% in Q3 2026, so growth depends heavily on the foods business.",
+     "https://nairametrics.com/2026/11/02/foods-power-unilever-nigerias-profit-growth-as-personal-care-sales-slide/"
+    ],
+    [
+     "Cash from operations after tax fell from N32.83 billion to N10.26 billion as more cash went into tax, stock and customer balances.",
+     "https://nairametrics.com/2026/11/02/foods-power-unilever-nigerias-profit-growth-as-personal-care-sales-slide/"
+    ],
+    [
+     "Cost of sales and marketing expenses are rising, which can squeeze profit.",
+     "https://nairametrics.com/2026/11/02/foods-power-unilever-nigerias-profit-growth-as-personal-care-sales-slide/"
+    ]
+   ],
+   "flags": [],
+   "price_asof": "2026-12-31",
+   "fund_asof": "2026-09-30",
+   "fund_period": "9M 2026",
+   "src": [
+    [
+     "Investing.com Unilever Nigeria",
+     "https://ng.investing.com/equities/unilever-nig"
+    ],
+    [
+     "Daba Finance UNILEVER",
+     "https://dabafinance.com/en/capitalmarkets/ngx/unilever"
+    ],
+    [
+     "StockAnalysis Unilever Nigeria Statistics",
+     "https://stockanalysis.com/quote/ngx/UNILEVER/statistics/"
+    ],
+    [
+     "Nairametrics Unilever Nigeria 9M 2026",
+     "https://nairametrics.com/2026/11/02/foods-power-unilever-nigerias-profit-growth-as-personal-care-sales-slide/"
+    ]
+   ]
+  },
+  {
+   "sym": "NGXGROUP",
+   "name": "The Nigerian Exchange Group Plc",
+   "mkt": "ngx",
+   "ex": "NGX",
+   "cur": "NGN",
+   "sector": "Financial services (stock exchange)",
+   "about": "It owns the Nigerian stock exchange, where people buy and sell shares, and earns fees when trading happens.",
+   "listed": "2021",
+   "price": 176.7,
+   "mcap": 519410000000,
+   "vol": 4480000,
+   "hi52": 196.9,
+   "lo52": 57.38,
+   "eps": 5.88,
+   "dps": 4.05,
+   "bvps": 20.77,
+   "roe": 30.78,
+   "fin": false,
+   "rg": 79.79,
+   "pg": 86.44,
+   "yp": 5,
+   "risks": [
+    [
+     "Most of its revenue comes from trading fees, so profit could fall if share trading in Nigeria slows down.",
+     "https://nairametrics.com/2026/10/24/ngx-groups-pre-tax-profit-rises-83-to-n20-58-billion-in-9m-2026/"
+    ],
+    [
+     "Operating costs rose about 57% in nine months, which could squeeze profit if revenue growth slows.",
+     "https://nairametrics.com/2026/10/24/ngx-groups-pre-tax-profit-rises-83-to-n20-58-billion-in-9m-2026/"
+    ],
+    [
+     "Foreign exchange losses grew sharply in 2026, so naira moves can hurt results.",
+     "https://nairametrics.com/2026/10/24/ngx-groups-pre-tax-profit-rises-83-to-n20-58-billion-in-9m-2026/"
+    ]
+   ],
+   "flags": [],
+   "price_asof": "2026-12-31",
+   "fund_asof": "2026-09-30",
+   "fund_period": "9M 2026",
+   "src": [
+    [
+     "Investing.com NGXGROUP",
+     "https://ng.investing.com/equities/nigerian-exchange"
+    ],
+    [
+     "Daba Finance NGXGROUP",
+     "https://dabafinance.com/en/capitalmarkets/ngx/NGXGROUP"
+    ],
+    [
+     "StockAnalysis NGXGROUP statistics",
+     "https://stockanalysis.com/quote/ngx/NGXGROUP/statistics/"
+    ],
+    [
+     "StockAnalysis NGXGROUP financials",
+     "https://stockanalysis.com/quote/ngx/NGXGROUP/financials"
+    ],
+    [
+     "Nairametrics NGX Group 9M 2026",
+     "https://nairametrics.com/2026/10/24/ngx-groups-pre-tax-profit-rises-83-to-n20-58-billion-in-9m-2026/"
+    ],
+    [
+     "AFX NGXGROUP",
+     "https://afx.kwayisi.org/ngx/ngxgroup.html"
+    ]
+   ]
+  },
+  {
+   "sym": "UACN",
+   "name": "UAC of Nigeria PLC",
+   "mkt": "ngx",
+   "ex": "NGX",
+   "cur": "NGN",
+   "sector": "Food and beverages",
+   "about": "It is a Nigerian group that makes and sells packaged foods and drinks, including juices it gained by buying the company CHI.",
+   "price": 183.0,
+   "mcap": 535480000000,
+   "vol": 1020000,
+   "hi52": 203.95,
+   "lo52": 90.0,
+   "eps": 9.04,
+   "dps": 1.0,
+   "bvps": 23.67,
+   "roe": 38.79,
+   "de": 3.77,
+   "fin": false,
+   "rg": 227.7,
+   "pg": 307.1,
+   "yp": 4,
+   "risks": [
+    [
+     "The company borrowed heavily to buy CHI, with about N262.6bn of borrowings in September 2026, so high interest costs could eat into profit.",
+     "https://nairametrics.com/2026/10/31/uacs-9m-pre-tax-profit-jumps-262-5-to-n37-69bn-as-revenue-triples/"
+    ],
+    [
+     "Net finance costs rose to N23.94bn from N5.74bn in nine months, which the report calls significant pressure on earnings.",
+     "https://nairametrics.com/2026/10/31/uacs-9m-pre-tax-profit-jumps-262-5-to-n37-69bn-as-revenue-triples/"
+    ],
+    [
+     "Planned sales of some businesses still need regulatory approval, so the plan to cut debt could be delayed.",
+     "https://nairametrics.com/2026/10/31/uacs-9m-pre-tax-profit-jumps-262-5-to-n37-69bn-as-revenue-triples/"
+    ],
+    [
+     "The company made a loss in 2022, so its profits have not been steady every year.",
+     "https://stockanalysis.com/quote/ngx/UACN/financials/income-statement/"
+    ]
+   ],
+   "flags": [],
+   "price_asof": "2026-12-31",
+   "fund_asof": "2026-09-30",
+   "fund_period": "9M 2026",
+   "src": [
+    [
+     "Investing.com UACN",
+     "https://uk.investing.com/equities/uacn-prop"
+    ],
+    [
+     "Daba Finance UACN",
+     "https://dabafinance.com/en/capitalmarkets/ngx/uacn"
+    ],
+    [
+     "StockAnalysis UACN statistics",
+     "https://stockanalysis.com/quote/ngx/UACN/statistics/"
+    ],
+    [
+     "StockAnalysis UACN ratios",
+     "https://stockanalysis.com/quote/ngx/UACN/financials/ratios"
+    ],
+    [
+     "StockAnalysis UACN income statement",
+     "https://stockanalysis.com/quote/ngx/UACN/financials/income-statement/"
+    ],
+    [
+     "Nairametrics UAC 9M 2026",
+     "https://nairametrics.com/2026/10/31/uacs-9m-pre-tax-profit-jumps-262-5-to-n37-69bn-as-revenue-triples/"
+    ]
+   ]
+  },
+  {
+   "sym": "OANDO",
+   "name": "Oando PLC",
+   "mkt": "ngx",
+   "ex": "NGX",
+   "cur": "NGN",
+   "sector": "Oil and gas",
+   "about": "It produces crude oil and gas in Nigeria and also buys and sells oil products.",
+   "price": 61.5,
+   "chg": 9.92,
+   "mcap": 628680000000,
+   "vol": 15630000,
+   "hi52": 61.5,
+   "lo52": 31.0,
+   "eps": 15.7,
+   "bvps": -46.67,
+   "fin": false,
+   "rg": 9.23,
+   "pg": -28.66,
+   "risks": [
+    [
+     "Shareholders' equity is negative at about minus N512.6bn, meaning the company owes more than it owns.",
+     "https://nairametrics.com/2026/10/30/oandos-9m-post-tax-profit-reaches-n106-45-billion-as-revenue-rises-to-n2-78-trillion/"
+    ],
+    [
+     "It made a pre-tax loss of N74.65bn in nine months and its after-tax profit came mainly from a one-off tax credit.",
+     "https://nairametrics.com/2026/10/30/oandos-9m-post-tax-profit-reaches-n106-45-billion-as-revenue-rises-to-n2-78-trillion/"
+    ],
+    [
+     "Borrowings of about N2.16 trillion create heavy finance costs, which were N235.23bn in nine months.",
+     "https://nairametrics.com/2026/10/30/oandos-9m-post-tax-profit-reaches-n106-45-billion-as-revenue-rises-to-n2-78-trillion/"
+    ],
+    [
+     "A planned equity raise could issue new shares and reduce existing holders' share of the company.",
+     "https://nairametrics.com/2026/10/30/oandos-9m-post-tax-profit-reaches-n106-45-billion-as-revenue-rises-to-n2-78-trillion/"
+    ]
+   ],
+   "flags": [],
+   "price_asof": "2026-12-31",
+   "fund_asof": "2026-09-30",
+   "fund_period": "9M 2026",
+   "src": [
+    [
+     "Investing.com OANDO",
+     "https://uk.investing.com/equities/oando-plc"
+    ],
+    [
+     "Investing.com OANDO historical data",
+     "https://uk.investing.com/equities/oando-plc-historical-data"
+    ],
+    [
+     "Nairametrics NGX close Dec 31 2026",
+     "https://nairametrics.com/2026/12/31/nigerian-stocks-closes-2026-at-record-n230-24-trillion-after-n1-31-trillion-final-day-gain/"
+    ],
+    [
+     "StockAnalysis OANDO statistics",
+     "https://stockanalysis.com/quote/ngx/OANDO/statistics/"
+    ],
+    [
+     "Nairametrics Oando 9M 2026",
+     "https://nairametrics.com/2026/10/30/oandos-9m-post-tax-profit-reaches-n106-45-billion-as-revenue-rises-to-n2-78-trillion/"
+    ]
+   ]
   }
  ]
 }
