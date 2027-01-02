@@ -3235,6 +3235,451 @@
      "https://simplywall.st/stocks/za/retail/jse-npn/naspers-shares"
     ]
    ]
+  },
+  {
+   "sym": "MTN",
+   "name": "MTN Group Limited",
+   "mkt": "af",
+   "ex": "JSE",
+   "cur": "ZAR",
+   "sector": "Telecoms",
+   "about": "MTN is a big African mobile phone company that sells airtime, data and mobile money services in many countries.",
+   "price": 222.67,
+   "chg": -0.14,
+   "mcap": 408170000000,
+   "hi52": 243.9,
+   "lo52": 166.98,
+   "eps": 9.63,
+   "dps": 5.0,
+   "bvps": 71.24,
+   "roe": 16.7,
+   "de": 0.94,
+   "fin": false,
+   "rg": 8.8,
+   "pg": -26.1,
+   "yp": 4,
+   "analyst": "buy",
+   "risks": [
+    [
+     "Profit for shareholders fell 25% in the first half of 2026 compared with a year earlier.",
+     "https://www.mtn.com/wp-content/uploads/2026/08/MTN-Group-H1-26-Results-JSE-SENS.pdf"
+    ],
+    [
+     "Most currencies in MTN's African markets weakened against the rand, which cuts earnings when converted into rand.",
+     "https://www.mtn.com/mtn-group-delivers-record-margin-in-h1-2026-with-strong-earnings-cashflow-and-returns-initiates-share-buyback-programme/"
+    ],
+    [
+     "The South African business grew service revenue only 1.5% and lost some subscribers.",
+     "https://www.mtn.com/mtn-group-delivers-record-margin-in-h1-2026-with-strong-earnings-cashflow-and-returns-initiates-share-buyback-programme/"
+    ],
+    [
+     "The group made a net loss in 2024, showing profits can swing sharply.",
+     "https://stockanalysis.com/quote/jse/MTN/financials"
+    ]
+   ],
+   "flags": [],
+   "price_asof": "2026-12-31",
+   "fund_asof": "2026-06-30",
+   "fund_period": "H1 2026 vs H1 2025; EPS TTM Jun 2026",
+   "src": [
+    [
+     "Sharenet MTN (price, 52w, history to 31 Dec 2026)",
+     "https://www.sharenet.co.za/jse/MTN"
+    ],
+    [
+     "Stock Analysis MTN quote (mcap, analyst, Dec 11 2026)",
+     "https://stockanalysis.com/quote/jse/MTN/"
+    ],
+    [
+     "Stock Analysis MTN statistics (BVPS, ROE, D/E, Oct 26 2026)",
+     "https://stockanalysis.com/quote/jse/MTN/statistics/"
+    ],
+    [
+     "Stock Analysis MTN financials",
+     "https://stockanalysis.com/quote/jse/MTN/financials"
+    ],
+    [
+     "MTN H1 2026 results SENS",
+     "https://www.mtn.com/wp-content/uploads/2026/08/MTN-Group-H1-26-Results-JSE-SENS.pdf"
+    ],
+    [
+     "MTN H1 2026 press release",
+     "https://www.mtn.com/mtn-group-delivers-record-margin-in-h1-2026-with-strong-earnings-cashflow-and-returns-initiates-share-buyback-programme/"
+    ]
+   ]
+  },
+  {
+   "sym": "SBK",
+   "name": "Standard Bank Group Limited",
+   "mkt": "af",
+   "ex": "JSE",
+   "cur": "ZAR",
+   "sector": "Banking",
+   "about": "Standard Bank is a large bank that gives loans, accounts and other money services to people and businesses in South Africa and many other African countries.",
+   "price": 290.0,
+   "chg": -0.25,
+   "mcap": 469590000000,
+   "hi52": 339.0,
+   "lo52": 273.6,
+   "eps": 31.44,
+   "dps": 18.04,
+   "bvps": 167.71,
+   "roe": 19.8,
+   "fin": true,
+   "rg": 4,
+   "pg": 11,
+   "yp": 5,
+   "analyst": "buy",
+   "risks": [
+    [
+     "The bank says its guidance depends on uncertain global trade, inflation and economic growth, and geopolitical tensions could hurt results.",
+     "https://careers.standardbank.com/file_source/Investor%20Relations/Documents/Financial-results/Interim-Results/SBG-2026-Interim-Results-SENS-Short-Form-and-Dividend-Declaration.pdf"
+    ],
+    [
+     "South Africa's economy is expected to grow only about 1.3% in 2026, which limits growth in lending.",
+     "https://careers.standardbank.com/file_source/Investor%20Relations/Documents/Financial-results/Interim-Results/SBG-2026-Interim-Results-SENS-Short-Form-and-Dividend-Declaration.pdf"
+    ],
+    [
+     "The bank expects its credit loss ratio for 2026 to be slightly higher than in 2025, meaning more bad loans.",
+     "https://careers.standardbank.com/file_source/Investor%20Relations/Documents/Financial-results/Interim-Results/SBG-2026-Interim-Results-SENS-Short-Form-and-Dividend-Declaration.pdf"
+    ],
+    [
+     "Competition and changing banking rules are named by the bank as pressures on its business.",
+     "https://careers.standardbank.com/file_source/Investor%20Relations/Documents/Financial-results/Interim-Results/SBG-2026-Interim-Results-SENS-Short-Form-and-Dividend-Declaration.pdf"
+    ]
+   ],
+   "flags": [],
+   "price_asof": "2026-12-31",
+   "fund_asof": "2026-06-30",
+   "fund_period": "H1 2026 vs H1 2025; EPS TTM Jun 2026",
+   "src": [
+    [
+     "Sharenet SBK (price, 52w, history to 31 Dec 2026)",
+     "https://www.sharenet.co.za/jse/SBK"
+    ],
+    [
+     "Stock Analysis SBK statistics (EPS, DPS, shares, analyst, Oct 24 2026)",
+     "https://stockanalysis.com/quote/jse/SBK/statistics"
+    ],
+    [
+     "Stock Analysis SBK income statement",
+     "https://stockanalysis.com/quote/jse/SBK/financials/income-statement/"
+    ],
+    [
+     "SBG 2026 interim results SENS",
+     "https://careers.standardbank.com/file_source/Investor%20Relations/Documents/Financial-results/Interim-Results/SBG-2026-Interim-Results-SENS-Short-Form-and-Dividend-Declaration.pdf"
+    ]
+   ]
+  },
+  {
+   "sym": "SHP",
+   "name": "Shoprite Holdings Limited",
+   "mkt": "af",
+   "ex": "JSE",
+   "cur": "ZAR",
+   "sector": "Retail",
+   "about": "Shoprite runs supermarket chains such as Checkers, Shoprite and Usave that sell groceries and household goods, mostly in South Africa.",
+   "price": 359.93,
+   "chg": -0.17,
+   "mcap": 194650000000,
+   "hi52": 362.85,
+   "lo52": 252.59,
+   "eps": 14.66,
+   "dps": 8.73,
+   "bvps": 62.31,
+   "roe": 25.37,
+   "de": 1.66,
+   "fin": false,
+   "rg": 7.1,
+   "pg": 12.2,
+   "analyst": "buy",
+   "risks": [
+    [
+     "South African shoppers are under pressure with tight household budgets, which can slow sales growth.",
+     "https://www.bizcommunity.com/article/shoprite-posts-72-sales-growth-as-sixty60-drives-growth-745882a"
+    ],
+    [
+     "Currency falls and unstable economies in other African countries have led Shoprite to sell and close stores there.",
+     "https://businesstech.co.za/news/business/873057/south-africas-largest-retailer-selling-and-closing-stores/"
+    ],
+    [
+     "Debt, including store leases, is high at about 1.66 times shareholders' equity.",
+     "https://stockanalysis.com/quote/jse/SHP/statistics"
+    ]
+   ],
+   "flags": [],
+   "price_asof": "2026-12-31",
+   "fund_asof": "2026-06-28",
+   "fund_period": "FY 2026 (52 weeks to 28 Jun 2026) vs FY 2025",
+   "src": [
+    [
+     "Sharenet SHP (price, 52w, history to 31 Dec 2026)",
+     "https://www.sharenet.co.za/jse/SHP"
+    ],
+    [
+     "Stock Analysis SHP quote (mcap, EPS, DPS, analyst, Dec 14 2026)",
+     "https://stockanalysis.com/quote/jse/SHP/"
+    ],
+    [
+     "Stock Analysis SHP statistics (BVPS, ROE, D/E, Oct 14 2026)",
+     "https://stockanalysis.com/quote/jse/SHP/statistics"
+    ],
+    [
+     "EWN, Shoprite FY2026 results, 1 Sep 2026",
+     "https://www.ewn.co.za/2026/09/01/shoprite-acquiring-coffee-chain-vida-e-caffe-as-checkers-sixty60-sales-shoot-up"
+    ],
+    [
+     "Bizcommunity, Shoprite operational update, 12 Aug 2026",
+     "https://www.bizcommunity.com/article/shoprite-posts-72-sales-growth-as-sixty60-drives-growth-745882a"
+    ],
+    [
+     "BusinessTech, store sales and closures, 1 Sep 2026",
+     "https://businesstech.co.za/news/business/873057/south-africas-largest-retailer-selling-and-closing-stores/"
+    ]
+   ]
+  },
+  {
+   "sym": "CPI",
+   "name": "Capitec Bank Holdings Limited",
+   "mkt": "af",
+   "ex": "JSE",
+   "cur": "ZAR",
+   "sector": "Banking",
+   "about": "Capitec is a South African bank known for simple, low cost bank accounts, cards, loans and app banking for ordinary people.",
+   "price": 4583.48,
+   "chg": -0.46,
+   "mcap": 530950000000,
+   "hi52": 5023.94,
+   "lo52": 3996.82,
+   "eps": 158.45,
+   "dps": 84.7,
+   "bvps": 540.78,
+   "roe": 31,
+   "fin": true,
+   "pg": 19,
+   "analyst": "buy",
+   "risks": [
+    [
+     "The share trades at about 8 times its book value, so high expectations are built in and the price fell when results were only slightly below hopes.",
+     "https://businesstech.co.za/news/banking/877756/capitec-takes-a-hit/"
+    ],
+    [
+     "Higher inflation and two interest rate increases in South Africa in 2026 put pressure on borrowers who take Capitec loans.",
+     "https://businesstech.co.za/news/banking/877756/capitec-takes-a-hit/"
+    ],
+    [
+     "The bank says economic growth stayed muted and global economic uncertainty is high.",
+     "https://www.capitecbank.co.za/blog/news/2026/interim-results/"
+    ]
+   ],
+   "flags": [],
+   "price_asof": "2026-12-31",
+   "fund_asof": "2026-08-31",
+   "fund_period": "H1 FY2027 (6M to 31 Aug 2026) vs 6M to Aug 2025; EPS TTM Aug 2026",
+   "src": [
+    [
+     "Sharenet CPI (price, 52w, history to 31 Dec 2026)",
+     "https://www.sharenet.co.za/jse/CPI"
+    ],
+    [
+     "Stock Analysis CPI statistics (EPS, DPS, BVPS, shares, analyst, Oct 14 2026)",
+     "https://stockanalysis.com/quote/jse/CPI/statistics/"
+    ],
+    [
+     "Capitec interim results 2026",
+     "https://www.capitecbank.co.za/blog/news/2026/interim-results/"
+    ],
+    [
+     "BusinessTech, Capitec takes a hit, 1 Oct 2026",
+     "https://businesstech.co.za/news/banking/877756/capitec-takes-a-hit/"
+    ]
+   ]
+  },
+  {
+   "sym": "SCOM",
+   "name": "Safaricom PLC",
+   "mkt": "af",
+   "ex": "NSE Kenya",
+   "cur": "KES",
+   "sector": "Telecoms",
+   "about": "Safaricom is Kenya's main mobile phone company and runs M-PESA, the popular service for sending and paying money by phone.",
+   "listed": "2008",
+   "price": 33.5,
+   "chg": 0.45,
+   "mcap": 1342350000000,
+   "vol": 6270000,
+   "hi52": 39.5,
+   "lo52": 27.4,
+   "eps": 2.77,
+   "dps": 2.3,
+   "bvps": 5.02,
+   "roe": 32.39,
+   "de": 0.72,
+   "fin": false,
+   "rg": 13.1,
+   "pg": 35.9,
+   "analyst": "buy",
+   "risks": [
+    [
+     "The Ethiopia business is still losing money, with a net loss of KSh8.8 billion in the half year.",
+     "https://techtrendske.co.ke/2026/11/05/safaricom-hy27-results/"
+    ],
+    [
+     "Group net debt rose to KSh193.4 billion from KSh140.9 billion a year earlier.",
+     "https://techtrendske.co.ke/2026/11/05/safaricom-hy27-results/"
+    ],
+    [
+     "Cost of living pressure, competition and different rules in Kenya and Ethiopia could hurt growth.",
+     "https://techtrendske.co.ke/2026/11/05/safaricom-hy27-results/"
+    ]
+   ],
+   "flags": [],
+   "price_asof": "2026-12-31",
+   "fund_asof": "2026-09-30",
+   "fund_period": "H1 FY2027 (6M to 30 Sep 2026) vs 6M to Sep 2025; EPS TTM Sep 2026",
+   "src": [
+    [
+     "myStocks SCOM (price 31 Dec 2026, 52w, avg volume, shares)",
+     "https://live.mystocks.co.ke/m/stock=SCOM"
+    ],
+    [
+     "Stock Analysis SCOM quote (EPS, DPS, analyst, Nov 7 2026)",
+     "https://stockanalysis.com/quote/nase/SCOM/"
+    ],
+    [
+     "Stock Analysis SCOM statistics (BVPS, ROE, D/E, Oct 26 2026)",
+     "https://stockanalysis.com/quote/nase/SCOM/statistics"
+    ],
+    [
+     "TechTrends Kenya, Safaricom HY27 results, 5 Nov 2026",
+     "https://techtrendske.co.ke/2026/11/05/safaricom-hy27-results/"
+    ],
+    [
+     "afx.kwayisi SCOM (listing date)",
+     "https://afx.kwayisi.org/nse/scom.html"
+    ]
+   ]
+  },
+  {
+   "sym": "EQTY",
+   "name": "Equity Group Holdings Plc",
+   "mkt": "af",
+   "ex": "NSE Kenya",
+   "cur": "KES",
+   "sector": "Banking",
+   "about": "Equity Group is a Kenyan bank that offers accounts and loans to people and businesses in Kenya and six other African countries.",
+   "price": 100.25,
+   "mcap": 377940000000,
+   "vol": 1720000,
+   "hi52": 109.0,
+   "lo52": 66.5,
+   "eps": 23.48,
+   "dps": 5.75,
+   "bvps": 92.78,
+   "roe": 27.61,
+   "fin": true,
+   "rg": 23,
+   "pg": 32,
+   "analyst": "buy",
+   "risks": [
+    [
+     "About 9.3% of the bank's loans are non-performing, meaning borrowers are not paying them back on time.",
+     "https://capitalfm.africa/equity-group-profit-after-tax-jumps-32pc-to-sh71-5bn-on-higher-income/"
+    ],
+    [
+     "The bank's chief executive points to global political uncertainty and rising prices in some of its markets.",
+     "https://capitalfm.africa/equity-group-profit-after-tax-jumps-32pc-to-sh71-5bn-on-higher-income/"
+    ]
+   ],
+   "flags": [],
+   "price_asof": "2026-12-31",
+   "fund_asof": "2026-09-30",
+   "fund_period": "9M 2026 vs 9M 2025; EPS TTM Sep 2026",
+   "src": [
+    [
+     "myStocks EQTY (price 31 Dec 2026)",
+     "https://live.mystocks.co.ke/stock=EQTY"
+    ],
+    [
+     "myStocks EQTY mobile (52w, avg volume, shares)",
+     "https://live.mystocks.co.ke/m/stock=EQTY"
+    ],
+    [
+     "Stock Analysis EQTY statistics (EPS, BVPS, ROE, DPS, analyst, Dec 12 2026)",
+     "https://stockanalysis.com/quote/nase/EQTY/statistics/"
+    ],
+    [
+     "Capital FM, Equity Q3 2026 results, 17 Nov 2026",
+     "https://capitalfm.africa/equity-group-profit-after-tax-jumps-32pc-to-sh71-5bn-on-higher-income/"
+    ]
+   ]
+  },
+  {
+   "sym": "MTNGH",
+   "name": "Scancom PLC (MTN Ghana)",
+   "mkt": "af",
+   "ex": "GSE",
+   "cur": "GHS",
+   "sector": "Telecoms",
+   "about": "MTN Ghana is a mobile phone company in Ghana, selling calls, data and mobile money services.",
+   "listed": "2018",
+   "price": 6.57,
+   "chg": -0.9,
+   "mcap": 86990000000,
+   "eps": 0.6,
+   "dps": 0.48,
+   "bvps": 0.82,
+   "roe": 82.76,
+   "de": 0.3,
+   "fin": false,
+   "rg": 33.5,
+   "pg": 42.9,
+   "yp": 5,
+   "analyst": "buy",
+   "risks": [
+    [
+     "The Ghana cedi lost 12.1% of its value against the US dollar in the first nine months of 2026, which lowers the value of its earnings in dollar terms.",
+     "https://techafricanews.com/2026/10/30/mtn-ghana-revenue-rises-33-5-percent-nine-months-2026/"
+    ],
+    [
+     "The company pays large taxes, fees and levies to the government, GHS9.0 billion in nine months, so tax changes can cut profit.",
+     "https://techafricanews.com/2026/10/30/mtn-ghana-revenue-rises-33-5-percent-nine-months-2026/"
+    ]
+   ],
+   "flags": [],
+   "price_asof": "2026-12-31",
+   "fund_asof": "2026-09-30",
+   "fund_period": "9M 2026 vs 9M 2025 (service revenue, EPS); EPS TTM Jun 2026",
+   "src": [
+    [
+     "Graphic Online, GSE 2026 top gainers (MTNGH close 31 Dec 2026)",
+     "https://www.graphic.com.gh/business/business-news/cpc-up-4-140-intravenous-infusions-1-260-clydestone-530-see-the-gses-2026-top-gainers.html"
+    ],
+    [
+     "3News GSE wrap 30 Dec 2026",
+     "https://3news.com/business/finance/gse-wrap-wednesday-30-december-2026"
+    ],
+    [
+     "Stock Analysis MTNGH statistics (shares, BVPS, ROE, D/E, DPS, Oct 21 2026)",
+     "https://stockanalysis.com/quote/ghse/MTNGH/statistics"
+    ],
+    [
+     "Stock Analysis MTNGH income statement",
+     "https://stockanalysis.com/quote/ghse/MTNGH/financials/income-statement/"
+    ],
+    [
+     "Stock Analysis MTNGH quote (analyst, Dec 2026)",
+     "https://stockanalysis.com/quote/ghse/MTNGH/"
+    ],
+    [
+     "TechAfrica News, MTN Ghana 9M 2026 results",
+     "https://techafricanews.com/2026/10/30/mtn-ghana-revenue-rises-33-5-percent-nine-months-2026/"
+    ],
+    [
+     "afx.kwayisi MTNGH (listing date)",
+     "https://afx.kwayisi.org/gse/mtngh.html"
+    ]
+   ]
   }
  ]
 }
