@@ -460,7 +460,7 @@
     var box = $('#analyser'); if (!box) return;
     fetch('stocks.json?v=' + new Date().toISOString().slice(0, 10)).then(function (r) { return r.json(); }).then(function (d) {
       DB = (d.stocks || []).filter(function (x) { return x.price > 0 && isFinite(x.eps); }).sort(function (a, b) { return b.mcap - a.mcap; });
-      if (!DB.length) { box.innerHTML = '<div class="az"><h3>Market data</h3><p class="lead" style="margin:0">Today\'s stock figures are being prepared and checked. Please check back shortly. You can enter any stock\'s figures yourself below.</p></div>'; D.querySelector('details.manual').open = true; return; }
+      if (!DB.length) { box.innerHTML = '<div class="az az-simple"><p class="lead" style="margin:0;text-align:center">The stock list is being loaded and checked. Please refresh in a few minutes.</p></div>'; return; }
       drawAnalyser(box, d); tape();
     }).catch(function () { box.innerHTML = '<div class="alert y">Market data could not load. Check your connection and refresh. You can still enter a stock\'s figures yourself below.</div>'; });
   }
@@ -624,7 +624,7 @@
   }
   D.addEventListener('click', function (e) {
     var l = e.target.closest('[data-wl-load]'), d = e.target.closest('[data-wl-del]');
-    if (l) { var x = wl().filter(function (i) { return i.key === l.getAttribute('data-wl-load'); })[0]; if (x) { var f = DB.filter(function (s) { return s.sym === x.tick && s.mkt === x.mkt; })[0]; if (f) { location.hash = 'check/' + f.sym; pick(f); analyse(); } else { fill(x.o); runCheck(true); D.querySelector('details.manual').open = true; } } }
+    if (l) { var x = wl().filter(function (i) { return i.key === l.getAttribute('data-wl-load'); })[0]; if (x) { var f = DB.filter(function (s) { return s.sym === x.tick && s.mkt === x.mkt; })[0]; if (f) { location.hash = 'check/' + f.sym; pick(f); analyse(); } else { fill(x.o); runCheck(true); } } }
     if (d) { store('sipfin.wl', wl().filter(function (i) { return i.key !== d.getAttribute('data-wl-del'); })); paintWL(); toast('Removed'); }
   });
 

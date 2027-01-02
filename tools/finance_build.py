@@ -367,8 +367,7 @@ def page():
  <h1 style="text-align:center;margin-top:10px">Analyse a stock</h1>
  <p class="lead" style="text-align:center;margin:0 auto 14px">Pick a country, pick a stock, tap Analyse.</p>
  <div id="analyser"><p class="lead">Loading market data…</p></div>
- <details class="manual"><summary>Stock not in the list? Enter its figures yourself</summary><div id="checker"></div></details>
- <p class="disc"><b>Important:</b> For educational purposes only. Do your own research (DYOR). Results come from published figures and a fixed checklist, shown in full. They are not a recommendation from SIPCONSULTS to buy, hold or sell any security. SIPCONSULTS is not registered with the SEC as an investment adviser. Figures can be out of date or wrong: check the company's official filings and speak with an SEC-registered adviser before you invest. Past results do not guarantee future returns. Investments can fall in value.</p>
+ <p class="disc" style="max-width:560px;margin:18px auto 0"><b>Important:</b> For educational purposes only. Do your own research (DYOR). Results come from published figures and a fixed checklist, shown in full. They are not a recommendation from SIPCONSULTS to buy, hold or sell any security. SIPCONSULTS is not registered with the SEC as an investment adviser. Figures can be out of date or wrong: check the company's official filings and speak with an SEC-registered adviser before you invest. Past results do not guarantee future returns. Investments can fall in value.</p>
 </section>
 
 <section class="view" id="v-glossary" data-view="glossary">{crumb("Glossary")}
