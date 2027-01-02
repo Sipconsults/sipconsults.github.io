@@ -34,7 +34,7 @@
     first = false;
   }
   function route() {
-    var h = decodeURIComponent(location.hash.replace(/^#/, '')) || 'home';
+    var h = decodeURIComponent(location.hash.replace(/^#/, '')) || 'check';
     var parts = h.split('/'), v = parts[0], sub = parts[1];
     if (VIEWS.indexOf(v) >= 0) {
       if (v === 'tools' && sub) { openTool(sub); return show('tools', 'tool-' + sub); }
@@ -458,20 +458,26 @@
   };
   function buildAnalyser() {
     var box = $('#analyser'); if (!box) return;
-    fetch('stocks.json?t=' + Date.now(), { cache: 'no-store' }).then(function (r) { return r.json(); }).then(function (d) {
-      DB = (d.stocks || []).filter(function (x) { return x.price > 0 && isFinite(x.eps); }).sort(function (a, b) { return b.mcap - a.mcap; });
+    var nc = { cache: 'no-store' }, t = Date.now();
+    Promise.all([fetch('stocks.json?t=' + t, nc).then(function (r) { return r.json(); }).catch(function () { return { stocks: [] }; }),
+      fetch('directory.json?t=' + t, nc).then(function (r) { return r.json(); }).catch(function () { return { companies: [] }; })]).then(function (res) {
+      var d = res[0], dir = res[1].companies || [];
+      var full = (d.stocks || []).filter(function (x) { return x.price > 0 && isFinite(x.eps); });
+      var have = {}; full.forEach(function (x) { have[x.mkt + '|' + x.sym] = 1; });
+      var rest = dir.filter(function (x) { return !have[x.mkt + '|' + x.sym]; }).map(function (x) { return Object.assign({ pending: true, price_asof: x.asof }, x); });
+      DB = full.concat(rest).sort(function (a, b) { return (b.mcap || 0) - (a.mcap || 0) || (a.name < b.name ? -1 : 1); });
       if (!DB.length) { box.innerHTML = '<div class="az az-simple"><p class="lead" style="margin:0;text-align:center">Loading the stock list…</p></div>'; setTimeout(buildAnalyser, 15000); return; }
       drawAnalyser(box, d); tape();
-    }).catch(function () { box.innerHTML = '<div class="alert y">Market data could not load. Check your connection and refresh. You can still enter a stock\'s figures yourself below.</div>'; });
+    });
   }
   function tape() {
     var t = $('#tape'); if (!t || !DB.length) return;
-    var items = DB.slice(0, 30).map(function (x) { var c = isFinite(x.chg) ? x.chg : null; return '<span><b>' + esc(x.sym) + '</b>' + (CUR[x.cur] || '') + fmt(x.price, x.price < 100 ? 2 : 0) + (c != null ? ' <em class="' + (c >= 0 ? 'u' : 'd') + '">' + (c >= 0 ? '▲' : '▼') + fmt(Math.abs(c), 2) + '%</em>' : '') + '</span>'; }).join('');
+    var items = DB.filter(function (x) { return x.price; }).slice(0, 30).map(function (x) { var c = isFinite(x.chg) ? x.chg : null; return '<span><b>' + esc(x.sym) + '</b>' + (CUR[x.cur] || '') + fmt(x.price, x.price < 100 ? 2 : 0) + (c != null ? ' <em class="' + (c >= 0 ? 'u' : 'd') + '">' + (c >= 0 ? '▲' : '▼') + fmt(Math.abs(c), 2) + '%</em>' : '') + '</span>'; }).join('');
     t.innerHTML = items + items;
   }
   function drawAnalyser(box, d) {
     var counts = { all: DB.length, ngx: 0, us: 0, af: 0 }; DB.forEach(function (x) { counts[x.mkt]++; });
-    var snap = DB.slice(0, 4).map(function (x) { var c = isFinite(x.chg) ? x.chg : null; return '<div class="sn"><b>' + esc(x.sym) + '</b><span>' + (CUR[x.cur] || '') + fmt(x.price, 2) + '</span>' + (c != null ? '<em class="' + (c >= 0 ? 'u' : 'd') + '">' + (c >= 0 ? '▲' : '▼') + fmt(Math.abs(c), 2) + '%</em>' : '<em>' + esc(x.ex) + '</em>') + '</div>'; }).join('');
+    var snap = DB.filter(function (x) { return !x.pending; }).slice(0, 4).map(function (x) { var c = isFinite(x.chg) ? x.chg : null; return '<div class="sn"><b>' + esc(x.sym) + '</b><span>' + (CUR[x.cur] || '') + fmt(x.price, 2) + '</span>' + (c != null ? '<em class="' + (c >= 0 ? 'u' : 'd') + '">' + (c >= 0 ? '▲' : '▼') + fmt(Math.abs(c), 2) + '%</em>' : '<em>' + esc(x.ex) + '</em>') + '</div>'; }).join('');
     box.innerHTML = '<div class="az az-simple term">' +
       '<div class="term-top"><span class="dot"></span><span>SIPFINANCE STOCK ANALYSER</span><span class="cnt">' + DB.length + ' stocks</span></div>' +
       '<div class="snap">' + snap + '</div>' +
@@ -489,9 +495,10 @@
     var q = $('#azq'), ul = $('#azlist');
     function list() {
       var t = q.value.trim().toLowerCase();
-      var L = DB.filter(function (x) { return (AZ.mkt === 'all' || x.mkt === AZ.mkt) && (!t || (x.name + ' ' + x.sym + ' ' + (x.sector || '')).toLowerCase().indexOf(t) >= 0); });
+      var words = t.split(/\s+/).filter(Boolean);
+      var L = DB.filter(function (x) { var h = (x.name + ' ' + x.sym + ' ' + (x.sector || '') + ' ' + x.ex).toLowerCase().replace(/[.,()]/g, ' '); return (AZ.mkt === 'all' || x.mkt === AZ.mkt) && words.every(function (w) { return h.indexOf(w.replace(/[.,()]/g, '')) >= 0; }); });
       AZ.list = L; AZ.hi = L.length ? 0 : -1;
-      ul.innerHTML = L.length ? L.slice(0, 60).map(function (x, i) { return '<li role="option" data-i="' + i + '" class="' + (i === 0 ? 'on' : '') + '"><span class="sy">' + esc(x.sym) + '</span><span class="nm">' + esc(x.name) + '<small>' + esc(x.ex) + (x.sector ? ' · ' + esc(x.sector) : '') + '</small></span><span class="px">' + (CUR[x.cur] || '') + fmt(x.price, x.price < 100 ? 2 : 0) + '</span></li>'; }).join('') : '<li class="none">No stock matches "' + esc(q.value) + '" yet. More stocks are added every day. You can enter its figures yourself below.</li>';
+      ul.innerHTML = L.length ? L.slice(0, 100).map(function (x, i) { return '<li role="option" data-i="' + i + '" class="' + (i === 0 ? 'on' : '') + '"><span class="sy">' + esc(x.sym) + '</span><span class="nm">' + esc(x.name) + '<small>' + esc(x.ex) + (x.sector ? ' · ' + esc(x.sector) : '') + '</small></span><span class="px">' + (CUR[x.cur] || '') + fmt(x.price, x.price < 100 ? 2 : 0) + '</span></li>'; }).join('') : '<li class="none">No stock matches "' + esc(q.value) + '" yet. More stocks are added every day. You can enter its figures yourself below.</li>';
       ul.hidden = false; q.setAttribute('aria-expanded', 'true');
     }
     function close() { ul.hidden = true; q.setAttribute('aria-expanded', 'false'); }
@@ -520,7 +527,7 @@
     $('#azMini').innerHTML = '<dl class="mini">' +
       '<div class="w"><dt>Official name</dt><dd>' + esc(st.name) + '</dd></div>' +
       '<div><dt>Abbreviation</dt><dd>' + esc(st.sym) + '</dd></div>' +
-      '<div><dt>Market cap</dt><dd>' + money(st.mcap, c) + '</dd></div>' +
+      '<div><dt>Market cap</dt><dd>' + (st.mcap ? money(st.mcap, c) : 'Loading') + '</dd></div>' +
       '</dl>';
     try { history.replaceState(null, '', '#check/' + st.sym); } catch (e) {}
   }
@@ -549,6 +556,7 @@
   }
   function analyse() {
     var st = AZ.sel; if (!st) return;
+    if (st.pending) { var g0 = $('#azGo'); g0.disabled = true; g0.innerHTML = '<span class="spin"></span>Checking ' + esc(st.sym) + '…'; setTimeout(function () { g0.disabled = false; g0.innerHTML = 'Analyse ' + esc(st.sym); $('#azRes').innerHTML = '<div class="verdict-line"><b>Almost ready.</b> ' + esc(st.name) + '\'s latest figures are being checked today. Its BUY, HOLD or SELL result appears here automatically once they are verified. Try GTCO, Zenith Bank or Microsoft now.</div>'; }, 1200); return; }
     var go = $('#azGo'), live = $('#azLive'); go.disabled = true; go.innerHTML = '<span class="spin"></span>Analysing ' + esc(st.sym) + '…';
     resetLights(); $('#azRes').innerHTML = '';
     var msgs = ['Reading the latest results…', 'Checking price against profit…', 'Looking at debt and dividends…', 'Reading the price trend…', 'Weighing the risks…'], i = 0;
@@ -569,11 +577,47 @@
       go.disabled = false; go.innerHTML = 'Analyse again';
       var old = st.price_asof ? Math.round((Date.now() - new Date(st.price_asof + 'T12:00:00').getTime()) / 864e5) : 99;
       var line = { buy: 'Strong on our checklist.', hold: 'A mixed picture. Wait and watch.', sell: 'Weak or risky on our checklist.' }[r.zone];
-      $('#azRes').innerHTML = '<div class="verdict-line ' + r.zone + '"><b>' + ZL[r.zone].replace(' zone', '') + '</b> · ' + r.s + '/100. ' + line + (old > 10 && !up ? '<br><small>Price used is from ' + nice(st2.price_asof) + '. Update it below for today\'s result.</small>' : '') + '</div><button class="seebtn" type="button" id="azSee">See results and reasons ▾</button><div id="azWhy" hidden></div>';
+      $('#azRes').innerHTML = '<div class="verdict-line ' + r.zone + '"><b>' + ZL[r.zone].replace(' zone', '') + '</b> · ' + r.s + '/100. ' + line + (old > 10 && !up ? '<br><small>Price used is from ' + nice(st2.price_asof) + '. Update it below for today\'s result.</small>' : '') + '</div><button class="seebtn" type="button" id="azSee">See results and reasons ▾</button><div id="azWhy" hidden></div>' + planner(st2, r);
+      ['plU', 'plB', 'plM'].forEach(function (id) { var e = D.getElementById(id); e.addEventListener('input', function () { planCalc(st2, r); }); e.addEventListener('change', function () { planCalc(st2, r); }); });
       $('#azSee').addEventListener('click', function () { var w = $('#azWhy'); w.hidden = !w.hidden; this.innerHTML = w.hidden ? 'See results and reasons ▾' : 'Hide results and reasons ▴'; if (!w.innerHTML) w.innerHTML = why(st2, o, r); bindWhy(st2, o, r); });
       try { if (W.gtag) W.gtag('event', 'analyse_stock', { stock: st.sym, zone: r.zone }); } catch (e) {}
     }, 2700);
   }
+
+  var BROKERS = {
+    ngx: [['Your own stockbroker (SEC-registered)', 1.35], ['Stanbic IBTC Stockbrokers', 1.35], ['Meristem Stockbrokers', 1.35], ['CardinalStone Securities', 1.35], ['Bamboo (NGX shares)', 1.35], ['Trove (NGX shares)', 1.35]],
+    us: [['Bamboo', 1.5], ['Trove', 1], ['Risevest', 1], ['Another SEC-registered app', 1.5]],
+    af: [['A stockbroker licensed on that exchange', 1]]
+  };
+  function planner(st, r) {
+    var c = CUR[st.cur] || '', B = BROKERS[st.mkt] || BROKERS.af;
+    var title = r.zone === 'sell' ? 'Thinking of trading it anyway? Plan it first' : 'Plan your purchase';
+    return '<div class="plan"><h4>' + title + '</h4>' +
+      '<div class="pg"><label>How many units (shares)?<input id="plU" inputmode="numeric" placeholder="e.g. 500"></label>' +
+      '<label>Stockbroker or app<select id="plB">' + B.map(function (b, i) { return '<option value="' + b[1] + '">' + esc(b[0]) + '</option>'; }).join('') + '</select></label>' +
+      '<label>Money you have for investing<input id="plM" inputmode="decimal" placeholder="optional, e.g. 1,000,000"></label></div>' +
+      '<div id="plOut" class="plout"><p>Enter the number of units to see the full cost.</p></div>' +
+      '<p class="plnote">Check any broker on the SEC Nigeria website (sec.gov.ng) before you send money. Fees shown are typical: confirm with your broker. <a href="#buy/' + (st.mkt === 'us' ? 'us' : 'ngx') + '">Step-by-step: how to buy</a></p></div>';
+  }
+  function planCalc(st, r) {
+    var u = Math.floor(num(v('plU'))), b = num(v('plB')) / 100, M = num(v('plM')), P = st._you ? st.price : st.price, c = CUR[st.cur] || '';
+    var out = $('#plOut'); if (!out) return;
+    if (!(u > 0)) { out.innerHTML = '<p>Enter the number of units to see the full cost.</p>'; return; }
+    var V = u * P, fee, lines;
+    if (st.mkt === 'ngx') { var brk = V * b, vat = brk * 0.075, sec = V * 0.003, stamp = V * 0.0008; fee = brk + vat + sec + stamp; lines = 'Brokerage ' + c + fmt(brk, 2) + ', VAT ' + c + fmt(vat, 2) + ', SEC fee ' + c + fmt(sec, 2) + ', stamp duty ' + c + fmt(stamp, 2); }
+    else { fee = V * b; lines = 'App or broker fee about ' + (b * 100) + '% (' + c + fmt(fee, 2) + '), plus any currency conversion spread'; }
+    var tips = [];
+    if (r.zone === 'buy') tips.push('Buy in two or three parts over a few weeks so one bad day does not set your whole price.');
+    if (r.zone === 'hold') tips.push('A mixed result: many investors wait for the next results or a lower price before buying.');
+    if (r.zone === 'sell') tips.push('The checklist is weak for this stock. Read "What to watch" before putting any money in.');
+    tips.push('Use a limit order: set the highest price you will pay, so a sudden jump does not cost you more.');
+    if (isFinite(M) && M > 0) { var share = (V + fee) / M; tips.push('This trade is ' + pct(share, 0) + ' of your investing money.' + (share > 0.2 ? ' Many investors keep one stock below 10% to 20% so one company cannot sink their plan.' : ' That keeps your risk spread out.')); }
+    tips.push('Keep 3 to 6 months of expenses as an emergency fund before buying shares.');
+    tips.push('Write down why you are buying and when you will review it, for example after the next results' + (st.next_results ? ' (' + nice(st.next_results) + ')' : '') + '.');
+    out.innerHTML = '<div class="k"><div><span>Shares cost</span><b>' + c + fmt(V, 2) + '</b></div><div><span>Fees</span><b>' + c + fmt(fee, 2) + '</b></div><div><span>Total to pay</span><b>' + c + fmt(V + fee, 2) + '</b></div></div>' +
+      '<p class="plf">' + esc(lines) + '.</p><h5>Recommendations</h5><ul>' + tips.map(function (t) { return '<li>' + esc(t) + '</li>'; }).join('') + '</ul><p class="plf">Educational guide only. DYOR.</p>';
+  }
+
   function why(st, o, r) {
     var good = r.m.filter(function (x) { return x.p / x.x >= 0.6; }).sort(function (a, b) { return b.p / b.x - a.p / a.x; });
     var bad = r.m.filter(function (x) { return x.p / x.x < 0.4; }).sort(function (a, b) { return a.p / a.x - b.p / b.x; });

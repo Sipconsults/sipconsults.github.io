@@ -1,0 +1,616 @@
+{
+ "note": "Company directory for the SipFinance stock picker. Market cap and price for NGX are from the StockAnalysis NGX list, as of the date given. Full figures for analysis live in stocks.json.",
+ "companies": [
+  {
+   "sym": "DANGREF",
+   "name": "Dangote Petroleum Refinery & Petrochemicals FZE",
+   "mkt": "ngx",
+   "ex": "NGX",
+   "cur": "NGN",
+   "mcap": 66370000000000.01,
+   "price": 529.0,
+   "asof": "2026-12-16"
+  },
+  {
+   "sym": "DANGCEM",
+   "name": "Dangote Cement Plc",
+   "mkt": "ngx",
+   "ex": "NGX",
+   "cur": "NGN",
+   "mcap": 19950000000000.0,
+   "price": 1190.7,
+   "asof": "2026-12-16"
+  },
+  {
+   "sym": "AIRTELAFRI",
+   "name": "Airtel Africa Plc",
+   "mkt": "ngx",
+   "ex": "NGX",
+   "cur": "NGN",
+   "mcap": 18070000000000.0,
+   "price": 6258.2,
+   "asof": "2026-12-16"
+  },
+  {
+   "sym": "MTNN",
+   "name": "MTN Nigeria Communications PLC",
+   "mkt": "ngx",
+   "ex": "NGX",
+   "cur": "NGN",
+   "mcap": 15680000000000.0,
+   "price": 748.0,
+   "asof": "2026-12-16"
+  },
+  {
+   "sym": "BUAFOODS",
+   "name": "BUA Foods PLC",
+   "mkt": "ngx",
+   "ex": "NGX",
+   "cur": "NGN",
+   "mcap": 13690000000000.0,
+   "price": 760.6,
+   "asof": "2026-12-16"
+  },
+  {
+   "sym": "BUACEMENT",
+   "name": "BUA Cement Plc",
+   "mkt": "ngx",
+   "ex": "NGX",
+   "cur": "NGN",
+   "mcap": 9140000000000.0,
+   "price": 270.0,
+   "asof": "2026-12-16"
+  },
+  {
+   "sym": "SEPLAT",
+   "name": "Seplat Energy Plc",
+   "mkt": "ngx",
+   "ex": "NGX",
+   "cur": "NGN",
+   "mcap": 7940000000000.0,
+   "price": 15918.6,
+   "asof": "2026-12-16"
+  },
+  {
+   "sym": "HBMNG",
+   "name": "HBM Nigeria Plc",
+   "mkt": "ngx",
+   "ex": "NGX",
+   "cur": "NGN",
+   "mcap": 5230000000000.0,
+   "price": 324.5,
+   "asof": "2026-12-16"
+  },
+  {
+   "sym": "ARADEL",
+   "name": "Aradel Holdings Plc",
+   "mkt": "ngx",
+   "ex": "NGX",
+   "cur": "NGN",
+   "mcap": 5040000000000.0,
+   "price": 1159.4,
+   "asof": "2026-12-16"
+  },
+  {
+   "sym": "FIRSTHOLDCO",
+   "name": "First HoldCo Plc",
+   "mkt": "ngx",
+   "ex": "NGX",
+   "cur": "NGN",
+   "mcap": 4610000000000.0,
+   "price": 101.35,
+   "asof": "2026-12-16"
+  },
+  {
+   "sym": "ZENITHBANK",
+   "name": "Zenith Bank Plc",
+   "mkt": "ngx",
+   "ex": "NGX",
+   "cur": "NGN",
+   "mcap": 4230000000000.0005,
+   "price": 103.0,
+   "asof": "2026-12-16"
+  },
+  {
+   "sym": "GTCO",
+   "name": "Guaranty Trust Holding Company Plc",
+   "mkt": "ngx",
+   "ex": "NGX",
+   "cur": "NGN",
+   "mcap": 4019999999999.9995,
+   "price": 110.0,
+   "asof": "2026-12-16"
+  },
+  {
+   "sym": "TRANSCOHOT",
+   "name": "Transcorp Hotels Plc",
+   "mkt": "ngx",
+   "ex": "NGX",
+   "cur": "NGN",
+   "mcap": 2980000000000.0,
+   "price": 290.5,
+   "asof": "2026-12-16"
+  },
+  {
+   "sym": "STANBIC",
+   "name": "Stanbic IBTC Holdings PLC",
+   "mkt": "ngx",
+   "ex": "NGX",
+   "cur": "NGN",
+   "mcap": 2480000000000.0,
+   "price": 156.0,
+   "asof": "2026-12-16"
+  },
+  {
+   "sym": "NB",
+   "name": "Nigerian Breweries Plc",
+   "mkt": "ngx",
+   "ex": "NGX",
+   "cur": "NGN",
+   "mcap": 2170000000000.0,
+   "price": 70.0,
+   "asof": "2026-12-16"
+  },
+  {
+   "sym": "NESTLE",
+   "name": "Nestle Nigeria Plc",
+   "mkt": "ngx",
+   "ex": "NGX",
+   "cur": "NGN",
+   "mcap": 2100000000000.0,
+   "price": 2650.0,
+   "asof": "2026-12-16"
+  },
+  {
+   "sym": "GEREGU",
+   "name": "Geregu Power Plc",
+   "mkt": "ngx",
+   "ex": "NGX",
+   "cur": "NGN",
+   "mcap": 2060000000000.0,
+   "price": 825.7,
+   "asof": "2026-12-16"
+  },
+  {
+   "sym": "PRESCO",
+   "name": "Presco Plc",
+   "mkt": "ngx",
+   "ex": "NGX",
+   "cur": "NGN",
+   "mcap": 1930000000000.0,
+   "price": 1656.8,
+   "asof": "2026-12-16"
+  },
+  {
+   "sym": "TRANSPOWER",
+   "name": "Transcorp Power Plc",
+   "mkt": "ngx",
+   "ex": "NGX",
+   "cur": "NGN",
+   "mcap": 1740000000000.0,
+   "price": 232.0,
+   "asof": "2026-12-16"
+  },
+  {
+   "sym": "UBA",
+   "name": "United Bank for Africa Plc",
+   "mkt": "ngx",
+   "ex": "NGX",
+   "cur": "NGN",
+   "mcap": 1570000000000.0,
+   "price": 35.55,
+   "asof": "2026-12-16"
+  },
+  {
+   "sym": "INTBREW",
+   "name": "International Breweries Plc",
+   "mkt": "ngx",
+   "ex": "NGX",
+   "cur": "NGN",
+   "mcap": 1530000000000.0,
+   "price": 9.1,
+   "asof": "2026-12-16"
+  },
+  {
+   "sym": "WEMABANK",
+   "name": "Wema Bank PLC",
+   "mkt": "ngx",
+   "ex": "NGX",
+   "cur": "NGN",
+   "mcap": 1360000000000.0,
+   "price": 33.9,
+   "asof": "2026-12-16"
+  },
+  {
+   "sym": "DANGSUGAR",
+   "name": "Dangote Sugar Refinery Plc",
+   "mkt": "ngx",
+   "ex": "NGX",
+   "cur": "NGN",
+   "mcap": 1320000000000.0,
+   "price": 65.0,
+   "asof": "2026-12-16"
+  },
+  {
+   "sym": "ACCESSCORP",
+   "name": "Access Holdings Plc",
+   "mkt": "ngx",
+   "ex": "NGX",
+   "cur": "NGN",
+   "mcap": 1270000000000.0,
+   "price": 23.75,
+   "asof": "2026-12-16"
+  },
+  {
+   "sym": "ETI",
+   "name": "Ecobank Transnational Incorporated",
+   "mkt": "ngx",
+   "ex": "NGX",
+   "cur": "NGN",
+   "mcap": 1230000000000.0,
+   "price": 68.0,
+   "asof": "2026-12-16"
+  },
+  {
+   "sym": "FIDELITYBK",
+   "name": "Fidelity Bank Plc",
+   "mkt": "ngx",
+   "ex": "NGX",
+   "cur": "NGN",
+   "mcap": 1200000000000.0,
+   "price": 19.0,
+   "asof": "2026-12-16"
+  },
+  {
+   "sym": "OKOMUOIL",
+   "name": "The Okomu Oil Palm Company Plc",
+   "mkt": "ngx",
+   "ex": "NGX",
+   "cur": "NGN",
+   "mcap": 976230000000.0,
+   "price": 1023.4,
+   "asof": "2026-12-16"
+  },
+  {
+   "sym": "GUINNESS",
+   "name": "Guinness Nigeria Plc",
+   "mkt": "ngx",
+   "ex": "NGX",
+   "cur": "NGN",
+   "mcap": 926530000000.0,
+   "price": 423.0,
+   "asof": "2026-12-16"
+  },
+  {
+   "sym": "FCMB",
+   "name": "FCMB Group Plc",
+   "mkt": "ngx",
+   "ex": "NGX",
+   "cur": "NGN",
+   "mcap": 811240000000.0,
+   "price": 12.3,
+   "asof": "2026-12-16"
+  },
+  {
+   "sym": "UNILEVER",
+   "name": "Unilever Nigeria Plc",
+   "mkt": "ngx",
+   "ex": "NGX",
+   "cur": "NGN",
+   "mcap": 637700000000.0,
+   "price": 111.0,
+   "asof": "2026-12-16"
+  },
+  {
+   "sym": "NGXGROUP",
+   "name": "The Nigerian Exchange Group Plc",
+   "mkt": "ngx",
+   "ex": "NGX",
+   "cur": "NGN",
+   "mcap": 490900000000.0,
+   "price": 167.0,
+   "asof": "2026-12-16"
+  },
+  {
+   "sym": "UACN",
+   "name": "UAC of Nigeria PLC",
+   "mkt": "ngx",
+   "ex": "NGX",
+   "cur": "NGN",
+   "mcap": 481060000000.0,
+   "price": 164.4,
+   "asof": "2026-12-16"
+  },
+  {
+   "sym": "OANDO",
+   "name": "Oando PLC",
+   "mkt": "ngx",
+   "ex": "NGX",
+   "cur": "NGN",
+   "mcap": 479940000000.0,
+   "price": 46.95,
+   "asof": "2026-12-16"
+  },
+  {
+   "sym": "STERLINGNG",
+   "name": "Sterling Financial Holdings Company Plc",
+   "mkt": "ngx",
+   "ex": "NGX",
+   "cur": "NGN",
+   "mcap": 479520000000.0,
+   "price": 70.0,
+   "asof": "2026-12-16"
+  },
+  {
+   "sym": "JBERGER",
+   "name": "Julius Berger Nigeria Plc",
+   "mkt": "ngx",
+   "ex": "NGX",
+   "cur": "NGN",
+   "mcap": 447680000000.0,
+   "price": 279.8,
+   "asof": "2026-12-16"
+  },
+  {
+   "sym": "NASCON",
+   "name": "Nascon Allied Industries Plc",
+   "mkt": "ngx",
+   "ex": "NGX",
+   "cur": "NGN",
+   "mcap": 426980000000.0,
+   "price": 158.0,
+   "asof": "2026-12-16"
+  },
+  {
+   "sym": "JAIZBANK",
+   "name": "Jaiz Bank Plc",
+   "mkt": "ngx",
+   "ex": "NGX",
+   "cur": "NGN",
+   "mcap": 383470000000.0,
+   "price": 8.6,
+   "asof": "2026-12-16"
+  },
+  {
+   "sym": "CUSTODIAN",
+   "name": "Custodian Investment Plc",
+   "mkt": "ngx",
+   "ex": "NGX",
+   "cur": "NGN",
+   "mcap": 359970000000.0,
+   "price": 61.2,
+   "asof": "2026-12-16"
+  },
+  {
+   "sym": "NAHCO",
+   "name": "Nigerian Aviation Handling Company Plc",
+   "mkt": "ngx",
+   "ex": "NGX",
+   "cur": "NGN",
+   "mcap": 311850000000.0,
+   "price": 140.0,
+   "asof": "2026-12-16"
+  },
+  {
+   "sym": "BETAGLAS",
+   "name": "Beta Glass Plc",
+   "mkt": "ngx",
+   "ex": "NGX",
+   "cur": "NGN",
+   "mcap": 306880000000.0,
+   "price": 511.5,
+   "asof": "2026-12-16"
+  },
+  {
+   "sym": "TRANSCORP",
+   "name": "Transnational Corporation Plc",
+   "mkt": "ngx",
+   "ex": "NGX",
+   "cur": "NGN",
+   "mcap": 299780000000.0,
+   "price": 29.5,
+   "asof": "2026-12-16"
+  },
+  {
+   "sym": "UCAP",
+   "name": "United Capital Plc",
+   "mkt": "ngx",
+   "ex": "NGX",
+   "cur": "NGN",
+   "mcap": 295200000000.0,
+   "price": 16.4,
+   "asof": "2026-12-16"
+  },
+  {
+   "sym": "FIDSON",
+   "name": "Fidson Healthcare Plc",
+   "mkt": "ngx",
+   "ex": "NGX",
+   "cur": "NGN",
+   "mcap": 266100000000.00003,
+   "price": 88.7,
+   "asof": "2026-12-16"
+  },
+  {
+   "sym": "HONYFLOUR",
+   "name": "Honeywell Flour Mills Plc",
+   "mkt": "ngx",
+   "ex": "NGX",
+   "cur": "NGN",
+   "mcap": 261700000000.0,
+   "price": 33.0,
+   "asof": "2026-12-16"
+  },
+  {
+   "sym": "ABBEYBANK",
+   "name": "Abbey Bank Plc",
+   "mkt": "ngx",
+   "ex": "NGX",
+   "cur": "NGN",
+   "mcap": 247840000000.0,
+   "price": 6.75,
+   "asof": "2026-12-16"
+  },
+  {
+   "sym": "AAPL",
+   "name": "Apple Inc.",
+   "mkt": "us",
+   "ex": "NASDAQ",
+   "cur": "USD"
+  },
+  {
+   "sym": "MSFT",
+   "name": "Microsoft Corporation",
+   "mkt": "us",
+   "ex": "NASDAQ",
+   "cur": "USD"
+  },
+  {
+   "sym": "NVDA",
+   "name": "NVIDIA Corporation",
+   "mkt": "us",
+   "ex": "NASDAQ",
+   "cur": "USD"
+  },
+  {
+   "sym": "AMZN",
+   "name": "Amazon.com, Inc.",
+   "mkt": "us",
+   "ex": "NASDAQ",
+   "cur": "USD"
+  },
+  {
+   "sym": "GOOGL",
+   "name": "Alphabet Inc. (Google)",
+   "mkt": "us",
+   "ex": "NASDAQ",
+   "cur": "USD"
+  },
+  {
+   "sym": "META",
+   "name": "Meta Platforms, Inc. (Facebook)",
+   "mkt": "us",
+   "ex": "NASDAQ",
+   "cur": "USD"
+  },
+  {
+   "sym": "TSLA",
+   "name": "Tesla, Inc.",
+   "mkt": "us",
+   "ex": "NASDAQ",
+   "cur": "USD"
+  },
+  {
+   "sym": "BRK.B",
+   "name": "Berkshire Hathaway Inc.",
+   "mkt": "us",
+   "ex": "NYSE",
+   "cur": "USD"
+  },
+  {
+   "sym": "JPM",
+   "name": "JPMorgan Chase & Co.",
+   "mkt": "us",
+   "ex": "NYSE",
+   "cur": "USD"
+  },
+  {
+   "sym": "V",
+   "name": "Visa Inc.",
+   "mkt": "us",
+   "ex": "NYSE",
+   "cur": "USD"
+  },
+  {
+   "sym": "KO",
+   "name": "The Coca-Cola Company",
+   "mkt": "us",
+   "ex": "NYSE",
+   "cur": "USD"
+  },
+  {
+   "sym": "JNJ",
+   "name": "Johnson & Johnson",
+   "mkt": "us",
+   "ex": "NYSE",
+   "cur": "USD"
+  },
+  {
+   "sym": "WMT",
+   "name": "Walmart Inc.",
+   "mkt": "us",
+   "ex": "NASDAQ",
+   "cur": "USD"
+  },
+  {
+   "sym": "NFLX",
+   "name": "Netflix, Inc.",
+   "mkt": "us",
+   "ex": "NASDAQ",
+   "cur": "USD"
+  },
+  {
+   "sym": "AMD",
+   "name": "Advanced Micro Devices, Inc.",
+   "mkt": "us",
+   "ex": "NASDAQ",
+   "cur": "USD"
+  },
+  {
+   "sym": "NPN",
+   "name": "Naspers Limited",
+   "mkt": "af",
+   "ex": "JSE",
+   "cur": "ZAR"
+  },
+  {
+   "sym": "MTN",
+   "name": "MTN Group Limited",
+   "mkt": "af",
+   "ex": "JSE",
+   "cur": "ZAR"
+  },
+  {
+   "sym": "SBK",
+   "name": "Standard Bank Group Limited",
+   "mkt": "af",
+   "ex": "JSE",
+   "cur": "ZAR"
+  },
+  {
+   "sym": "SHP",
+   "name": "Shoprite Holdings Limited",
+   "mkt": "af",
+   "ex": "JSE",
+   "cur": "ZAR"
+  },
+  {
+   "sym": "CPI",
+   "name": "Capitec Bank Holdings Limited",
+   "mkt": "af",
+   "ex": "JSE",
+   "cur": "ZAR"
+  },
+  {
+   "sym": "SCOM",
+   "name": "Safaricom PLC",
+   "mkt": "af",
+   "ex": "NSE Kenya",
+   "cur": "KES"
+  },
+  {
+   "sym": "EQTY",
+   "name": "Equity Group Holdings PLC",
+   "mkt": "af",
+   "ex": "NSE Kenya",
+   "cur": "KES"
+  },
+  {
+   "sym": "MTNGH",
+   "name": "MTN Ghana (Scancom PLC)",
+   "mkt": "af",
+   "ex": "GSE",
+   "cur": "GHS"
+  }
+ ]
+}

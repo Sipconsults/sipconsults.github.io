@@ -217,6 +217,12 @@ details.manual{margin:22px 0 8px;border:1px solid var(--line);border-radius:6px;
 .gauge .gt{background:linear-gradient(90deg,#B42318 0 45%,#B7791F 45% 68%,#0B6B4F 68%)!important}
 @media(max-width:560px){.lt{font-size:16px;padding:13px 4px}.sheet .sh-top .pr{text-align:left}}
 
+/* purchase planner */
+.plan{margin-top:14px;background:#FFFDF8;color:var(--ink);border-radius:6px;padding:16px;border-top:4px solid #2EA078}.plan h4{margin:0 0 10px;font:600 20px var(--fr);letter-spacing:0;text-transform:none;color:var(--ink)}
+.pg{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px}.pg label{display:grid;gap:5px;font-weight:800;font-size:13.5px}.pg input,.pg select{padding:11px 12px;font-size:16px;border:1.5px solid var(--line);border-radius:4px;background:#fff;color:var(--ink)}
+.plout{margin-top:12px}.plout .k{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.plout .k div{background:#F3EEE2;border-radius:6px;padding:9px 10px}.plout .k span{display:block;font:800 10.5px var(--sans);letter-spacing:.1em;text-transform:uppercase;color:var(--ink3)}.plout .k b{font:600 18px var(--fr)}
+.plout h5{margin:12px 0 4px;font:800 12px var(--sans);letter-spacing:.12em;text-transform:uppercase;color:var(--ink3)}.plout ul{margin:0;padding-left:18px}.plout li{margin:4px 0}.plf,.plnote{font-size:12.5px;color:var(--ink3);margin:8px 0 0}
+@media(max-width:480px){.plout .k{grid-template-columns:1fr}}
 /* terminal look for the analyser */
 .az.term{background:radial-gradient(600px 260px at 100% 0%,rgba(46,160,120,.22),transparent 60%),linear-gradient(180deg,#0B1F3A,#081629);color:#E8EEF6;border:1px solid #1D3557;border-top:3px solid #2EA078;box-shadow:0 30px 60px -30px rgba(8,22,41,.7);position:relative;overflow:hidden}
 .az.term:before{content:"";position:absolute;inset:auto 0 0 0;height:120px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 600 120' preserveAspectRatio='none'%3E%3Cpath d='M0 95 L40 88 L80 92 L120 70 L160 76 L200 60 L240 66 L280 44 L320 52 L360 38 L400 46 L440 28 L480 36 L520 20 L560 26 L600 12' fill='none' stroke='%232EA078' stroke-opacity='.35' stroke-width='2'/%3E%3C/svg%3E") bottom/100% 100% no-repeat;pointer-events:none;opacity:.8}
@@ -273,7 +279,7 @@ def page():
             {"@type": "Question", "name": "Can I buy Treasury bills with small money?", "acceptedAnswer": {"@type": "Answer", "text": "Direct CBN purchase needs over ₦50 million, but many banks pool customers' money and accept from about ₦100,000."}},
             {"@type": "Question", "name": "Is SipFinance investment advice?", "acceptedAnswer": {"@type": "Answer", "text": "No. SipFinance is free education. The Stock Checker scores the figures you enter with a transparent checklist. SIPCONSULTS is not an SEC-registered investment adviser."}}]},
         {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "SIPCONSULTS", "item": BASE}, {"@type": "ListItem", "position": 2, "name": "SipFinance", "item": BASE + 'finance/'}]}]}
-    tabs = [('home', 'Home'), ('learn', 'Learn'), ('invest', 'Invest'), ('tools', 'Tools'), ('check', 'Analyse a stock')]
+    tabs = [('check', 'Analyse a stock'), ('home', 'Home'), ('learn', 'Learn'), ('invest', 'Invest'), ('tools', 'Tools')]
     toptabs = ''.join(f'<a href="#{k}" data-tab="{k}">{svg({"invest":"stocks"}.get(k,k),18)}{t}</a>' for k, t in tabs)
     bottom = ''.join(f'<a href="#{k}" data-tab="{k}">{svg({"invest":"stocks"}.get(k,k),22)}{ {"check":"Analyse"}.get(k,t) }</a>' for k, t in tabs)
     crumb = lambda name: f'<div class="crumb"><a class="back" href="#home">← SipFinance</a><span>/</span><span>{E(name)}</span></div>'
@@ -299,7 +305,7 @@ def page():
 </head>
 <body>
 <div class="spec"></div>
-<header class="top"><div class="tape" aria-hidden="true"><div class="tape-in" id="tape"></div></div><div class="wrap"><div class="bar"><a class="brand" href="#home"><span class="ic">S$</span><span><b>Sip<em>Finance</em></b><small>BY SIPCONSULTS</small></span></a><a class="home-link" href="/">SIPCONSULTS home</a></div>
+<header class="top"><div class="tape" aria-hidden="true"><div class="tape-in" id="tape"></div></div><div class="wrap"><div class="bar"><a class="brand" href="#check"><span class="ic">S$</span><span><b>Sip<em>Finance</em></b><small>BY SIPCONSULTS</small></span></a><a class="home-link" href="/">SIPCONSULTS home</a></div>
 <nav class="tabs" aria-label="SipFinance">{toptabs}</nav></div></header>
 <main class="wrap">
 
