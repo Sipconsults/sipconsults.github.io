@@ -2,40 +2,496 @@
  "updated": "2027-01-02",
  "stocks": [
   {
+   "sym": "DANGCEM",
+   "name": "Dangote Cement Plc",
+   "mkt": "ngx",
+   "ex": "NGX",
+   "cur": "NGN",
+   "sector": "Cement",
+   "about": "Dangote Cement makes and sells cement in Nigeria and several other African countries.",
+   "listed": "2010",
+   "price": 1309.7,
+   "chg": 0.0,
+   "mcap": 21940000000000,
+   "vol": 488362,
+   "eps": 74.42,
+   "dps": 45.0,
+   "bvps": 154.4,
+   "roe": 48.72,
+   "de": 0.21,
+   "fin": false,
+   "rg": 19.6,
+   "pg": 31.2,
+   "yp": 5,
+   "ma50": 1309.66,
+   "ma200": 1086.88,
+   "rsi": 61.43,
+   "analyst": "buy",
+   "risks": [
+    [
+     "Rising energy, fuel and haulage costs could squeeze the company's profit margins.",
+     "https://simplywall.st/community/narratives/ng/materials/ngse-dangcem/dangote-cement-shares/g5j69eon-dangote-cement-plc-q3-result-record-revenue-and-profit-growth-reinforce-market-leadership-amid-cost-pressures"
+    ],
+    [
+     "Swings in the naira and other African currencies could reduce the value of its earnings.",
+     "https://simplywall.st/community/narratives/ng/materials/ngse-dangcem/dangote-cement-shares/g5j69eon-dangote-cement-plc-q3-result-record-revenue-and-profit-growth-reinforce-market-leadership-amid-cost-pressures"
+    ],
+    [
+     "Rule changes and competition in the different African countries where it operates could hurt sales.",
+     "https://simplywall.st/community/narratives/ng/materials/ngse-dangcem/dangote-cement-shares/g5j69eon-dangote-cement-plc-q3-result-record-revenue-and-profit-growth-reinforce-market-leadership-amid-cost-pressures"
+    ]
+   ],
+   "flags": [],
+   "price_asof": "2026-12-31",
+   "fund_asof": "2026-09-30",
+   "fund_period": "9M 2026",
+   "src": [
+    [
+     "Dangote Cement Statistics, stockanalysis",
+     "https://stockanalysis.com/quote/ngx/DANGCEM/statistics/"
+    ],
+    [
+     "Dangote Cement Income Statement, stockanalysis",
+     "https://stockanalysis.com/quote/ngx/DANGCEM/financials/income-statement/"
+    ],
+    [
+     "Proshare: Dangote Cement declares N974.79bn PAT in Q3 2026",
+     "https://proshare.co/articles/dangote-cement-plc-declares-n974.79bn-pat-in-q3-2026-unaudited-results-sp-n1341.90"
+    ],
+    [
+     "CemNet: Dangote Cement moves into net cash",
+     "https://www.cemnet.com/News/story/182350/dangote-cement-moves-into-net-cash-as-volumes-rise.html"
+    ],
+    [
+     "Simply Wall St narrative on Dangote Cement",
+     "https://simplywall.st/community/narratives/ng/materials/ngse-dangcem/dangote-cement-shares/g5j69eon-dangote-cement-plc-q3-result-record-revenue-and-profit-growth-reinforce-market-leadership-amid-cost-pressures"
+    ],
+    [
+     "afx.kwayisi DANGCEM (listing date only)",
+     "https://afx.kwayisi.org/ngx/dangcem.html"
+    ]
+   ]
+  },
+  {
+   "sym": "MTNN",
+   "name": "MTN Nigeria Communications Plc",
+   "mkt": "ngx",
+   "ex": "NGX",
+   "cur": "NGN",
+   "sector": "Telecoms",
+   "about": "MTN Nigeria runs a mobile phone network in Nigeria, selling calls, data and digital services.",
+   "listed": "2019",
+   "price": 779.0,
+   "chg": -0.13,
+   "mcap": 16330000000000,
+   "vol": 3170000,
+   "hi52": 915.0,
+   "lo52": 511.0,
+   "eps": 72.86,
+   "bvps": 40.26,
+   "roe": 268.74,
+   "de": 3.31,
+   "fin": false,
+   "rg": 23.6,
+   "pg": 55.3,
+   "yp": 3,
+   "analyst": "buy",
+   "risks": [
+    [
+     "The company lost money in 2023 and 2024, so profits can swing sharply when the naira falls.",
+     "https://stockanalysis.com/quote/ngx/MTNN/financials/income-statement/"
+    ],
+    [
+     "Its debts, including leases, are more than three times its shareholders' equity.",
+     "https://stockanalysis.com/quote/ngx/MTNN/financials/ratios"
+    ],
+    [
+     "Fintech revenue fell 25.9% after one of its services was temporarily suspended, showing that service disruptions can hurt income.",
+     "https://nairametrics.com/2026/10/31/mtn-nigerias-9m-pre-tax-profit-rises-59-4-to-n1-80-trillion-as-revenue-hits-n4-61-trillion/"
+    ],
+    [
+     "Higher energy costs for running its network could squeeze profit.",
+     "https://nairametrics.com/2026/10/31/mtn-nigerias-9m-pre-tax-profit-rises-59-4-to-n1-80-trillion-as-revenue-hits-n4-61-trillion/"
+    ]
+   ],
+   "flags": [],
+   "price_asof": "2026-12-31",
+   "fund_asof": "2026-09-30",
+   "fund_period": "9M 2026",
+   "src": [
+    [
+     "Investing.com: MTN Nigeria historical data",
+     "https://ng.investing.com/equities/mtn-nigeria-com-historical-data"
+    ],
+    [
+     "Investing.com: MTN Nigeria overview",
+     "https://ng.investing.com/equities/mtn-nigeria-com"
+    ],
+    [
+     "Stockanalysis: MTNN ratios",
+     "https://stockanalysis.com/quote/ngx/MTNN/financials/ratios"
+    ],
+    [
+     "Stockanalysis: MTNN income statement",
+     "https://stockanalysis.com/quote/ngx/MTNN/financials/income-statement/"
+    ],
+    [
+     "Nairametrics: MTN Nigeria 9M 2026 results",
+     "https://nairametrics.com/2026/10/31/mtn-nigerias-9m-pre-tax-profit-rises-59-4-to-n1-80-trillion-as-revenue-hits-n4-61-trillion/"
+    ],
+    [
+     "MarketScreener: MTN Nigeria (analyst consensus)",
+     "https://in.marketscreener.com/quote/stock/MTN-NIGERIA-COMMUNICATION-64310001/"
+    ],
+    [
+     "afx.kwayisi MTNN (listing date only)",
+     "https://afx.kwayisi.org/ngx/mtnn.html"
+    ]
+   ]
+  },
+  {
+   "sym": "BUAFOODS",
+   "name": "BUA Foods Plc",
+   "mkt": "ngx",
+   "ex": "NGX",
+   "cur": "NGN",
+   "sector": "Food",
+   "about": "BUA Foods makes everyday foods in Nigeria such as sugar, flour and pasta.",
+   "price": 760.6,
+   "chg": 0.0,
+   "mcap": 13690000000000,
+   "vol": 54030,
+   "hi52": 967.0,
+   "lo52": 760.6,
+   "eps": 31.31,
+   "dps": 28.0,
+   "bvps": 36.66,
+   "de": 0.48,
+   "fin": false,
+   "rg": -19.35,
+   "pg": 11.15,
+   "yp": 5,
+   "risks": [
+    [
+     "Sales fell by about a fifth in the first nine months of 2026, which could hurt future profits if it continues.",
+     "https://www.proshare.co/articles/bua-foods-9m-2026-profit-after-tax-rises-11-15-as-margins-widen-and-revenue-falls-19-35"
+    ],
+    [
+     "More than half of the company's assets are money owed by related companies, with the terms not disclosed.",
+     "https://www.proshare.co/articles/bua-foods-9m-2026-profit-after-tax-rises-11-15-as-margins-widen-and-revenue-falls-19-35"
+    ],
+    [
+     "If the cost of raw materials rises again, profit margins could shrink.",
+     "https://www.proshare.co/articles/bua-foods-9m-2026-profit-after-tax-rises-11-15-as-margins-widen-and-revenue-falls-19-35"
+    ]
+   ],
+   "flags": [],
+   "price_asof": "2026-12-31",
+   "fund_asof": "2026-09-30",
+   "fund_period": "9M 2026",
+   "src": [
+    [
+     "Investing.com: BUA Foods",
+     "https://ng.investing.com/equities/bua-foods"
+    ],
+    [
+     "Stockanalysis: BUA Foods income statement",
+     "https://stockanalysis.com/quote/ngx/BUAFOODS/financials/income-statement/"
+    ],
+    [
+     "Stockanalysis: BUA Foods balance sheet",
+     "https://stockanalysis.com/quote/ngx/BUAFOODS/financials/balance-sheet/"
+    ],
+    [
+     "Proshare: BUA Foods 9M 2026 results",
+     "https://www.proshare.co/articles/bua-foods-9m-2026-profit-after-tax-rises-11-15-as-margins-widen-and-revenue-falls-19-35"
+    ]
+   ]
+  },
+  {
+   "sym": "BUACEMENT",
+   "name": "BUA Cement Plc",
+   "mkt": "ngx",
+   "ex": "NGX",
+   "cur": "NGN",
+   "sector": "Cement",
+   "about": "BUA Cement makes and sells cement in Nigeria for building houses, roads and other projects.",
+   "price": 290.0,
+   "chg": 0.0,
+   "mcap": 9820000000000,
+   "vol": 737000,
+   "hi52": 460.0,
+   "lo52": 173.0,
+   "eps": 15.63,
+   "dps": 10.0,
+   "bvps": 23.55,
+   "roe": 75.27,
+   "de": 0.82,
+   "fin": false,
+   "rg": 26.55,
+   "pg": 59.77,
+   "yp": 5,
+   "analyst": "sell",
+   "risks": [
+    [
+     "Net debt, including a bond, rose to about N390bn from N246bn, which adds interest costs.",
+     "https://www.proshare.co/articles/bua-cement-9m-2026-profit-after-tax-rises-59-77-as-gross-margin-widens-to-57-08"
+    ],
+    [
+     "Cement prices could soften as competitors add new factories, or input costs could climb.",
+     "https://www.proshare.co/articles/bua-cement-9m-2026-profit-after-tax-rises-59-77-as-gross-margin-widens-to-57-08"
+    ],
+    [
+     "A small group of owners holds most of the shares, and new free float rules from the market regulator could affect the company.",
+     "https://www.proshare.co/articles/bua-cement-9m-2026-profit-after-tax-rises-59-77-as-gross-margin-widens-to-57-08"
+    ]
+   ],
+   "flags": [],
+   "price_asof": "2026-12-31",
+   "fund_asof": "2026-09-30",
+   "fund_period": "9M 2026",
+   "src": [
+    [
+     "Investing.com: BUA Cement",
+     "https://ng.investing.com/equities/bua-cement-plc"
+    ],
+    [
+     "Stockanalysis: BUA Cement statistics",
+     "https://stockanalysis.com/quote/ngx/BUACEMENT/statistics/"
+    ],
+    [
+     "Stockanalysis: BUA Cement financials",
+     "https://stockanalysis.com/quote/ngx/BUACEMENT/financials"
+    ],
+    [
+     "Proshare: BUA Cement 9M 2026 results",
+     "https://www.proshare.co/articles/bua-cement-9m-2026-profit-after-tax-rises-59-77-as-gross-margin-widens-to-57-08"
+    ]
+   ]
+  },
+  {
+   "sym": "SEPLAT",
+   "name": "Seplat Energy Plc",
+   "mkt": "ngx",
+   "ex": "NGX",
+   "cur": "NGN",
+   "sector": "Oil and Gas",
+   "about": "Seplat Energy pumps and sells crude oil and natural gas from fields in Nigeria.",
+   "price": 15918.6,
+   "chg": 0.0,
+   "mcap": 9550204884000,
+   "vol": 68960,
+   "hi52": 16298.96,
+   "lo52": 5610.0,
+   "eps": 713.03,
+   "fin": false,
+   "rg": 12.51,
+   "pg": 142.47,
+   "risks": [
+    [
+     "A fall in oil prices would cut the company's revenue and profit.",
+     "https://proshare.co/articles/seplat-energy-9m-2026-profit-after-tax-rises-142-47-on-higher-oil-prices-and-output"
+    ],
+    [
+     "Income tax took about 74% of pre-tax profit, so tax rules have a big effect on what is left for shareholders.",
+     "https://proshare.co/articles/seplat-energy-9m-2026-profit-after-tax-rises-142-47-on-higher-oil-prices-and-output"
+    ],
+    [
+     "A stronger naira lowers the naira value of its dollar earnings and assets.",
+     "https://proshare.co/articles/seplat-energy-9m-2026-profit-after-tax-rises-142-47-on-higher-oil-prices-and-output"
+    ]
+   ],
+   "flags": [],
+   "price_asof": "2026-12-31",
+   "fund_asof": "2026-09-30",
+   "fund_period": "9M 2026",
+   "src": [
+    [
+     "Investing.com: Seplat (Lagos)",
+     "https://ng.investing.com/equities/seplat-petroleum-development?cid=101729"
+    ],
+    [
+     "Stockanalysis: Nigerian Stock Exchange list (price check)",
+     "https://stockanalysis.com/list/nigerian-stock-exchange"
+    ],
+    [
+     "Proshare: Seplat Energy 9M 2026 results",
+     "https://proshare.co/articles/seplat-energy-9m-2026-profit-after-tax-rises-142-47-on-higher-oil-prices-and-output"
+    ]
+   ]
+  },
+  {
+   "sym": "ARADEL",
+   "name": "Aradel Holdings Plc",
+   "mkt": "ngx",
+   "ex": "NGX",
+   "cur": "NGN",
+   "sector": "Oil and Gas",
+   "about": "Aradel Holdings produces oil and gas in Nigeria and also refines crude oil into fuels.",
+   "price": 1051.0,
+   "chg": 0.77,
+   "mcap": 4570000000000,
+   "vol": 1290000,
+   "hi52": 2024.0,
+   "lo52": 724.0,
+   "eps": 150.29,
+   "bvps": 332.13,
+   "roe": 32.2,
+   "de": 0.78,
+   "fin": false,
+   "rg": 633.0,
+   "pg": -41.74,
+   "yp": 5,
+   "risks": [
+    [
+     "Finance costs linked to acquisitions rose to about N841bn, cutting profit sharply.",
+     "https://www.proshare.co/articles/aradel-holdings-9m-2026-revenue-rises-sevenfold-as-finance-costs-and-tax-cut-profit"
+    ],
+    [
+     "Income tax took about 94% of pre-tax profit in the first nine months of 2026.",
+     "https://www.proshare.co/articles/aradel-holdings-9m-2026-revenue-rises-sevenfold-as-finance-costs-and-tax-cut-profit"
+    ],
+    [
+     "Pipeline explosions and other stoppages can interrupt oil and gas production.",
+     "https://www.proshare.co/articles/aradel-holdings-9m-2026-revenue-rises-sevenfold-as-finance-costs-and-tax-cut-profit"
+    ],
+    [
+     "The company still owes about N1.32trn in extra payments for past acquisitions.",
+     "https://www.proshare.co/articles/aradel-holdings-9m-2026-revenue-rises-sevenfold-as-finance-costs-and-tax-cut-profit"
+    ]
+   ],
+   "flags": [],
+   "price_asof": "2026-12-31",
+   "fund_asof": "2026-09-30",
+   "fund_period": "9M 2026",
+   "src": [
+    [
+     "Investing.com: Aradel Holdings",
+     "https://ng.investing.com/equities/aradel-holdings"
+    ],
+    [
+     "Stockanalysis: Aradel statistics",
+     "https://stockanalysis.com/quote/ngx/ARADEL/statistics"
+    ],
+    [
+     "Stockanalysis: Aradel income statement",
+     "https://stockanalysis.com/quote/ngx/ARADEL/financials/income-statement/"
+    ],
+    [
+     "Proshare: Aradel Holdings 9M 2026 results",
+     "https://www.proshare.co/articles/aradel-holdings-9m-2026-revenue-rises-sevenfold-as-finance-costs-and-tax-cut-profit"
+    ]
+   ]
+  },
+  {
+   "sym": "FIRSTHOLDCO",
+   "name": "First HoldCo Plc",
+   "mkt": "ngx",
+   "ex": "NGX",
+   "cur": "NGN",
+   "sector": "Banking",
+   "about": "First HoldCo owns First Bank of Nigeria and other financial businesses that take deposits, lend money and offer financial services.",
+   "price": 108.0,
+   "chg": 6.82,
+   "mcap": 4910000000000,
+   "hi52": 165.0,
+   "lo52": 40.6,
+   "eps": 9.63,
+   "fin": true,
+   "rg": -11.07,
+   "pg": -33.84,
+   "yp": 5,
+   "risks": [
+    [
+     "Earnings per share over the last 12 months to September 2026 fell about 34% from a year earlier, so profits have been shrinking.",
+     "https://stockanalysis.com/quote/ngx/FIRSTHOLDCO/financials/"
+    ],
+    [
+     "Revenue over the last 12 months to September 2026 was about 11% lower than a year earlier.",
+     "https://stockanalysis.com/quote/ngx/FIRSTHOLDCO/financials/"
+    ],
+    [
+     "The share price has swung widely, between 40.60 and 165.00 naira over the past year, so it can move sharply in either direction.",
+     "https://stockanalysis.com/quote/ngx/FIRSTHOLDCO/"
+    ]
+   ],
+   "flags": [],
+   "price_asof": "2026-12-31",
+   "fund_asof": "2026-09-30",
+   "fund_period": "TTM Sep 2026",
+   "src": [
+    [
+     "First HoldCo quote (Investing.com Nigeria)",
+     "https://ng.investing.com/equities/fbn-holdings"
+    ],
+    [
+     "First HoldCo market cap (stockanalysis)",
+     "https://stockanalysis.com/quote/ngx/FIRSTHOLDCO/market-cap/"
+    ],
+    [
+     "First HoldCo quote (stockanalysis)",
+     "https://stockanalysis.com/quote/ngx/FIRSTHOLDCO/"
+    ],
+    [
+     "First HoldCo financials (stockanalysis)",
+     "https://stockanalysis.com/quote/ngx/FIRSTHOLDCO/financials/"
+    ]
+   ],
+   "vol": 19020000
+  },
+  {
    "sym": "ZENITHBANK",
    "name": "Zenith Bank Plc",
    "mkt": "ngx",
    "ex": "NGX",
    "cur": "NGN",
    "sector": "Banking",
-   "fin": true,
-   "about": "Zenith Bank provides banking and other financial services to companies and individuals in Nigeria, the rest of Africa and abroad.",
-   "price": 107.7,
-   "mcap": 4420000000000.0,
-   "vol": 26517879,
+   "about": "Zenith Bank is one of Nigeria's largest banks, keeping customers' money safe, lending to people and businesses and handling payments.",
+   "price": 111.0,
+   "chg": 2.78,
+   "mcap": 4560000000000,
+   "vol": 25060000,
    "hi52": 136.9,
-   "lo52": 59.95,
+   "lo52": 65.0,
    "eps": 23.13,
    "dps": 10.0,
-   "bvps": 123.79,
+   "bvps": 123.4,
    "roe": 19.43,
-   "rg": 12.0,
-   "pg": -7.8,
-   "ma50": 111.65,
-   "ma200": 118.64,
-   "rsi": 53.41,
-   "next_results": "2027-01-29",
-   "price_asof": "2026-12-24",
+   "fin": true,
+   "rg": 11.95,
+   "pg": -7.76,
+   "yp": 5,
+   "analyst": "buy",
+   "risks": [
+    [
+     "Earnings per share over the last 12 months to September 2026 were about 8% lower than a year earlier, after a 23% fall in 2025.",
+     "https://stockanalysis.com/quote/ngx/ZENITHBANK/financials/"
+    ],
+    [
+     "Net income over the last 12 months to September 2026 was lower than in full year 2025, so profit is not growing even though revenue is.",
+     "https://stockanalysis.com/quote/ngx/ZENITHBANK/financials/"
+    ],
+    [
+     "The share price fell from a 52 week high of 136.90 naira to about 111 naira, showing it can drop sharply.",
+     "https://ng.investing.com/equities/zenithbank"
+    ]
+   ],
+   "flags": [],
+   "price_asof": "2026-12-31",
    "fund_asof": "2026-09-30",
-   "fund_period": "Last 12 months to Sep 2026",
+   "fund_period": "TTM Sep 2026",
    "src": [
     [
-     "StockAnalysis: Zenith Bank statistics",
+     "Zenith Bank quote (Investing.com Nigeria)",
+     "https://ng.investing.com/equities/zenithbank"
+    ],
+    [
+     "Zenith Bank statistics (stockanalysis)",
      "https://stockanalysis.com/quote/ngx/ZENITHBANK/statistics"
     ],
     [
-     "StockAnalysis: Zenith Bank overview",
-     "https://stockanalysis.com/quote/ngx/ZENITHBANK"
+     "Zenith Bank financials (stockanalysis)",
+     "https://stockanalysis.com/quote/ngx/ZENITHBANK/financials/"
     ]
    ]
   },
@@ -46,56 +502,760 @@
    "ex": "NGX",
    "cur": "NGN",
    "sector": "Banking",
-   "fin": true,
-   "about": "GTCO is the holding company for Guaranty Trust Bank, which offers banking services in Nigeria and several other African countries.",
-   "price": 122.0,
-   "mcap": 4460000000000.0,
-   "vol": 21995419,
-   "eps": 23.05,
+   "about": "GTCO owns Guaranty Trust Bank and other financial firms that take deposits, give loans and offer payment and investment services.",
+   "price": 115.0,
+   "chg": 0.97,
+   "mcap": 4200000000000,
+   "vol": 24640000,
+   "hi52": 156.95,
+   "lo52": 93.0,
+   "eps": 21.39,
    "dps": 12.76,
-   "bvps": 90.37,
-   "roe": 26.34,
-   "ma50": 129.99,
-   "ma200": 124.49,
-   "rsi": 23.41,
-   "price_asof": "2026-10-23",
-   "fund_asof": "2026-06-30",
-   "fund_period": "Last 12 months to Jun 2026",
+   "fin": true,
+   "rg": 21.05,
+   "pg": 11.73,
+   "yp": 5,
+   "risks": [
+    [
+     "Full year 2025 earnings per share fell about 28% from 2024, showing profits can drop sharply from one year to the next.",
+     "https://stockanalysis.com/quote/ngx/GTCO/financials/"
+    ],
+    [
+     "Net income over the last 12 months to September 2026 was still below the full year 2025 level.",
+     "https://stockanalysis.com/quote/ngx/GTCO/financials/"
+    ],
+    [
+     "The share price is well below its 52 week high of 156.95 naira, so shareholders who bought near the top have lost money.",
+     "https://ng.investing.com/equities/guaranty-bnk"
+    ]
+   ],
+   "flags": [],
+   "price_asof": "2026-12-31",
+   "fund_asof": "2026-09-30",
+   "fund_period": "TTM Sep 2026",
    "src": [
     [
-     "StockAnalysis: GTCO statistics",
-     "https://stockanalysis.com/quote/ngx/GTCO/statistics/"
+     "GTCO quote (Investing.com Nigeria)",
+     "https://ng.investing.com/equities/guaranty-bnk"
+    ],
+    [
+     "GTCO financials (stockanalysis)",
+     "https://stockanalysis.com/quote/ngx/GTCO/financials/"
     ]
    ]
   },
   {
-   "sym": "MSFT",
-   "name": "Microsoft Corporation",
-   "mkt": "us",
-   "ex": "NASDAQ",
-   "cur": "USD",
-   "sector": "Software",
-   "about": "Microsoft makes software such as Windows and Office and runs the Azure cloud computing business.",
-   "price": 457.31,
-   "mcap": 3400000000000.0,
-   "vol": 24234175,
-   "eps": 19.15,
-   "dps": 3.92,
-   "bvps": 63.34,
-   "roe": 34.22,
-   "de": 0.28,
-   "ma50": 489.88,
-   "ma200": 451.71,
-   "rsi": 45.18,
-   "analyst": "buy",
-   "next_results": "2027-01-27",
+   "sym": "TRANSCOHOT",
+   "name": "Transcorp Hotels Plc",
+   "mkt": "ngx",
+   "ex": "NGX",
+   "cur": "NGN",
+   "sector": "Hotels",
+   "about": "Transcorp Hotels runs large hotels in Nigeria, such as the Transcorp Hilton in Abuja, earning money from rooms, food and events.",
+   "listed": "2015",
+   "price": 386.0,
+   "chg": 9.85,
+   "mcap": 3950000000000,
+   "vol": 36880,
+   "hi52": 386.0,
+   "lo52": 170.9,
+   "eps": 2.21,
+   "dps": 1.3,
+   "fin": false,
+   "rg": 2.42,
+   "yp": 5,
+   "risks": [
+    [
+     "Revenue growth slowed to about 2% over the 12 months to September 2026, after growing 38% in 2025.",
+     "https://stockanalysis.com/quote/ngx/TRANSCOHOT/revenue/"
+    ],
+    [
+     "Only about 37,000 shares trade on an average day, so it can be hard to buy or sell shares quickly without moving the price.",
+     "https://ng.investing.com/equities/transcorp-hotels-plc"
+    ],
+    [
+     "The share price is about 175 times earnings per share of 2.21 naira, so it could fall a lot if profits disappoint.",
+     "https://ng.investing.com/equities/transcorp-hotels-plc"
+    ]
+   ],
+   "flags": [],
    "price_asof": "2026-12-31",
    "fund_asof": "2026-09-30",
-   "fund_period": "Last 12 months to Sep 2026",
+   "fund_period": "TTM Sep 2026",
    "src": [
     [
-     "StockAnalysis: Microsoft statistics",
-     "https://stockanalysis.com/stocks/MSFT/statistics/"
+     "Transcorp Hotels quote (Investing.com Nigeria)",
+     "https://ng.investing.com/equities/transcorp-hotels-plc"
+    ],
+    [
+     "Transcorp Hotels revenue (stockanalysis)",
+     "https://stockanalysis.com/quote/ngx/TRANSCOHOT/revenue/"
+    ],
+    [
+     "Transcorp Hotels financials (stockanalysis)",
+     "https://stockanalysis.com/quote/ngx/TRANSCOHOT/financials"
+    ],
+    [
+     "Transcorp Hotels (afx.kwayisi.org, listing date)",
+     "https://afx.kwayisi.org/ngx/transcohot.html"
+    ]
+   ]
+  },
+  {
+   "sym": "STANBIC",
+   "name": "Stanbic IBTC Holdings PLC",
+   "mkt": "ngx",
+   "ex": "NGX",
+   "cur": "NGN",
+   "sector": "Banking",
+   "about": "Stanbic IBTC owns a Nigerian bank plus pension, asset management and stockbroking businesses, and is part of South Africa's Standard Bank group.",
+   "price": 165.0,
+   "chg": 3.77,
+   "mcap": 2620000000000,
+   "vol": 4480000,
+   "hi52": 188.55,
+   "lo52": 100.0,
+   "eps": 29.4,
+   "dps": 6.5,
+   "bvps": 89.26,
+   "roe": 37.88,
+   "fin": true,
+   "rg": 34.51,
+   "pg": 40.74,
+   "yp": 5,
+   "analyst": "mix",
+   "risks": [
+    [
+     "In 2021 earnings per share fell about 33%, showing that profits can drop when conditions in Nigeria get harder.",
+     "https://stockanalysis.com/quote/ngx/STANBIC/financials/"
+    ],
+    [
+     "The share price is below its 52 week high of 188.55 naira and has ranged as low as 100 naira, so it can swing a lot.",
+     "https://ng.investing.com/equities/stanbicibtc-hl"
+    ],
+    [
+     "Analysts covering the stock rate it Hold, with an average price target of 158.60 naira, below the current price.",
+     "https://stockanalysis.com/quote/ngx/STANBIC/statistics/"
+    ]
+   ],
+   "flags": [],
+   "price_asof": "2026-12-31",
+   "fund_asof": "2026-09-30",
+   "fund_period": "TTM Sep 2026",
+   "src": [
+    [
+     "Stanbic IBTC quote (Investing.com Nigeria)",
+     "https://ng.investing.com/equities/stanbicibtc-hl"
+    ],
+    [
+     "Stanbic IBTC statistics (stockanalysis)",
+     "https://stockanalysis.com/quote/ngx/STANBIC/statistics/"
+    ],
+    [
+     "Stanbic IBTC financials (stockanalysis)",
+     "https://stockanalysis.com/quote/ngx/STANBIC/financials/"
+    ]
+   ]
+  },
+  {
+   "sym": "NB",
+   "name": "Nigerian Breweries Plc",
+   "mkt": "ngx",
+   "ex": "NGX",
+   "cur": "NGN",
+   "sector": "Beverages",
+   "about": "Nigerian Breweries makes and sells beers and soft drinks such as Star, Gulder and Maltina across Nigeria.",
+   "price": 68.0,
+   "chg": 0.74,
+   "mcap": 2110000000000,
+   "vol": 4520000,
+   "hi52": 103.0,
+   "lo52": 62.05,
+   "eps": 4.12,
+   "dps": 0,
+   "bvps": 21.54,
+   "roe": 21.04,
+   "fin": false,
+   "rg": 7.31,
+   "pg": 26.25,
+   "yp": 3,
+   "analyst": "buy",
+   "risks": [
+    [
+     "The company made large losses in 2023 and 2024, so profits have been unreliable.",
+     "https://stockanalysis.com/quote/ngx/NB/financials"
+    ],
+    [
+     "No dividends were paid for 2023, 2024 or 2025, so shareholders have not received cash payouts recently.",
+     "https://stockanalysis.com/quote/ngx/NB/financials"
+    ],
+    [
+     "The share price is far below its 52 week high of 103 naira and close to its low of 62.05 naira.",
+     "https://ng.investing.com/equities/nig-brew"
+    ]
+   ],
+   "flags": [],
+   "price_asof": "2026-12-31",
+   "fund_asof": "2026-09-30",
+   "fund_period": "TTM Sep 2026",
+   "src": [
+    [
+     "Nigerian Breweries quote (Investing.com Nigeria)",
+     "https://ng.investing.com/equities/nig-brew"
+    ],
+    [
+     "Nigerian Breweries statistics (stockanalysis)",
+     "https://stockanalysis.com/quote/ngx/NB/statistics"
+    ],
+    [
+     "Nigerian Breweries financials (stockanalysis)",
+     "https://stockanalysis.com/quote/ngx/NB/financials"
+    ],
+    [
+     "Nigerian Breweries balance sheet (stockanalysis)",
+     "https://stockanalysis.com/quote/ngx/NB/financials/balance-sheet/"
+    ]
+   ]
+  },
+  {
+   "sym": "NESTLE",
+   "name": "Nestle Nigeria Plc",
+   "mkt": "ngx",
+   "ex": "NGX",
+   "cur": "NGN",
+   "sector": "Food and drinks",
+   "about": "Nestle Nigeria makes and sells everyday foods and drinks such as Maggi seasoning, Milo and Golden Morn cereal.",
+   "listed": "1979",
+   "price": 2650.0,
+   "chg": 0.0,
+   "mcap": 2100000000000,
+   "vol": 145340,
+   "hi52": 3395.0,
+   "lo52": 1958.0,
+   "eps": 171.39,
+   "dps": 0,
+   "bvps": 146.69,
+   "roe": 281.36,
+   "de": 3.67,
+   "fin": false,
+   "rg": 10.33,
+   "pg": 47.42,
+   "yp": 3,
+   "analyst": "buy",
+   "risks": [
+    [
+     "The company has heavy debt of about 426 billion naira against only about 116 billion naira of shareholders' equity at September 2026.",
+     "https://stockanalysis.com/quote/ngx/NESTLE/financials/balance-sheet/"
+    ],
+    [
+     "It made big losses in 2023 and 2024, so profits can swing sharply.",
+     "https://stockanalysis.com/quote/ngx/NESTLE/financials/"
+    ],
+    [
+     "No dividends were paid for 2023, 2024 or 2025, after years of regular payouts.",
+     "https://stockanalysis.com/quote/ngx/NESTLE/financials/"
+    ]
+   ],
+   "flags": [],
+   "price_asof": "2026-12-31",
+   "fund_asof": "2026-09-30",
+   "fund_period": "TTM Sep 2026",
+   "src": [
+    [
+     "Nestle Nigeria quote (Investing.com Nigeria)",
+     "https://ng.investing.com/equities/nestle-nig"
+    ],
+    [
+     "Nestle Nigeria statistics (stockanalysis)",
+     "https://stockanalysis.com/quote/ngx/NESTLE/statistics"
+    ],
+    [
+     "Nestle Nigeria financials (stockanalysis)",
+     "https://stockanalysis.com/quote/ngx/NESTLE/financials/"
+    ],
+    [
+     "Nestle Nigeria balance sheet (stockanalysis)",
+     "https://stockanalysis.com/quote/ngx/NESTLE/financials/balance-sheet/"
+    ],
+    [
+     "Nestle Nigeria (afx.kwayisi.org, listing date)",
+     "https://afx.kwayisi.org/ngx/nestle.html"
+    ]
+   ]
+  },
+  {
+   "sym": "GEREGU",
+   "name": "Geregu Power Plc",
+   "mkt": "ngx",
+   "ex": "NGX",
+   "cur": "NGN",
+   "sector": "Power",
+   "about": "Geregu Power runs a gas power plant in Nigeria and sells the electricity it makes through the national grid.",
+   "price": 825.7,
+   "chg": 0.0,
+   "mcap": 2064000000000,
+   "vol": 37060,
+   "hi52": 1141.5,
+   "lo52": 825.7,
+   "eps": 3.22,
+   "dps": 9.0,
+   "bvps": 15.45,
+   "roe": 21.03,
+   "de": 1.71,
+   "fin": false,
+   "rg": -49.48,
+   "pg": -71.61,
+   "yp": 5,
+   "risks": [
+    [
+     "Profit has fallen sharply, with trailing earnings per share down about 72% and trailing revenue down about 49% from a year earlier.",
+     "https://stockanalysis.com/quote/ngx/GEREGU/financials/"
+    ],
+    [
+     "The company carries debt of about 1.7 times its shareholders' equity, which raises the cost of borrowing and the risk if cash flow weakens.",
+     "https://stockanalysis.com/quote/ngx/GEREGU/statistics/"
+    ],
+    [
+     "The shares trade in very small amounts and the price has not moved for months, so it can be hard to buy or sell at a fair price.",
+     "https://stockanalysis.com/quote/ngx/GEREGU/history"
+    ],
+    [
+     "Almost all of its power is sold to one buyer, Nigerian Bulk Electricity Trading, so delays in payment from the power sector can hurt it.",
+     "https://stockanalysis.com/quote/ngx/GEREGU/company"
+    ]
+   ],
+   "flags": [],
+   "price_asof": "2026-12-31",
+   "fund_asof": "2026-09-30",
+   "fund_period": "TTM Sep 2026",
+   "src": [
+    [
+     "Investing.com Geregu Power",
+     "https://uk.investing.com/equities/geregu-power"
+    ],
+    [
+     "MarketScreener Geregu Power",
+     "https://www.marketscreener.com/quote/stock/GEREGU-POWER-PLC-145003356/"
+    ],
+    [
+     "StockAnalysis GEREGU financials",
+     "https://stockanalysis.com/quote/ngx/GEREGU/financials/"
+    ],
+    [
+     "StockAnalysis GEREGU statistics",
+     "https://stockanalysis.com/quote/ngx/GEREGU/statistics/"
+    ],
+    [
+     "StockAnalysis GEREGU history",
+     "https://stockanalysis.com/quote/ngx/GEREGU/history"
+    ],
+    [
+     "StockAnalysis GEREGU company",
+     "https://stockanalysis.com/quote/ngx/GEREGU/company"
+    ]
+   ]
+  },
+  {
+   "sym": "PRESCO",
+   "name": "Presco Plc",
+   "mkt": "ngx",
+   "ex": "NGX",
+   "cur": "NGN",
+   "sector": "Agriculture",
+   "about": "Presco grows oil palm trees in Nigeria and turns the fruit into palm oil and related products.",
+   "price": 1620.7,
+   "chg": 0.0,
+   "mcap": 1890000000000,
+   "vol": 381140,
+   "hi52": 2315.4,
+   "lo52": 1450.0,
+   "eps": 107.65,
+   "bvps": 422.0,
+   "roe": 35.06,
+   "de": 0.29,
+   "fin": false,
+   "rg": 0.74,
+   "pg": 0.35,
+   "yp": 5,
+   "analyst": "mix",
+   "risks": [
+    [
+     "Group profit after tax grew only 0.35% in the first nine months of 2026, after much faster growth before, so earnings may be levelling off.",
+     "https://www.thisdaylive.com/2026/11/05/presco-grows-profit-by-8-5-to-n151-5bn-in-nine-months/"
+    ],
+    [
+     "Falling edible oil prices and high inflation in Nigeria are putting pressure on the business.",
+     "https://nairametrics.com/2026/10/30/presco-plc-delivers-8-5-profit-growth-to-%e2%82%a6151-5-billion-despite-global-geopolitical-tensions-and-domestic-edible-oil-business-pressures/"
+    ],
+    [
+     "The group still had about 137 billion naira of borrowings at September 2026, so interest costs remain a burden.",
+     "https://nairametrics.com/2026/10/30/presco-plc-delivers-8-5-profit-growth-to-%e2%82%a6151-5-billion-despite-global-geopolitical-tensions-and-domestic-edible-oil-business-pressures/"
+    ]
+   ],
+   "flags": [],
+   "price_asof": "2026-12-31",
+   "fund_asof": "2026-09-30",
+   "fund_period": "9M 2026",
+   "src": [
+    [
+     "Investing.com Presco",
+     "https://uk.investing.com/equities/presco"
+    ],
+    [
+     "mystocks.africa Presco",
+     "https://mystocks.africa/stocks/presco-plc.md"
+    ],
+    [
+     "StockAnalysis PRESCO statistics",
+     "https://stockanalysis.com/quote/ngx/PRESCO/statistics/"
+    ],
+    [
+     "StockAnalysis PRESCO financials",
+     "https://stockanalysis.com/quote/ngx/PRESCO/financials/"
+    ],
+    [
+     "ThisDay: Presco 9M 2026",
+     "https://www.thisdaylive.com/2026/11/05/presco-grows-profit-by-8-5-to-n151-5bn-in-nine-months/"
+    ],
+    [
+     "Nairametrics: Presco 9M 2026",
+     "https://nairametrics.com/2026/10/30/presco-plc-delivers-8-5-profit-growth-to-%e2%82%a6151-5-billion-despite-global-geopolitical-tensions-and-domestic-edible-oil-business-pressures/"
+    ]
+   ]
+  },
+  {
+   "sym": "TRANSPOWER",
+   "name": "Transcorp Power Plc",
+   "mkt": "ngx",
+   "ex": "NGX",
+   "cur": "NGN",
+   "sector": "Power",
+   "about": "Transcorp Power owns and runs the Ughelli gas power plant in Delta State and sells the electricity to the national grid.",
+   "listed": "2024",
+   "price": 232.0,
+   "chg": 0.0,
+   "mcap": 1740000000000,
+   "vol": 799290,
+   "hi52": 307.0,
+   "lo52": 178.0,
+   "eps": 10.6,
+   "dps": 5.5,
+   "bvps": 26.64,
+   "roe": 44.16,
+   "de": 0.37,
+   "fin": false,
+   "rg": -8.97,
+   "pg": -11.67,
+   "risks": [
+    [
+     "Trailing revenue fell about 9% and earnings per share fell about 12% compared with a year earlier.",
+     "https://stockanalysis.com/quote/ngx/TRANSPOWER/financials/"
+    ],
+    [
+     "The share price was still about a quarter below its level a year earlier, showing how much it can swing.",
+     "https://stockanalysis.com/quote/ngx/TRANSPOWER/statistics"
+    ],
+    [
+     "The company depends on one power plant and on payments from Nigeria's power market, so plant outages or unpaid bills would hurt its income.",
+     "https://mystocks.africa/stocks/transcorp-power-plc-ngx.md"
+    ]
+   ],
+   "flags": [],
+   "price_asof": "2026-12-31",
+   "fund_asof": "2026-09-30",
+   "fund_period": "TTM Sep 2026",
+   "src": [
+    [
+     "Investing.com Transcorp Power",
+     "https://uk.investing.com/equities/transcorp-power"
+    ],
+    [
+     "mystocks.africa Transcorp Power",
+     "https://mystocks.africa/stocks/transcorp-power-plc-ngx.md"
+    ],
+    [
+     "StockAnalysis TRANSPOWER statistics",
+     "https://stockanalysis.com/quote/ngx/TRANSPOWER/statistics"
+    ],
+    [
+     "StockAnalysis TRANSPOWER financials",
+     "https://stockanalysis.com/quote/ngx/TRANSPOWER/financials/"
+    ],
+    [
+     "AFX Transcorp Power (listing date)",
+     "https://afx.kwayisi.org/ngx/transpower.html"
+    ]
+   ]
+  },
+  {
+   "sym": "UBA",
+   "name": "United Bank for Africa Plc",
+   "mkt": "ngx",
+   "ex": "NGX",
+   "cur": "NGN",
+   "sector": "Banking",
+   "about": "UBA is a large Nigerian bank that takes deposits, gives loans and offers banking services in about 20 African countries.",
+   "listed": "1970",
+   "price": 42.05,
+   "chg": 2.56,
+   "mcap": 1860000000000,
+   "vol": 24260000,
+   "hi52": 55.2,
+   "lo52": 35.1,
+   "eps": 5.5,
+   "dps": 0,
+   "bvps": 94.51,
+   "roe": 9.05,
+   "fin": true,
+   "rg": 2.83,
+   "pg": -25.29,
+   "yp": 5,
+   "analyst": "buy",
+   "risks": [
+    [
+     "Profit after tax fell about 25% in the first nine months of 2026 as charges for bad loans rose more than five times.",
+     "https://proshare.co/articles/uba-9m-2026-profit-after-tax-falls-25-29-as-loan-impairment-charges-rise-more-than-five-fold"
+    ],
+    [
+     "Currency moves caused a translation loss of about 265 billion naira in nine months, because much of the bank's business is outside Nigeria.",
+     "https://proshare.co/articles/uba-9m-2026-profit-after-tax-falls-25-29-as-loan-impairment-charges-rise-more-than-five-fold"
+    ],
+    [
+     "The bank paid no dividend to shareholders in the first nine months of 2026, against about 103 billion naira a year earlier.",
+     "https://proshare.co/articles/uba-9m-2026-profit-after-tax-falls-25-29-as-loan-impairment-charges-rise-more-than-five-fold"
+    ],
+    [
+     "Trailing earnings per share were down about 72% from a year earlier.",
+     "https://stockanalysis.com/quote/ngx/UBA/financials/"
+    ]
+   ],
+   "flags": [],
+   "price_asof": "2026-12-31",
+   "fund_asof": "2026-09-30",
+   "fund_period": "9M 2026",
+   "src": [
+    [
+     "Investing.com UBA",
+     "https://uk.investing.com/equities/uba"
+    ],
+    [
+     "mystocks.africa UBA",
+     "https://mystocks.africa/stocks/united-bank-for-africa-plc-ngx.md"
+    ],
+    [
+     "StockAnalysis UBA statistics",
+     "https://stockanalysis.com/quote/ngx/UBA/statistics"
+    ],
+    [
+     "StockAnalysis UBA financials",
+     "https://stockanalysis.com/quote/ngx/UBA/financials/"
+    ],
+    [
+     "Proshare: UBA 9M 2026",
+     "https://proshare.co/articles/uba-9m-2026-profit-after-tax-falls-25-29-as-loan-impairment-charges-rise-more-than-five-fold"
+    ],
+    [
+     "AFX UBA (listing date)",
+     "https://afx.kwayisi.org/ngx/uba.html"
+    ]
+   ]
+  },
+  {
+   "sym": "INTBREW",
+   "name": "International Breweries Plc",
+   "mkt": "ngx",
+   "ex": "NGX",
+   "cur": "NGN",
+   "sector": "Beverages",
+   "about": "International Breweries makes and sells beer and malt drinks in Nigeria and is controlled by the global brewer AB InBev.",
+   "price": 9.3,
+   "chg": -2.62,
+   "mcap": 1570000000000,
+   "vol": 1310000,
+   "hi52": 15.5,
+   "lo52": 7.85,
+   "eps": 0.28,
+   "dps": 0.5,
+   "bvps": 2.79,
+   "roe": 9.74,
+   "de": 0.07,
+   "fin": false,
+   "rg": 2.12,
+   "pg": -5.74,
+   "analyst": "sell",
+   "risks": [
+    [
+     "Profit after tax fell about 6% in the first nine months of 2026 because the tax bill more than doubled.",
+     "https://www.thisdaylive.com/2026/10/27/international-breweriess-profit-drops-by-5-74-to-n54-51bn-in-9-months/"
+    ],
+    [
+     "Marketing, distribution and admin costs rose about 26%, eating into the gains from sales.",
+     "https://ngnmarket.com/blog/international-breweries-9m-profit-falls-5-7-to-n54-51bn-as-tax-charge-jumps-119"
+    ],
+    [
+     "AB InBev owns about 96% of the company, leaving only a small free float, so trading can be thin and minority shareholders have little say.",
+     "https://www.thisdaylive.com/2026/10/27/international-breweriess-profit-drops-by-5-74-to-n54-51bn-in-9-months/"
+    ]
+   ],
+   "flags": [],
+   "price_asof": "2026-12-31",
+   "fund_asof": "2026-09-30",
+   "fund_period": "9M 2026",
+   "src": [
+    [
+     "Investing.com International Breweries",
+     "https://uk.investing.com/equities/intbrew"
+    ],
+    [
+     "mystocks.africa International Breweries",
+     "https://mystocks.africa/stocks/international-breweries-plc-ngx.md"
+    ],
+    [
+     "StockAnalysis INTBREW statistics",
+     "https://stockanalysis.com/quote/ngx/INTBREW/statistics"
+    ],
+    [
+     "ThisDay: International Breweries 9M 2026",
+     "https://www.thisdaylive.com/2026/10/27/international-breweriess-profit-drops-by-5-74-to-n54-51bn-in-9-months/"
+    ],
+    [
+     "NGN Market: International Breweries 9M 2026",
+     "https://ngnmarket.com/blog/international-breweries-9m-profit-falls-5-7-to-n54-51bn-as-tax-charge-jumps-119"
+    ]
+   ]
+  },
+  {
+   "sym": "WEMABANK",
+   "name": "Wema Bank Plc",
+   "mkt": "ngx",
+   "ex": "NGX",
+   "cur": "NGN",
+   "sector": "Banking",
+   "about": "Wema Bank is a Nigerian bank that takes deposits, lends money and runs the digital bank ALAT.",
+   "price": 36.25,
+   "chg": -3.59,
+   "mcap": 1454000000000,
+   "vol": 6760000,
+   "hi52": 38.4,
+   "lo52": 20.9,
+   "eps": 7.15,
+   "dps": 1.25,
+   "bvps": 19.69,
+   "roe": 44.07,
+   "fin": true,
+   "rg": 36.93,
+   "pg": 72.6,
+   "yp": 5,
+   "risks": [
+    [
+     "Loans grew about 44% in nine months, much faster than deposits, and the loan to deposit ratio is close to the regulator's ceiling.",
+     "https://ngnmarket.com/blog/wema-bank-9m-profit-jumps-73-to-n219-84bn-as-loan-book-grows-44"
+    ],
+    [
+     "Yields on the bank's assets fell faster than its cost of funds, and interest rate cuts could squeeze its margins further.",
+     "https://ngnmarket.com/blog/wema-bank-9m-profit-jumps-73-to-n219-84bn-as-loan-book-grows-44"
+    ],
+    [
+     "A large part of the profit jump came from trading gains on treasury bills, which may not repeat.",
+     "https://ngnmarket.com/blog/wema-bank-9m-profit-jumps-73-to-n219-84bn-as-loan-book-grows-44"
+    ],
+    [
+     "A rights issue of about 14.3 billion new shares enlarged the share base, which held back earnings per share.",
+     "https://ngnmarket.com/blog/wema-bank-9m-profit-jumps-73-to-n219-84bn-as-loan-book-grows-44"
+    ]
+   ],
+   "flags": [],
+   "price_asof": "2026-12-31",
+   "fund_asof": "2026-09-30",
+   "fund_period": "9M 2026",
+   "src": [
+    [
+     "Investing.com Wema Bank",
+     "https://uk.investing.com/equities/wemabank"
+    ],
+    [
+     "MarketScreener Wema Bank",
+     "https://ae.marketscreener.com/quote/stock/WEMA-BANK-PLC-20703921/"
+    ],
+    [
+     "StockAnalysis WEMABANK statistics",
+     "https://stockanalysis.com/quote/ngx/WEMABANK/statistics/"
+    ],
+    [
+     "StockAnalysis WEMABANK financials",
+     "https://stockanalysis.com/quote/ngx/WEMABANK/financials/"
+    ],
+    [
+     "NGN Market: Wema Bank 9M 2026",
+     "https://ngnmarket.com/blog/wema-bank-9m-profit-jumps-73-to-n219-84bn-as-loan-book-grows-44"
+    ],
+    [
+     "Proshare: Wema Bank 9M 2026",
+     "https://www.proshare.co/articles/wema-bank-plc-declares-n219.84bn-pat-in-9m-2026-unaudited-results-sp-n32.00"
+    ]
+   ]
+  },
+  {
+   "sym": "DANGSUGAR",
+   "name": "Dangote Sugar Refinery Plc",
+   "mkt": "ngx",
+   "ex": "NGX",
+   "cur": "NGN",
+   "sector": "Food (Sugar)",
+   "about": "Dangote Sugar refines raw sugar and grows sugar cane in Nigeria, then sells the sugar to food makers and shops.",
+   "listed": "2007",
+   "price": 68.2,
+   "chg": 0.0,
+   "mcap": 1380000000000,
+   "vol": 3260000,
+   "hi52": 95.8,
+   "lo52": 58.6,
+   "eps": 2.14,
+   "dps": 0,
+   "bvps": 33.52,
+   "roe": 4.73,
+   "de": 0.13,
+   "fin": false,
+   "rg": -9.07,
+   "analyst": "buy",
+   "risks": [
+    [
+     "Revenue fell about 9% in the first nine months of 2026 compared with a year earlier.",
+     "https://nairametrics.com/2026/10/30/dangote-sugar-swings-back-to-profit-with-n78-17-billion-pre-tax-earnings-in-9m-2026/"
+    ],
+    [
+     "Cash fell sharply while unsold inventory rose, which could strain the company if sales stay weak.",
+     "https://nairametrics.com/2026/10/30/dangote-sugar-swings-back-to-profit-with-n78-17-billion-pre-tax-earnings-in-9m-2026/"
+    ],
+    [
+     "The company only just returned to profit after a loss a year earlier, and it had no dividend at the latest check.",
+     "https://stockanalysis.com/quote/ngx/DANGSUGAR/statistics"
+    ]
+   ],
+   "flags": [],
+   "price_asof": "2026-12-31",
+   "fund_asof": "2026-09-30",
+   "fund_period": "9M 2026",
+   "src": [
+    [
+     "Investing.com Dangote Sugar",
+     "https://uk.investing.com/equities/dangsugar"
+    ],
+    [
+     "mystocks.africa Dangote Sugar",
+     "https://mystocks.africa/stocks/dangote-sugar.md"
+    ],
+    [
+     "StockAnalysis DANGSUGAR statistics",
+     "https://stockanalysis.com/quote/ngx/DANGSUGAR/statistics"
+    ],
+    [
+     "Nairametrics: Dangote Sugar 9M 2026",
+     "https://nairametrics.com/2026/10/30/dangote-sugar-swings-back-to-profit-with-n78-17-billion-pre-tax-earnings-in-9m-2026/"
+    ],
+    [
+     "AFX Dangote Sugar (listing date)",
+     "https://afx.kwayisi.org/ngx/dangsugar.html"
     ]
    ]
   }
