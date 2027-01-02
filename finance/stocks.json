@@ -1,4 +1,103 @@
 {
  "updated": "2027-01-02",
- "stocks": []
+ "stocks": [
+  {
+   "sym": "ZENITHBANK",
+   "name": "Zenith Bank Plc",
+   "mkt": "ngx",
+   "ex": "NGX",
+   "cur": "NGN",
+   "sector": "Banking",
+   "fin": true,
+   "about": "Zenith Bank provides banking and other financial services to companies and individuals in Nigeria, the rest of Africa and abroad.",
+   "price": 107.7,
+   "mcap": 4420000000000.0,
+   "vol": 26517879,
+   "hi52": 136.9,
+   "lo52": 59.95,
+   "eps": 23.13,
+   "dps": 10.0,
+   "bvps": 123.79,
+   "roe": 19.43,
+   "rg": 12.0,
+   "pg": -7.8,
+   "ma50": 111.65,
+   "ma200": 118.64,
+   "rsi": 53.41,
+   "next_results": "2027-01-29",
+   "price_asof": "2026-12-24",
+   "fund_asof": "2026-09-30",
+   "fund_period": "Last 12 months to Sep 2026",
+   "src": [
+    [
+     "StockAnalysis: Zenith Bank statistics",
+     "https://stockanalysis.com/quote/ngx/ZENITHBANK/statistics"
+    ],
+    [
+     "StockAnalysis: Zenith Bank overview",
+     "https://stockanalysis.com/quote/ngx/ZENITHBANK"
+    ]
+   ]
+  },
+  {
+   "sym": "GTCO",
+   "name": "Guaranty Trust Holding Company Plc",
+   "mkt": "ngx",
+   "ex": "NGX",
+   "cur": "NGN",
+   "sector": "Banking",
+   "fin": true,
+   "about": "GTCO is the holding company for Guaranty Trust Bank, which offers banking services in Nigeria and several other African countries.",
+   "price": 122.0,
+   "mcap": 4460000000000.0,
+   "vol": 21995419,
+   "eps": 23.05,
+   "dps": 12.76,
+   "bvps": 90.37,
+   "roe": 26.34,
+   "ma50": 129.99,
+   "ma200": 124.49,
+   "rsi": 23.41,
+   "price_asof": "2026-10-23",
+   "fund_asof": "2026-06-30",
+   "fund_period": "Last 12 months to Jun 2026",
+   "src": [
+    [
+     "StockAnalysis: GTCO statistics",
+     "https://stockanalysis.com/quote/ngx/GTCO/statistics/"
+    ]
+   ]
+  },
+  {
+   "sym": "MSFT",
+   "name": "Microsoft Corporation",
+   "mkt": "us",
+   "ex": "NASDAQ",
+   "cur": "USD",
+   "sector": "Software",
+   "about": "Microsoft makes software such as Windows and Office and runs the Azure cloud computing business.",
+   "price": 457.31,
+   "mcap": 3400000000000.0,
+   "vol": 24234175,
+   "eps": 19.15,
+   "dps": 3.92,
+   "bvps": 63.34,
+   "roe": 34.22,
+   "de": 0.28,
+   "ma50": 489.88,
+   "ma200": 451.71,
+   "rsi": 45.18,
+   "analyst": "buy",
+   "next_results": "2027-01-27",
+   "price_asof": "2026-12-31",
+   "fund_asof": "2026-09-30",
+   "fund_period": "Last 12 months to Sep 2026",
+   "src": [
+    [
+     "StockAnalysis: Microsoft statistics",
+     "https://stockanalysis.com/stocks/MSFT/statistics/"
+    ]
+   ]
+  }
+ ]
 }
