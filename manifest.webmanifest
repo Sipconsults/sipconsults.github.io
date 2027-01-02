@@ -63,6 +63,18 @@
       ]
     },
     {
+      "name": "SipFinance",
+      "short_name": "Finance",
+      "description": "Learn investing and check any stock",
+      "url": "/finance/",
+      "icons": [
+        {
+          "src": "/img/app/icon-192.png",
+          "sizes": "192x192"
+        }
+      ]
+    },
+    {
       "name": "DailySip",
       "short_name": "DailySip",
       "description": "Today's stories",
@@ -79,30 +91,6 @@
       "short_name": "Quiz",
       "description": "Play today's quiz and keep your streak",
       "url": "/daily/quiz/?source=sipapp",
-      "icons": [
-        {
-          "src": "/img/app/icon-192.png",
-          "sizes": "192x192"
-        }
-      ]
-    },
-    {
-      "name": "Make 2027 Count",
-      "short_name": "2027",
-      "description": "Your goals and weekly tracker",
-      "url": "/2027/?source=sipapp",
-      "icons": [
-        {
-          "src": "/img/app/icon-192.png",
-          "sizes": "192x192"
-        }
-      ]
-    },
-    {
-      "name": "Business Desk",
-      "short_name": "Business",
-      "description": "Receipts, pricing, tax and more",
-      "url": "/desk/?source=sipapp",
       "icons": [
         {
           "src": "/img/app/icon-192.png",

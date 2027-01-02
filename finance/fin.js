@@ -1,0 +1,449 @@
+/* SipFinance engine: router, academy progress, glossary, calculators, Stock Checker, watchlist.
+   Everything runs in the browser. Nothing is sent anywhere. */
+(function () {
+  'use strict';
+  var D = document, W = window, S = W.SIPFIN || { tools: [], lessons: 0, biases: [] };
+  function $(s, r) { return (r || D).querySelector(s); }
+  function $$(s, r) { return Array.prototype.slice.call((r || D).querySelectorAll(s)); }
+  function esc(t) { return String(t == null ? '' : t).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+  function store(k, v) { try { if (v === undefined) { var x = localStorage.getItem(k); return x ? JSON.parse(x) : null; } localStorage.setItem(k, JSON.stringify(v)); } catch (e) { return null; } }
+  function fmt(n, dp) { if (!isFinite(n)) return 'n/a'; dp = dp == null ? 0 : dp; return Number(n).toLocaleString('en-US', { minimumFractionDigits: dp, maximumFractionDigits: dp }); }
+  function pct(n, dp) { return isFinite(n) ? fmt(n * 100, dp == null ? 1 : dp) + '%' : 'n/a'; }
+  function num(v) { if (v == null) return NaN; v = String(v).replace(/[, ₦$]/g, '').trim(); return v === '' ? NaN : parseFloat(v); }
+  function toast(m) { var t = D.createElement('div'); t.className = 'toast'; t.textContent = m; D.body.appendChild(t); setTimeout(function () { t.remove(); }, 2600); }
+  function copy(text) {
+    if (navigator.clipboard && navigator.clipboard.writeText) return navigator.clipboard.writeText(text).then(function () { toast('Copied'); }, function () { fallback(); });
+    fallback();
+    function fallback() { var a = D.createElement('textarea'); a.value = text; D.body.appendChild(a); a.select(); try { D.execCommand('copy'); toast('Copied'); } catch (e) {} a.remove(); }
+  }
+
+  /* ---------- Router ---------- */
+  var VIEWS = $$('section.view').map(function (s) { return s.getAttribute('data-view'); });
+  var TABOF = { home: 'home', faith: 'home', learn: 'learn', glossary: 'learn', invest: 'invest', stocks: 'invest', capital: 'invest', money: 'invest', buy: 'invest', tools: 'tools', check: 'check' };
+  var first = true;
+  function show(view, target) {
+    $$('section.view').forEach(function (s) { s.classList.toggle('on', s.getAttribute('data-view') === view); });
+    var tab = TABOF[view] || 'home';
+    $$('[data-tab]').forEach(function (a) { var on = a.getAttribute('data-tab') === tab; a.classList.toggle('on', on); if (on) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
+    var el = target && D.getElementById(target);
+    if (el) {
+      if (el.tagName === 'DETAILS') el.open = true;
+      setTimeout(function () { el.scrollIntoView({ behavior: 'smooth', block: 'start' }); }, 40);
+    } else { W.scrollTo(0, 0); }
+    if (!first) try { if (W.gtag) W.gtag('event', 'page_view', { page_title: 'SipFinance ' + view, page_location: location.href }); } catch (e) {}
+    first = false;
+  }
+  function route() {
+    var h = decodeURIComponent(location.hash.replace(/^#/, '')) || 'home';
+    var parts = h.split('/'), v = parts[0], sub = parts[1];
+    if (VIEWS.indexOf(v) >= 0) {
+      if (v === 'tools' && sub) { openTool(sub); return show('tools', 'tool-' + sub); }
+      if (v === 'learn' && sub) return show('learn', 'learn-' + sub);
+      if (v === 'buy' && sub) return show('buy', 'buy-' + sub);
+      return show(v);
+    }
+    var el = D.getElementById(h);
+    if (el) { var sec = el.closest('section.view'); if (sec) return show(sec.getAttribute('data-view'), h); }
+    show('home');
+  }
+  W.addEventListener('hashchange', route);
+
+  /* ---------- Academy progress ---------- */
+  var done = store('sipfin.done') || [];
+  function paintProgress() {
+    $$('details.lesson').forEach(function (d) {
+      var k = d.getAttribute('data-lesson'), on = done.indexOf(k) >= 0;
+      d.classList.toggle('done', on);
+      var b = $('[data-done]', d); if (b) b.textContent = on ? 'Learned. Tap to undo' : 'Mark as learned';
+    });
+    var n = $$('details.lesson').length || S.lessons || 1, c = done.length;
+    var lp = $('#lp'), lpt = $('#lpt');
+    if (lp) lp.style.width = Math.min(100, c / n * 100) + '%';
+    if (lpt) lpt.textContent = c + ' of ' + n + ' learned';
+    $$('[data-learned]').forEach(function (x) { x.textContent = c + ' of ' + n; });
+  }
+  D.addEventListener('click', function (e) {
+    var b = e.target.closest('[data-done]'); if (!b) return;
+    var k = b.getAttribute('data-done'), i = done.indexOf(k);
+    if (i >= 0) done.splice(i, 1); else { done.push(k); toast('Lesson learned. Keep going'); }
+    store('sipfin.done', done); paintProgress();
+    try { var r = store('sipapp.r') || {}; var t = new Date().toISOString().slice(0, 10); r[t] = r[t] || {}; r[t].finance = 1; store('sipapp.r', r); } catch (er) {}
+  });
+
+  /* ---------- Glossary ---------- */
+  var gls = $('#gls');
+  if (gls) gls.addEventListener('input', function () {
+    var q = gls.value.trim().toLowerCase(), shown = 0;
+    $$('#glist .gl').forEach(function (g) { var ok = !q || g.getAttribute('data-t').indexOf(q) >= 0; g.style.display = ok ? '' : 'none'; if (ok) shown++; });
+    var none = $('#glnone');
+    if (!none) { none = D.createElement('p'); none.id = 'glnone'; none.className = 'lead'; $('#glist').after(none); }
+    none.textContent = shown ? '' : 'No match yet. Try a shorter word.';
+  });
+
+  /* ---------- Calculators ---------- */
+  function field(id, label, val, help, type) {
+    return '<div class="f"><label for="' + id + '">' + label + '</label><input id="' + id + '" inputmode="decimal" type="' + (type || 'text') + '" value="' + esc(val) + '" autocomplete="off">' + (help ? '<small>' + help + '</small>' : '') + '</div>';
+  }
+  function sel(id, label, opts, help) {
+    return '<div class="f"><label for="' + id + '">' + label + '</label><select id="' + id + '">' + opts.map(function (o) { return '<option value="' + esc(o[0]) + '"' + (o[2] ? ' selected' : '') + '>' + esc(o[1]) + '</option>'; }).join('') + '</select>' + (help ? '<small>' + help + '</small>' : '') + '</div>';
+  }
+  function kv(pairs, note) {
+    return '<div class="k">' + pairs.map(function (p) { return '<div><span>' + p[0] + '</span><b>' + p[1] + '</b></div>'; }).join('') + '</div>' + (note ? '<p>' + note + '</p>' : '');
+  }
+  function v(id) { var el = D.getElementById(id); return el ? el.value : ''; }
+  function n(id) { return num(v(id)); }
+  var N = '₦';
+
+  var TOOLS = {
+    growth: {
+      form: field('g_start', 'Starting amount (₦)', '100,000') + field('g_month', 'Added every month (₦)', '20,000') + field('g_rate', 'Expected return per year (%)', '15', 'An assumption. Shares have no fixed return.') + field('g_years', 'Years', '10') + field('g_inf', 'Inflation per year (%)', '15', 'Check the latest rate on the NBS website.'),
+      calc: function () {
+        var P = n('g_start') || 0, m = n('g_month') || 0, r = (n('g_rate') || 0) / 100 / 12, y = n('g_years') || 0, inf = (n('g_inf') || 0) / 100, months = Math.round(y * 12);
+        var fv = P * Math.pow(1 + r, months) + (r ? m * (Math.pow(1 + r, months) - 1) / r : m * months);
+        var paid = P + m * months, real = fv / Math.pow(1 + inf, y);
+        return kv([['You put in', N + fmt(paid)], ['It could grow to', N + fmt(fv)], ['In today\'s money', N + fmt(real)], ['Growth earned', N + fmt(fv - paid)]],
+          real < paid ? 'At these rates your money grows in naira but loses buying power, because inflation is higher than your return.' : 'Your money grows faster than prices in this example. Real returns vary year to year.');
+      }
+    },
+    tbill: {
+      form: field('t_face', 'Face value (₦)', '1,000,000', 'The amount paid back at maturity.') + sel('t_days', 'Tenor', [['91', '91 days'], ['182', '182 days'], ['364', '364 days', 1]]) + field('t_rate', 'Discount rate (%)', '18', 'Use the rate from the latest CBN auction result or your bank.'),
+      calc: function () {
+        var F = n('t_face'), t = n('t_days'), d = n('t_rate') / 100;
+        var price = F * (1 - d * t / 365), interest = F - price, yld = (F / price - 1) * 365 / t;
+        if (!(price > 0)) return '<p>Check the numbers: the discount is too large for this tenor.</p>';
+        return kv([['You pay today', N + fmt(price, 2)], ['Interest at maturity', N + fmt(interest, 2)], ['Discount rate', pct(d, 2)], ['True yield per year', pct(yld, 2)]],
+          'You pay less than face value upfront and receive the full face value at maturity, so your true yield is higher than the discount rate. Banks may charge a fee, and the CBN direct minimum is over ₦50 million.');
+      }
+    },
+    bond: {
+      form: field('b_amt', 'Amount invested (₦)', '500,000', 'FGN Savings Bond: from ₦5,000, in multiples of ₦1,000.') + field('b_rate', 'Coupon rate per year (%)', '17', 'Use the rate in this month\'s DMO offer.') + sel('b_years', 'Tenor', [['2', '2 years'], ['3', '3 years', 1]]) + sel('b_tax', 'Type', [['fgnsb', 'FGN Savings Bond (DMO says not taxed)', 1], ['other', 'Other bond (check tax with your broker)']]),
+      calc: function () {
+        var A = n('b_amt'), c = n('b_rate') / 100, y = n('b_years');
+        var q = A * c / 4, total = q * 4 * y;
+        return kv([['Every 3 months', N + fmt(q, 2)], ['Every year', N + fmt(q * 4, 2)], ['Total interest', N + fmt(total, 2)], ['Back at maturity', N + fmt(A)]],
+          'Interest is paid every quarter and your money comes back at the end. ' + (v('b_tax') === 'fgnsb' ? 'The DMO states FGN Savings Bond interest is not taxed.' : 'Confirm the tax treatment of this bond before you buy.'));
+      }
+    },
+    dividend: {
+      form: field('d_sh', 'Number of shares', '2,000') + field('d_dps', 'Dividend per share (₦)', '2.50', 'Found in the company\'s dividend announcement on ngxgroup.com.') + field('d_price', 'Share price (₦)', '40'),
+      calc: function () {
+        var s = n('d_sh'), dps = n('d_dps'), p = n('d_price');
+        var g = s * dps, w = g * 0.10;
+        return kv([['Gross dividend', N + fmt(g, 2)], ['10% withholding tax', N + fmt(w, 2)], ['Paid to you', N + fmt(g - w, 2)], ['Dividend yield', pct(dps / p, 2)]],
+          'Nigerian dividends have 10% tax deducted before payment, and for individuals that is the final tax. Yield after tax: ' + pct(dps * 0.9 / p, 2) + '.');
+      }
+    },
+    cost: {
+      form: field('c_sh', 'Number of shares', '1,000') + field('c_price', 'Price per share (₦)', '50') + field('c_brk', 'Brokerage fee (%)', '1.35', 'Usually 0.75% to 1.35%. Ask your broker.'),
+      calc: function () {
+        var sh = n('c_sh'), P = n('c_price'), b = n('c_brk') / 100, V = sh * P;
+        var buy = { brk: V * b, vat: V * b * 0.075, sec: V * 0.003, stamp: V * 0.0008 };
+        var fb = buy.brk + buy.vat + buy.sec + buy.stamp;
+        var rs = b * 1.075 + 0.003 + 0.003 * 1.075 + 0.0008;
+        var be = (V + fb) / (sh * (1 - rs));
+        var rows = [['Brokerage', buy.brk], ['VAT on brokerage (7.5%)', buy.vat], ['SEC fee (0.3%)', buy.sec], ['Stamp duty (0.08%)', buy.stamp]];
+        return kv([['Shares cost', N + fmt(V, 2)], ['Buying fees', N + fmt(fb, 2)], ['Total you pay', N + fmt(V + fb, 2)], ['Break-even price', N + fmt(be, 2)]],
+          'Fees on buying: ' + rows.map(function (r) { return r[0] + ' ' + N + fmt(r[1], 2); }).join(', ') + '. When you sell you pay brokerage, VAT, NGX 0.3%, CSCS 0.3% (plus VAT) and stamp duty. The price must rise about ' + pct(be / P - 1, 2) + ' just to cover all fees both ways.');
+      }
+    },
+    'return': {
+      form: field('r_buy', 'Buy price per share', '40') + field('r_sell', 'Price now or sell price', '52') + field('r_div', 'Dividends received per share', '3') + field('r_m', 'Months held', '18'),
+      calc: function () {
+        var b = n('r_buy'), s = n('r_sell'), d = n('r_div') || 0, m = n('r_m');
+        var r = (s - b + d) / b, a = Math.pow(1 + r, 12 / m) - 1;
+        return kv([['Price gain', pct((s - b) / b)], ['Dividend part', pct(d / b)], ['Total return', pct(r)], ['Per year', isFinite(a) ? pct(a) : 'n/a']],
+          'Compare the yearly figure with what a Treasury bill or money market fund paid over the same time. If a safer option paid more, the risk did not pay off. Fees are not included; use the trade cost calculator for those.');
+      }
+    },
+    value: {
+      form: field('v_eps', 'Current EPS', '5', 'Earnings per share from the latest full-year results.') + field('v_g', 'Expected EPS growth per year (%)', '12', 'Be careful: most companies cannot grow fast for long.') + field('v_n', 'Years', '5') + field('v_pe', 'P/E at the end of those years', '10', 'Use a normal P/E for the sector, not a peak one.') + field('v_r', 'Return you require per year (%)', '22', 'Set it above the Treasury bill yield, since shares carry more risk.') + field('v_p', 'Current share price', '40'),
+      calc: function () {
+        var e = n('v_eps'), g = n('v_g') / 100, yrs = n('v_n'), pe = n('v_pe'), r = n('v_r') / 100, p = n('v_p');
+        var fe = e * Math.pow(1 + g, yrs), fp = fe * pe, iv = fp / Math.pow(1 + r, yrs), mos = (iv - p) / iv;
+        return kv([['EPS in ' + fmt(yrs) + ' years', fmt(fe, 2)], ['Possible price then', fmt(fp, 2)], ['Estimated value today', fmt(iv, 2)], ['Margin of safety', isFinite(mos) ? pct(mos) : 'n/a']],
+          (mos >= 0.25 ? 'The price is well below this estimate.' : mos >= 0 ? 'The price is below this estimate, but with a thin cushion.' : 'The price is above this estimate.') + ' Change the growth, P/E and required return to see how much the answer moves. Dividends are left out, so this is a cautious estimate. It is a learning model, not a price target.');
+      }
+    },
+    position: {
+      form: field('p_cap', 'Total investing money (₦)', '1,000,000') + field('p_risk', 'Most you will risk on one trade (%)', '2', 'Many traders use 1% to 2%.') + field('p_in', 'Entry price', '50') + field('p_stop', 'Stop-loss price', '45', 'Often just below a support level.'),
+      calc: function () {
+        var c = n('p_cap'), rk = n('p_risk') / 100, e = n('p_in'), st = n('p_stop');
+        if (!(e > st)) return '<p>The stop-loss must be below the entry price.</p>';
+        var ra = c * rk, per = e - st, sh = Math.floor(ra / per), val = sh * e, capped = false;
+        if (val > c) { sh = Math.floor(c / e); val = sh * e; capped = true; }
+        return kv([['Money at risk', N + fmt(ra)], ['Risk per share', fmt(per, 2)], ['Shares to buy', fmt(sh)], ['Position size', N + fmt(val) + ' (' + pct(val / c, 0) + ')']],
+          (capped ? 'Limited to the money you have. ' : '') + 'If the price hits your stop you lose about ' + N + fmt(sh * per) + ' before fees. A 2 to 1 target would be ' + fmt(e + 2 * per, 2) + '. On thinly traded shares, stops may fill at a worse price.');
+      }
+    },
+    cgt: {
+      form: field('x_pro', 'Total money from selling shares in 12 months (₦)', '20,000,000') + field('x_gain', 'Total gains in those 12 months (₦)', '3,000,000'),
+      calc: function () {
+        var p = n('x_pro'), g = n('x_gain');
+        var ok = p < 150e6 && g <= 10e6;
+        return '<div class="alert ' + (ok ? 'g' : 'y') + '"><b>' + (ok ? 'Likely exempt.' : 'Likely taxable.') + '</b> ' +
+          (ok ? 'Sales below ₦150 million and gains of ₦10 million or less in 12 months are exempt under the Nigeria Tax Act 2025.' :
+            'You are above ' + (p >= 150e6 ? 'the ₦150 million sales limit' : '') + (p >= 150e6 && g > 10e6 ? ' and ' : '') + (g > 10e6 ? 'the ₦10 million gains limit' : '') + '. Gains are added to your income and taxed at your personal income tax band (0% to 25%).') +
+          '</div><p>Both conditions must be met for the exemption. This checker covers Nigerian shares held by individuals only. Confirm your position with a tax professional or the Nigeria Revenue Service.</p>';
+      }
+    },
+    risk: {
+      quiz: [
+        ['When will you need this money?', [['Within 1 year', 0], ['In 1 to 5 years', 1], ['After 5 years', 2]]],
+        ['Do you have 3 to 6 months of expenses saved?', [['No', 0], ['Partly', 1], ['Yes', 2]]],
+        ['Your investment falls 30% in a month. You…', [['Sell everything', 0], ['Wait and worry', 1], ['Hold or buy more', 2]]],
+        ['How steady is your income?', [['Irregular', 0], ['Mostly steady', 1], ['Very steady', 2]]],
+        ['How much do you know about investing?', [['Just starting', 0], ['Some', 1], ['A lot', 2]]]
+      ],
+      calc: function () {
+        var qs = TOOLS.risk.quiz, t = 0, ans = 0;
+        qs.forEach(function (q, i) { var c = $('input[name="rq' + i + '"]:checked'); if (c) { t += +c.value; ans++; } });
+        if (ans < qs.length) return '<p>Answer all ' + qs.length + ' questions to see your profile (' + ans + ' answered).</p>';
+        var p = t <= 3 ? ['Careful', 'Build your emergency fund first, then use savings, money market funds and Treasury bills. Learn about shares before you buy.'] :
+          t <= 7 ? ['Balanced', 'Mix money market funds, T-bills and FGN Savings Bonds with a smaller slice in shares or equity funds you hold for years.'] :
+            ['Growth', 'You can take more share-market risk for long-term goals. Keep an emergency fund, spread across many companies, and avoid borrowing to invest.'];
+        return kv([['Your profile', p[0]], ['Score', t + ' of 10']], p[1] + ' This is a learning guide, not personal advice.');
+      }
+    }
+  };
+  function buildTools() {
+    var box = $('#toolPanels'); if (!box) return;
+    box.innerHTML = S.tools.map(function (t) {
+      var k = t[0], T = TOOLS[k]; if (!T) return '';
+      var body = T.form ? '<div class="form">' + T.form + '</div>' :
+        T.quiz.map(function (q, i) { return '<div class="fs"><b>' + (i + 1) + '. ' + esc(q[0]) + '</b><div class="seg" role="radiogroup">' + q[1].map(function (o) { return '<label class="rq"><input type="radio" name="rq' + i + '" value="' + o[1] + '"> ' + esc(o[0]) + '</label>'; }).join('') + '</div></div>'; }).join('');
+      return '<article class="panel card" id="tool-' + k + '" data-tool="' + k + '"><div class="wl"><h2 style="margin:0">' + esc(t[1]) + '</h2><a class="btn sm ghost" href="#tools">All tools</a></div><p class="lead" style="margin:6px 0 12px">' + esc(t[2]) + '</p>' + body + '<div class="out" aria-live="polite"></div></article>';
+    }).join('');
+    $$('.panel', box).forEach(function (p) {
+      var k = p.getAttribute('data-tool');
+      function run() { try { $('.out', p).innerHTML = TOOLS[k].calc(); } catch (e) { $('.out', p).innerHTML = '<p>Check the numbers you entered.</p>'; } }
+      p.addEventListener('input', run); p.addEventListener('change', run); run();
+    });
+  }
+  function openTool(k) { $$('#toolPanels .panel').forEach(function (p) { p.classList.toggle('on', p.getAttribute('data-tool') === k); }); }
+
+  /* ---------- Stock Checker ---------- */
+  var SRC = {
+    ngx: { cur: '₦', links: [['NGX company filings', 'https://ngxgroup.com/exchange/data/company-profile/'], ['NGX equities price list', 'https://ngxgroup.com/exchange/data/equities-price-list/'], ['Company investor relations page', '']] },
+    us: { cur: '$', links: [['SEC EDGAR filings (10-K, 10-Q)', 'https://www.sec.gov/edgar/search/'], ['Company investor relations page', '']] },
+    af: { cur: '', links: [['JSE (South Africa)', 'https://www.jse.co.za/'], ['NSE (Kenya)', 'https://www.nse.co.ke/'], ['GSE (Ghana)', 'https://gse.com.gh/'], ['BRVM (francophone West Africa)', 'https://www.brvm.org/']] }
+  };
+  var CH = [['TradingView charts (free)', 'https://www.tradingview.com/']];
+  function ck(id, label) { return '<label class="bias"><input type="checkbox" id="' + id + '"><span>' + label + '</span></label>'; }
+  function buildChecker() {
+    var box = $('#checker'); if (!box) return;
+    var biases = S.biases.map(function (b) { return '<label class="bias"><input type="checkbox" class="bz" value="' + esc(b[0]) + '"><span>' + esc(b[1]) + '</span></label>'; }).join('');
+    box.innerHTML =
+      '<div class="card">' +
+      '<div class="wl"><b>Step 1 of 4: the stock</b><span><button class="btn sm ghost" type="button" id="ckEx">Try an example</button> <button class="btn sm ghost" type="button" id="ckClear">Clear</button></span></div>' +
+      '<div class="form" style="margin-top:10px">' +
+      sel('k_mkt', 'Market', [['ngx', 'Nigeria (NGX)', 1], ['us', 'United States (NYSE, Nasdaq)'], ['af', 'Other African exchange']]) +
+      field('k_name', 'Company name', '') + field('k_tick', 'Ticker symbol', '', 'e.g. the code on the exchange') +
+      field('k_date', 'Figures as of', new Date().toISOString().slice(0, 10), 'The date of the results and price you use.', 'date') +
+      field('k_src', 'Where you got the figures (link)', '', 'Paste the filing or page so you can check it later.') +
+      '</div><p class="srcs" id="k_srcs"></p></div>' +
+
+      '<fieldset class="fs"><legend>Step 2: fundamentals (from the latest results)</legend><div class="form">' +
+      field('k_price', 'Share price', '', 'Latest closing price.') +
+      field('k_eps', 'EPS (earnings per share)', '', 'Income statement, last full year or last 12 months.') +
+      field('k_dps', 'Dividend per share (yearly)', '', 'Leave 0 if no dividend.') +
+      field('k_bvps', 'Book value per share', '', 'Shareholders\' equity ÷ number of shares.') +
+      field('k_roe', 'Return on equity (%)', '', 'Profit after tax ÷ equity × 100.') +
+      field('k_de', 'Debt to equity', '', 'Total borrowings ÷ equity. Skip for banks and insurers.') +
+      field('k_rg', 'Revenue growth, last year (%)', '') +
+      field('k_pg', 'Profit growth, last year (%)', '') +
+      sel('k_yp', 'Profitable years out of the last 5', [['', 'Not sure'], ['5', '5 of 5'], ['4', '4 of 5'], ['3', '3 of 5'], ['2', '2 of 5'], ['1', '1 of 5'], ['0', '0 of 5']]) +
+      field('k_hi', '52-week high', '') + field('k_lo', '52-week low', '') +
+      '</div>' + ck('k_fin', 'This is a bank, insurer or other financial company (debt to equity is skipped)') + '</fieldset>' +
+
+      '<fieldset class="fs"><legend>Step 3: chart, sentiment and warning signs</legend><div class="form">' +
+      sel('k_ma200', 'Price vs 200-day average', [['', 'Not sure'], ['above', 'Above'], ['below', 'Below']], 'See the Moving averages lesson.') +
+      sel('k_ma50', 'Price vs 50-day average', [['', 'Not sure'], ['above', 'Above'], ['below', 'Below']]) +
+      field('k_rsi', 'RSI (14-day)', '', '0 to 100. Leave empty if unsure.') +
+      sel('k_tr', 'Price trend, last 3 months', [['', 'Not sure'], ['up', 'Rising'], ['side', 'Sideways'], ['down', 'Falling']]) +
+      sel('k_vol', 'Trading volume', [['', 'Not sure'], ['up', 'Higher on rising days'], ['flat', 'Normal'], ['down', 'Higher on falling days']]) +
+      sel('k_news', 'Recent news about the company', [['', 'Not sure'], ['pos', 'Mostly positive'], ['neu', 'Mixed or quiet'], ['neg', 'Mostly negative']]) +
+      sel('k_an', 'Analyst and broker reports', [['', 'Not sure or none'], ['buy', 'Mostly positive'], ['mix', 'Mixed'], ['sell', 'Mostly negative']]) +
+      sel('k_ins', 'Directors and insiders', [['', 'Not sure'], ['buy', 'Buying shares'], ['none', 'No notable dealing'], ['sell', 'Selling heavily']], 'NGX publishes insider dealing notices.') +
+      sel('k_sec', 'Sector and economy outlook', [['', 'Not sure'], ['strong', 'Supportive'], ['neu', 'Neutral'], ['weak', 'Difficult']]) +
+      sel('k_mood', 'Overall market mood', [['', 'Not sure'], ['greed', 'Excited, everyone is buying'], ['norm', 'Normal'], ['fear', 'Fearful, people are selling']]) +
+      '</div><p class="srcs">' + CH.map(function (c) { return '<a href="' + c[1] + '" target="_blank" rel="noopener">' + c[0] + '</a>'; }).join(' ') + '</p>' +
+      '<div class="cks">' +
+      ck('f_audit', 'Late, missing or qualified audited accounts') + ck('f_gc', 'Auditor or company mentions doubt about continuing as a going concern') +
+      ck('f_reg', 'Recent sanction or suspension by the regulator or exchange') + ck('f_thin', 'Very few shares trade daily, hard to sell quickly') +
+      ck('f_one', 'Much of the profit came from one-off gains') + ck('f_pump', 'Heavy hype in group chats or social media') +
+      '</div></fieldset>' +
+
+      '<fieldset class="fs"><legend>Step 4: check your own mind</legend><p style="margin:0 0 6px;color:var(--ink2)">Tick anything that is true for you right now.</p>' + biases + '</fieldset>' +
+
+      '<div class="start"><button class="btn" type="button" id="ckRun">Check this stock</button></div>' +
+      '<div id="ckOut" aria-live="polite"></div>' +
+      '<div class="card" id="wlBox" style="margin-top:16px"></div>';
+
+    var mk = $('#k_mkt');
+    function srcs() {
+      var m = SRC[mk.value];
+      $('#k_srcs').innerHTML = '<b>Verify the figures here:</b> ' + m.links.map(function (l) { return l[1] ? '<a href="' + l[1] + '" target="_blank" rel="noopener">' + l[0] + '</a>' : '<span>' + l[0] + '</span>'; }).join(' · ');
+    }
+    mk.addEventListener('change', srcs); srcs();
+    $('#ckRun').addEventListener('click', function () { runCheck(true); });
+    $('#ckEx').addEventListener('click', example);
+    $('#ckClear').addEventListener('click', function () { fill({}); $('#ckOut').innerHTML = ''; });
+    paintWL();
+  }
+
+  var IDS = ['k_mkt', 'k_name', 'k_tick', 'k_date', 'k_src', 'k_price', 'k_eps', 'k_dps', 'k_bvps', 'k_roe', 'k_de', 'k_rg', 'k_pg', 'k_yp', 'k_hi', 'k_lo', 'k_ma200', 'k_ma50', 'k_rsi', 'k_tr', 'k_vol', 'k_news', 'k_an', 'k_ins', 'k_sec', 'k_mood'];
+  var CKS = ['k_fin', 'f_audit', 'f_gc', 'f_reg', 'f_thin', 'f_one', 'f_pump'];
+  function read() {
+    var o = {}; IDS.forEach(function (i) { o[i] = v(i); }); CKS.forEach(function (i) { var e = D.getElementById(i); o[i] = !!(e && e.checked); });
+    o.bias = $$('.bz:checked').map(function (x) { return x.value; }); return o;
+  }
+  function fill(o) {
+    IDS.forEach(function (i) { var e = D.getElementById(i); if (!e) return; if (o[i] != null) e.value = o[i]; else if (e.tagName === 'SELECT') e.selectedIndex = i === 'k_mkt' ? 0 : 0; else e.value = i === 'k_date' ? new Date().toISOString().slice(0, 10) : ''; });
+    CKS.forEach(function (i) { var e = D.getElementById(i); if (e) e.checked = !!o[i]; });
+    $$('.bz').forEach(function (x) { x.checked = (o.bias || []).indexOf(x.value) >= 0; });
+    $('#k_mkt').dispatchEvent(new Event('change'));
+  }
+  function example() {
+    fill({ k_mkt: 'ngx', k_name: 'Sunrise Foods Plc (made-up example)', k_tick: 'SUNRISE', k_date: new Date().toISOString().slice(0, 10), k_src: '', k_price: '42', k_eps: '4.2', k_dps: '2.1', k_bvps: '24', k_roe: '17.5', k_de: '0.6', k_rg: '24', k_pg: '18', k_yp: '5', k_hi: '48', k_lo: '30', k_ma200: 'above', k_ma50: 'above', k_rsi: '61', k_tr: 'up', k_vol: 'flat', k_news: 'neu', k_an: 'mix', k_ins: 'none', k_sec: 'neu', k_mood: 'norm', bias: [] });
+    toast('Example loaded. This company is made up');
+    runCheck(true);
+  }
+
+  function tier(x, rules) { for (var i = 0; i < rules.length; i++) if (rules[i][0](x)) return rules[i][1]; return 0; }
+  function score(o) {
+    var m = [], cur = SRC[o.k_mkt] ? SRC[o.k_mkt].cur : '';
+    var P = num(o.k_price), E = num(o.k_eps), Dv = num(o.k_dps), B = num(o.k_bvps), roe = num(o.k_roe), de = num(o.k_de), rg = num(o.k_rg), pg = num(o.k_pg), yp = num(o.k_yp), rsi = num(o.k_rsi), hi = num(o.k_hi), lo = num(o.k_lo);
+    function add(grp, name, val, pts, max, why, fix) { m.push({ g: grp, n: name, v: val, p: pts, x: max, w: why, f: fix || '' }); }
+    // Fundamentals
+    if (isFinite(P) && isFinite(E)) {
+      if (E <= 0) add('Fundamental', 'P/E ratio', 'Loss-making', 0, 10, 'The company lost money, so there is no P/E. Losses make a share riskier.', 'A return to profit would change this.');
+      else {
+        var pe = P / E, pp = tier(pe, [[function (x) { return x <= 8; }, 10], [function (x) { return x <= 12; }, 8], [function (x) { return x <= 18; }, 6], [function (x) { return x <= 25; }, 4], [function (x) { return x <= 40; }, 2]]);
+        var nxt = pe > 8 ? [[8, 12, 18, 25, 40].filter(function (t) { return t < pe; }).pop()] : [];
+        add('Fundamental', 'P/E ratio', fmt(pe, 1), pp, 10, pe <= 12 ? 'You pay a low price for each naira or dollar of profit.' : pe <= 25 ? 'A moderate price for the profit. Compare with peers in the sector.' : 'An expensive price for today\'s profit. It needs strong growth to justify it.',
+          nxt[0] ? 'A P/E of ' + nxt[0] + ' would mean a price near ' + cur + fmt(E * nxt[0], 2) + ', or EPS near ' + fmt(P / nxt[0], 2) + '.' : '');
+      }
+      var pg2 = isFinite(pg) ? pg : NaN;
+      if (E > 0 && pg2 > 0) { var peg = (P / E) / pg2; add('Fundamental', 'PEG (P/E ÷ growth)', fmt(peg, 2), tier(peg, [[function (x) { return x <= 0.8; }, 4], [function (x) { return x <= 1.2; }, 3], [function (x) { return x <= 2; }, 1]]), 4, peg <= 1.2 ? 'The price looks reasonable for the profit growth.' : 'You pay a lot for the growth.', 'Lower price or faster growth improves this.'); }
+    }
+    if (isFinite(P) && isFinite(B) && B > 0) { var pb = P / B; add('Fundamental', 'Price to book', fmt(pb, 2), tier(pb, [[function (x) { return x <= 1; }, 6], [function (x) { return x <= 2; }, 5], [function (x) { return x <= 3; }, 3], [function (x) { return x <= 5; }, 2]]), 6, pb <= 1 ? 'Priced at or below the value of its net assets.' : pb <= 3 ? 'A normal premium over net assets.' : 'A high premium over net assets.', ''); }
+    if (isFinite(P) && isFinite(Dv)) {
+      var dy = Dv / P;
+      add('Fundamental', 'Dividend yield', pct(dy), tier(dy, [[function (x) { return x >= 0.07; }, 6], [function (x) { return x >= 0.04; }, 5], [function (x) { return x >= 0.02; }, 3], [function (x) { return x > 0; }, 2], [function () { return true; }, 1]]), 6,
+        dy >= 0.04 ? 'A solid cash return while you hold.' : dy > 0 ? 'A small cash return.' : 'No dividend. Fine for growth companies, but you rely on the price rising.', '');
+      if (isFinite(E) && E > 0 && Dv > E) add('Fundamental', 'Dividend cover', fmt(E / Dv, 2) + '×', 0, 4, 'The dividend is larger than profit. It may be cut unless profit rises.', 'Cover above 1.5× is safer.');
+      else if (isFinite(E) && E > 0 && Dv > 0) add('Fundamental', 'Dividend cover', fmt(E / Dv, 2) + '×', E / Dv >= 1.5 ? 4 : 2, 4, E / Dv >= 1.5 ? 'Profit comfortably covers the dividend.' : 'Profit only just covers the dividend.', '');
+    }
+    if (isFinite(roe)) add('Fundamental', 'Return on equity', fmt(roe, 1) + '%', tier(roe, [[function (x) { return x >= 20; }, 10], [function (x) { return x >= 15; }, 8], [function (x) { return x >= 10; }, 5], [function (x) { return x >= 5; }, 2]]), 10, roe >= 15 ? 'Management earns a strong return on shareholders\' money.' : roe >= 10 ? 'An average return on shareholders\' money.' : 'A weak return on shareholders\' money. In high-inflation economies this can mean value is shrinking in real terms.', roe < 15 ? 'ROE above 15% would score higher.' : '');
+    if (!o.k_fin && isFinite(de)) add('Fundamental', 'Debt to equity', fmt(de, 2), tier(de, [[function (x) { return x <= 0.3; }, 8], [function (x) { return x <= 0.7; }, 6], [function (x) { return x <= 1.2; }, 4], [function (x) { return x <= 2; }, 2]]), 8, de <= 0.7 ? 'Comfortable borrowing levels.' : de <= 1.2 ? 'Moderate debt. Watch interest costs.' : 'Heavy debt makes profit fragile when rates rise or the currency weakens.', de > 0.7 ? 'Paying down debt would improve this.' : '');
+    if (isFinite(rg)) add('Fundamental', 'Revenue growth', fmt(rg, 1) + '%', tier(rg, [[function (x) { return x >= 20; }, 6], [function (x) { return x >= 10; }, 5], [function (x) { return x >= 5; }, 3], [function (x) { return x >= 0; }, 2]]), 6, rg < 0 ? 'Sales are shrinking.' : 'Sales are growing. In Nigeria, compare this with inflation: growth below inflation means real sales fell.', '');
+    if (isFinite(pg)) add('Fundamental', 'Profit growth', fmt(pg, 1) + '%', tier(pg, [[function (x) { return x >= 20; }, 8], [function (x) { return x >= 10; }, 6], [function (x) { return x >= 0; }, 3]]), 8, pg < 0 ? 'Profit fell last year. Find out why before buying.' : 'Profit is rising.', '');
+    if (isFinite(yp)) add('Fundamental', 'Consistency', fmt(yp) + ' of 5 years profitable', [0, 0, 0, 2, 4, 6][yp] || 0, 6, yp >= 4 ? 'A reliable profit record.' : 'An uneven profit record adds risk.', '');
+    // Technical
+    if (o.k_ma200) add('Technical', 'vs 200-day average', o.k_ma200 === 'above' ? 'Above' : 'Below', o.k_ma200 === 'above' ? 6 : 0, 6, o.k_ma200 === 'above' ? 'The long-term trend is up.' : 'The long-term trend is down. Many investors wait for price to recover above it.', '');
+    if (o.k_ma50) add('Technical', 'vs 50-day average', o.k_ma50 === 'above' ? 'Above' : 'Below', o.k_ma50 === 'above' ? 4 : 0, 4, o.k_ma50 === 'above' ? 'The medium-term trend is up.' : 'Recent momentum is weak.', '');
+    if (isFinite(rsi)) add('Technical', 'RSI (14)', fmt(rsi, 0), rsi > 70 ? 1 : rsi >= 65 ? 2 : rsi >= 40 ? 4 : rsi >= 30 ? 3 : 2, 4, rsi > 70 ? 'Stretched after a strong run. Buying now risks a pullback.' : rsi < 30 ? 'Oversold. It may bounce, or it may keep falling: check the fundamentals.' : 'Healthy momentum, not stretched.', rsi > 70 ? 'Waiting for RSI to cool below 65 would score higher.' : '');
+    if (o.k_tr) add('Technical', '3-month trend', { up: 'Rising', side: 'Sideways', down: 'Falling' }[o.k_tr], { up: 3, side: 2, down: 0 }[o.k_tr], 3, o.k_tr === 'down' ? 'Sellers are in control for now.' : 'No strong selling pressure.', '');
+    if (o.k_vol) add('Technical', 'Volume', { up: 'Confirms rises', flat: 'Normal', down: 'Heavier on falls' }[o.k_vol], { up: 3, flat: 2, down: 0 }[o.k_vol], 3, o.k_vol === 'down' ? 'Heavier selling on falling days can mean big holders are leaving.' : 'Volume does not show heavy selling.', '');
+    // Sentiment
+    if (o.k_news) add('Sentiment', 'News', { pos: 'Positive', neu: 'Mixed', neg: 'Negative' }[o.k_news], { pos: 5, neu: 3, neg: 0 }[o.k_news], 5, o.k_news === 'neg' ? 'Bad news can keep pressure on the price. Check whether it is temporary.' : 'No major negative news.', '');
+    if (o.k_an) add('Sentiment', 'Analysts', { buy: 'Mostly positive', mix: 'Mixed', sell: 'Mostly negative' }[o.k_an], { buy: 4, mix: 2, sell: 0 }[o.k_an], 4, 'Analysts can be wrong, so this carries little weight.', '');
+    if (o.k_ins) add('Sentiment', 'Insiders', { buy: 'Buying', none: 'Quiet', sell: 'Selling' }[o.k_ins], { buy: 4, none: 2, sell: 0 }[o.k_ins], 4, o.k_ins === 'buy' ? 'People who know the company best are buying.' : o.k_ins === 'sell' ? 'Heavy insider selling deserves questions.' : 'No strong signal from insiders.', '');
+    if (o.k_sec) add('Sentiment', 'Sector and economy', { strong: 'Supportive', neu: 'Neutral', weak: 'Difficult' }[o.k_sec], { strong: 4, neu: 2, weak: 0 }[o.k_sec], 4, o.k_sec === 'weak' ? 'Headwinds from rates, currency or policy.' : 'No major headwinds.', '');
+    if (o.k_mood) add('Sentiment', 'Market mood', { greed: 'Excited', norm: 'Normal', fear: 'Fearful' }[o.k_mood], { greed: 1, norm: 2, fear: 3 }[o.k_mood], 3, o.k_mood === 'greed' ? 'When everyone is excited, prices are often already high.' : o.k_mood === 'fear' ? 'Fear can create better prices for patient, long-term investors.' : 'Calm conditions.', '');
+
+    var got = 0, max = 0; m.forEach(function (x) { got += x.p; max += x.x; });
+    var raw = max ? got / max * 100 : 0, s = raw, notes = [];
+    var serious = [['f_audit', 'Late, missing or qualified accounts'], ['f_gc', 'Going concern doubt'], ['f_reg', 'Regulatory sanction or suspension']].filter(function (f) { return o[f[0]]; });
+    var minor = [['f_thin', 'Thin trading'], ['f_one', 'One-off profits'], ['f_pump', 'Social media hype']].filter(function (f) { return o[f[0]]; });
+    minor.forEach(function (f) { s -= 8; notes.push(f[1] + ': 8 points off.'); });
+    if (serious.length) { s = Math.min(s, 40); notes.push(serious.map(function (f) { return f[1]; }).join(', ') + ': result capped in the SELL zone until this is resolved.'); }
+    if (isFinite(E) && E <= 0) { s = Math.min(s, 60); notes.push('Loss-making: result cannot go above the HOLD zone.'); }
+    s = Math.max(0, Math.min(100, Math.round(s)));
+    var fundMax = m.filter(function (x) { return x.g === 'Fundamental'; }).reduce(function (a, x) { return a + x.x; }, 0);
+    var conf = fundMax >= 40 && max >= 70 ? 'Good' : fundMax >= 25 ? 'Fair' : 'Low';
+    var zone = s >= 68 ? 'buy' : s >= 45 ? 'hold' : 'sell';
+    var pos = isFinite(P) && isFinite(hi) && isFinite(lo) && hi > lo ? (P - lo) / (hi - lo) : NaN;
+    return { m: m, s: s, raw: Math.round(raw), zone: zone, conf: conf, notes: notes, pos: pos, cur: cur };
+  }
+  var ZL = { buy: 'BUY zone', hold: 'HOLD zone', sell: 'SELL zone' };
+  var ZM = {
+    buy: 'On this checklist the stock scores strongly: good value, sound finances and no serious warning signs in the figures you entered.',
+    hold: 'On this checklist the stock is mixed: some strengths, some weaknesses. Holders may keep watching; new buyers may wait for a better price or stronger results.',
+    sell: 'On this checklist the stock scores weakly or shows serious warning signs. Holders may review why they own it; new buyers may stay away until things improve.'
+  };
+  var DYOR = 'Educational purposes only. Do your own research (DYOR). This result comes only from the figures you entered and SipFinance\'s published checklist. It is not a recommendation from SIPCONSULTS to buy, hold or sell any security, and SIPCONSULTS is not an SEC-registered investment adviser. Markets can fall. Speak to a registered adviser before you invest.';
+
+  function runCheck(scroll) {
+    var o = read(), out = $('#ckOut');
+    if (!(num(o.k_price) > 0) || !isFinite(num(o.k_eps))) { out.innerHTML = '<div class="alert r">Enter at least the share price and EPS in Step 2. Every other figure makes the result more reliable.</div>'; out.scrollIntoView({ behavior: 'smooth', block: 'center' }); return; }
+    var r = score(o), name = o.k_name || o.k_tick || 'This stock';
+    var age = o.k_date ? Math.round((Date.now() - new Date(o.k_date).getTime()) / 864e5) : 0;
+    var bz = S.biases.filter(function (b) { return o.bias.indexOf(b[0]) >= 0; });
+    var stop = o.bias.indexOf('need') >= 0 || o.bias.indexOf('borrow') >= 0;
+    var rows = r.m.map(function (x) {
+      var c = x.p / x.x, col = c >= 0.7 ? '#0FA37F' : c >= 0.4 ? '#4C6FE0' : '#D6455D';
+      return '<tr><td><b>' + esc(x.n) + '</b><br><small>' + esc(x.g) + '</small></td><td>' + esc(x.v) + '</td><td><span class="sc" style="background:' + col + '">' + x.p + '/' + x.x + '</span></td><td>' + esc(x.w) + (x.f ? '<br><small>' + esc(x.f) + '</small>' : '') + '</td></tr>';
+    }).join('');
+    var weak = r.m.filter(function (x) { return x.p / x.x < 0.5; }).sort(function (a, b) { return (a.p / a.x) - (b.p / b.x); }).slice(0, 4);
+    var grp = ['Fundamental', 'Technical', 'Sentiment'].map(function (g) {
+      var a = r.m.filter(function (x) { return x.g === g; }), got = a.reduce(function (s, x) { return s + x.p; }, 0), mx = a.reduce(function (s, x) { return s + x.x; }, 0);
+      return [g, mx ? Math.round(got / mx * 100) + '%' : 'Not entered'];
+    });
+    out.innerHTML =
+      '<div class="out" style="margin-top:18px">' +
+      '<p style="margin:0;color:#A9BAD1;font-weight:800;letter-spacing:.08em;text-transform:uppercase;font-size:12.5px">Checklist result · ' + esc(name) + (o.k_tick && o.k_name ? ' (' + esc(o.k_tick) + ')' : '') + '</p>' +
+      '<div class="verdict" style="margin-top:10px"><span class="vchip ' + r.zone + '">' + ZL[r.zone] + '</span><div class="gauge"><div class="gt"><i style="left:calc(' + r.s + '% - 2px)"></i></div><div class="gl"><span>SELL zone</span><span>HOLD</span><span>BUY zone</span></div></div></div>' +
+      '<div class="k" style="margin-top:14px"><div><span>Score</span><b>' + r.s + ' / 100</b></div>' + grp.map(function (g) { return '<div><span>' + g[0] + '</span><b>' + g[1] + '</b></div>'; }).join('') + '<div><span>Confidence</span><b>' + r.conf + '</b></div>' + (isFinite(r.pos) ? '<div><span>52-week position</span><b>' + pct(r.pos, 0) + '</b></div>' : '') + '</div>' +
+      '<p>' + ZM[r.zone] + '</p>' +
+      (r.notes.length ? '<p><b>Adjustments:</b> ' + esc(r.notes.join(' ')) + '</p>' : '') +
+      (r.conf === 'Low' ? '<p><b>Low confidence:</b> only a few figures were entered. Fill in more of Step 2 for a fairer result.</p>' : '') +
+      (age > 120 ? '<p><b>Old figures:</b> your figures are ' + age + ' days old. Check for newer results.</p>' : '') +
+      '<div class="dyor"><b>Educational purposes only. DYOR.</b> ' + esc(DYOR.replace(/^Educational purposes only\. Do your own research \(DYOR\)\. /, '')) + '</div>' +
+      '</div>' +
+      (stop ? '<div class="alert r"><b>Stop before you buy.</b> You ticked that you may need this money soon or that it is borrowed. Whatever the score, money you cannot afford to lose or must repay should not go into shares. Build your emergency fund and use safer options first.</div>' : '') +
+      (bz.length ? '<div class="card" style="margin-top:12px"><h3 style="margin:0 0 6px">Your mindset check</h3>' + bz.map(function (b) { return '<p style="margin:8px 0"><b>' + esc(b[2]) + '.</b> ' + esc(b[3]) + '</p>'; }).join('') + '</div>' : '<div class="alert g">Mindset check clear. You did not tick any warning signs.</div>') +
+      '<h3>Every reason, item by item</h3><div class="tw"><table class="t mtab"><thead><tr><th>Item</th><th>Value</th><th>Points</th><th>What it means</th></tr></thead><tbody>' + rows + '</tbody></table></div>' +
+      (weak.length ? '<div class="card" style="margin-top:12px"><h3 style="margin:0 0 6px">What would change the result</h3><ul style="margin:0;padding-left:20px">' + weak.map(function (x) { return '<li><b>' + esc(x.n) + ':</b> ' + esc(x.f || x.w) + '</li>'; }).join('') + '</ul></div>' : '') +
+      '<div class="start"><button class="btn" type="button" id="ckSave">Save to my watchlist</button><button class="btn ghost" type="button" id="ckCopy">Copy summary</button><a class="btn ghost" href="#learn/track-fund">Learn the fundamentals</a></div>' +
+      '<p class="disc">' + esc(DYOR) + ' Scoring: fundamentals carry the most weight, then chart signals, then sentiment. BUY zone is 68 and above, HOLD zone 45 to 67, SELL zone below 45. Serious warning signs cap the result.</p>';
+    $('#ckSave').addEventListener('click', function () { save(o, r); });
+    $('#ckCopy').addEventListener('click', function () { copy(summary(o, r)); });
+    if (scroll) out.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+  function summary(o, r) {
+    var name = o.k_name || o.k_tick || 'Stock';
+    return 'SipFinance Stock Checker: ' + name + (o.k_tick ? ' (' + o.k_tick + ')' : '') + '\n' +
+      'Checklist result: ' + ZL[r.zone] + ', score ' + r.s + '/100 (confidence ' + r.conf + ')\n' +
+      'Figures as of ' + (o.k_date || 'not given') + (o.k_src ? ', source: ' + o.k_src : '') + '\n' +
+      r.m.map(function (x) { return '- ' + x.n + ': ' + x.v + ' (' + x.p + '/' + x.x + ')'; }).join('\n') + '\n\n' + DYOR + '\n' +
+      'Check any stock free: https://sipconsults.github.io/finance/#check';
+  }
+
+  /* ---------- Watchlist ---------- */
+  function wl() { return store('sipfin.wl') || []; }
+  function save(o, r) {
+    var list = wl(), key = (o.k_tick || o.k_name || 'stock').toUpperCase() + '|' + o.k_mkt;
+    list = list.filter(function (x) { return x.key !== key; });
+    list.push({ key: key, name: o.k_name || o.k_tick || 'Stock', tick: o.k_tick, mkt: o.k_mkt, date: o.k_date, s: r.s, zone: r.zone, conf: r.conf, o: o, at: Date.now() });
+    store('sipfin.wl', list); paintWL(); toast('Saved to your watchlist');
+  }
+  function paintWL() {
+    var box = $('#wlBox'); if (!box) return;
+    var list = wl().sort(function (a, b) { return b.s - a.s; });
+    var ML = { ngx: 'NGX', us: 'US', af: 'Africa' };
+    box.innerHTML = '<div class="wl"><h3 style="margin:0">My watchlist and comparison</h3><small style="color:var(--ink3)">' + list.length + ' saved · stays on this device</small></div>' +
+      (list.length ? '<div class="tw" style="margin-top:10px"><table class="t"><thead><tr><th>Stock</th><th>Market</th><th>Score</th><th>Zone</th><th>Figures as of</th><th></th></tr></thead><tbody>' +
+        list.map(function (x, i) { return '<tr><td><b>' + esc(x.name) + '</b>' + (x.tick ? '<br><small>' + esc(x.tick) + '</small>' : '') + '</td><td>' + (ML[x.mkt] || '') + '</td><td><b>' + x.s + '</b></td><td><span class="vz ' + x.zone + '">' + ZL[x.zone] + '</span></td><td>' + esc(x.date || '') + '</td><td style="white-space:nowrap"><button class="btn sm ghost" type="button" data-wl-load="' + esc(x.key) + '">Open</button> <button class="btn sm ghost" type="button" data-wl-del="' + esc(x.key) + '" aria-label="Remove">✕</button></td></tr>'; }).join('') +
+        '</tbody></table></div><p class="disc" style="margin-top:8px">Sorted by checklist score. Scores are only as current as the figures you entered. Educational purposes only. DYOR.</p>' :
+        '<p style="margin:8px 0 0;color:var(--ink2)">Check a stock and tap "Save to my watchlist". Save as many as you like, then compare them here side by side.</p>');
+  }
+  D.addEventListener('click', function (e) {
+    var l = e.target.closest('[data-wl-load]'), d = e.target.closest('[data-wl-del]');
+    if (l) { var x = wl().filter(function (i) { return i.key === l.getAttribute('data-wl-load'); })[0]; if (x) { fill(x.o); runCheck(true); } }
+    if (d) { store('sipfin.wl', wl().filter(function (i) { return i.key !== d.getAttribute('data-wl-del'); })); paintWL(); toast('Removed'); }
+  });
+
+  /* ---------- Start ---------- */
+  buildTools(); buildChecker(); paintProgress(); route();
+})();

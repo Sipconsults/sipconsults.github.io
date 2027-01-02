@@ -122,7 +122,7 @@ nav.tabs a{display:flex;flex-direction:column;align-items:center;gap:3px;padding
  <div class="chips" id="chips"></div><div class="res" id="res"></div>
 </section>
 
-<section style="margin-top:22px" id="desks" aria-labelledby="dkH"><p class="eyebrow" style="padding-left:2px">Six desks, one app</p><h2 id="dkH" style="font:600 26px var(--fr);margin:0 0 12px">Open a desk</h2>
+<section style="margin-top:22px" id="desks" aria-labelledby="dkH"><p class="eyebrow" style="padding-left:2px">Seven desks, one app</p><h2 id="dkH" style="font:600 26px var(--fr);margin:0 0 12px">Open a desk</h2>
  <div class="desks">
   <a class="desk" href="/individuals/" style="--c:#E11D74;--c2:#3A0A24"><div><i></i><b>Individuals</b></div><span>Life in weeks, vision, skills, net worth, going global</span></a>
   <a class="desk" href="/students/" style="--c:#8B5CF6;--c2:#22124A"><div><i></i><b>Students</b></div><span>CGPA, grade converter, scholarships, study abroad</span></a>
@@ -130,6 +130,7 @@ nav.tabs a{display:flex;flex-direction:column;align-items:center;gap:3px;padding
   <a class="desk" href="/organizations/" style="--c:#4C7BE0;--c2:#0E1E44"><div><i></i><b>Organizations</b></div><span>Company profile, hiring, HR letters, payroll</span></a>
   <a class="desk" href="/leaders/" style="--c:#10B981;--c2:#03231A"><div><i></i><b>Leaders</b></div><span>Absence Test, Leadership Index, Hall of Leaders</span></a>
   <a class="desk" href="/nation/" style="--c:#E0475F;--c2:#330A12"><div><i></i><b>Nations</b></div><span>Rankings, passports, migration, the world in 2050</span></a>
+  <a class="desk" href="/finance/" style="--c:#0FA37F;--c2:#05271E"><div><i></i><b>SipFinance</b></div><span>Learn investing free, check any stock, T-bills, bonds</span></a>
  </div>
 </section>
 
@@ -208,8 +209,9 @@ fetch('/daily/feed.xml',{cache:'no-cache'}).then(function(x){return x.text()}).t
 }).catch(function(){});
 
 /* tools */
-var D={i:['Individuals','#E11D74','/individuals/'],s:['Students','#8B5CF6','/students/'],b:['Business','#2EE6D0','/desk/'],o:['Organizations','#4C7BE0','/organizations/'],l:['Leaders','#10B981','/leaders/'],n:['Nations','#E0475F','/nation/'],x:['SipApp','#D946EF','/']};
+var D={i:['Individuals','#E11D74','/individuals/'],s:['Students','#8B5CF6','/students/'],b:['Business','#2EE6D0','/desk/'],o:['Organizations','#4C7BE0','/organizations/'],l:['Leaders','#10B981','/leaders/'],n:['Nations','#E0475F','/nation/'],x:['SipApp','#D946EF','/'],f:['SipFinance','#0FA37F','/finance/']};
 var TOOLS=[
+['Learn the stock market','f','/finance/#learn','stocks shares invest academy lessons beginner'],['Check a stock','f','/finance/#check','stock analysis buy hold sell analyze share ngx us'],['Fundamental analysis','f','/finance/#learn/track-fund','pe ratio eps balance sheet income statement valuation'],['Technical analysis','f','/finance/#learn/track-tech','chart rsi macd moving average candlestick support resistance'],['Treasury bill calculator','f','/finance/#tools/tbill','t-bill treasury bills yield money market cbn'],['Bond income calculator','f','/finance/#tools/bond','fgn savings bond dmo coupon'],['NGX trade cost calculator','f','/finance/#tools/cost','brokerage fees ngx cscs sec stamp duty'],['Dividend calculator','f','/finance/#tools/dividend','dividend withholding tax yield'],['How to buy Nigerian shares','f','/finance/#buy/ngx','buy shares stockbroker chn cscs'],['How to buy US stocks','f','/finance/#buy/us','us stocks dollar bamboo trove apple'],
 ['Invoice and Receipt','b','#invoice','invoice receipt bill customer payment'],['Sales Book','b','#book','sales record profit book daily'],['Pricing Lab','b','#price','price pricing margin markup cost'],
 ['Cash Flow and Runway','b','#cash','cash flow runway forecast money'],['Loan Truth Check','b','#loan','loan interest borrow true cost bank'],['Tax Centre 2026','b','#tax','tax paye vat small company nrs firs'],
 ['Payslips with PAYE','b','#payslip','payslip salary paye staff pay'],['One-Page Business Plan','b','#plan','business plan grant pitch'],['Business Model Canvas','b','#canvas','canvas model strategy'],

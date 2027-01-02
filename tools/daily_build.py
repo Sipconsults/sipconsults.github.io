@@ -92,10 +92,10 @@ def head(title, desc, url, ld, ogtype='website', img=None, alt='DailySip by SIPC
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,600;1,9..144,600&family=DM+Sans:wght@400;500;700;800&display=swap" rel="stylesheet">
 <script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>
 <style>{CSS}</style></head><body>
-<header class="t"><div class="wrap"><a class="brand" href="{BASE}daily/"><b>DailySip</b><span><small>BY SIPCONSULTS</small></span></a><nav><a href="{BASE}">SIPCONSULTS</a><a href="{BASE}daily/quiz/">Daily Quiz</a><a href="{BASE}2027/">Make 2027 Count</a><a class="c" href="https://wa.me/2348103059416?text=Please%20add%20me%20to%20DailySip%20updates">Get it on WhatsApp</a></nav></div></header>'''
+<header class="t"><div class="wrap"><a class="brand" href="{BASE}daily/"><b>DailySip</b><span><small>BY SIPCONSULTS</small></span></a><nav><a href="{BASE}">SIPCONSULTS</a><a href="{BASE}daily/quiz/">Daily Quiz</a><a href="{BASE}finance/">SipFinance</a><a href="{BASE}2027/">Make 2027 Count</a><a class="c" href="https://wa.me/2348103059416?text=Please%20add%20me%20to%20DailySip%20updates">Get it on WhatsApp</a></nav></div></header>'''
 FOOT = f'''<footer><div class="wrap"><p><b style="color:#fff;font:600 22px var(--fr)">DailySip</b><br>A short daily column on money, finance, business and entrepreneurship, plus a board of open opportunities. By <a href="{BASE}">SIPCONSULTS Company Limited</a>, RC 3250262, Owerri, Nigeria.</p>
 <p>Educational content only, not financial, tax or legal advice. Always confirm opportunities on the official website, and never pay anyone to apply for a grant.</p>
-<div class="desks"><a href="{BASE}individuals/">Individuals</a><a href="{BASE}students/">Students</a><a href="{BASE}desk/">Business</a><a href="{BASE}organizations/">Organizations</a><a href="{BASE}leaders/">Leaders</a><a href="{BASE}nation/">Nations</a></div>
+<div class="desks"><a href="{BASE}individuals/">Individuals</a><a href="{BASE}students/">Students</a><a href="{BASE}desk/">Business</a><a href="{BASE}organizations/">Organizations</a><a href="{BASE}leaders/">Leaders</a><a href="{BASE}nation/">Nations</a><a href="{BASE}finance/">SipFinance</a></div>
 <p><a href="{BASE}daily/feed.xml">RSS feed</a></p></div></footer></body></html>'''
 
 def opps_html(opps, today, limit=None):
@@ -167,6 +167,7 @@ def build():
 <div class="tabs" role="tablist">{tabs}</div>
 <div class="list" id="plist">{"".join(pcard(p) for p in posts[1:60])}</div></div>
 <aside style="margin-top:24px"><div class="box" id="opps" style="scroll-margin-top:80px"><h3>Opportunities board</h3><p class="meta" style="margin:0 0 6px">Open now, closing soonest first. Always apply on the official site.</p>{opps_html(opps, today)}</div>
+<div class="box"><h3>SipFinance</h3><p class="meta">Learn the stock market free, from your first naira to fundamental and technical analysis. Check any stock.</p><a class="btn" href="/finance/">Start learning</a></div>
 <div class="box"><h3>SipSwipe</h3><p class="meta">Money tips, world facts, leader lessons and quick quizzes. Swipe and learn something new every second.</p><a class="btn" href="/swipe/">Start swiping</a></div>
 <div class="box"><h3>Get SipApp</h3><p class="meta">DailySip, the quiz and every SIPCONSULTS tool on your home screen. Free, no app store.</p><a class="btn" href="/get/">Install SipApp</a></div>
 <div class="box"><h3>Get DailySip on WhatsApp</h3><p class="meta">One message a day. No spam.</p><a class="btn wa" href="https://wa.me/2348103059416?text=Please%20add%20me%20to%20DailySip%20updates">Add me</a></div>
@@ -180,7 +181,7 @@ def build():
     items = ''.join(f'<item><title>{E(p["title"])}</title><link>{BASE}daily/{p["slug"]}/</link><guid>{BASE}daily/{p["slug"]}/</guid><pubDate>{rfc(p["date"])}</pubDate><category>{E(p["category"])}</category>{('<enclosure url="' + imgurl(p) + '" type="image/jpeg" length="0"/>') if p['_img'] else ''}<description>{E(p["summary"])}</description></item>' for p in posts[:30])
     open(os.path.join(D, 'feed.xml'), 'w').write(f'<?xml version="1.0" encoding="UTF-8"?><rss version="2.0"><channel><title>DailySip</title><link>{BASE}daily/</link><description>Money, business and opportunity, every morning. By SIPCONSULTS.</description><language>en</language>{items}</channel></rss>')
     # sitemap
-    core = [('', '1.0'), ('2027/', '1.0'), ('app/', '0.9'), ('swipe/', '0.9'), ('get/', '0.8'), ('2027/install/', '0.8'), ('daily/', '0.9'), ('daily/quiz/', '0.9'), ('individuals/', '0.9'), ('students/', '0.9'), ('desk/', '0.9'), ('organizations/', '0.8'), ('leaders/', '0.8'), ('nation/', '0.8')]
+    core = [('', '1.0'), ('2027/', '1.0'), ('app/', '0.9'), ('swipe/', '0.9'), ('finance/', '0.9'), ('get/', '0.8'), ('2027/install/', '0.8'), ('daily/', '0.9'), ('daily/quiz/', '0.9'), ('individuals/', '0.9'), ('students/', '0.9'), ('desk/', '0.9'), ('organizations/', '0.8'), ('leaders/', '0.8'), ('nation/', '0.8')]
     sm = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">\n' + ''.join(f'  <url><loc>{BASE}{u}</loc><lastmod>{today}</lastmod><priority>{pr}</priority></url>\n' for u, pr in core) + ''.join(f'  <url><loc>{BASE}daily/{p["slug"]}/</loc><lastmod>{p["date"]}</lastmod><priority>0.7</priority>' + (f'<image:image><image:loc>{imgurl(p)}</image:loc></image:image><image:image><image:loc>{imgurl(p, True)}</image:loc></image:image>' if p['_img'] else '') + '</url>\n' for p in posts) + '</urlset>\n'
     open(os.path.join(ROOT, 'sitemap.xml'), 'w').write(sm)
     print(f'DailySip built: {len(posts)} posts, {len(opps)} opportunities')
